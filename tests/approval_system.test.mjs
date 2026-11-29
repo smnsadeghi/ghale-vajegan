@@ -179,17 +179,17 @@ class ApprovalSystemSimulator {
       this.authorizedRpc = false;
     }
 
-    this.notifications.push({
-      id: Date.now() + Math.random(),
-      recipient_type: 'student',
-      student_phone: studentPhone,
-      title: (action === 'approved') ? 'تأیید حساب کاربری' : 'رد درخواست ثبت‌نام',
-      message: (action === 'approved')
-        ? 'حساب کاربری شما توسط دبیر با موفقیت تأیید شد. اکنون می‌توانید وارد قلعه واژگان شوید.'
-        : `درخواست ثبت‌نام شما مورد تأیید قرار نگرفت. دلیل دبیر: ${reason.trim()}`,
-      is_read: false,
-      created_at: new Date().toISOString()
-    });
+    if (action === 'rejected') {
+      this.notifications.push({
+        id: Date.now() + Math.random(),
+        recipient_type: 'student',
+        student_phone: studentPhone,
+        title: 'رد درخواست ثبت‌نام',
+        message: `درخواست ثبت‌نام شما مورد تأیید قرار نگرفت. دلیل دبیر: ${reason.trim()}`,
+        is_read: false,
+        created_at: new Date().toISOString()
+      });
+    }
 
     return {
       success: true,
@@ -532,7 +532,7 @@ describe('Student Registration Approval System - In-App Notifications', () => {
     sim = new ApprovalSystemSimulator();
   });
 
-  it('1. Notifications are created for teacher on registration and student on review', () => {
+  it('1. Notifications are created for teacher on registration and student on rejection only (approval notification removed)', () => {
     const phone = '09194445566';
     sim.registerStudent(phone, 'hash', 'مریم طاهری', 'متالورژی');
 
@@ -543,8 +543,14 @@ describe('Student Registration Approval System - In-App Notifications', () => {
     sim.teacherReview('431380', phone, 'approved');
 
     const studentNotif = sim.notifications.find(n => n.recipient_type === 'student' && n.student_phone === phone);
-    assert.ok(studentNotif);
-    assert.equal(studentNotif.title, 'تأیید حساب کاربری');
+    assert.equal(studentNotif, undefined, 'Approval notification should be completely removed');
+
+    const phoneRej = '09191112233';
+    sim.registerStudent(phoneRej, 'hash2', 'کامران نوری', 'تجربی');
+    sim.teacherReview('431380', phoneRej, 'rejected', 'نقص در اطلاعات');
+    const rejNotif = sim.notifications.find(n => n.recipient_type === 'student' && n.student_phone === phoneRej);
+    assert.ok(rejNotif);
+    assert.equal(rejNotif.title, 'رد درخواست ثبت‌نام');
   });
 });
 
@@ -615,6 +621,14 @@ describe('Integration Verification with Production Code (HTML, SW, SQL v4.1.1)',
     assert.ok(currentHtml.includes('get_student_status'), 'index.html calls get_student_status');
     assert.ok(currentHtml.includes('id="teacherSyncStatusBanner"'), 'index.html has teacherSyncStatusBanner');
     assert.ok(currentHtml.includes('window._lastCloudSyncError'), 'index.html tracks sync error state');
+  });
+
+  it('9. Approval notifications are completely removed from index.html and migration 005', () => {
+    const currentHtml = fs.readFileSync(path.join(PROJECT_DIR, 'index.html'), 'utf8');
+    assert.ok(!currentHtml.includes('حساب کاربری شما توسط دبیر با موفقیت تأیید شد'), 'index.html must not emit approval notification');
+    const sqlMigration5 = fs.readFileSync(path.join(PROJECT_DIR, 'supabase/migrations/005_remove_approval_notification.sql'), 'utf8');
+    assert.ok(sqlMigration5.includes('CREATE OR REPLACE FUNCTION teacher_review_student'), 'migration 005 defines teacher_review_student');
+    assert.ok(!sqlMigration5.includes("'تأیید حساب کاربری',\n      'حساب کاربری شما"), 'migration 005 does not insert approval notification');
   });
 });
 

@@ -301,20 +301,8 @@ BEGIN
   WHERE code = p_student_phone
   RETURNING * INTO v_updated;
 
-  -- Create in-app notification for the student
-  IF p_action = 'approved' THEN
-    INSERT INTO gv_notifications (
-      recipient_type,
-      student_phone,
-      title,
-      message
-    ) VALUES (
-      'student',
-      p_student_phone,
-      'تأیید حساب کاربری',
-      'حساب کاربری شما توسط دبیر با موفقیت تأیید شد. اکنون می‌توانید وارد برج‌های قلعه واژگان شوید.'
-    );
-  ELSE
+  -- Create in-app notification for the student (only for rejected)
+  IF p_action = 'rejected' THEN
     INSERT INTO gv_notifications (
       recipient_type,
       student_phone,
@@ -327,6 +315,10 @@ BEGIN
       'درخواست ثبت‌نام شما مورد تأیید قرار نگرفت. دلیل دبیر: ' || trim(p_reason)
     );
   END IF;
+
+  -- Delete any legacy approval notifications
+  DELETE FROM gv_notifications
+  WHERE student_phone = p_student_phone AND title = 'تأیید حساب کاربری';
 
   RETURN jsonb_build_object(
     'success', true,

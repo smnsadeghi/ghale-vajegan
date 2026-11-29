@@ -9552,7 +9552,14 @@ async function markNotificationAsRead(notifId) {
 async function checkStudentNotifications(studentPhone) {
   if (!studentPhone) return;
   const notifs = await fetchNotificationsFor("student", studentPhone);
-  const unread = notifs.find(n => !n.is_read);
+  // Auto-mark any legacy approval notification as read and never display it
+  for (const n of notifs) {
+    if (!n.is_read && (n.title === "تأیید حساب کاربری" || (n.title && n.title.includes("تأیید")))) {
+      n.is_read = true;
+      markNotificationAsRead(n.id).catch(() => {});
+    }
+  }
+  const unread = notifs.find(n => !n.is_read && n.title !== "تأیید حساب کاربری" && (!n.title || !n.title.includes("تأیید")));
   const banner = document.getElementById("studentNotifBanner");
   const msgEl = document.getElementById("studentNotifMsg");
   const dismissBtn = document.getElementById("btnDismissStudentNotif");
@@ -16172,14 +16179,19 @@ async function teacherReviewStudentAction(studentPhone, action, reason = null) {
       saveLocal();
     }
 
-    await addNotification({
-      recipient_type: "student",
-      student_phone: studentPhone,
-      title: action === "approved" ? "تأیید حساب کاربری" : "رد درخواست ثبت‌نام",
-      message: action === "approved"
-        ? "حساب کاربری شما توسط دبیر با موفقیت تأیید شد. اکنون می‌توانید وارد شوالیه واژه‌ها شوید."
-        : `درخواست ثبت‌نام شما مورد تأیید قرار نگرفت. دلیل دبیر: ${reason || "نامشخص"}`
-    });
+    if (action === "rejected") {
+      await addNotification({
+        recipient_type: "student",
+        student_phone: studentPhone,
+        title: "رد درخواست ثبت‌نام",
+        message: `درخواست ثبت‌نام شما مورد تأیید قرار نگرفت. دلیل دبیر: ${reason || "نامشخص"}`
+      });
+    }
+
+    // Clean up any legacy approval notification for this student from local store
+    const localNotifs = getLocalNotifications();
+    const cleanedNotifs = localNotifs.filter(n => !(n.student_phone === studentPhone && (n.title === "تأیید حساب کاربری" || (n.title && n.title.includes("تأیید")))));
+    saveLocalNotifications(cleanedNotifs);
 
     playCorrectSound();
     renderTeacherApprovals();
