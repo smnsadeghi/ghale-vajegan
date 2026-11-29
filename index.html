@@ -3240,6 +3240,26 @@
       text-align: center;
       line-height: 1.45;
     }
+    .captcha-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .captcha-equation {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--amber, #f59e0b);
+      min-width: 85px;
+      text-align: center;
+      user-select: none;
+      direction: ltr;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
     .auth-version {
       text-align: center;
       margin-top: 10px;
@@ -7759,6 +7779,18 @@
           <input type="password" id="authPin" class="field-input pixel-input" placeholder="••••" maxlength="4" required inputmode="numeric" />
         </div>
 
+        <!-- Built-in Lightweight CAPTCHA for Login Form -->
+        <div id="loginCaptchaGroup" class="field">
+          <label class="field-label" for="loginCaptchaInput">کد امنیتی</label>
+          <div class="captcha-row">
+            <div id="loginCaptchaEquation" class="captcha-equation font-pixel" aria-label="کد امنیتی">
+              4 + 3 = ؟
+            </div>
+            <button type="button" id="btnRefreshCaptcha" class="btn-ghost" style="padding:6px 10px; font-size:1.1rem; min-height:40px; border:1px solid rgba(255,255,255,0.1); border-radius:8px;" title="کد جدید" aria-label="تغییر کد امنیتی">🔄</button>
+            <input type="text" id="loginCaptchaInput" class="field-input pixel-input" placeholder="پاسخ عددی" maxlength="3" inputmode="numeric" style="flex:1; text-align:center; font-size:1rem;" autocomplete="off" />
+          </div>
+        </div>
+
         <div id="authError" class="auth-error hidden"></div>
 
         <div class="auth-actions">
@@ -9878,17 +9910,66 @@ function selectAuthGrade(btn) {
 window.selectAuthGrade = selectAuthGrade;
 
 let isRegisterMode = false;
+let isLoggingIn = false;
+let loginCooldownUntil = 0;
+let failedLoginAttempts = 0;
+let currentLoginCaptcha = { num1: 4, num2: 3, op: "+", answer: 7 };
+
+function toEnglishDigits(str) {
+  if (!str) return "";
+  return String(str)
+    .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+}
+window.toEnglishDigits = toEnglishDigits;
+
+function generateLoginCaptcha() {
+  const n1 = Math.floor(Math.random() * 8) + 2; // 2..9
+  const n2 = Math.floor(Math.random() * 8) + 1; // 1..8
+  const isSub = Math.random() > 0.5 && n1 > n2;
+  const op = isSub ? "-" : "+";
+  const answer = isSub ? (n1 - n2) : (n1 + n2);
+  currentLoginCaptcha = { num1: n1, num2: n2, op, answer };
+
+  const eqEl = document.getElementById("loginCaptchaEquation");
+  const inEl = document.getElementById("loginCaptchaInput");
+  if (eqEl) {
+    eqEl.textContent = `${n1} ${op} ${n2} = ؟`;
+  }
+  if (inEl) {
+    inEl.value = "";
+  }
+  return currentLoginCaptcha;
+}
+window.generateLoginCaptcha = generateLoginCaptcha;
+
+window.loginSecurityState = {
+  get isLoggingIn() { return isLoggingIn; },
+  set isLoggingIn(val) { isLoggingIn = val; },
+  get cooldownUntil() { return loginCooldownUntil; },
+  set cooldownUntil(val) { loginCooldownUntil = val; },
+  get failedAttempts() { return failedLoginAttempts; },
+  set failedAttempts(val) { failedLoginAttempts = val; },
+  get currentCaptcha() { return currentLoginCaptcha; },
+  generateCaptcha: generateLoginCaptcha,
+  toEnglishDigits: toEnglishDigits
+};
+
 const tabLogin = document.getElementById("tabLogin");
 const tabRegister = document.getElementById("tabRegister");
 const registerFields = document.getElementById("registerFields");
 const authSubmitBtn = document.getElementById("authSubmitBtn");
 const authError = document.getElementById("authError");
+generateLoginCaptcha();
 
 tabLogin.addEventListener("click", () => {
   isRegisterMode = false;
   tabLogin.className = "pixel-btn btn-amber";
   tabRegister.className = "pixel-btn btn-slate";
   registerFields.classList.add("hidden");
+  const loginCaptchaGroup = document.getElementById("loginCaptchaGroup");
+  if (loginCaptchaGroup) loginCaptchaGroup.classList.remove("hidden");
+  generateLoginCaptcha();
   authSubmitBtn.textContent = "ورود به بازی";
   authError.classList.add("hidden");
   playSelectSound();
@@ -9899,6 +9980,8 @@ tabRegister.addEventListener("click", () => {
   tabRegister.className = "pixel-btn btn-amber";
   tabLogin.className = "pixel-btn btn-slate";
   registerFields.classList.remove("hidden");
+  const loginCaptchaGroup = document.getElementById("loginCaptchaGroup");
+  if (loginCaptchaGroup) loginCaptchaGroup.classList.add("hidden");
   const grpClass = document.getElementById("groupClassCode");
   if (grpClass) {
     grpClass.style.display = (appState && appState.classLock && appState.classLock.trim().length > 0) ? "block" : "none";
@@ -9908,8 +9991,27 @@ tabRegister.addEventListener("click", () => {
   playSelectSound();
 });
 
+document.getElementById("btnRefreshCaptcha")?.addEventListener("click", () => {
+  generateLoginCaptcha();
+  const inEl = document.getElementById("loginCaptchaInput");
+  if (inEl) inEl.focus();
+});
+
 document.getElementById("authForm").addEventListener("submit", async (e) => {
   e.preventDefault();
+
+  // In-flight & cooldown guard on login form
+  if (!isRegisterMode) {
+    if (isLoggingIn) return;
+    if (Date.now() < loginCooldownUntil) {
+      const waitSec = Math.ceil((loginCooldownUntil - Date.now()) / 1000);
+      authError.textContent = `تعداد تلاش‌های ناموفق زیاد بود. لطفاً ${waitSec} ثانیه صبر کرده و سپس تلاش کنید.`;
+      authError.classList.remove("hidden");
+      playWrongSound();
+      return;
+    }
+  }
+
   initAudio();
   authError.classList.add("hidden");
   const code = document.getElementById("authCode").value.trim();
@@ -9929,107 +10031,171 @@ document.getElementById("authForm").addEventListener("submit", async (e) => {
     return;
   }
 
-  await syncGlobalState("pull");
-  let user = await fetchStudentRecord(code) || appState.students[code];
-  const hashed = await hashPin(pin);
-
-  if (isRegisterMode) {
-    const name = document.getElementById("authName").value.trim();
-    const grade = (document.getElementById("authGrade") && document.getElementById("authGrade").value) || "10";
-    const major = document.getElementById("authMajor").value;
-    const classCode = document.getElementById("authClassCode").value.trim();
-
-    if (!name) {
-      authError.textContent = "لطفاً نام و نام خانوادگی خود را وارد کنید.";
+  // Built-in CAPTCHA verification specifically for login
+  if (!isRegisterMode) {
+    const rawCaptcha = document.getElementById("loginCaptchaInput")?.value?.trim() || "";
+    const cleanCaptcha = toEnglishDigits(rawCaptcha);
+    if (!cleanCaptcha) {
+      authError.textContent = "لطفاً پاسخ کد امنیتی را وارد کنید.";
       authError.classList.remove("hidden");
       playWrongSound();
+      generateLoginCaptcha();
       return;
     }
-    if (appState.classLock && classCode !== appState.classLock) {
-      authError.textContent = "کد کلاس وارد شده صحیح نیست. از دبیر خود بپرسید.";
+    if (parseInt(cleanCaptcha, 10) !== currentLoginCaptcha.answer) {
+      authError.textContent = "پاسخ کد امنیتی اشتباه است. لطفاً دوباره تلاش کنید.";
       authError.classList.remove("hidden");
       playWrongSound();
-      return;
-    }
-    if (user && user.pinHash) {
-      authError.textContent = "این شماره تلفن قبلاً ثبت شده است. از تب «ورود به حساب» وارد شوید.";
-      authError.classList.remove("hidden");
-      playWrongSound();
-      return;
-    }
-
-    user = {
-      code,
-      name,
-      grade,
-      major,
-      pinHash: hashed,
-      xp: (user && user.xp) || 0,
-      completedStages: (user && user.completedStages) || [],
-      mistakes: (user && user.mistakes) || {},
-      accountStatus: "pending",
-      rejectionReason: null,
-      submittedAt: new Date().toISOString(),
-      reviewedAt: null,
-      resubmissionCount: 0,
-      stats: {
-        ...((user && user.stats) || {}),
-        grade
+      failedLoginAttempts++;
+      if (failedLoginAttempts >= 3) {
+        loginCooldownUntil = Date.now() + 4000;
       }
-    };
-
-    if (appState.sbUrl && appState.sbKey) {
-      try {
-        await callSupabaseRPC("register_student", {
-          p_phone: code,
-          p_pin_hash: hashed,
-          p_name: name,
-          p_major: major
-        });
-      } catch (rpcErr) {
-        console.warn("register_student RPC failed, falling back to local:", rpcErr);
-        if (rpcErr.message && rpcErr.message.includes("قبلاً")) {
-          authError.textContent = rpcErr.message;
-          authError.classList.remove("hidden");
-          playWrongSound();
-          return;
-        }
-      }
-    }
-
-    appState.students[code] = user;
-    saveLocal();
-
-    await addNotification({
-      recipient_type: "teacher",
-      student_phone: code,
-      title: "ثبت‌نام جدید",
-      message: `دانش‌آموز ${name} (${major}) با شماره ${code} ثبت‌نام کرد و منتظر تأیید است.`
-    });
-  } else {
-    if (!user) {
-      authError.textContent = "حسابی با این شماره تلفن پیدا نشد. ابتدا از تب «ثبت‌نام جدید» حساب بسازید.";
-      authError.classList.remove("hidden");
-      playWrongSound();
+      generateLoginCaptcha();
       return;
     }
-    if (!user.pinHash) {
-      user.pinHash = hashed;
-    } else if (user.pinHash !== hashed) {
-      authError.textContent = "رمز ۴ رقمی اشتباه است.";
-      authError.classList.remove("hidden");
-      playWrongSound();
-      return;
-    }
-    appState.students[code] = user;
-    saveLocal();
-    await syncStudentToCloud(user);
   }
 
-  appState.currentUserCode = code;
-  localStorage.setItem("gv_session_code", code);
-  playCorrectSound();
-  enterDashboard();
+  if (!isRegisterMode) {
+    isLoggingIn = true;
+    authSubmitBtn.disabled = true;
+    authSubmitBtn.textContent = "در حال ورود...";
+  }
+
+  try {
+    await syncGlobalState("pull");
+    let user = await fetchStudentRecord(code) || appState.students[code];
+    const hashed = await hashPin(pin);
+
+    if (isRegisterMode) {
+      const name = document.getElementById("authName").value.trim();
+      const grade = (document.getElementById("authGrade") && document.getElementById("authGrade").value) || "10";
+      const major = document.getElementById("authMajor").value;
+      const classCode = document.getElementById("authClassCode").value.trim();
+
+      if (!name) {
+        authError.textContent = "لطفاً نام و نام خانوادگی خود را وارد کنید.";
+        authError.classList.remove("hidden");
+        playWrongSound();
+        return;
+      }
+      if (appState.classLock && classCode !== appState.classLock) {
+        authError.textContent = "کد کلاس وارد شده صحیح نیست. از دبیر خود بپرسید.";
+        authError.classList.remove("hidden");
+        playWrongSound();
+        return;
+      }
+      if (user && user.pinHash) {
+        authError.textContent = "این شماره تلفن قبلاً ثبت شده است. از تب «ورود به حساب» وارد شوید.";
+        authError.classList.remove("hidden");
+        playWrongSound();
+        return;
+      }
+
+      user = {
+        code,
+        name,
+        grade,
+        major,
+        pinHash: hashed,
+        xp: (user && user.xp) || 0,
+        completedStages: (user && user.completedStages) || [],
+        mistakes: (user && user.mistakes) || {},
+        accountStatus: "pending",
+        rejectionReason: null,
+        submittedAt: new Date().toISOString(),
+        reviewedAt: null,
+        resubmissionCount: 0,
+        stats: {
+          ...((user && user.stats) || {}),
+          grade
+        }
+      };
+
+      if (appState.sbUrl && appState.sbKey) {
+        try {
+          await callSupabaseRPC("register_student", {
+            p_phone: code,
+            p_pin_hash: hashed,
+            p_name: name,
+            p_major: major
+          });
+        } catch (rpcErr) {
+          console.warn("register_student RPC failed, falling back to local:", rpcErr);
+          if (rpcErr.message && rpcErr.message.includes("قبلاً")) {
+            authError.textContent = rpcErr.message;
+            authError.classList.remove("hidden");
+            playWrongSound();
+            return;
+          }
+        }
+      }
+
+      appState.students[code] = user;
+      saveLocal();
+
+      await addNotification({
+        recipient_type: "teacher",
+        student_phone: code,
+        title: "ثبت‌نام جدید",
+        message: `دانش‌آموز ${name} (${major}) با شماره ${code} ثبت‌نام کرد و منتظر تأیید است.`
+      });
+    } else {
+      if (!user) {
+        authError.textContent = "حسابی با این شماره تلفن پیدا نشد. ابتدا از تب «ثبت‌نام جدید» حساب بسازید.";
+        authError.classList.remove("hidden");
+        playWrongSound();
+        failedLoginAttempts++;
+        if (failedLoginAttempts >= 3) {
+          loginCooldownUntil = Date.now() + 4000;
+        }
+        generateLoginCaptcha();
+        return;
+      }
+      if (!user.pinHash) {
+        user.pinHash = hashed;
+      } else if (user.pinHash !== hashed) {
+        authError.textContent = "رمز ۴ رقمی اشتباه است.";
+        authError.classList.remove("hidden");
+        playWrongSound();
+        failedLoginAttempts++;
+        if (failedLoginAttempts >= 3) {
+          loginCooldownUntil = Date.now() + 4000;
+        }
+        generateLoginCaptcha();
+        return;
+      }
+
+      // Successful login: reset failed counter and cooldown
+      failedLoginAttempts = 0;
+      loginCooldownUntil = 0;
+
+      appState.students[code] = user;
+      saveLocal();
+      await syncStudentToCloud(user);
+    }
+
+    appState.currentUserCode = code;
+    localStorage.setItem("gv_session_code", code);
+    playCorrectSound();
+    enterDashboard();
+  } catch (err) {
+    console.warn("Auth error:", err);
+    if (!isRegisterMode) {
+      failedLoginAttempts++;
+      if (failedLoginAttempts >= 3) {
+        loginCooldownUntil = Date.now() + 4000;
+      }
+      generateLoginCaptcha();
+    }
+    authError.textContent = err.message || "خطایی در فرآیند رخ داد. لطفاً مجدداً تلاش کنید.";
+    authError.classList.remove("hidden");
+  } finally {
+    if (!isRegisterMode) {
+      isLoggingIn = false;
+      authSubmitBtn.disabled = false;
+      authSubmitBtn.textContent = "ورود به بازی";
+    }
+  }
 });
 
 document.getElementById("btnLogout").addEventListener("click", () => {
@@ -10131,6 +10297,10 @@ function showView(viewId) {
 
   const target = document.getElementById(viewId);
   if (target) target.classList.remove("hidden");
+
+  if (viewId === "viewAuth" && typeof generateLoginCaptcha === "function") {
+    generateLoginCaptcha();
+  }
 
   if (viewId === "viewMap") {
     renderTowerMap();
