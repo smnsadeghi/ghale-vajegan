@@ -15679,11 +15679,10 @@ function completeStageVictory() {
   if (flawlessRowEl && flawlessValEl) {
     flawlessRowEl.classList.remove("hidden");
     if (isFlawlessRun) {
-      flawlessValEl.innerHTML = `<span class="victory-flawless-tag">⚡ بدون باخت (+${flawlessBonusXP} XP)</span>`;
+      flawlessValEl.innerHTML = `<span class="victory-flawless-tag" title="بدون باخت">⚡ بدون خطا (+${flawlessBonusXP} XP)</span>`;
     } else {
-      const penaltyText = retryPenaltyXP > 0 ? ` (-${retryPenaltyXP} XP)` : "";
-      const retryDesc = stageLosses > 0 ? `${stageLosses} بار باخت قبلی` : `${stageMistakesCount} خطا`;
-      flawlessValEl.innerHTML = `<span class="victory-retry-tag">⚠️ تلاش مجدد (${retryDesc}${penaltyText})</span>`;
+      const totalErrors = Math.max(1, (stageMistakesCount || 0) + (stageLosses || 0));
+      flawlessValEl.innerHTML = `<span class="victory-retry-tag">${totalErrors} خطا</span>`;
     }
   }
 
@@ -16079,12 +16078,12 @@ function renderLeaderboardTable() {
 
         const flawlessCount = getStudentFlawlessCount(s);
         const totalLosses = getStudentTotalLosses(s);
-        const perfBadges = `
+        const isErrorFree = (flawlessCount > 0 && totalLosses === 0);
+        const perfBadges = isErrorFree ? `
           <div class="lb-performance-badges">
-            ${flawlessCount > 0 ? `<span class="lb-badge-tag lb-badge-tag--flawless" title="${flawlessCount} مرحله بدون باخت">⚡ ${flawlessCount} بدون باخت</span>` : ""}
-            ${totalLosses > 0 ? `<span class="lb-badge-tag lb-badge-tag--retry" title="${totalLosses} بار باخت و تلاش مجدد">⚠️ ${totalLosses} باخت</span>` : ""}
+            <span class="lb-badge-tag lb-badge-tag--flawless" title="${flawlessCount} مرحله بدون باخت">⚡ بدون خطا</span>
           </div>
-        `;
+        ` : "";
 
         return `
           <div class="leaderboard-row ${isMe ? "is-me" : ""}" onclick="openPublicProfile('${s.code}')" role="button" tabindex="0">
@@ -16132,7 +16131,7 @@ function renderLeaderboardTable() {
       if (mRankEl) mRankEl.textContent = `${myStageRankIdx + 1}`;
       if (mTotEl) mTotEl.textContent = `از ${stageStudents.length} بازیکن`;
       if (gRankEl) gRankEl.textContent = `${myStageData.score} XP`;
-      if (gTotEl) gTotEl.textContent = myStageData.flawless ? "بدون باخت ⚡" : (myStageData.attempts > 1 ? `${myStageData.attempts} تلاش` : "تلاش مجدد");
+      if (gTotEl) gTotEl.textContent = myStageData.flawless ? "بدون خطا ⚡" : (myStageData.attempts > 1 ? `${myStageData.attempts} تلاش` : "تلاش مجدد");
     } else {
       if (mRankEl) mRankEl.textContent = "-";
       if (mTotEl) mTotEl.textContent = "هنوز فتح نشده";
@@ -16171,9 +16170,9 @@ function renderLeaderboardTable() {
           return def ? `<span class="lb-badge-mini" title="${def.title}">${def.icon}</span>` : "";
         }).join("");
 
-        const stageBadge = sData.flawless
-          ? `<span class="lb-badge-tag lb-badge-tag--flawless">⚡ بدون باخت</span>`
-          : `<span class="lb-badge-tag lb-badge-tag--retry">⚠️ تلاش مجدد (${sData.attempts || (sData.losses + 1)} بار)</span>`;
+        const stageBadge = (sData && sData.flawless)
+          ? `<span class="lb-badge-tag lb-badge-tag--flawless" title="بدون باخت">⚡ بدون خطا</span>`
+          : "";
 
         return `
           <div class="leaderboard-row ${isMe ? "is-me" : ""}" onclick="openPublicProfile('${s.code}')" role="button" tabindex="0">
