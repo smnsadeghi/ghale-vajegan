@@ -3010,13 +3010,18 @@
 
     .study-card-scene {
       perspective: 1000px;
+      -webkit-perspective: 1000px;
       touch-action: none;
     }
     .study-card-box {
       transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
     }
     .study-card-face {
       backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
     }
     .study-card-front {
       transform: rotateY(0deg) translateZ(1px);
@@ -5062,7 +5067,11 @@
       position: relative;
       z-index: 5;
       transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
       cursor: grab;
+    }
+    .study-card-box.is-flipped {
+      cursor: pointer;
     }
     .study-card-box.is-dragging,
     .study-card-deck-stack.is-dragging {
@@ -5084,6 +5093,9 @@
       overflow: hidden;
       contain: paint;
       transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.25s ease;
+    }
+    .study-card-deck-stack .study-card-back {
+      display: none !important;
     }
 
     /* Incoming Previous Card (slides in from left when swiping right) */
@@ -5149,6 +5161,8 @@
       border-radius: 18px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
       display: flex;
       flex-direction: column;
       box-sizing: border-box;
@@ -5157,14 +5171,17 @@
       background: var(--surface, #181410);
       border: 1.5px solid var(--world, var(--gold));
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      direction: rtl;
     }
 
-    /* Prevent hidden face from intercepting pointer events */
+    /* Prevent hidden face from intercepting pointer events or rendering reversed text */
     .study-card-box.is-flipped .study-card-front {
       pointer-events: none;
+      visibility: hidden;
     }
     .study-card-box:not(.is-flipped) .study-card-back {
       pointer-events: none;
+      visibility: hidden;
     }
 
     /* Front Face */
@@ -5215,6 +5232,8 @@
       padding: 0 16px;
       margin: auto 0;
       z-index: 3;
+      direction: rtl;
+      unicode-bidi: isolate;
     }
 
     /* Flip hint at bottom inside frame */
@@ -5271,6 +5290,8 @@
       font-size: 1.15rem;
       color: var(--text, #f1e8d4);
       line-height: 1.3;
+      direction: rtl;
+      unicode-bidi: isolate;
     }
     .study-card-back .study-card-tag {
       position: static;
@@ -5301,6 +5322,9 @@
       -ms-overflow-style: none;
       position: relative;
       z-index: 3;
+      direction: rtl;
+      unicode-bidi: isolate;
+      cursor: pointer;
       -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 20px), transparent 100%);
       mask-image: linear-gradient(to bottom, black calc(100% - 20px), transparent 100%);
     }
@@ -11126,8 +11150,10 @@ function openStudyMode(stage) {
   const studyCard = document.getElementById("studyCard");
   if (studyCard) {
     studyCard.classList.remove("is-flipped", "study-card-swipe-nudge");
+    studyCard.style.transition = "none";
     studyCard.style.transform = "rotateY(0deg)";
     studyCard.style.opacity = "1";
+    void studyCard.offsetWidth;
   }
 
   // Schedule subtle one-time swipe nudge if player doesn't swipe on the first card
@@ -11412,16 +11438,21 @@ function renderStudyCard() {
     if (cardBox) cardBox.classList.remove("hidden");
   }
 
-  if (studyIndex >= studyDeck.length) studyIndex = 0;
-  if (studyIndex < 0) studyIndex = studyDeck.length - 1;
+  // Guard index bounds strictly: 0 to cards.length - 1
+  studyIndex = Math.max(0, Math.min(studyIndex, studyDeck.length - 1));
 
   isCardFlipped = false;
+  isFlipping = false;
   if (cardBox) {
     cardBox.classList.remove("is-flipped");
+    cardBox.style.transition = "none";
     cardBox.style.transform = "rotateY(0deg)";
+    cardBox.style.opacity = "1";
+    void cardBox.offsetWidth; // Clean synchronous reset before text update
   }
 
   // Update navigation button states (Handles single-card deck & boundaries)
+  // CRITICAL: Next button is NOT locked or disabled before flipping! Only disabled at end boundary or single-card deck.
   if (btnPrev) {
     const isPrevDisabled = studyDeck.length <= 1 || studyIndex <= 0;
     btnPrev.disabled = isPrevDisabled;
@@ -11681,6 +11712,8 @@ function onCardPointerMove(e) {
   }
 }
 
+let lastPointerTapTime = 0;
+
 const finishPointer = (e) => {
   if (!isPointerDown || isAnimatingSwipe) return;
   isPointerDown = false;
@@ -11692,7 +11725,7 @@ const finishPointer = (e) => {
   const deck1 = document.getElementById("studyDeckBack1");
   if (curCard) {
     curCard.classList.remove("is-dragging");
-    curCard.style.cursor = "grab";
+    curCard.style.cursor = isCardFlipped ? "pointer" : "grab";
     try { curCard.releasePointerCapture(e.pointerId); } catch (_) {}
   }
   if (deck1) {
@@ -11707,6 +11740,7 @@ const finishPointer = (e) => {
   // Preserves totalDx < 18 && totalDy < 18 assertion for unit test suite
   const isTap = (totalDx < 18 && totalDy < 18) || (totalDx < 22 && totalDy < 22 && dragDuration < 280);
   if (isTap) {
+    lastPointerTapTime = Date.now();
     const incoming = document.getElementById("studyCardIncoming");
     if (incoming && incoming.style.display !== "none") {
       incoming.style.display = "none";
@@ -11717,6 +11751,22 @@ const finishPointer = (e) => {
       dismissStudyTutorial(e);
       return;
     }
+    if (isAnimatingSwipe) return;
+
+    if (isCardFlipped) {
+      // Card is already flipped to reveal meaning: tapping advances to next card cleanly!
+      if (isFlipping) return; // Prevent rapid accidental double-tap during the flip animation
+      if (studyIndex < studyDeck.length - 1) {
+        markCardAsSeen(studyIndex);
+        flyCardAndAdvance(1);
+      } else {
+        // Last card in deck: spring back cleanly
+        markCardAsSeen(studyIndex);
+        springBackCard(true);
+      }
+      return;
+    }
+
     if (isFlipping) return;
     isFlipping = true;
     setTimeout(() => { isFlipping = false; }, 360);
@@ -11808,6 +11858,13 @@ function flyCardAndAdvance(dir) {
   }
   try { localStorage.setItem("gv_study_swipe_nudge_done", "true"); } catch (_) {}
 
+  // Watchdog safety timer to prevent swipe or flip from remaining stuck
+  clearTimeout(window.__swipeSafetyTimer);
+  window.__swipeSafetyTimer = setTimeout(() => {
+    isAnimatingSwipe = false;
+    isFlipping = false;
+  }, 380);
+
   const curCard = document.getElementById("studyCard") || studyCardEl;
   if (curCard) curCard.classList.remove("study-card-swipe-nudge");
 
@@ -11823,14 +11880,18 @@ function flyCardAndAdvance(dir) {
       } else {
         if (studyIndex > 0) studyIndex--;
       }
+      studyIndex = Math.max(0, Math.min(studyIndex, studyDeck.length - 1));
       isCardFlipped = false;
-      if (curCard) curCard.classList.remove("is-flipped");
+      isFlipping = false;
+      if (curCard) {
+        curCard.classList.remove("is-flipped");
+        curCard.style.transition = "none";
+        curCard.style.transform = "rotateY(0deg)";
+        curCard.style.opacity = "1";
+        void curCard.offsetWidth;
+      }
       playSelectSound();
       renderStudyCard();
-      if (curCard) {
-        curCard.style.opacity = "1";
-        curCard.style.transform = "rotateY(0deg)";
-      }
       isAnimatingSwipe = false;
     }, 90);
     return;
@@ -11868,9 +11929,18 @@ function flyCardAndAdvance(dir) {
 
     setTimeout(() => {
       if (studyIndex < studyDeck.length - 1) studyIndex++;
+      studyIndex = Math.max(0, Math.min(studyIndex, studyDeck.length - 1));
       isCardFlipped = false;
+      isFlipping = false;
       const active = document.getElementById("studyCard") || curCard;
-      if (active) active.classList.remove("is-flipped");
+      if (active) {
+        // Reset top card cleanly BEFORE updating text so words never appear reversed
+        active.classList.remove("is-flipped");
+        active.style.transition = "none";
+        active.style.transform = "rotateY(0deg)";
+        active.style.opacity = "1";
+        void active.offsetWidth;
+      }
       playSelectSound();
       renderStudyCard();
 
@@ -11886,15 +11956,13 @@ function flyCardAndAdvance(dir) {
         deck2.style.opacity = "";
       }
 
-      // Reset top card cleanly
-      if (active) {
-        active.style.transition = "none";
-        active.style.transform = "rotateY(0deg)";
-        active.style.opacity = "1";
-      }
-      requestAnimationFrame(() => {
+      if (typeof requestAnimationFrame === "function") {
+        requestAnimationFrame(() => {
+          isAnimatingSwipe = false;
+        });
+      } else {
         isAnimatingSwipe = false;
-      });
+      }
     }, 250);
   } else {
     // In RTL: Prev (dir === -1)
@@ -11928,9 +11996,17 @@ function flyCardAndAdvance(dir) {
 
     setTimeout(() => {
       if (studyIndex > 0) studyIndex--;
+      studyIndex = Math.max(0, Math.min(studyIndex, studyDeck.length - 1));
       isCardFlipped = false;
+      isFlipping = false;
       const active = document.getElementById("studyCard") || curCard;
-      if (active) active.classList.remove("is-flipped");
+      if (active) {
+        active.classList.remove("is-flipped");
+        active.style.transition = "none";
+        active.style.transform = "rotateY(0deg)";
+        active.style.opacity = "1";
+        void active.offsetWidth;
+      }
       playSelectSound();
       renderStudyCard();
 
@@ -11942,15 +12018,13 @@ function flyCardAndAdvance(dir) {
         incoming.style.display = "none";
       }
 
-      // Reset top card cleanly
-      if (active) {
-        active.style.transition = "none";
-        active.style.transform = "rotateY(0deg)";
-        active.style.opacity = "1";
-      }
-      requestAnimationFrame(() => {
+      if (typeof requestAnimationFrame === "function") {
+        requestAnimationFrame(() => {
+          isAnimatingSwipe = false;
+        });
+      } else {
         isAnimatingSwipe = false;
-      });
+      }
     }, 250);
   }
 }
@@ -12298,12 +12372,24 @@ document.getElementById("btnStudyEnterBattle")?.addEventListener("click", () => 
   promptStartBattle(studyStage);
 });
 
-// Accessibility: Keyboard Space / Enter to flip card
+// Accessibility: Keyboard Space / Enter to flip card or advance if already flipped
 document.getElementById("studyCard")?.addEventListener("keydown", (e) => {
   if (e.key === " " || e.key === "Enter") {
     e.preventDefault();
     if (isTutorialActive) {
       dismissStudyTutorial(e);
+      return;
+    }
+    if (isAnimatingSwipe) return;
+    if (isCardFlipped) {
+      if (isFlipping) return;
+      if (studyIndex < studyDeck.length - 1) {
+        markCardAsSeen(studyIndex);
+        flyCardAndAdvance(1);
+      } else {
+        markCardAsSeen(studyIndex);
+        springBackCard(true);
+      }
       return;
     }
     if (isFlipping) return;
@@ -12316,6 +12402,36 @@ document.getElementById("studyCard")?.addEventListener("keydown", (e) => {
     playSelectSound();
     applyCardFlipState();
   }
+});
+
+// Click fallback on #studyCard (for programmatic clicks, screen readers & desktop pointers)
+document.getElementById("studyCard")?.addEventListener("click", (e) => {
+  if (Date.now() - lastPointerTapTime < 500) return; // Handled by pointerup
+  if (isAnimatingSwipe) return;
+  if (isTutorialActive) {
+    dismissStudyTutorial(e);
+    return;
+  }
+  if (isCardFlipped) {
+    if (isFlipping) return;
+    if (studyIndex < studyDeck.length - 1) {
+      markCardAsSeen(studyIndex);
+      flyCardAndAdvance(1);
+    } else {
+      markCardAsSeen(studyIndex);
+      springBackCard(true);
+    }
+    return;
+  }
+  if (isFlipping) return;
+  isFlipping = true;
+  setTimeout(() => { isFlipping = false; }, 360);
+  isCardFlipped = !isCardFlipped;
+  if (typeof AudioEngine !== "undefined" && AudioEngine.getCurrentTrackId() !== "flashcards-chill") {
+    AudioEngine.playTrack("flashcards-chill", { crossfadeMs: 1200 });
+  }
+  playSelectSound();
+  applyCardFlipState();
 });
 
 // Accessibility & Navigation: Global study keydown (RTL ArrowLeft=Next, ArrowRight=Prev, Escape/Tab modal trap)
