@@ -6062,1629 +6062,335 @@
     }
 
     /* ==========================================================================
-       SCORCHED CITY (شهر سوخته) DESIGN SYSTEM TOKENS (LAYER 2)
+       TWO-PLAYER QUIZ BATTLE DESIGN SYSTEM & STYLING («بتل کوییز ۲ نفره»)
        ========================================================================== */
-    :root {
-      /* Surface & Structure Tokens */
-      --sc-bg: var(--bg);
-      --sc-surface: var(--surface);
-      --sc-surface-2: var(--surface-elevated);
-      --sc-surface-glass: var(--surface-glass);
-      --sc-border: var(--border-subtle);
-      --sc-border-accent: var(--border-accent);
-      --sc-border-gold: var(--line-gold);
-
-      /* Typography & Contrast Inks */
-      --sc-text: var(--text);
-      --sc-text-muted: var(--text-muted);
-      --sc-ink: var(--ink);
-      --sc-ink-muted: var(--ink-muted);
-
-      /* 4 Family Tokens (Harmonized with Visual Direction) */
-      --sc-family-combo: var(--ember);
-      --sc-family-greed: var(--gold);
-      --sc-family-survival: var(--teal);
-      --sc-family-arcane: var(--rose);
-
-      /* Accent & Semantic Tokens */
-      --sc-accent: var(--gold);
-      --sc-accent-glow: var(--gold-glow);
-      --sc-danger: var(--rose);
-      --sc-danger-bg: rgba(201, 119, 127, 0.12);
-      --sc-danger-border: rgba(201, 119, 127, 0.4);
-      --sc-wine: var(--wine);
-
-      /* Typography Scale (3 Sizes & 2 Weights) */
-      --sc-fs-title: 1rem;
-      --sc-fs-body: 0.85rem;
-      --sc-fs-small: 0.72rem;
-      --sc-fw-normal: 500;
-      --sc-fw-bold: 800;
-    }
-
-    /* Arena isolation: no backdrop-filter allowed inside .sc-arena */
-    .sc-arena,
-    .sc-arena * {
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-    }
-
-    /* ==========================================================================
-       SCORCHED CITY BASE COMPONENTS (Layer 2 Design System)
-       ========================================================================== */
-    .sc-btn {
-      min-height: 48px;
-      border-radius: 10px;
-      background: var(--sc-surface-2);
-      border: 1px solid var(--sc-border);
-      color: var(--sc-text);
-      font-size: var(--sc-fs-body);
-      font-weight: var(--sc-fw-normal);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 8px 16px;
-      cursor: pointer;
-      user-select: none;
-      touch-action: manipulation;
-      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-      text-decoration: none;
-      box-sizing: border-box;
-    }
-    .sc-btn:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-    .sc-btn:disabled,
-    .sc-btn.is-disabled {
-      opacity: 0.45;
-      filter: grayscale(0.5);
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-    .sc-btn:focus-visible {
-      outline: 2px solid var(--sc-accent);
-      outline-offset: 2px;
-    }
-
-    .sc-btn--primary {
-      background: var(--sc-surface-2);
-      border: 1px solid var(--sc-accent);
-      color: var(--sc-accent);
-      font-weight: var(--sc-fw-bold);
-    }
-    .sc-btn--primary:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    .sc-btn--ghost {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--sc-text-muted);
-    }
-    .sc-btn--ghost:hover,
-    .sc-btn--ghost:active {
-      background: rgba(201, 162, 77, 0.08);
-      color: var(--sc-text);
-    }
-
-    .sc-chip {
-      height: 40px;
-      min-height: 40px;
-      border-radius: 8px;
-      background: var(--sc-surface-2);
-      border: 1px solid var(--sc-border);
-      color: var(--sc-text);
-      font-size: var(--sc-fs-small);
-      font-weight: var(--sc-fw-normal);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 0 12px;
-      box-sizing: border-box;
-      user-select: none;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .sc-chip:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-    .sc-chip:disabled,
-    .sc-chip.is-disabled {
-      opacity: 0.45;
-      filter: grayscale(0.5);
-    }
-    .sc-chip:focus-visible {
-      outline: 2px solid var(--sc-accent);
-      outline-offset: 2px;
-    }
-
-    .sc-tag {
-      font-size: var(--sc-fs-small);
-      font-weight: var(--sc-fw-bold);
-      line-height: 1;
-      padding: 3px 6px;
-      border-radius: 4px;
-      background: var(--sc-surface-2);
-      border: 1px solid var(--sc-border);
-      color: var(--sc-text-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      box-sizing: border-box;
-    }
-
-    .sc-sheet {
-      border-radius: 12px;
-      background: var(--sc-surface);
-      border: 1px solid var(--sc-border);
-      padding: 16px;
-      box-sizing: border-box;
-    }
-
-    .sc-card {
-      border-radius: 10px;
-      background: var(--sc-surface);
-      border: 1px solid var(--sc-border);
-      padding: 12px;
-      box-sizing: border-box;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .sc-card:active {
-      transform: scale(0.98);
-    }
-    .sc-card.is-selected {
-      border-color: var(--sc-accent);
-      box-shadow: 0 0 16px var(--sc-accent-glow);
-    }
-
-    .sc-icon {
-      width: 16px;
-      height: 16px;
-      display: inline-block;
-      vertical-align: middle;
-      shape-rendering: crispEdges;
-      flex-shrink: 0;
-    }
-
-    /* ==========================================================================
-       SCORCHED CITY UI STYLING & MODAL RULES
-       ========================================================================== */
-    .stage-wrapper.mode-scorched-city {
-      border-color: var(--sc-border-accent);
-      background: var(--sc-bg);
-      box-shadow: inset 0 0 20px rgba(5, 4, 3, 0.7), 0 8px 24px rgba(5, 4, 3, 0.6);
-    }
-
-    .stage-wrapper.mode-scorched-city::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgba(14, 12, 11, 0.14) 0%, rgba(14, 12, 11, 0) 35%, rgba(14, 12, 11, 0.32) 100%);
-      z-index: 2;
-    }
-
-    .sc-hub-card {
-      background: var(--sc-surface);
-      border: 1px solid var(--sc-border);
-      border-radius: 16px;
-      padding: 16px;
+    .quiz-battle-hub {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 8px 24px rgba(5, 4, 3, 0.5);
+      gap: 16px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px;
+      box-sizing: border-box;
     }
 
-    .sc-hub-header {
+    .qb-hub-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .sc-hub-title {
-      font-size: var(--sc-fs-title);
-      font-weight: var(--sc-fw-bold);
-      color: var(--sc-text);
+    .qb-hub-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ember);
+      display: flex;
+      align-items: center;
+      gap: 8px;
       margin: 0;
     }
 
-    .sc-hub-subtitle {
-      font-size: var(--sc-fs-small);
-      font-weight: var(--sc-fw-normal);
-      color: var(--sc-text-muted);
-      margin: 2px 0 0;
+    .qb-hub-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 4px 0 0 0;
+      line-height: 1.35;
     }
 
-    .sc-daily-seed-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 9999px;
-      font-size: var(--sc-fs-small);
-      font-weight: var(--sc-fw-bold);
-      background: rgba(111, 184, 168, 0.12);
-      border: 1px solid rgba(111, 184, 168, 0.4);
-      color: var(--sc-family-survival);
-      direction: ltr;
-    }
-
-    .sc-mode-tabs {
+    .qb-actions-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .sc-mode-btn {
-      padding: 10px 12px;
+    .qb-action-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      border: 1px solid var(--sc-border);
-      background: var(--sc-surface-2);
-      color: var(--sc-text-muted);
-      font-family: inherit;
-      font-size: var(--sc-fs-body);
-      font-weight: var(--sc-fw-bold);
-      cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-    }
-
-    .sc-mode-btn.active {
-      background: rgba(217, 112, 58, 0.16);
-      border-color: var(--sc-family-combo);
-      color: var(--sc-text);
-    }
-
-    .sc-room-stepper {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
-
-    .sc-room-step {
-      padding: 8px 4px;
-      border-radius: 10px;
-      border: 1px solid var(--sc-border);
-      background: var(--sc-surface-2);
-      text-align: center;
-      font-size: var(--sc-fs-small);
-      font-weight: var(--sc-fw-normal);
-      color: var(--sc-text-muted);
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      text-align: right;
+      color: var(--text);
     }
 
-    .sc-room-step.is-current {
-      border-color: var(--sc-accent);
-      background: rgba(201, 162, 77, 0.14);
-      color: var(--sc-text);
-      font-weight: var(--sc-fw-bold);
+    .qb-action-card:hover {
+      border-color: var(--ember);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(217, 112, 58, 0.18);
     }
 
-    .sc-room-step.is-cleared {
-      border-color: rgba(111, 184, 168, 0.4);
-      color: var(--sc-family-survival);
+    .qb-action-icon {
+      font-size: 1.4rem;
+      line-height: 1;
     }
 
-    .sc-room-step.is-boss {
+    .qb-action-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .qb-action-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .qb-tabs-bar {
+      display: flex;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .qb-tab-btn {
+      flex: 1;
+      min-height: 36px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .qb-tab-btn.active {
+      background: var(--surface-elevated);
+      color: var(--ember);
+      border: 1px solid rgba(217, 112, 58, 0.35);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .qb-battles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .qb-battle-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    .qb-battle-card:hover {
       border-color: rgba(217, 112, 58, 0.4);
     }
 
-    .sc-metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    .qb-battle-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
     }
 
-    .sc-metric-box {
-      padding: 10px;
-      border-radius: 10px;
-      background: var(--sc-surface-2);
-      border: 1px solid var(--sc-border);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .sc-metric-label {
-      font-size: var(--sc-fs-small);
-      font-weight: var(--sc-fw-normal);
-      color: var(--sc-text-muted);
-    }
-
-    .sc-metric-val {
-      font-size: var(--sc-fs-title);
-      font-weight: var(--sc-fw-bold);
-      color: var(--sc-text);
-    }
-
-    .sc-telegraph-box {
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(217, 112, 58, 0.1);
-      border: 1px solid rgba(217, 112, 58, 0.35);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: var(--sc-fs-body);
-      font-weight: var(--sc-fw-normal);
-      line-height: 1.5;
-    }
-
-    .sc-telegraph-title {
-      font-weight: var(--sc-fw-bold);
-      font-size: var(--sc-fs-body);
-      color: var(--sc-family-combo);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .sc-telegraph-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .sc-chip--key {
-      border-color: rgba(201, 162, 77, 0.5);
-      color: var(--sc-accent);
-      font-weight: var(--sc-fw-bold);
-    }
-
-    .sc-chip--universal {
-      border-color: rgba(111, 184, 168, 0.5);
-      color: var(--sc-family-survival);
-      font-weight: var(--sc-fw-bold);
-    }
-
-    .sc-battle-hud {
-      margin-bottom: 6px;
-      padding: 6px 8px;
-      border-radius: 10px;
-      background: var(--sc-surface);
-      border: 1px solid var(--sc-border);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .sc-battle-hud-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      font-size: var(--sc-fs-small);
-      font-weight: var(--sc-fw-bold);
-      color: var(--sc-text);
-    }
-
-    .sc-battle-score-pill {
-      color: var(--sc-accent);
-      direction: ltr;
-    }
-
-    .sc-battle-runxp-pill {
-      color: var(--sc-family-survival);
-      font-size: var(--sc-fs-small);
-    }
-
-    .sc-battle-banner {
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: var(--sc-fs-small);
-      font-weight: var(--sc-fw-normal);
-      line-height: 1.38;
-      background: rgba(217, 112, 58, 0.12);
-      border: 1px solid rgba(217, 112, 58, 0.4);
-      color: var(--sc-text);
-    }
-
-    .sc-practice-reveal-banner {
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: var(--sc-fs-small);
-      font-weight: var(--sc-fw-normal);
-      line-height: 1.38;
-      background: rgba(111, 184, 168, 0.12);
-      border: 1px solid rgba(111, 184, 168, 0.4);
-      color: var(--sc-family-survival);
-    }
-
-    /* Active Pacts Bar & Draft / Boss Prep Modal */
-    .sc-active-pacts-strip {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-top: 2px;
-    }
-
-    .sc-pact-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 7px 3px 5px;
-      border-radius: 8px;
-      background: var(--sc-surface-2);
-      border: 1px solid var(--sc-border);
-      font-size: var(--sc-fs-small);
-      font-weight: var(--sc-fw-normal);
-      color: var(--sc-text);
-    }
-
-    .sc-pact-chip img {
-      width: 22px;
-      height: 28px;
-      object-fit: cover;
-      border-radius: 4px;
-      border: 1px solid var(--sc-border);
-    }
-
-    .sc-pact-lvl {
-      font-family: inherit;
-      font-size: var(--sc-fs-small);
-      font-weight: var(--sc-fw-bold);
-      padding: 1px 4px;
-      border-radius: 4px;
-      background: rgba(201, 162, 77, 0.18);
-      color: var(--sc-accent);
-    }
-
-    .sc-pact-chip.is-sealed {
-      opacity: 0.48;
-      filter: grayscale(0.85);
-      border-style: dashed;
-    }
-
-    .sc-arena-quick-tools {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 2px;
-    }
-
-    .sc-passage-btn {
-      padding: 4px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--sc-family-arcane);
-      background: var(--sc-danger-bg);
-      color: var(--sc-text);
-      font-size: var(--sc-fs-small);
-      font-weight: var(--sc-fw-bold);
-      cursor: pointer;
-    }
-
-    .sc-passage-btn:hover {
-      background: rgba(201, 119, 127, 0.22);
-    }
-
-    .rpg-option-btn.sc-opt-eliminated {
-      opacity: 0.28 !important;
-      filter: grayscale(1);
-      text-decoration: line-through;
-      pointer-events: none;
-    }
-
-    #scDraftOverlay {
-      padding: 0;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .sc-draft-modal {
-      width: 100%;
-      max-width: 440px;
-      height: 100dvh;
-      max-height: 100dvh;
-      overflow: hidden;
-      padding: max(8px, env(safe-area-inset-top, 8px)) 12px max(8px, env(safe-area-inset-bottom, 8px)) 12px;
-      border-radius: 0;
-      border: none;
-      background: var(--sc-surface);
-      box-shadow: 0 8px 32px rgba(5, 4, 3, 0.8);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
-      text-align: right;
-      box-sizing: border-box;
-    }
-
-    .sc-draft-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .sc-draft-title {
-      font-size: var(--sc-fs-title);
-      font-weight: var(--sc-fw-bold);
-      color: var(--sc-accent);
-      margin: 0;
-      line-height: 1.2;
-    }
-
-    .sc-draft-sub {
-      font-size: var(--sc-fs-small);
-      font-weight: var(--sc-fw-normal);
-      color: var(--sc-text-muted);
-      margin: 2px 0 0;
-      line-height: 1.2;
-    }
-
-    .sc-early-clue-banner {
-      padding: 4px 8px;
-      border-radius: 8px;
-      background: var(--sc-danger-bg);
-      border: 1px solid var(--sc-danger-border);
-      font-size: var(--sc-fs-small);
-      color: var(--sc-text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-shrink: 0;
-      line-height: 1.2;
-    }
-
-    .sc-boss-prep-panel {
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: rgba(217, 112, 58, 0.12);
-      border: 1px solid rgba(217, 112, 58, 0.4);
-      font-size: var(--sc-fs-small);
-      color: var(--sc-text);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      flex-shrink: 0;
-      line-height: 1.25;
-    }
-
-    .sc-draft-cards-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      width: 100%;
-      margin: 0;
-      flex-shrink: 1;
-      align-items: start;
-    }
-
-    .sc-draft-card-box,
-    .sc-draft-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 4px;
-      border-radius: 10px;
-      background: var(--sc-surface-2);
-      border: 1px solid var(--sc-border);
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-      user-select: none;
-      touch-action: manipulation;
-      box-shadow: 0 4px 12px rgba(5, 4, 3, 0.4);
-      min-width: 0;
-      opacity: 0.65;
-    }
-
-    .sc-draft-card-box:hover {
-      border-color: rgba(201, 162, 77, 0.45);
-    }
-
-    .sc-draft-card-box.is-selected {
-      border-color: var(--card-family-color, var(--sc-accent));
-      border-width: 2px;
-      background: var(--sc-surface-2);
-      box-shadow: 0 0 16px var(--card-family-glow, var(--sc-accent-glow)), 0 6px 18px rgba(5, 4, 3, 0.6);
-      transform: translateY(-4px);
-      opacity: 1;
-    }
-
-    .sc-draft-card-box.is-key-family {
-      border-color: var(--sc-accent);
-    }
-
-    .sc-card-art-cropper {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 2 / 3;
-      max-height: clamp(90px, 18dvh, 140px);
+    .qb-battle-code-chip {
+      font-family: monospace;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(201, 162, 77, 0.12);
+      border: 1px solid rgba(201, 162, 77, 0.3);
+      padding: 2px 8px;
       border-radius: 6px;
-      overflow: hidden;
-      background: var(--sc-surface);
-      border: 1px solid var(--sc-border);
-      box-shadow: inset 0 0 8px rgba(5, 4, 3, 0.6);
+      letter-spacing: 0.5px;
     }
 
-    .sc-draft-card-box.is-selected .sc-card-art-cropper {
-      border-color: var(--card-family-color, var(--sc-accent));
-    }
-
-    img.sc-draft-card-art {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Decorative vignette, card halos and floating animations removed */
-    .sc-card-vignette,
-    .sc-card-family-halo {
-      display: none !important;
-    }
-
-    .sc-card-badge-status {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      font-size: 0.62rem;
-      font-weight: var(--sc-fw-bold);
-      padding: 1px 4px;
-      border-radius: 4px;
-      background: rgba(10, 8, 7, 0.85);
-      border: 1px solid var(--sc-border);
-      color: var(--sc-text);
-      z-index: 2;
-      line-height: 1.2;
-    }
-
-    .sc-card-top-icons {
-      position: absolute;
-      top: 4px;
-      left: 4px;
+    .qb-vs-row {
       display: flex;
       align-items: center;
-      gap: 3px;
-      z-index: 2;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
     }
 
-    .sc-key-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--sc-accent);
-      box-shadow: 0 0 6px var(--sc-accent-glow);
-      display: inline-block;
-    }
-
-    .sc-shield-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 14px;
-      height: 14px;
-      color: #a855f7;
-      filter: drop-shadow(0 0 3px rgba(168, 85, 247, 0.8));
-    }
-
-    .sc-draft-card-meta {
-      width: 100%;
-      margin-top: 4px;
+    .qb-player-box {
+      flex: 1;
       display: flex;
       flex-direction: column;
-      align-items: center;
       gap: 2px;
-      text-align: center;
+      min-width: 0;
     }
 
-    .sc-draft-card-title {
-      font-size: var(--sc-fs-small);
-      font-weight: var(--sc-fw-bold);
-      color: var(--sc-text);
-      line-height: 1.2;
+    .qb-player-box.is-right {
+      text-align: right;
+    }
+
+    .qb-player-box.is-left {
+      text-align: left;
+    }
+
+    .qb-player-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 100%;
     }
 
-    .sc-draft-card-subline {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 0.7rem;
+    .qb-player-score {
+      font-size: 0.78rem;
+      color: var(--teal);
+      font-weight: 600;
     }
 
-    .sc-family-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .sc-pact-desc-panel {
-      width: 100%;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: var(--sc-surface);
-      border: 1px solid var(--sc-border);
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      box-shadow: 0 4px 14px rgba(5, 4, 3, 0.4);
-      text-align: right;
+    .qb-vs-badge {
       flex-shrink: 0;
-      box-sizing: border-box;
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: var(--rose);
+      background: rgba(201, 119, 127, 0.15);
+      border: 1px solid rgba(201, 119, 127, 0.35);
+      border-radius: 9999px;
+      padding: 2px 8px;
     }
 
-    .sc-pact-desc-header {
+    .qb-battle-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding-bottom: 3px;
-      border-bottom: 1px solid var(--sc-border);
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 8px;
     }
 
-    .sc-pact-desc-title-group {
+    .qb-status-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .qb-status-pill.is-win {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .qb-status-pill.is-loss {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .qb-status-pill.is-tie {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .qb-status-pill.is-pending {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .qb-status-pill.is-action {
+      background: rgba(217, 112, 58, 0.2);
+      color: var(--ember);
+      border: 1px solid rgba(217, 112, 58, 0.45);
+    }
+
+    /* Modals & Overlays */
+    .qb-modal-card {
+      width: 92%;
+      max-width: 480px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: #0d131a;
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7);
+      box-sizing: border-box;
+      direction: rtl;
+    }
+
+    .qb-modal-header {
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
     }
 
-    .sc-pact-desc-name {
-      font-size: var(--sc-fs-body);
-      font-weight: var(--sc-fw-bold);
-      color: var(--sc-text);
-      line-height: 1.2;
-    }
-
-    .sc-pact-desc-effect {
-      font-size: var(--sc-fs-small);
-      font-weight: var(--sc-fw-normal);
-      color: var(--sc-accent);
-      line-height: 1.35;
+    .qb-modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
       margin: 0;
     }
 
-    /* Seal Pact Button: Flat color + polygon clip-path strictly preserved */
-    .btn-seal-pact {
-      position: relative;
-      width: 100%;
-      min-height: 40px;
-      padding: 6px 14px;
-      font-family: inherit;
-      font-size: var(--sc-fs-body);
-      font-weight: var(--sc-fw-bold);
-      color: var(--sc-text);
-      background: var(--sc-wine);
-      border: 1px solid var(--sc-danger);
-      clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
-      box-shadow: 0 2px 8px rgba(5, 4, 3, 0.4);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.12s ease, filter 0.15s ease;
-      user-select: none;
-      touch-action: manipulation;
-      flex-shrink: 0;
+    .qb-scorecard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
     }
 
-    .btn-seal-pact:hover:not(:disabled) {
-      filter: brightness(1.15);
-    }
-
-    .btn-seal-pact:active:not(:disabled) {
-      transform: scale(0.98);
-      filter: brightness(0.95);
-    }
-
-    .btn-seal-pact:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      filter: grayscale(0.5);
-    }
-
-    .sc-btn-skip-draft {
-      background: transparent;
-      border: none;
-      color: var(--sc-text-muted);
-      font-size: var(--sc-fs-small);
-      cursor: pointer;
-      padding: 2px 6px;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      transition: color 0.15s ease;
-      flex-shrink: 0;
-    }
-
-    .sc-btn-skip-draft:hover {
-      color: var(--sc-text);
-    }
-
-    .sc-list-item-row {
-      min-height: 44px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--sc-surface-2);
-      border: 1px solid var(--sc-border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-      box-sizing: border-box;
-      width: 100%;
-      text-align: right;
-    }
-
-    .sc-list-item-row:hover {
-      border-color: var(--sc-accent);
-      background: rgba(201, 162, 77, 0.08);
-    }
-
-    .sc-list-item-row.is-selected {
-      border-color: var(--sc-accent);
-      border-width: 2px;
-      background: rgba(201, 162, 77, 0.15);
-    }
-
-    .sc-blood-seal-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 10;
-      overflow: hidden;
-      border-radius: 8px;
-    }
-
-    .sc-slash-blade {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, transparent 40%, rgba(241, 232, 212, 0.95) 48%, rgba(201, 119, 127, 0.9) 52%, transparent 60%);
-      animation: scBladeFlash 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      mix-blend-mode: screen;
-    }
-
-    .sc-blood-splat {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: scBloodSpread 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .sc-blood-splat svg {
-      width: 85%;
-      height: 85%;
-      filter: drop-shadow(0 0 6px var(--sc-wine));
-    }
-
-    @keyframes scBladeFlash {
-      0% {
-        opacity: 0;
-        transform: translate(-100%, -100%) rotate(25deg);
-      }
-      30% {
-        opacity: 1;
-      }
-      100% {
-        opacity: 0;
-        transform: translate(100%, 100%) rotate(25deg);
-      }
-    }
-
-    @keyframes scBloodSpread {
-      0% {
-        opacity: 0;
-        transform: scale(0.2) rotate(-15deg);
-      }
-      40% {
-        opacity: 1;
-        transform: scale(1.15) rotate(5deg);
-      }
-      70% {
-        opacity: 0.95;
-        transform: scale(1.0) rotate(0deg);
-      }
-      100% {
-        opacity: 0.9;
-        transform: scale(1.0) rotate(0deg);
-      }
-    }
-
-    .sc-draft-card-box.is-sealing {
-      animation: scCardSealPulse 0.40s ease-out forwards !important;
-    }
-
-    @keyframes scCardSealPulse {
-      0% { transform: translateY(-4px) scale(1.03); }
-      35% { transform: translateY(-2px) scale(1.08); filter: brightness(1.25) contrast(1.15); }
-      100% { transform: translateY(-4px) scale(1.03); }
-    }
-
-    .sc-family-pill {
-      font-size: var(--sc-fs-small);
-      font-weight: var(--sc-fw-bold);
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: var(--sc-surface-2);
-      color: var(--sc-text);
-    }
-
-    .sc-replace-box {
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--sc-danger-bg);
-      border: 1px solid var(--sc-danger-border);
+    .qb-scorecard-side {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: var(--sc-fs-small);
-      color: var(--sc-text);
+      text-align: center;
     }
 
-    .sc-swap-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+    .qb-scorecard-side.is-winner {
+      background: rgba(16, 185, 129, 0.08);
+      border-radius: 8px;
+      padding: 8px;
     }
 
-    /* Lazy-Loaded 512x512 Pixel-Art Scorched City Boss Sprites */
-    .stage-wrapper.mode-scorched-city.has-sc-boss {
-      height: clamp(220px, 60vw, 312px);
+    .qb-scorecard-val {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--gold);
     }
 
-    .road-obstacle.arena-enemy.is-sc-boss {
-      left: 6px;
-      bottom: 19%;
-      width: clamp(166px, 56vw, 272px);
-      height: auto;
-      z-index: 11;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .sc-boss-canvas {
-      display: block;
-      height: clamp(166px, 46vw, 256px);
-      max-height: 100%;
-      width: auto;
-      aspect-ratio: 1 / 1;
-      image-rendering: crisp-edges;
-      image-rendering: pixelated;
-      transform-origin: bottom center;
-      pointer-events: none;
-    }
-
-        /* ==========================================================================
-       SCORCHED CITY ARENA LAYOUT (Layer 5: Zero-Scroll #viewArena.sc-arena)
-       ========================================================================== */
-    #viewArena.sc-arena {
-      position: fixed !important;
-      inset: 0 !important;
-      max-width: 480px !important;
-      margin: 0 auto !important;
-      height: 100dvh !important;
-      max-height: 100dvh !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
-      overflow: hidden !important;
-      padding: env(safe-area-inset-top, 0px) 12px env(safe-area-inset-bottom, 0px) 12px !important;
-      gap: 0 !important;
-      top: 0 !important;
-      box-sizing: border-box !important;
-    }
-
-    /* Single-row 48px Header */
-    .sc-arena .arena-row-1,
-    .sc-arena .arena-row-2 {
-      display: contents !important;
-    }
-
-    .sc-arena .top-hud.hud-arena {
-      height: 48px !important;
-      min-height: 48px !important;
-      max-height: 48px !important;
-      padding: 0 4px !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 6px !important;
-      border-bottom: 1px solid var(--sc-border) !important;
-      flex-shrink: 0 !important;
-      box-sizing: border-box !important;
-      margin: 0 !important;
-    }
-
-    .sc-arena #btnBackToMap {
-      order: 1 !important;
-      min-width: 36px !important;
-      width: 36px !important;
-      height: 36px !important;
-      min-height: 36px !important;
-      flex-shrink: 0 !important;
-      padding: 0 !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
-
-    .sc-arena #arenaStageTitle {
-      order: 2 !important;
-      flex: 1 1 auto !important;
-      min-width: 0 !important;
-      white-space: nowrap !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
-      font-size: var(--sc-fs-body) !important;
-      font-weight: var(--sc-fw-bold) !important;
-      color: var(--sc-accent) !important;
-      text-align: right !important;
-      line-height: 1.2 !important;
-    }
-
-    .sc-arena #arenaPlayerChip {
-      display: none !important;
-    }
-
-    .sc-arena #candlesHud {
-      order: 3 !important;
-      display: flex !important;
-      align-items: center !important;
-      gap: 3px !important;
-      flex-shrink: 0 !important;
-    }
-
-    .sc-arena .hud-candle {
-      width: 14px !important;
-      height: 20px !important;
-    }
-
-    .sc-arena .hud-candle svg {
-      width: 100% !important;
-      height: 100% !important;
-    }
-
-    .sc-arena .arena-counter-wrap {
-      order: 4 !important;
-      padding: 2px 6px !important;
-      border-radius: 9999px !important;
-      background: var(--sc-surface-2) !important;
-      border: 1px solid var(--sc-border) !important;
-      flex-shrink: 0 !important;
-      display: flex !important;
-      align-items: center !important;
-    }
-
-    .sc-arena #arenaCounter {
-      font-size: 0.75rem !important;
-      color: var(--sc-text) !important;
-      line-height: 1 !important;
-    }
-
-    .sc-arena .arena-timer-wrap {
-      order: 5 !important;
-      display: flex !important;
-      align-items: center !important;
-      gap: 4px !important;
-      flex-shrink: 0 !important;
-    }
-
-    .sc-arena #arenaTimer {
-      font-size: 0.82rem !important;
-      color: var(--sc-text) !important;
-    }
-
-    /* Scene clamp(104px, 21dvh, 180px) across all rooms */
-    .sc-arena #stageScene,
-    .sc-arena #stageScene.has-sc-boss,
-    .sc-arena .stage-wrapper.mode-scorched-city.has-sc-boss {
-      height: clamp(104px, 21dvh, 180px) !important;
-      min-height: clamp(104px, 21dvh, 180px) !important;
-      max-height: clamp(104px, 21dvh, 180px) !important;
-      flex-shrink: 0 !important;
-      position: relative !important;
-      overflow: hidden !important;
-      margin: 0 !important;
-    }
-
-    .sc-arena #scBossCanvas {
-      height: 100% !important;
-      max-height: 100% !important;
-      width: auto !important;
-      aspect-ratio: 1 !important;
-      object-fit: contain !important;
-      image-rendering: pixelated !important;
-    }
-
-    .sc-arena .road-obstacle.arena-enemy.is-sc-boss {
-      height: 90% !important;
-      max-height: 90% !important;
-      width: auto !important;
-      bottom: 5% !important;
-    }
-
-    /* Enemy HP Status Bar: 28px, thin bar, XP badge hidden */
-    .sc-arena #enemyHpWrap {
-      height: 28px !important;
-      min-height: 28px !important;
-      max-height: 28px !important;
-      padding: 2px 8px !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: center !important;
-      gap: 2px !important;
-      background: var(--sc-surface-2) !important;
-      border-top: 1px solid var(--sc-border) !important;
-      border-bottom: 1px solid var(--sc-border) !important;
-      flex-shrink: 0 !important;
-      box-sizing: border-box !important;
-      margin: 0 !important;
-    }
-
-    .sc-arena .enemy-hp-meta {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      font-size: 0.72rem !important;
-      line-height: 1 !important;
-      margin: 0 !important;
-    }
-
-    .sc-arena .enemy-skull-icon,
-    .sc-arena #speakerTag,
-    .sc-arena #hellBonusBadge,
-    .sc-arena #dialogXP {
-      display: none !important;
-    }
-
-    .sc-arena #enemyNameLabel {
-      font-size: 0.75rem !important;
-      font-weight: var(--sc-fw-bold) !important;
-      color: var(--sc-text) !important;
-      white-space: nowrap !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
-    }
-
-    .sc-arena #enemyHpNum {
-      font-size: 0.72rem !important;
-      color: var(--sc-text-muted) !important;
-    }
-
-    .sc-arena .enemy-hp-track {
-      height: 4px !important;
-      min-height: 4px !important;
-      max-height: 4px !important;
-      border-radius: 2px !important;
-      background: rgba(0, 0, 0, 0.4) !important;
-      overflow: hidden !important;
-      margin: 0 !important;
-    }
-
-    .sc-arena #enemyHpFill {
-      height: 100% !important;
-    }
-
-    /* Scorched City Battle HUD: 2-row grid (64px) */
-    .sc-arena #scorchedCityBattleHud {
-      height: 64px !important;
-      min-height: 64px !important;
-      max-height: 64px !important;
-      display: grid !important;
-      grid-template-rows: 24px 40px !important;
-      grid-template-columns: 1fr auto !important;
-      padding: 0 4px !important;
-      flex-shrink: 0 !important;
-      position: relative !important;
-      box-sizing: border-box !important;
-      align-items: center !important;
-      margin: 0 !important;
-      gap: 0 !important;
-    }
-
-    .sc-arena .sc-battle-hud-row {
-      grid-row: 1 !important;
-      grid-column: 1 / -1 !important;
-      height: 24px !important;
-      min-height: 24px !important;
-      max-height: 24px !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 8px !important;
-      line-height: 1.2 !important;
-    }
-
-    .sc-arena #scBattleRoomMeta {
-      white-space: nowrap !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
-      font-size: var(--sc-fs-small) !important;
-      color: var(--sc-text-muted) !important;
-      flex: 1 1 auto !important;
-      min-width: 0 !important;
-    }
-
-    .sc-arena #scBattleScorePill {
-      flex-shrink: 0 !important;
-      font-size: 0.8rem !important;
-      color: var(--sc-accent) !important;
-      font-weight: var(--sc-fw-bold) !important;
-    }
-
-    .sc-arena #scBattleRunXpPill {
-      display: none !important;
-    }
-
-    .sc-arena #scArenaPactsStrip {
-      grid-row: 2 !important;
-      grid-column: 1 !important;
-      height: 40px !important;
-      min-height: 40px !important;
-      max-height: 40px !important;
-      display: flex !important;
-      align-items: center !important;
-      gap: 4px !important;
-      overflow-x: auto !important;
-      padding: 0 !important;
-    }
-
-    .sc-arena #scArenaQuickTools {
-      grid-row: 2 !important;
-      grid-column: 2 !important;
-      height: 40px !important;
-      min-height: 40px !important;
-      max-height: 40px !important;
-      display: flex !important;
-      align-items: center !important;
-      gap: 4px !important;
-      margin: 0 !important;
-    }
-
-    /* Banners out of document flow */
-    .sc-arena #scBattleTelegraphBanner {
-      position: absolute !important;
-      right: 124px !important;
-      left: 64px !important;
-      bottom: 6px !important;
-      height: 28px !important;
-      display: flex !important;
-      align-items: center !important;
-      gap: 4px !important;
-      padding: 2px 8px !important;
-      background: rgba(217, 112, 58, 0.15) !important;
-      border: 1px solid rgba(217, 112, 58, 0.4) !important;
-      border-radius: 6px !important;
-      color: var(--sc-text) !important;
-      font-size: 0.72rem !important;
-      white-space: nowrap !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
-      pointer-events: none !important;
-      z-index: 5 !important;
-    }
-
-    .sc-arena #scPracticeRevealBanner {
-      position: absolute !important;
-      top: 68px !important;
-      left: 12px !important;
-      right: 12px !important;
-      z-index: 20 !important;
-      background: rgba(15, 23, 42, 0.95) !important;
-      border: 1px solid rgba(239, 68, 68, 0.5) !important;
-      color: #fecaca !important;
-      border-radius: 8px !important;
-      padding: 6px 12px !important;
-      font-size: 0.8rem !important;
-      line-height: 1.35 !important;
-      text-align: center !important;
-      display: -webkit-box !important;
-      -webkit-line-clamp: 3 !important;
-      -webkit-box-orient: vertical !important;
-      overflow: hidden !important;
-      box-shadow: 0 4px 16px rgba(5, 4, 3, 0.8) !important;
-      pointer-events: none !important;
-      opacity: 0;
-      transition: opacity 250ms ease-out !important;
-    }
-
-    .sc-arena #scPracticeRevealBanner:not(.hidden) {
-      opacity: 1 !important;
-    }
-
-    /* Layer 6: Floating Pact Receipt on bottom of stageScene */
-    .sc-arena #scPactReceiptBanner {
-      position: absolute !important;
-      bottom: 8px !important;
-      left: 50% !important;
-      transform: translateX(-50%) !important;
-      max-width: 90% !important;
-      background: rgba(15, 23, 42, 0.9) !important;
-      border: 1px solid rgba(245, 158, 11, 0.45) !important;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
-      color: var(--sc-text, #f1f5f9) !important;
-      font-size: 0.76rem !important;
-      line-height: 1.25 !important;
-      padding: 3px 12px !important;
-      border-radius: 9999px !important;
-      white-space: nowrap !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
-      pointer-events: none !important;
-      z-index: 25 !important;
-      opacity: 0;
-      transition: opacity 250ms ease-out !important;
-    }
-
-    .sc-arena #scPactReceiptBanner.is-visible {
-      opacity: 1 !important;
-    }
-
-    /* Layer 6: Boss Law Intro Banner on stageScene (Room 5) */
-    .sc-arena #scBossLawBanner {
-      position: absolute !important;
-      top: 8px !important;
-      left: 10px !important;
-      right: 10px !important;
-      background: rgba(15, 23, 42, 0.94) !important;
-      border: 1px solid rgba(239, 68, 68, 0.5) !important;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55) !important;
-      padding: 5px 10px !important;
-      border-radius: 6px !important;
-      color: var(--sc-text, #f1f5f9) !important;
-      font-size: 0.76rem !important;
-      line-height: 1.3 !important;
-      text-align: center !important;
-      pointer-events: none !important;
-      z-index: 30 !important;
-      opacity: 0;
-      transition: opacity 300ms ease-out !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 6px !important;
-    }
-
-    .sc-arena #scBossLawBanner.is-visible {
-      opacity: 1 !important;
-    }
-
-    /* Layer 6: Quick tools & Pass button */
-    .sc-arena .sc-passage-btn {
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 4px !important;
-      min-height: 44px !important;
-      min-width: 44px !important;
-      padding: 0 10px !important;
-      border-radius: 8px !important;
-      background: rgba(168, 85, 247, 0.18) !important;
-      border: 1px solid rgba(168, 85, 247, 0.45) !important;
-      color: #e9d5ff !important;
-      font-size: 0.82rem !important;
-      font-weight: 700 !important;
-      cursor: pointer !important;
-      touch-action: manipulation !important;
-      box-sizing: border-box !important;
-    }
-
-    .sc-arena .sc-quick-tool-pill {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 4px !important;
-      font-size: 0.74rem !important;
-      padding: 3px 6px !important;
-      background: var(--sc-surface-2, rgba(30, 41, 59, 0.7)) !important;
-      border: 1px solid var(--sc-border, rgba(255, 255, 255, 0.1)) !important;
-      border-radius: 6px !important;
-    }
-
-    .sc-arena .sc-pact-chip.is-sealed {
-      opacity: 0.55 !important;
-      filter: grayscale(1) !important;
-      border-style: dashed !important;
-    }
-
-    .sc-arena .sc-pact-status-icon {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-
-    .sc-arena .sc-pact-status-icon.is-sealed {
-      color: #ef4444;
-    }
-
-    .sc-arena .sc-pact-status-icon.is-immune {
-      color: #10b981;
-    }
-
-    /* RPG Dialog & Quiz Area */
-    .sc-arena #rpgDialog,
-    .sc-arena .rpg-dialog {
-      padding: 8px 12px !important;
-      flex: 1 1 auto !important;
-      min-height: 0 !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
-      background: var(--sc-surface) !important;
-      border-radius: 12px !important;
-      border: 1px solid var(--sc-border) !important;
-      box-shadow: 0 4px 16px rgba(5, 4, 3, 0.5) !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      overflow: hidden !important;
-      box-sizing: border-box !important;
-    }
-
-    .sc-arena .rpg-dialog-inner {
-      display: flex !important;
-      flex-direction: column !important;
-      flex: 1 1 auto !important;
-      min-height: 0 !important;
-      gap: 6px !important;
-      justify-content: space-between !important;
-      height: 100% !important;
-    }
-
-    .sc-arena #phaseQuiz {
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
-      flex: 1 1 auto !important;
-      min-height: 0 !important;
-      position: relative !important;
-      gap: 6px !important;
-    }
-
-    .sc-arena .rpg-question {
-      flex: 1 1 auto !important;
-      min-height: 56px !important;
-      max-height: none !important;
-      font-size: clamp(0.85rem, 3.4vw, 1rem) !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: center !important;
-      padding: 4px 8px !important;
-      position: relative !important;
-      margin: 0 !important;
-      box-sizing: border-box !important;
-    }
-
-    .sc-arena .qz-prompt-text {
-      display: -webkit-box !important;
-      -webkit-line-clamp: 4 !important;
-      -webkit-box-orient: vertical !important;
-      overflow: hidden !important;
-      line-height: 1.35 !important;
-      font-size: inherit !important;
-    }
-
-    .sc-arena #qzOptions {
-      display: grid !important;
-      grid-template-columns: 1fr !important;
-      gap: 8px !important;
-      grid-auto-rows: minmax(48px, auto) !important;
-      width: 100% !important;
-      margin: 0 !important;
-      flex-shrink: 0 !important;
-    }
-
-    .sc-arena .rpg-option-btn {
-      width: 100% !important;
-      min-height: 48px !important;
-      height: auto !important;
-      max-height: none !important;
-      padding: 6px 12px !important;
-      font-family: inherit !important;
-      font-size: 0.85rem !important;
-      font-weight: var(--sc-fw-bold) !important;
-      color: var(--sc-text) !important;
-      background: var(--sc-surface-2) !important;
-      border: 1px solid var(--sc-border) !important;
-      border-radius: 10px !important;
-      box-shadow: 0 2px 8px rgba(5, 4, 3, 0.4) !important;
-      display: flex !important;
-      align-items: center !important;
-      gap: 8px !important;
-      cursor: pointer !important;
-      touch-action: manipulation !important;
-      user-select: none !important;
-      box-sizing: border-box !important;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease !important;
-    }
-
-    .sc-arena .rpg-option-btn:hover {
-      border-color: var(--sc-accent) !important;
-    }
-
-    .sc-arena .rpg-option-btn.is-long,
-    .sc-arena .rpg-option-btn.is-long .opt-text {
-      font-size: 0.78rem !important;
-    }
-
-    .sc-arena .rpg-option-btn .opt-box {
-      width: 22px !important;
-      height: 22px !important;
-      min-width: 22px !important;
-      border-radius: 6px !important;
-      background: rgba(201, 162, 77, 0.12) !important;
-      border: 1px solid var(--sc-border) !important;
-      color: var(--sc-accent) !important;
-      font-size: 0.8rem !important;
-      font-weight: var(--sc-fw-bold) !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      flex-shrink: 0 !important;
-    }
-
-    .sc-arena .rpg-option-btn .opt-text {
-      flex: 1 1 auto !important;
-      text-align: right !important;
-      line-height: 1.25 !important;
-      display: -webkit-box !important;
-      -webkit-line-clamp: 2 !important;
-      -webkit-box-orient: vertical !important;
-      overflow: hidden !important;
-      color: var(--sc-text) !important;
-      font-size: 0.85rem !important;
-    }
-
-    .sc-arena .rpg-option-btn.is-long .opt-text {
-      font-size: 0.78rem !important;
+    .qb-scorecard-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
     }
 
     .hidden { display: none !important; }
 </style>
 </head>
 <body>
-  <!-- SCORCHED CITY PIXEL-ART 16x16 SVG SPRITE (Layer 2) -->
-  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;" id="scSvgSprite" aria-hidden="true">
-    <defs>
-      <symbol id="icon-key" viewBox="0 0 16 16" shape-rendering="crispEdges">
-        <path fill="currentColor" d="M7 2a3 3 0 0 0-3 3c0 1.3.8 2.4 2 2.8V13h2v-2h2V9h-2V7.8A3 3 0 0 0 7 2zm0 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
-      </symbol>
-      <symbol id="icon-shield" viewBox="0 0 16 16" shape-rendering="crispEdges">
-        <path fill="currentColor" d="M8 1L3 3v5c0 4 3 6.5 5 7 2-.5 5-3 5-7V3L8 1zm0 2.2l3 1.2v3.6c0 2.8-2 4.7-3 5.2-1-.5-3-2.4-3-5.2V4.4l3-1.2z"/>
-      </symbol>
-      <symbol id="icon-lock" viewBox="0 0 16 16" shape-rendering="crispEdges">
-        <path fill="currentColor" d="M5 6V4a3 3 0 0 1 6 0v2h1v8H4V6h1zm2 0h2V4a1 1 0 0 0-2 0v2zm1 3a1.5 1.5 0 0 0-.5 2.9V13h1v-1.1A1.5 1.5 0 0 0 8 9z"/>
-      </symbol>
-      <symbol id="icon-swap" viewBox="0 0 16 16" shape-rendering="crispEdges">
-        <path fill="currentColor" d="M3 4h8v2l3-3-3-3v2H1v2h2zm10 8H5v-2l-3 3 3 3v-2h10v-2z"/>
-      </symbol>
-      <symbol id="icon-skull" viewBox="0 0 16 16" shape-rendering="crispEdges">
-        <path fill="currentColor" d="M4 2h8v2h2v4h-2v2h-1v2H9v2H7v-2H5v-2H4V8H2V4h2V2zm2 4v2h2V6H6zm4 0v2h2V6h-2z"/>
-      </symbol>
-      <symbol id="icon-info" viewBox="0 0 16 16" shape-rendering="crispEdges">
-        <path fill="currentColor" d="M2 2h12v12H2V2zm6 2H6v2h2V4zm0 4H6v6h4v-2H8V8z"/>
-      </symbol>
-      <symbol id="icon-chevron" viewBox="0 0 16 16" shape-rendering="crispEdges">
-        <path fill="currentColor" d="M10 3L5 8l5 5 1.4-1.4L7.8 8l3.6-3.6L10 3z"/>
-      </symbol>
-      <symbol id="icon-quill" viewBox="0 0 16 16" shape-rendering="crispEdges">
-        <path fill="currentColor" d="M13 1c-3 0-6 2-7 5l4 4c3-1 5-4 5-7l-2-2zm-8 6l-3 7 2-1 4-4-3-2z"/>
-      </symbol>
-    </defs>
-  </svg>
-
-
   <!-- APP LAUNCH / SPLASH SCREEN -->
   <div id="appSplashScreen" class="app-splash-screen" aria-hidden="true">
     <div class="splash-content">
@@ -7858,7 +6564,7 @@
         <span class="portal-counter font-pixel" id="portalCount3">۰/۲</span>
       </button>
 
-      <button class="portal-tab portal-tab--w4" data-world="4" onclick="switchWorld(4)" aria-label="شهر سوخته" title="شهر سوخته">
+      <button class="portal-tab portal-tab--w4" data-world="4" onclick="switchWorld(4)" aria-label="بتل کوییز ۲ نفره" title="بتل کوییز ۲ نفره">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 21h14"/>
           <path d="M7 21V10h10v11"/>
@@ -8198,7 +6904,6 @@
       <!-- 1v1 Duel Enemy Actor (Left Side, Ground Anchored at 28%) -->
       <div id="roadObstacle" class="road-obstacle arena-enemy">
         <div id="enemySprite" class="sprite enemy-sprite"></div>
-        <canvas id="scBossCanvas" class="sc-boss-canvas hidden" width="512" height="512" aria-label="Scorched City Boss"></canvas>
         <img id="obstacleSpriteImg" class="hidden" src="assets/redesign/sprites/enemy_w1_x2.webp" alt="Enemy">
       </div>
 
@@ -8218,10 +6923,6 @@
         <div id="fxFlash" class="fx-flash"></div>
         <div id="fxWrongPulse" class="fx-wrong-pulse"></div>
       </div>
-
-      <!-- Layer 6: Scorched City Floating Banners inside Stage Scene -->
-      <div id="scPactReceiptBanner" class="sc-pact-receipt-banner hidden" aria-live="polite"></div>
-      <div id="scBossLawBanner" class="sc-boss-law-banner hidden" aria-live="polite"></div>
     </div>
 
     <!-- Enemy HP Status Bar (Directly BELOW the battle scene - Constraint 2) -->
@@ -8251,19 +6952,6 @@
     <!-- RPG DIALOG WINDOW (Battle Direct Glass Card) -->
     <div class="rpg-dialog glass-card" id="rpgDialog">
       <div class="rpg-dialog-inner">
-        <!-- SCORCHED CITY HUD (Hidden in normal 3-world stages) -->
-        <div id="scorchedCityBattleHud" class="sc-battle-hud hidden">
-          <div class="sc-battle-hud-row">
-            <span id="scBattleRoomMeta">دور ۱ • اتاق ۱ از ۵</span>
-            <span id="scBattleScorePill" class="sc-battle-score-pill font-pixel" dir="ltr">0 / 300</span>
-            <span id="scBattleRunXpPill" class="sc-battle-runxp-pill">XP ران: ۰</span>
-          </div>
-          <div id="scArenaPactsStrip" class="sc-active-pacts-strip"></div>
-          <div id="scArenaQuickTools" class="sc-arena-quick-tools hidden"></div>
-          <div id="scBattleTelegraphBanner" class="sc-battle-banner hidden"></div>
-          <div id="scPracticeRevealBanner" class="sc-practice-reveal-banner hidden"></div>
-        </div>
-
         <!-- BATTLE QUIZ -->
         <div id="phaseQuiz">
           <div class="rpg-question" role="heading" aria-level="2">
@@ -8341,9 +7029,9 @@
       </div>
     </div>
 
-    <!-- OVERLAY: SCORCHED CITY DRAFT & ROOM 4 BOSS PREP (Non-Timed) -->
-    <div id="scDraftOverlay" class="arena-overlay-screen hidden">
-      <div class="sc-draft-modal glass-card" id="scDraftModalBody"></div>
+    <!-- TWO-PLAYER QUIZ BATTLE MODAL OVERLAY -->
+    <div id="battleModalOverlay" class="arena-overlay-screen hidden" role="dialog" aria-modal="true">
+      <div class="qb-modal-card glass-card" id="battleModalBody"></div>
     </div>
   </div>
 
@@ -8372,11 +7060,11 @@
         </div>
       </div>
 
-      <!-- LEADERBOARD MODE SWITCHER (Overall vs By Stage vs Scorched City) -->
+      <!-- LEADERBOARD MODE SWITCHER (Overall vs By Stage vs Quiz Battle) -->
       <div class="capsule-tabs leaderboard-mode-tabs" role="tablist">
         <button id="btnTabLbOverall" type="button" class="capsule-tab active">📊 رده‌بندی کلی</button>
         <button id="btnTabLbByStage" type="button" class="capsule-tab">🎯 به تفکیک مراحل</button>
-        <button id="btnTabLbScorched" type="button" class="capsule-tab">🔥 شهر سوخته</button>
+        <button id="btnTabLbBattle" type="button" class="capsule-tab">⚔️ بتل ۲ نفره</button>
       </div>
 
       <!-- TOGGLE: رشته من vs کل هنرستان (Overall Mode) -->
@@ -8389,12 +7077,6 @@
       <div id="lbStageSelectWrap" class="lb-stage-select-wrap hidden">
         <label for="lbStageSelect" class="lb-stage-select-label">مرحله هدف:</label>
         <select id="lbStageSelect" class="lb-stage-select"></select>
-      </div>
-
-      <!-- SCORCHED CITY DEDICATED SCOPE TABS (Standard vs Daily YYYY-MM-DD) -->
-      <div id="lbScorchedScopeWrap" class="capsule-tabs leaderboard-tabs hidden" role="tablist">
-        <button id="btnTabLbScorchedStandard" type="button" class="capsule-tab active">⚔️ استاندارد</button>
-        <button id="btnTabLbScorchedDaily" type="button" class="capsule-tab">📅 روزانه <span id="lbScorchedDailyBadge" class="font-pixel" style="font-size:0.7rem; opacity:0.85;"></span></button>
       </div>
 
       <!-- PLAYER LIST (Internal Scroll Only Here) -->
@@ -8832,7 +7514,7 @@
 <script src="./audio/engine.js"></script>
 <script src="./audio/battle_effects.js"></script>
 <script src="data/curriculum_bank.js"></script>
-<script src="./js/scorched_city.js"></script>
+<script src="./js/quiz_battle.js"></script>
 
 <script>
 // ==========================================
@@ -9294,7 +7976,7 @@ if (typeof window !== "undefined") {
 
 let currentStage = null;
 let studyStage = null;
-let activeGameMode = "worlds"; // "worlds" | "scorched_city"
+let activeGameMode = "worlds"; // "worlds" | "quiz_battle"
 
 function saveLocal() {
   const grade = getCurrentUserGrade();
@@ -10455,244 +9137,363 @@ function switchWorld(wId) {
 }
 window.switchWorld = switchWorld;
 
-let selectedScorchedEntryMode = "standard"; // "standard" | "daily"
-let selectedScorchedNefrinTier = 0; // 0 (عادی) to 5 (نفرین ۵)
+let activeQuizBattle = null;
+let quizBattleAnswers = [];
+let currentQuizBattleTab = "my"; // "my" | "pending" | "completed"
 
-function scIcon(id, cls = "") {
-  const cleanId = String(id || "").replace(/^icon-/, "");
-  const safeCls = cls ? ` ${cls}` : "";
-  return `<svg class="sc-icon${safeCls}" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><use href="#icon-${cleanId}"></use></svg>`;
+function copyBattleCode(code) {
+  if (!code) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(() => {
+      showStudentNotification(`کد نبرد (${code}) با موفقیت کپی شد!`);
+    }).catch(() => {
+      prompt("کد نبرد را کپی کنید:", code);
+    });
+  } else {
+    prompt("کد نبرد را کپی کنید:", code);
+  }
 }
-window.scIcon = scIcon;
+window.copyBattleCode = copyBattleCode;
 
-function renderScorchedCityHub(container, user) {
-  if (!container) return;
-  const sc = (typeof ScorchedCity !== "undefined" && ScorchedCity) ? ScorchedCity : null;
-  const todayKey = sc ? sc.getCalendarDateKey() : new Date().toISOString().slice(0, 10);
-  const studentCode = (user && user.code) ? user.code : (appState.currentUserCode || "guest");
-  const stats = sc ? sc.getPersistentStats(studentCode) : { cyclesCompleted: 0, highestLoop: 0, bestStandardScore: 0, bestDailyByDate: {}, totalRuns: 0 };
-  const tuning = sc ? sc.getSimulationTuning() : { room5BaseTargetScore: 1500 };
+function toggleOpponentSelectMode(val) {
+  const wrap = document.getElementById("qbStudentSelectWrap");
+  if (wrap) wrap.classList.toggle("hidden", val !== "student");
+}
+window.toggleOpponentSelectMode = toggleOpponentSelectMode;
 
-  // Try hydrating any saved unfinished Scorched City run matching this student
-  let activeRun = sc ? sc.getActiveRun() : null;
-  if (sc && !activeRun && typeof sc.loadSavedRun === "function") {
-    const loaded = sc.loadSavedRun(typeof CURRICULUM_BANK !== "undefined" ? CURRICULUM_BANK : null);
-    if (loaded && String(loaded.studentCode) === String(studentCode)) {
-      activeRun = loaded;
+function confirmCreateBattle() {
+  const qb = (typeof QuizBattle !== "undefined") ? QuizBattle : null;
+  if (!qb) return;
+
+  const user = appState.students[appState.currentUserCode] || {
+    code: appState.currentUserCode || "guest",
+    name: "شوالیه واژه‌ها"
+  };
+
+  const type = document.getElementById("qbOpponentTypeSelect")?.value || "code";
+  const grade = document.getElementById("qbGradeSelect")?.value || getCurrentUserGrade();
+  const count = parseInt(document.getElementById("qbCountSelect")?.value || "10", 10);
+
+  let opponent = null;
+  let isBot = (type === "bot");
+
+  if (type === "student") {
+    const oppCode = document.getElementById("qbTargetStudentSelect")?.value;
+    if (oppCode && appState.students[oppCode]) {
+      opponent = {
+        code: oppCode,
+        name: appState.students[oppCode].name || oppCode
+      };
     }
   }
 
-  const hasResumableRun = Boolean(
-    activeRun &&
-    String(activeRun.studentCode) === String(studentCode) &&
-    activeRun.mode === selectedScorchedEntryMode &&
-    activeRun.status !== "game_over" &&
-    (activeRun.mode !== "daily" || activeRun.dateKey === todayKey)
-  );
+  const bank = (typeof window !== "undefined" && window.CURRICULUM_BANK) || null;
+  const battle = qb.createBattle({
+    creator: { code: user.code, name: user.name },
+    opponent,
+    grade,
+    count,
+    bank,
+    isBot
+  });
 
-  const curRoom = hasResumableRun ? activeRun.room : 1;
-  const curCycle = hasResumableRun ? activeRun.cycle : 1;
-  const curRunXp = hasResumableRun ? activeRun.runXp : 0;
-  const curCandles = hasResumableRun ? activeRun.candles : 3;
-  const curScore = hasResumableRun ? activeRun.totalRunScore : 0;
-  const dailyBest = (stats.bestDailyByDate && stats.bestDailyByDate[todayKey]) ? stats.bestDailyByDate[todayKey] : 0;
-  const bestForMode = selectedScorchedEntryMode === "daily" ? dailyBest : (stats.bestStandardScore || 0);
+  closeBattleModal();
+  startQuizBattle(battle);
+}
+window.confirmCreateBattle = confirmCreateBattle;
 
-  const telegraph = (sc && hasResumableRun) ? sc.getRoom4BossTelegraph(activeRun) : null;
-  const previewBoss = telegraph || (sc ? sc.getRoom4BossTelegraph({
-    room: curRoom,
-    cycle: curCycle,
-    telegraphedBoss: sc.BASE_STEP1_BOSS_STUB
-  }) : null);
+function confirmJoinBattle() {
+  const qb = (typeof QuizBattle !== "undefined") ? QuizBattle : null;
+  if (!qb) return;
 
-  const stepsHtml = [1, 2, 3, 4, 5].map(r => {
-    const isBoss = r === 5;
-    const isCurrent = hasResumableRun ? (r === curRoom) : (r === 1);
-    const isCleared = hasResumableRun && r < curRoom;
-    const baseTarget = (sc && tuning.roomBaseTargetScores && tuning.roomBaseTargetScores[r]) || (r === 5 ? tuning.room5BaseTargetScore : r * 300);
-    const subLabel = isBoss ? `هدف ${toFaDigits(tuning.room5BaseTargetScore)}` : (r === 4 ? "پیش‌آگهی" : `هدف ${toFaDigits(baseTarget)}`);
-    return `
-      <div class="sc-room-step ${isCurrent ? "is-current" : ""} ${isCleared ? "is-cleared" : ""} ${isBoss ? "is-boss" : ""}">
-        <span>${isBoss ? "👑 باس" : `اتاق ${toFaDigits(r)}`}</span>
-        <span style="font-size:0.64rem; opacity:0.85;">${subLabel}</span>
-      </div>
-    `;
-  }).join("");
+  const codeInput = document.getElementById("qbJoinCodeInput");
+  const errEl = document.getElementById("qbJoinError");
+  const code = codeInput ? codeInput.value.trim().toUpperCase() : "";
 
-  const hubCard = document.createElement("div");
-  hubCard.id = "scorchedCityHub";
-  hubCard.className = "sc-hub-card";
-  hubCard.innerHTML = `
-    <div class="sc-hub-header">
+  if (!code) {
+    if (errEl) errEl.textContent = "لطفاً کد نبرد را وارد کنید.";
+    return;
+  }
+
+  const battle = qb.getBattleByCode(code);
+  if (!battle) {
+    if (errEl) errEl.textContent = "نبردی با این کد یافت نشد. از صحت کد اطمینان حاصل کنید.";
+    return;
+  }
+
+  closeBattleModal();
+  startQuizBattle(battle);
+}
+window.confirmJoinBattle = confirmJoinBattle;
+
+function openCreateBattleModal() {
+  const overlay = document.getElementById("battleModalOverlay");
+  const body = document.getElementById("battleModalBody");
+  if (!overlay || !body) return;
+
+  const currentGrade = getCurrentUserGrade();
+  const allStudents = Object.values(appState.students || {}).filter(s => s.code !== appState.currentUserCode);
+  let studentOptions = allStudents.map(s => `<option value="${s.code}">${s.name || s.code} (${s.major || 'هنرستان'})</option>`).join("");
+
+  body.innerHTML = `
+    <div class="qb-modal-header">
+      <h3 class="qb-modal-title">⚔️ ایجاد چالش نبرد ۲ نفره</h3>
+      <button type="button" class="btn-ghost btn-sm" onclick="closeBattleModal()" aria-label="بستن">✕</button>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:12px;">
       <div>
-        <h2 class="sc-hub-title">${(sc && sc.SC_COPY) ? sc.SC_COPY.hub.title : "شهر سوخته"}</h2>
-        <p class="sc-hub-subtitle">${(sc && sc.SC_COPY) ? sc.SC_COPY.hub.subtitle : "۵ اتاق، یک باس. جدا از ۳ جهان دیگر."}</p>
+        <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">نوع هماورد:</label>
+        <select id="qbOpponentTypeSelect" class="form-input" style="width:100%;" onchange="toggleOpponentSelectMode(this.value)">
+          <option value="code">کد اشتراکی (ارسال به همکلاسی)</option>
+          <option value="student">انتخاب از فهرست شوالیه‌ها</option>
+          <option value="bot">هماورد آزمایشی (ربات هوشمند)</option>
+        </select>
       </div>
-      <span class="sc-daily-seed-pill" id="scDailySeedPill">📅 <span dir="ltr">${todayKey}</span></span>
-    </div>
 
-    <div class="sc-mode-tabs" role="tablist">
-      <button type="button" id="btnScModeStandard" class="sc-mode-btn ${selectedScorchedEntryMode === "standard" ? "active" : ""}">${(sc && sc.SC_COPY) ? sc.SC_COPY.hub.standardMode : "نبرد استاندارد"}</button>
-      <button type="button" id="btnScModeDaily" class="sc-mode-btn ${selectedScorchedEntryMode === "daily" ? "active" : ""}">${(sc && sc.SC_COPY) ? sc.SC_COPY.hub.dailyChallenge : "چالش روزانه"} <span dir="ltr" style="display:inline-block; font-size:0.72rem; opacity:0.85;">${todayKey}</span></button>
-    </div>
-
-    <div class="sc-room-stepper" aria-label="پیشرفت ۵ اتاق چرخه">${stepsHtml}</div>
-
-    <div class="sc-metrics-grid">
-      <div class="sc-metric-box">
-        <span class="sc-metric-label">چرخه / اتاق فعلی</span>
-        <span class="sc-metric-val">دور ${toFaDigits(curCycle)} • اتاق ${toFaDigits(curRoom)} از ۵</span>
+      <div id="qbStudentSelectWrap" class="hidden">
+        <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">انتخاب همکلاسی:</label>
+        <select id="qbTargetStudentSelect" class="form-input" style="width:100%;">
+          ${studentOptions || '<option value="">شوالیه دیگری ثبت نشده است</option>'}
+        </select>
       </div>
-      <div class="sc-metric-box">
-        <span class="sc-metric-label">XP ران</span>
-        <span class="sc-metric-val" style="color:var(--teal);">${toFaDigits(curRunXp)} XP ران • 🕯️ ${toFaDigits(curCandles)}</span>
-      </div>
-      <div class="sc-metric-box">
-        <span class="sc-metric-label">${selectedScorchedEntryMode === "daily" ? "بهترین رکورد امروز" : "بهترین رکورد استاندارد"}</span>
-        <span class="sc-metric-val" style="color:var(--gold);">${toFaDigits(bestForMode)} امتیاز</span>
-      </div>
-      <div class="sc-metric-box">
-        <span class="sc-metric-label">چرخه‌های تکمیل‌شده</span>
-        <span class="sc-metric-val">${toFaDigits(stats.cyclesCompleted || 0)} دور (رکورد دور: ${toFaDigits(stats.highestLoop || 0)})</span>
-      </div>
-    </div>
 
-    ${(() => {
-      const hubSlots = (hasResumableRun && sc.getActivePactSlots) ? sc.getActivePactSlots(activeRun) : [];
-      if (hubSlots.length === 0) {
-        return `<div class="sc-active-pacts-strip" style="opacity:0.78; font-size:0.72rem; color:var(--ink-muted);">پیمان‌های فعال (۰ از ۳) — اتاق ۱ بدون کارت شروع می‌شود؛ پس از پاک‌سازی اتاق‌های ۱ تا ۴ پیمان برمی‌گزینید.</div>`;
-      }
-      return `<div class="sc-active-pacts-strip">${hubSlots.map(s => `
-        <span class="sc-pact-chip ${s.sealed ? "is-sealed" : ""}" title="${s.shortEffect}">
-          <img src="./${s.assetPath}" alt="${s.titleFa}">
-          <span>${s.titleFa}</span>
-          <span class="sc-pact-lvl">${s.levelRoman}</span>
-        </span>
-      `).join("")}</div>`;
-    })()}
-
-    ${(() => {
-      const isPoolUnlocked = sc ? sc.isFullBossPoolUnlocked(studentCode, stats.totalRuns || 0) : false;
-      const activeTier = hasResumableRun ? (activeRun.nefrinTier || 0) : selectedScorchedNefrinTier;
-      const tiers = (sc && sc.NEFRIN_TIERS) ? sc.NEFRIN_TIERS : {};
-      if (hasResumableRun && activeTier > 0) {
-        return `
-          <div class="sc-nefrin-tier-section" style="margin-top:10px; padding:8px 12px; background:rgba(217,112,58,0.12); border:1px solid rgba(217,112,58,0.3); border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:0.78rem; font-weight:800; color:var(--amber);">🔥 ${tiers[activeTier] ? tiers[activeTier].labelFa : `نفرین ${toFaDigits(activeTier)}`}</span>
-            <span style="font-size:0.7rem; color:var(--ink-muted);">${tiers[activeTier] ? tiers[activeTier].descriptionFa : ""}</span>
-          </div>
-        `;
-      }
-      if (isPoolUnlocked) {
-        return `
-          <div class="sc-nefrin-tier-section" style="margin-top:10px; padding:10px; background:rgba(20,20,28,0.7); border:1px solid rgba(255,255,255,0.08); border-radius:8px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <span style="font-size:0.8rem; font-weight:700; color:var(--amber);">🔥 درجه‌های نفرین (۱ تا ۵)</span>
-              <span style="font-size:0.7rem; color:var(--ink-muted);">سختی تصاعدی ران</span>
-            </div>
-            <div class="sc-nefrin-chips" style="display:flex; gap:6px; flex-wrap:wrap;">
-              ${[0, 1, 2, 3, 4, 5].map(t => {
-                const info = tiers[t] || { nameFa: t === 0 ? "عادی" : `نفرین ${toFaDigits(t)}` };
-                const isActive = selectedScorchedNefrinTier === t;
-                return `
-                  <button type="button" class="btn-ghost sc-nefrin-btn ${isActive ? "active" : ""}" data-nefrin="${t}" style="flex:1; min-width:44px; padding:4px 6px; font-size:0.72rem; ${isActive ? "border-color:var(--amber); color:var(--amber); font-weight:900;" : "opacity:0.75;"}">
-                    ${info.nameFa || (t === 0 ? "عادی" : `نفرین ${toFaDigits(t)}`)}
-                  </button>
-                `;
-              }).join("")}
-            </div>
-            <div id="scNefrinDesc" style="font-size:0.68rem; color:var(--ink-muted); margin-top:6px;">
-              ${(tiers[selectedScorchedNefrinTier] && tiers[selectedScorchedNefrinTier].descriptionFa) || "قوانین استاندارد بدون چالش اضافه"}
-            </div>
-          </div>
-        `;
-      } else {
-        return `
-          <div class="sc-nefrin-locked-notice" style="margin-top:10px; padding:8px 10px; background:rgba(20,20,28,0.5); border:1px dashed rgba(255,255,255,0.1); border-radius:8px; font-size:0.7rem; color:var(--ink-muted);">
-            ${(sc && sc.SC_COPY) ? sc.SC_COPY.hub.nefrinLockNotice(stats.totalRuns || 0) : `درجه‌های نفرین پس از ۳ ران باز می‌شوند (${toFaDigits(stats.totalRuns || 0)} از ۳).`}
-          </div>
-        `;
-      }
-    })()}
-
-    ${previewBoss ? `
-      <div class="sc-telegraph-box" id="scHubBossTelegraph">
-        <div class="sc-telegraph-title">
-          <span>📜 ${hasResumableRun && curRoom === 4 ? "پیش‌آگهی رسمی باس اتاق ۵ (اتاق ۴)" : "ساختار باس اتاق ۵"}: ${previewBoss.bossName}</span>
-          <span class="font-pixel" style="font-size:0.72rem;" dir="ltr">Target: ${previewBoss.predictedRoom5TargetScore}</span>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div>
+          <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">پایه تحصیلی:</label>
+          <select id="qbGradeSelect" class="form-input" style="width:100%;">
+            <option value="10" ${currentGrade === '10' ? 'selected' : ''}>پایه دهم</option>
+            <option value="11" ${currentGrade === '11' ? 'selected' : ''}>پایه یازدهم</option>
+          </select>
         </div>
-        <div>${previewBoss.lawShortFa || previewBoss.lawDescription}</div>
-        ${previewBoss.secondaryMiniRule ? `
-          <div style="font-size:0.72rem; color:var(--amber); margin-top:6px; padding:4px 6px; background:rgba(217,112,58,0.12); border-radius:4px;">
-            ⚖️ <strong>قانون قرضی (نفرین ۳+):</strong> ${previewBoss.secondaryMiniRule.lawTitle} — ${previewBoss.secondaryMiniRule.lawDescriptionFa}
-          </div>
-        ` : ""}
-        ${previewBoss.nefrin5SealedPact ? `
-          <div style="font-size:0.72rem; color:var(--ember); margin-top:6px; padding:4px 6px; background:rgba(255,80,80,0.12); border-radius:4px;">
-            🔒 <strong>اخطار مهر سیاه (نفرین ۵):</strong> پیمان «${previewBoss.nefrin5SealedPact.titleFa}» در اتاق ۵ مهر خواهد شد.
-          </div>
-        ` : ""}
-        <div class="sc-telegraph-chips">
-          <span class="sc-chip sc-chip--key">🔑 خانواده کلیدی: ${previewBoss.keyFamilyLabel}</span>
-          <span class="sc-chip sc-chip--universal">🧠 ${previewBoss.universalAnswerPath.title}</span>
+        <div>
+          <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">تعداد سوالات:</label>
+          <select id="qbCountSelect" class="form-input" style="width:100%;">
+            <option value="5">۵ سوال</option>
+            <option value="10" selected>۱۰ سوال</option>
+          </select>
         </div>
       </div>
-    ` : ""}
 
-    <div style="display:flex; flex-direction:column; gap:8px;">
-      <button type="button" id="btnScStartOrContinue" class="btn-primary" style="width:100%; min-height:46px; font-size:0.92rem; font-weight:900;">
-        ${hasResumableRun
-          ? ((sc && sc.SC_COPY) ? sc.SC_COPY.hub.resumeBattle(curRoom) : `ادامه نبرد (اتاق ${toFaDigits(curRoom)} از ۵)`)
-          : ((sc && sc.SC_COPY) ? sc.SC_COPY.hub.startBattle : "شروع نبرد")}
+      <button type="button" id="btnConfirmCreateBattle" class="btn-primary" style="margin-top:8px; min-height:44px; font-weight:800;" onclick="confirmCreateBattle()">
+        ایجاد و ورود به نبرد ⚔️
       </button>
-      <div style="display:flex; gap:8px;">
-        <button type="button" id="btnScOpenLeaderboard" class="btn-ghost" style="flex:1; min-height:40px; font-size:0.8rem;">${(sc && sc.SC_COPY) ? sc.SC_COPY.hub.leaderboard : "لیدربورد"}</button>
-        ${hasResumableRun ? `<button type="button" id="btnScResetRun" class="btn-ghost" style="min-height:40px; font-size:0.8rem; color:var(--ember); border-color:rgba(217,112,58,0.4);">شروع از اول</button>` : ""}
-      </div>
     </div>
   `;
 
-  hubCard.querySelectorAll(".sc-nefrin-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      playSelectSound();
-      selectedScorchedNefrinTier = Number(btn.dataset.nefrin) || 0;
-      renderTowerMap();
-    });
-  });
-
-  hubCard.querySelector("#btnScModeStandard")?.addEventListener("click", () => {
-    playSelectSound();
-    selectedScorchedEntryMode = "standard";
-    renderTowerMap();
-  });
-  hubCard.querySelector("#btnScModeDaily")?.addEventListener("click", () => {
-    playSelectSound();
-    selectedScorchedEntryMode = "daily";
-    renderTowerMap();
-  });
-  hubCard.querySelector("#btnScStartOrContinue")?.addEventListener("click", () => {
-    playSelectSound();
-    if (typeof startScorchedCityBattle === "function") {
-      startScorchedCityBattle(selectedScorchedEntryMode, hasResumableRun);
-    }
-  });
-  hubCard.querySelector("#btnScOpenLeaderboard")?.addEventListener("click", () => {
-    playSelectSound();
-    if (typeof openScorchedCityLeaderboard === "function") {
-      openScorchedCityLeaderboard(selectedScorchedEntryMode);
-    }
-  });
-  hubCard.querySelector("#btnScResetRun")?.addEventListener("click", () => {
-    playSelectSound();
-    if (sc && typeof sc.endRun === "function") {
-      sc.endRun(false);
-    }
-    renderTowerMap();
-  });
-
-  container.appendChild(hubCard);
+  overlay.classList.remove("hidden");
 }
-window.renderScorchedCityHub = renderScorchedCityHub;
+window.openCreateBattleModal = openCreateBattleModal;
+
+function openJoinBattleModal() {
+  const overlay = document.getElementById("battleModalOverlay");
+  const body = document.getElementById("battleModalBody");
+  if (!overlay || !body) return;
+
+  body.innerHTML = `
+    <div class="qb-modal-header">
+      <h3 class="qb-modal-title">⚔️ پیوستن به نبرد ۲ نفره</h3>
+      <button type="button" class="btn-ghost btn-sm" onclick="closeBattleModal()" aria-label="بستن">✕</button>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div>
+        <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">کد نبرد (مثلاً B1234):</label>
+        <input type="text" id="qbJoinCodeInput" class="form-input font-pixel" placeholder="B1234" style="width:100%; text-transform:uppercase; text-align:center; font-size:1.2rem; letter-spacing:2px;" />
+      </div>
+      <div id="qbJoinError" style="color:var(--rose); font-size:0.78rem; min-height:16px;"></div>
+
+      <button type="button" class="btn-primary" style="min-height:44px; font-weight:800;" onclick="confirmJoinBattle()">
+        ورود به نبرد ⚔️
+      </button>
+    </div>
+  `;
+
+  overlay.classList.remove("hidden");
+}
+window.openJoinBattleModal = openJoinBattleModal;
+
+function closeBattleModal() {
+  const overlay = document.getElementById("battleModalOverlay");
+  if (overlay) overlay.classList.add("hidden");
+}
+window.closeBattleModal = closeBattleModal;
+
+function openBattleDetailModal(battleId) {
+  const qb = (typeof QuizBattle !== "undefined") ? QuizBattle : null;
+  if (!qb) return;
+  const battle = qb.getBattleById(battleId) || activeQuizBattle;
+  if (!battle) return;
+
+  const user = appState.students[appState.currentUserCode] || { code: appState.currentUserCode || "guest" };
+  const summary = qb.getBattleUserSummary(battle, user.code);
+  const overlay = document.getElementById("battleModalOverlay");
+  const body = document.getElementById("battleModalBody");
+  if (!overlay || !body) return;
+
+  const p1 = battle.player1;
+  const p2 = battle.player2;
+
+  let resultTitle = summary.statusText;
+  let bannerColor = "var(--text)";
+  if (summary.result === "win") bannerColor = "#34d399";
+  else if (summary.result === "loss") bannerColor = "#f87171";
+  else if (summary.result === "tie") bannerColor = "#fbbf24";
+  else bannerColor = "#38bdf8";
+
+  body.innerHTML = `
+    <div class="qb-modal-header">
+      <h3 class="qb-modal-title">⚔️ کارنامه نبرد ۲ نفره</h3>
+      <button type="button" class="btn-ghost btn-sm" onclick="closeBattleModal()" aria-label="بستن">✕</button>
+    </div>
+
+    <div style="text-align:center; padding:12px; background:rgba(0,0,0,0.25); border-radius:10px;">
+      <div style="font-size:1.2rem; font-weight:900; color:${bannerColor};">${resultTitle}</div>
+      <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
+        کد نبرد: <strong class="font-pixel" style="color:var(--gold);">${battle.code}</strong> • پایه ${toFaDigits(battle.grade)}
+      </div>
+    </div>
+
+    <div class="qb-scorecard-grid">
+      <div class="qb-scorecard-side ${battle.winner === 'player1' ? 'is-winner' : ''}">
+        <div style="font-size:0.85rem; font-weight:700; color:var(--text);">${p1.name || "بازیکن ۱"}</div>
+        <div class="qb-scorecard-val font-pixel">${toFaDigits(p1.score)}</div>
+        <div class="qb-scorecard-label">پاسخ درست: ${toFaDigits(p1.correctCount)} از ${toFaDigits(p1.totalQuestions)}</div>
+        <div class="qb-scorecard-label">زمان: ${toFaDigits(p1.timeSpentSec)} ثانیه</div>
+        <div style="font-size:0.7rem; color:${p1.completed ? 'var(--teal)' : 'var(--text-muted)'}; margin-top:4px;">
+          ${p1.completed ? '✓ آزمون انجام شد' : 'در انتظار پاسخ'}
+        </div>
+      </div>
+
+      <div class="qb-scorecard-side ${battle.winner === 'player2' ? 'is-winner' : ''}">
+        <div style="font-size:0.85rem; font-weight:700; color:var(--text);">${p2.name || "بازیکن ۲"}</div>
+        <div class="qb-scorecard-val font-pixel">${p2.completed ? toFaDigits(p2.score) : "-"}</div>
+        <div class="qb-scorecard-label">پاسخ درست: ${p2.completed ? toFaDigits(p2.correctCount) + ' از ' + toFaDigits(p2.totalQuestions) : "-"}</div>
+        <div class="qb-scorecard-label">زمان: ${p2.completed ? toFaDigits(p2.timeSpentSec) + ' ثانیه' : "-"}</div>
+        <div style="font-size:0.7rem; color:${p2.completed ? 'var(--teal)' : 'var(--text-muted)'}; margin-top:4px;">
+          ${p2.completed ? '✓ آزمون انجام شد' : 'در انتظار پاسخ'}
+        </div>
+      </div>
+    </div>
+
+    ${!summary.me.completed ? `
+      <button type="button" class="btn-primary" style="width:100%; min-height:44px; font-weight:800;" onclick="closeBattleModal(); startQuizBattle(QuizBattle.getBattleById('${battle.id}'))">
+        شروع نبرد شما ⚔️
+      </button>
+    ` : ''}
+
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn-ghost" style="flex:1; min-height:38px; font-size:0.8rem;" onclick="copyBattleCode('${battle.code}')">
+        کپی کد نبرد (${battle.code})
+      </button>
+      <button type="button" class="btn-ghost" style="min-height:38px; font-size:0.8rem;" onclick="closeBattleModal(); switchWorld(4);">
+        بازگشت
+      </button>
+    </div>
+  `;
+
+  overlay.classList.remove("hidden");
+}
+window.openBattleDetailModal = openBattleDetailModal;
+
+function renderQuizBattleHub(container, user) {
+  if (!container) return;
+  const qb = (typeof QuizBattle !== "undefined") ? QuizBattle : null;
+  const currentUserCode = (user && user.code) ? user.code : (appState.currentUserCode || "guest");
+  const allBattles = qb ? qb.getUserBattles(currentUserCode) : [];
+
+  let filteredBattles = allBattles;
+  if (currentQuizBattleTab === "pending") {
+    filteredBattles = allBattles.filter(b => b.status === "pending");
+  } else if (currentQuizBattleTab === "completed") {
+    filteredBattles = allBattles.filter(b => b.status === "completed");
+  }
+
+  const hub = document.createElement("div");
+  hub.className = "quiz-battle-hub";
+
+  hub.innerHTML = `
+    <div class="qb-hub-header">
+      <div>
+        <h2 class="qb-hub-title">⚔️ بتل کوییز ۲ نفره</h2>
+        <p class="qb-hub-subtitle">رقابت همزمان و عادلانه واژگان • سوالات یکسان با سید مشترک</p>
+      </div>
+      <button type="button" class="btn-ghost btn-sm" onclick="openQuizBattleLeaderboard()">لیدربورد بتل</button>
+    </div>
+
+    <div class="qb-actions-grid">
+      <div class="qb-action-card" onclick="openCreateBattleModal()">
+        <span class="qb-action-icon">⚔️</span>
+        <span class="qb-action-title">ایجاد چالش جدید</span>
+        <span class="qb-action-desc">شروع نبرد با همکلاسی، کد اشتراکی یا ربات</span>
+      </div>
+      <div class="qb-action-card" onclick="openJoinBattleModal()">
+        <span class="qb-action-icon">🔑</span>
+        <span class="qb-action-title">ورود با کد نبرد</span>
+        <span class="qb-action-desc">پیوستن به چالشی که دوستت ایجاد کرده</span>
+      </div>
+    </div>
+
+    <div class="qb-tabs-bar" role="tablist">
+      <button type="button" class="qb-tab-btn ${currentQuizBattleTab === 'my' ? 'active' : ''}" onclick="switchQuizBattleTab('my')">همه (${toFaDigits(allBattles.length)})</button>
+      <button type="button" class="qb-tab-btn ${currentQuizBattleTab === 'pending' ? 'active' : ''}" onclick="switchQuizBattleTab('pending')">در انتظار (${toFaDigits(allBattles.filter(b => b.status === 'pending').length)})</button>
+      <button type="button" class="qb-tab-btn ${currentQuizBattleTab === 'completed' ? 'active' : ''}" onclick="switchQuizBattleTab('completed')">تکمیل‌شده (${toFaDigits(allBattles.filter(b => b.status === 'completed').length)})</button>
+    </div>
+
+    <div class="qb-battles-list" id="qbBattlesList">
+      ${filteredBattles.length > 0 ? filteredBattles.map(b => {
+        const sum = qb ? qb.getBattleUserSummary(b, currentUserCode) : null;
+        const p1 = b.player1;
+        const p2 = b.player2;
+        let pillClass = "is-pending";
+        if (sum) {
+          if (sum.result === "win") pillClass = "is-win";
+          else if (sum.result === "loss") pillClass = "is-loss";
+          else if (sum.result === "tie") pillClass = "is-tie";
+          else if (sum.result === "needs_play") pillClass = "is-action";
+        }
+        return `
+          <div class="qb-battle-card">
+            <div class="qb-battle-top">
+              <span class="qb-battle-code-chip">${b.code}</span>
+              <span>پایه ${toFaDigits(b.grade)} • ${toFaDigits(b.questionCount)} سوال</span>
+            </div>
+            <div class="qb-vs-row">
+              <div class="qb-player-box is-right">
+                <span class="qb-player-name">${p1.name || "بازیکن ۱"}</span>
+                <span class="qb-player-score">${p1.completed ? toFaDigits(p1.score) + ' XP' : 'در انتظار...'}</span>
+              </div>
+              <span class="qb-vs-badge">VS</span>
+              <div class="qb-player-box is-left">
+                <span class="qb-player-name">${p2.name || "حریف"}</span>
+                <span class="qb-player-score">${p2.completed ? toFaDigits(p2.score) + ' XP' : 'در انتظار...'}</span>
+              </div>
+            </div>
+            <div class="qb-battle-footer">
+              <span class="qb-status-pill ${pillClass}">${sum ? sum.statusText : b.status}</span>
+              <button type="button" class="btn-ghost btn-xs" onclick="openBattleDetailModal('${b.id}')">
+                ${(sum && !sum.me.completed) ? 'شروع نبرد ⚔️' : 'مشاهده جزئیات'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("") : `
+        <div class="leaderboard-empty" style="text-align:center; padding:32px 16px; color:var(--text-muted);">
+          هنوز نبردی ثبت نشده است. همین حالا اولین چالش ۲ نفره را آغاز کنید!
+        </div>
+      `}
+    </div>
+  `;
+
+  container.appendChild(hub);
+}
+window.renderQuizBattleHub = renderQuizBattleHub;
+
+function switchQuizBattleTab(tab) {
+  currentQuizBattleTab = tab;
+  renderTowerMap();
+}
+window.switchQuizBattleTab = switchQuizBattleTab;
 
 function renderTowerMap() {
   const user = appState.students[appState.currentUserCode] || {};
@@ -10718,16 +9519,14 @@ function renderTowerMap() {
   const p2 = document.getElementById("portalCount2");
   const p3 = document.getElementById("portalCount3");
   const p4 = document.getElementById("portalCount4");
-  const scModule = (typeof ScorchedCity !== "undefined" && ScorchedCity) ? ScorchedCity : null;
-  const scActiveRun = scModule ? scModule.getActiveRun() : null;
-  const scStats = scModule ? scModule.getPersistentStats(user.code || appState.currentUserCode || "guest") : null;
+  const qbModule = (typeof QuizBattle !== "undefined" && QuizBattle) ? QuizBattle : null;
+  const userBattles = qbModule ? qbModule.getUserBattles(user.code || appState.currentUserCode) : [];
+  const pendingBattlesCount = userBattles.filter(b => b.status === "pending").length;
   if (p1) p1.textContent = `${toFaDigits(w1Completed)}/${toFaDigits(w1Stages.length)}`;
   if (p2) p2.textContent = `${toFaDigits(w2Completed)}/${toFaDigits(w2Stages.length)}`;
   if (p3) p3.textContent = `${toFaDigits(w3Completed)}/${toFaDigits(w3Stages.length)}`;
   if (p4) {
-    p4.textContent = scActiveRun
-      ? `${toFaDigits(scActiveRun.room)}/۵`
-      : (scStats && scStats.cyclesCompleted > 0 ? `${toFaDigits(scStats.cyclesCompleted)} دور` : "حالت مستقل");
+    p4.textContent = pendingBattlesCount > 0 ? `${toFaDigits(pendingBattlesCount)} در جریان` : "۲ نفره";
   }
 
   // 2. Highlight active portal tab
@@ -10741,7 +9540,7 @@ function renderTowerMap() {
     1: { name: "گورستان واژه", accent: "var(--gold)", accentGlow: "var(--gold-glow)", hex: "#c9a24d" },
     2: { name: "برج کنایه و ایهام", accent: "var(--teal)", accentGlow: "var(--teal-glow)", hex: "#6fb8a8" },
     3: { name: "معبد تاریخ ادبیات", accent: "var(--rose)", accentGlow: "var(--rose-glow)", hex: "#c9777f" },
-    4: { name: "شهر سوخته", accent: "var(--ember)", accentGlow: "var(--ember-glow)", hex: "#d9703a" }
+    4: { name: "بتل کوییز ۲ نفره", accent: "var(--ember)", accentGlow: "var(--ember-glow)", hex: "#d9703a" }
   };
   const currentCfg = worldConfig[currentWorld] || worldConfig[1];
 
@@ -10776,9 +9575,7 @@ function renderTowerMap() {
   const scRoomPct = (scActiveRun && scActiveRun.room) ? Math.round((scActiveRun.room / 5) * 100) : 20;
   if (progressRatio) {
     if (currentWorld === 4) {
-      progressRatio.textContent = scActiveRun
-        ? `دور ${toFaDigits(scActiveRun.cycle)} • اتاق ${toFaDigits(scActiveRun.room)} از ۵`
-        : "۵ اتاق • حالت مستقل";
+      progressRatio.textContent = "رقابت دو نفره • سوالات عادلانه با سید مشترک";
     } else {
       progressRatio.textContent = `${totalStages} مرحله • ${pct}٪ فتح شده`;
     }
@@ -10799,7 +9596,7 @@ function renderTowerMap() {
   list.innerHTML = "";
 
   if (currentWorld === 4) {
-    renderScorchedCityHub(list, user);
+    renderQuizBattleHub(list, user);
     return;
   }
 
@@ -13098,34 +11895,7 @@ function renderAmbientWorld3(ctx, w, h, t, dt) {
   });
 }
 
-// Scorched City (Standalone Dark Grayscale Arena): Gentle rising ash & silver-gray dust motes (high contrast for foreground sprites/cards)
-function renderAmbientScorchedCity(ctx, w, h, t, dt) {
-  const mistOffset = (t * 0.012) % h;
-  const mistGrad = ctx.createLinearGradient(0, -mistOffset, 0, -mistOffset + h);
-  mistGrad.addColorStop(0, "rgba(18, 19, 22, 0)");
-  mistGrad.addColorStop(0.5, "rgba(28, 30, 35, 0.14)");
-  mistGrad.addColorStop(1, "rgba(18, 19, 22, 0)");
-  ctx.fillStyle = mistGrad;
-  ctx.fillRect(0, 0, w, h);
-
-  ambientParticles.forEach((p, idx) => {
-    p.y += (p.vy * 0.65) * (dt / 16.6);
-    p.x += (p.vx * 0.5 + (Math.random() - 0.5) * 0.12) * (dt / 16.6);
-    p.alpha -= (p.fade * 0.7) * (dt / 16.6);
-
-    if (p.alpha <= 0 || p.y < 0) {
-      ambientParticles[idx] = createAmbientParticle(4, w, h, false);
-      ambientParticles[idx].color = idx % 3 === 0 ? "#cbd5e1" : "#94a3b8";
-      return;
-    }
-
-    const ashColor = idx % 4 === 0 ? "#d1d5db" : "#9ca3af";
-    ctx.fillStyle = hexToRgba(ashColor, Math.min(0.45, p.alpha));
-    ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
-  });
-}
-
-// World 4: Fiery sparks rising + subtle pulsing sigil + faint dark smoke
+// World 4 (Inferno Fortress): Gentle rising ash & embers
 function renderAmbientWorld4(ctx, w, h, t, dt) {
   // Faint dark smoke wisp drifting upward
   const smokeOffset = (t * 0.015) % h;
@@ -13210,8 +11980,8 @@ function startArenaAmbient(worldId = 1) {
 
     ctx.clearRect(0, 0, w, h);
 
-    if (activeGameMode === "scorched_city") {
-      renderAmbientScorchedCity(ctx, w, h, ambientSimTime, dt);
+    if (activeGameMode === "quiz_battle") {
+      renderAmbientWorld4(ctx, w, h, ambientSimTime, dt);
     } else if (currentAmbientWorld === 1) {
       renderAmbientWorld1(ctx, w, h, ambientSimTime, dt);
     } else if (currentAmbientWorld === 2) {
@@ -13260,7 +12030,7 @@ if (window.matchMedia) {
 }
 
 // Live Battle Variables
-activeGameMode = "worlds"; // "worlds" | "scorched_city"
+activeGameMode = "worlds"; // "worlds" | "quiz_battle"
 let arenaTimerInterval = null;
 let battleStartTime = 0;
 let isCurrentBattleRanked = false;
@@ -13395,231 +12165,10 @@ function applySpriteMetaToActor(actorEl, spriteEl, meta, spriteSheetUrl, isKnigh
   }
 }
 
-// ==========================================================================
-// SCORCHED CITY BOSS SPRITE PLAYER (Atlas-Driven, Lazy 1-Boss Cache)
-// ==========================================================================
-const ScorchedBossSpritePlayer = (() => {
-  let cachedSlug = null;
-  let cachedBundle = null; // { slug, cfg, atlas, sheetImg, quirks }
-  let pendingLoadPromise = null;
-  let pendingSlug = null;
-  let animTimer = null;
-  let activeCanvas = null;
-  let currentAnim = "idle";
-  let currentStep = 0;
-
-  function buildFallbackAtlas(sheetImg) {
-    const fw = Math.max(1, Math.floor((sheetImg.naturalWidth || 2048) / 4));
-    const fh = Math.max(1, Math.floor((sheetImg.naturalHeight || 2048) / 4));
-    const animNames = ["idle", "attack", "hit", "death"];
-    const frames = [];
-    for (let r = 0; r < 4; r++) {
-      for (let c = 0; c < 4; c++) {
-        frames.push({ index: r * 4 + c, x: c * fw, y: r * fh, w: fw, h: fh, anim: animNames[r] });
-      }
-    }
-    return {
-      frame_size: [fw, fh],
-      animations: { idle: [0, 1, 2, 3], attack: [4, 5, 6, 7], hit: [8, 9, 10, 11], death: [12, 13, 14, 15] },
-      frames
-    };
-  }
-
-  function resolveBossConfig(bossOrSlug) {
-    const sc = (typeof ScorchedCity !== "undefined" && ScorchedCity) ? ScorchedCity : null;
-    const rawSlug = typeof bossOrSlug === "string"
-      ? bossOrSlug
-      : (bossOrSlug && (bossOrSlug.bossSlug || bossOrSlug.slug || bossOrSlug.id)) || "01_rift_scribe";
-    if (sc && typeof sc.getBossSpriteConfig === "function") {
-      return sc.getBossSpriteConfig(rawSlug);
-    }
-    return {
-      slug: rawSlug,
-      sheetPath: `assets/boss_sprites/${rawSlug}_sheet.png`,
-      atlasPath: `assets/boss_sprites/${rawSlug}_atlas.json`,
-      quirks: rawSlug === "05_inverted_mirror_lord"
-        ? { attackFrameOverlay: { targetStep: 2, underlayStep: 1 } }
-        : {}
-    };
-  }
-
-  async function preloadForBoss(bossOrSlug) {
-    const cfg = resolveBossConfig(bossOrSlug);
-    if (cachedBundle && cachedSlug === cfg.slug) {
-      return cachedBundle;
-    }
-    if (pendingLoadPromise && pendingSlug === cfg.slug) {
-      return pendingLoadPromise;
-    }
-
-    // Evict previous boss decoded image so only ONE (~16MB) sheet is in memory
-    if (cachedBundle && cachedBundle.sheetImg && cachedSlug !== cfg.slug) {
-      try { cachedBundle.sheetImg.src = ""; } catch (_) {}
-      cachedBundle = null;
-      cachedSlug = null;
-    }
-
-    pendingSlug = cfg.slug;
-    pendingLoadPromise = (async () => {
-      const sheetImg = new Image();
-      const sheetLoaded = new Promise((resolve, reject) => {
-        sheetImg.onload = () => resolve(sheetImg);
-        sheetImg.onerror = () => reject(new Error(`Failed to load boss sheet: ${cfg.sheetPath}`));
-      });
-      sheetImg.src = cfg.sheetPath;
-
-      let atlasData = null;
-      try {
-        const res = await fetch(cfg.atlasPath);
-        if (res.ok) {
-          atlasData = await res.json();
-        }
-      } catch (_) {}
-
-      await sheetLoaded;
-      if (typeof sheetImg.decode === "function") {
-        try { await sheetImg.decode(); } catch (_) {}
-      }
-
-      const atlas = (atlasData && Array.isArray(atlasData.frames) && atlasData.animations)
-        ? atlasData
-        : buildFallbackAtlas(sheetImg);
-
-      // Evict stale before caching current
-      if (cachedBundle && cachedBundle.sheetImg && cachedBundle.slug !== cfg.slug) {
-        try { cachedBundle.sheetImg.src = ""; } catch (_) {}
-      }
-
-      const bundle = {
-        slug: cfg.slug,
-        cfg,
-        atlas,
-        sheetImg,
-        quirks: cfg.quirks || {}
-      };
-      cachedSlug = cfg.slug;
-      cachedBundle = bundle;
-      pendingLoadPromise = null;
-      pendingSlug = null;
-      return bundle;
-    })();
-
-    return pendingLoadPromise;
-  }
-
-  function drawFrame(animName, stepIdx) {
-    if (!activeCanvas || !cachedBundle) return;
-    const { atlas, sheetImg, quirks } = cachedBundle;
-    const animFrames = (atlas.animations && atlas.animations[animName]) || (atlas.animations && atlas.animations.idle) || [0, 1, 2, 3];
-    const safeStep = Math.max(0, Math.min(animFrames.length - 1, stepIdx));
-    const frameObj = atlas.frames[animFrames[safeStep]] || atlas.frames[0];
-    if (!frameObj) return;
-
-    const canvasW = (Array.isArray(atlas.frame_size) && atlas.frame_size[0]) ? atlas.frame_size[0] : (frameObj.w || 512);
-    const canvasH = (Array.isArray(atlas.frame_size) && atlas.frame_size[1]) ? atlas.frame_size[1] : (frameObj.h || 512);
-    if (activeCanvas.width !== canvasW) activeCanvas.width = canvasW;
-    if (activeCanvas.height !== canvasH) activeCanvas.height = canvasH;
-
-    const ctx = activeCanvas.getContext("2d");
-    if (!ctx) return;
-    ctx.imageSmoothingEnabled = false;
-    ctx.clearRect(0, 0, canvasW, canvasH);
-
-    // Fixed bottom-center canvas draw without per-frame re-centering/trimming (prevents baseline jitter).
-    // Quirk handling for 05_inverted_mirror_lord: attack frame 3 (step 2) is slash-only; hold previous frame underneath.
-    const overlayQuirk = quirks && quirks.attackFrameOverlay;
-    if (animName === "attack" && overlayQuirk && safeStep === overlayQuirk.targetStep) {
-      const underlayIdx = animFrames[overlayQuirk.underlayStep];
-      const underlayFrame = atlas.frames[underlayIdx];
-      if (underlayFrame) {
-        ctx.drawImage(sheetImg, underlayFrame.x, underlayFrame.y, underlayFrame.w, underlayFrame.h, 0, 0, canvasW, canvasH);
-      }
-    }
-
-    ctx.drawImage(sheetImg, frameObj.x, frameObj.y, frameObj.w, frameObj.h, 0, 0, canvasW, canvasH);
-  }
-
-  function stop() {
-    if (animTimer) {
-      clearInterval(animTimer);
-      animTimer = null;
-    }
-  }
-
-  function play(animName = "idle", options = {}) {
-    stop();
-    const sc = (typeof ScorchedCity !== "undefined" && ScorchedCity) ? ScorchedCity : null;
-    const fpsTable = (sc && sc.BOSS_ANIM_FPS) || { idle: 4, attack: 10, hit: 10, death: 6 };
-
-    const targetAnim = (animName === "attack" || animName === "hit" || animName === "death") ? animName : "idle";
-    const fps = options.fps || fpsTable[targetAnim] || 4;
-    const loop = options.loop !== undefined ? options.loop : (targetAnim === "idle");
-    const holdLast = options.holdLast !== undefined ? options.holdLast : (targetAnim === "death");
-
-    currentAnim = targetAnim;
-    currentStep = 0;
-    drawFrame(currentAnim, currentStep);
-
-    const frameCount = (cachedBundle && cachedBundle.atlas && cachedBundle.atlas.animations && cachedBundle.atlas.animations[targetAnim])
-      ? cachedBundle.atlas.animations[targetAnim].length
-      : 4;
-    const intervalMs = Math.max(40, Math.round(1000 / fps));
-
-    animTimer = setInterval(() => {
-      currentStep += 1;
-      if (currentStep < frameCount) {
-        drawFrame(currentAnim, currentStep);
-      } else if (loop) {
-        currentStep = 0;
-        drawFrame(currentAnim, 0);
-      } else {
-        stop();
-        if (holdLast) {
-          currentStep = frameCount - 1;
-          drawFrame(currentAnim, currentStep);
-        } else {
-          play("idle");
-        }
-        if (typeof options.onEnd === "function") options.onEnd();
-      }
-    }, intervalMs);
-  }
-
-  async function mountBoss(canvasEl, bossOrSlug) {
-    activeCanvas = canvasEl;
-    const cfg = resolveBossConfig(bossOrSlug);
-    await preloadForBoss(cfg.slug);
-    if (activeCanvas === canvasEl && cachedSlug === cfg.slug) {
-      play("idle");
-    }
-    return cachedBundle;
-  }
-
-  function unmount() {
-    stop();
-    activeCanvas = null;
-  }
-
-  function getDebugState() {
-    return {
-      cachedSlug,
-      hasCachedBundle: Boolean(cachedBundle),
-      frameSize: (cachedBundle && cachedBundle.atlas && cachedBundle.atlas.frame_size) || null,
-      quirks: (cachedBundle && cachedBundle.quirks) || {},
-      currentAnim,
-      currentStep
-    };
-  }
-
-  return { preloadForBoss, mountBoss, play, stop, unmount, getDebugState };
-})();
-window.ScorchedBossSpritePlayer = ScorchedBossSpritePlayer;
-
 function setupArenaEnemy(stage) {
   const w = stage ? (stage.world || 1) : 1;
   const enemyActor = document.getElementById("roadObstacle");
   const enemySprite = document.getElementById("enemySprite");
-  const bossCanvas = document.getElementById("scBossCanvas");
   const knightActor = document.getElementById("knightActor");
   const knightSprite = document.getElementById("knightSprite");
   const nameLabel = document.getElementById("enemyNameLabel");
@@ -13633,29 +12182,18 @@ function setupArenaEnemy(stage) {
     4: "درخت مرده جهنمی"
   };
 
-  if (nameLabel) nameLabel.textContent = (stage && stage.isScorchedCity && stage.enemyName) ? stage.enemyName : (enemyNames[w] || "غول گورستان");
+  if (nameLabel) nameLabel.textContent = (stage && stage.isQuizBattle && stage.enemyName) ? stage.enemyName : (enemyNames[w] || "غول گورستان");
   const speakerTag = document.getElementById("speakerTag");
-  if (speakerTag) speakerTag.textContent = (stage && stage.isScorchedCity) ? "شهر سوخته" : "هماورد";
+  if (speakerTag) speakerTag.textContent = (stage && stage.isQuizBattle) ? "بتل ۲ نفره" : "هماورد";
 
-  // Active World Background Sync (World 1-4 or Standalone Scorched City 1024x576 Grayscale Arena)
   if (bgImg) {
-    if (stage && stage.isScorchedCity) {
-      const scBg = (typeof ScorchedCity !== "undefined" && ScorchedCity.ARENA_CONFIG)
-        ? ScorchedCity.ARENA_CONFIG.backgroundAsset
-        : "assets/redesign/bg_scorched_city.webp";
-      bgImg.src = scBg;
-      bgImg.onerror = function() { this.src = "assets/redesign/bg_scorched_city.webp"; };
-    } else {
-      bgImg.src = `assets/redesign/bg_w${w}.webp`;
-      bgImg.onerror = function() { this.src = `assets/world${w}_bg.webp`; };
-    }
+    bgImg.src = `assets/redesign/bg_w${w}.webp`;
+    bgImg.onerror = function() { this.src = `assets/world${w}_bg.webp`; };
   }
 
-  // Synchronize data-world on body for theme styling
   document.body.setAttribute("data-world", w);
 
-  const isBoss = (stage && stage.isScorchedCity) ? Boolean(stage.isScorchedBossRoom) : (w === 4);
-  const isScBoss = Boolean(stage && stage.isScorchedCity && stage.isScorchedBossRoom);
+  const isBoss = (w === 4);
   const kMeta = SPRITE_METAS.knight || DEFAULT_SPRITE_METAS.knight;
 
   if (knightActor && knightSprite) {
@@ -13664,46 +12202,25 @@ function setupArenaEnemy(stage) {
   }
 
   if (stageScene) {
-    if (isScBoss) stageScene.classList.add("has-sc-boss");
-    else stageScene.classList.remove("has-sc-boss");
+    stageScene.className = "stage-wrapper";
   }
 
-  if (isScBoss && enemyActor && bossCanvas) {
-    ScorchedBossSpritePlayer.unmount();
-    if (enemySprite) enemySprite.classList.add("hidden");
-    bossCanvas.classList.remove("hidden");
-    enemyActor.className = "road-obstacle arena-enemy is-boss is-sc-boss";
+  if (enemySprite) enemySprite.classList.remove("hidden");
+  const enemySpriteKey = `enemy_w${w}`;
+  const eMeta = SPRITE_METAS[enemySpriteKey] || DEFAULT_SPRITE_METAS[enemySpriteKey] || DEFAULT_SPRITE_METAS.enemy_w1;
+
+  if (enemyActor && enemySprite) {
+    enemyActor.className = "road-obstacle arena-enemy" + (isBoss ? " is-boss" : "");
     enemyActor.style.display = "flex";
-    enemyActor.style.removeProperty("width");
-    enemyActor.style.removeProperty("height");
-    enemyActor.style.removeProperty("bottom");
-    const sc = (typeof ScorchedCity !== "undefined" && ScorchedCity) ? ScorchedCity : null;
-    const scRun = sc ? sc.getActiveRun() : null;
-    const bossRef = (stage && stage.scorchedBossSummary) || (scRun && scRun.activeBossSlot && scRun.activeBossSlot.boss) || (scRun && scRun.telegraphedBoss) || "01_rift_scribe";
-    ScorchedBossSpritePlayer.mountBoss(bossCanvas, bossRef);
-  } else {
-    ScorchedBossSpritePlayer.unmount();
-    if (bossCanvas) bossCanvas.classList.add("hidden");
-    if (enemySprite) enemySprite.classList.remove("hidden");
-    const enemySpriteKey = (stage && stage.isScorchedCity)
-      ? `enemy_w${((stage.roomNumber - 1) % 3) + 1}`
-      : `enemy_w${w}`;
-    const eMeta = SPRITE_METAS[enemySpriteKey] || DEFAULT_SPRITE_METAS[enemySpriteKey] || DEFAULT_SPRITE_METAS.enemy_w1;
-
-    if (enemyActor && enemySprite) {
-      enemyActor.className = "road-obstacle arena-enemy" + (isBoss ? " is-boss" : "");
-      enemyActor.style.display = "flex";
-      applySpriteMetaToActor(enemyActor, enemySprite, eMeta, `assets/redesign/sprites/${enemySpriteKey}_x2.webp`, false, isBoss, stage && stage.isScorchedCity ? ((stage.roomNumber - 1) % 3) + 1 : w);
-      playSprite(enemySprite, 0, { fps: 5, loop: true });
-    }
-
-    // Dynamically re-verify meta from file
-    loadSpriteMeta(enemySpriteKey).then(loadedMeta => {
-      if (loadedMeta && (loadedMeta.cell_w !== eMeta.cell_w || loadedMeta.cell_h !== eMeta.cell_h || loadedMeta.floor_y !== eMeta.floor_y)) {
-        applySpriteMetaToActor(enemyActor, enemySprite, loadedMeta, `assets/redesign/sprites/${enemySpriteKey}_x2.webp`, false, isBoss, stage && stage.isScorchedCity ? ((stage.roomNumber - 1) % 3) + 1 : w);
-      }
-    });
+    applySpriteMetaToActor(enemyActor, enemySprite, eMeta, `assets/redesign/sprites/${enemySpriteKey}_x2.webp`, false, isBoss, w);
+    playSprite(enemySprite, 0, { fps: 5, loop: true });
   }
+
+  loadSpriteMeta(enemySpriteKey).then(loadedMeta => {
+    if (loadedMeta && (loadedMeta.cell_w !== eMeta.cell_w || loadedMeta.cell_h !== eMeta.cell_h || loadedMeta.floor_y !== eMeta.floor_y)) {
+      applySpriteMetaToActor(enemyActor, enemySprite, loadedMeta, `assets/redesign/sprites/${enemySpriteKey}_x2.webp`, false, isBoss, w);
+    }
+  });
 
   updateEnemyHP();
 }
@@ -13737,708 +12254,64 @@ function updateEnemyHP() {
   }
 }
 
-function updateScorchedCityCandlesHUD(candlesRemaining) {
-  const remaining = Math.max(0, Math.min(3, Number(candlesRemaining)));
-  const hud = document.getElementById("candlesHud");
-  if (hud) {
-    const label = `${toFaDigits(remaining)} از ۳ شمع باقی‌مانده`;
-    hud.setAttribute("aria-label", label);
-    hud.setAttribute("title", label);
-  }
-  for (let i = 1; i <= 3; i++) {
-    const el = document.getElementById("candle" + i);
-    const imgEl = document.getElementById("candleImg" + i);
-    const isLit = i <= remaining;
-    if (el) el.classList.toggle("extinguished", !isLit);
-    if (imgEl) imgEl.src = isLit ? "assets/hud_candle_lit.webp" : "assets/hud_candle_unlit.webp";
-  }
-}
-
-function renderScorchedCityPactStripHTML(sc, run) {
-  if (!sc || !run || typeof sc.getActivePactSlots !== "function") return "";
-  const slots = sc.getActivePactSlots(run);
-  if (!slots || slots.length === 0) {
-    return `<span style="font-size:0.65rem; opacity:0.72; color:var(--ink-muted);">پیمان‌های فعال: ۰ / ۳</span>`;
-  }
-  return slots.map(slot => {
-    let statusIcon = "";
-    if (slot.sealed) {
-      statusIcon = scIcon("lock", "sc-pact-status-icon is-sealed");
-    } else if (slot.immuneToBossSeal) {
-      statusIcon = scIcon("shield", "sc-pact-status-icon is-immune");
-    }
-    return `
-      <span class="sc-pact-chip ${slot.sealed ? "is-sealed" : ""}" title="${slot.shortEffect || ""}">
-        <img src="./${slot.assetPath}" alt="${slot.titleFa}">
-        ${statusIcon}
-        <span>${slot.titleFa}</span>
-        <span class="sc-pact-lvl">${slot.levelRoman}</span>
-      </span>
-    `;
-  }).join("");
-}
-
-function showScorchedPactReceipt(text) {
-  const el = document.getElementById("scPactReceiptBanner");
-  if (!el || !text) return;
-  el.textContent = text;
-  el.classList.remove("hidden");
-  void el.offsetWidth;
-  el.classList.add("is-visible");
-  if (window._scPactReceiptTimeout) clearTimeout(window._scPactReceiptTimeout);
-  window._scPactReceiptTimeout = setTimeout(() => {
-    el.classList.remove("is-visible");
-    setTimeout(() => {
-      if (!el.classList.contains("is-visible")) el.classList.add("hidden");
-    }, 250);
-  }, 1800);
-}
-window.showScorchedPactReceipt = showScorchedPactReceipt;
-
-function showScorchedBossLawBanner(boss) {
-  const el = document.getElementById("scBossLawBanner");
-  if (!el || !boss) return;
-  const name = boss.name || boss.bossName || "باس";
-  const title = boss.lawTitle || "";
-  const shortFa = boss.lawShortFa || "";
-  const desc = shortFa ? ` · ${shortFa}` : "";
-  el.innerHTML = `${scIcon('skull')} <strong>${name}</strong>: ${title}${desc}`;
-  el.classList.remove("hidden");
-  void el.offsetWidth;
-  el.classList.add("is-visible");
-  if (window._scBossLawTimeout) clearTimeout(window._scBossLawTimeout);
-  window._scBossLawTimeout = setTimeout(() => {
-    el.classList.remove("is-visible");
-    setTimeout(() => {
-      if (!el.classList.contains("is-visible")) el.classList.add("hidden");
-    }, 300);
-  }, 2500);
-}
-window.showScorchedBossLawBanner = showScorchedBossLawBanner;
-
-function updateScorchedCityBattleHud(revealedInfo = null) {
-  const hudEl = document.getElementById("scorchedCityBattleHud");
-  const sc = (typeof ScorchedCity !== "undefined" && ScorchedCity) ? ScorchedCity : null;
-  const run = sc ? sc.getActiveRun() : null;
-  if (!hudEl || !run || activeGameMode !== "scorched_city") {
-    if (hudEl) hudEl.classList.add("hidden");
-    return;
-  }
-
-  hudEl.classList.remove("hidden");
-  const metaEl = document.getElementById("scBattleRoomMeta");
-  const scoreEl = document.getElementById("scBattleScorePill");
-  const runXpEl = document.getElementById("scBattleRunXpPill");
-  const pactsStrip = document.getElementById("scArenaPactsStrip");
-  const telBanner = document.getElementById("scBattleTelegraphBanner");
-  const revBanner = document.getElementById("scPracticeRevealBanner");
-
-  const modeLabel = run.mode === "daily" ? `روزانه <span dir="ltr">${run.dateKey}</span>` : "استاندارد";
-  const multVal = run.roomScoreMultiplier || 1;
-  const multTag = multVal !== 1 ? ` • x${multVal}` : "";
-  if (metaEl) {
-    const cycleStr = (sc && sc.SC_COPY) ? sc.SC_COPY.battle.cycleCounter(run.cycle) : `دور ${toFaDigits(run.cycle)}`;
-    const roomStr = (sc && sc.SC_COPY) ? sc.SC_COPY.battle.roomCounter(run.room) : `اتاق ${toFaDigits(run.room)}/۵`;
-    metaEl.innerHTML = `${cycleStr} • ${roomStr} • ${modeLabel}${multTag}`;
-  }
-  if (scoreEl) scoreEl.textContent = `${run.roomScore} / ${run.roomTargetScore}`;
-  if (runXpEl) runXpEl.textContent = `XP ران: ${toFaDigits(run.runXp)}`;
-  if (pactsStrip) pactsStrip.innerHTML = renderScorchedCityPactStripHTML(sc, run);
-
-  if (telBanner) {
-    if (run.room === 4) {
-      const tel = sc.getRoom4BossTelegraph(run);
-      if (tel) {
-        telBanner.innerHTML = `${scIcon('key')} باس: ${tel.bossName} · ${tel.lawTitle}`;
-        telBanner.title = `${tel.bossName}: ${tel.lawShortFa || tel.lawTitle}`;
-        telBanner.classList.remove("hidden");
-      } else {
-        telBanner.classList.add("hidden");
-      }
-    } else if (run.room === 5 && run.activeBossSlot && run.activeBossSlot.boss) {
-      const boss = run.activeBossSlot.boss;
-      telBanner.innerHTML = `${scIcon('key')} باس: ${boss.name} · ${boss.lawTitle}`;
-      telBanner.title = `${boss.name}: ${boss.lawShortFa || boss.lawTitle}`;
-      telBanner.classList.remove("hidden");
-    } else {
-      telBanner.classList.add("hidden");
-    }
-  }
-
-  if (revBanner) {
-    if (revealedInfo && revealedInfo.revealedAnswer) {
-      revBanner.innerHTML = (sc && sc.SC_COPY)
-        ? sc.SC_COPY.battle.practiceReveal(revealedInfo.revealedAnswer)
-        : `پاسخ درست: ${revealedInfo.revealedAnswer} • به صف تمرین رفت.`;
-      revBanner.classList.remove("hidden");
-      revBanner.style.opacity = "1";
-    } else if (revealedInfo && revealedInfo.pactNotice) {
-      showScorchedPactReceipt(revealedInfo.pactNotice);
-    } else {
-      if (!revBanner.classList.contains("hidden")) {
-        revBanner.style.opacity = "0";
-        setTimeout(() => {
-          if (revBanner.style.opacity === "0") revBanner.classList.add("hidden");
-        }, 250);
-      }
-    }
-  }
-}
-
-var pendingReplaceChoiceCardId = null;
-var isBossPrepSwapPanelOpen = false;
-var selectedBossSwapDiscardId = null;
-var selectedDraftCardId = null;
-
-function openScorchedCityDraftOverlay(onDone = null) {
-  const sc = (typeof ScorchedCity !== "undefined" && ScorchedCity) ? ScorchedCity : null;
-  const overlay = document.getElementById("scDraftOverlay");
-  const modal = document.getElementById("scDraftModalBody");
-  if (!sc || !overlay || !modal) return;
-
-  const run = sc.getActiveRun();
-  const draft = run && (sc.getPendingDraft ? sc.getPendingDraft(run) : run.pendingDraft);
-  if (!run || !draft) {
-    overlay.classList.add("hidden");
-    if (typeof onDone === "function") onDone();
-    return;
-  }
-
-  activeGameMode = "scorched_city";
-  if (!currentStage || currentStage.world !== 4) {
-    currentStage = {
-      id: `scorched_city_${run.mode}_c${run.cycle}_r${run.room}`,
-      world: 4,
-      worldTitle: "شهر سوخته",
-      title: `شهر سوخته • اتاق ${toFaDigits(run.room)} از ۵`,
-      theme: "scorched"
-    };
-  }
-  showView("viewArena");
-  overlay.classList.remove("hidden");
-  document.getElementById("phaseVictory")?.classList.add("hidden");
-  document.getElementById("phaseDefeat")?.classList.add("hidden");
-
-  const copy = (sc && sc.SC_COPY) ? sc.SC_COPY.draft : {
-    title: 'انتخاب پیمان',
-    subtitle: (n) => `پس از اتاق ${toFaDigits(n)}`,
-    skip: 'ادامه بدون پیمان',
-    bossPrepTitle: 'آماده‌سازی باس',
-    freeSwap: 'تعویض رایگان',
-    replacePrompt: 'کدام پیمان جایگزین شود؟',
-    pickBtn: (name) => `انتخاب ${name}`,
-    upgradeBtn: (name, roman) => `ارتقای ${name} به ${roman}`,
-    replaceBtn: 'جایگزین‌کردن…',
-    badges: { new: 'جدید', upgrade: 'ارتقا', replace: 'جایگزینی', immune: 'مصون از مهر باس', bossKey: 'کلید باس' }
-  };
-
-  const activeSlots = sc.getActivePactSlots(run);
-  const canDoSwap = Boolean(draft.isBossPrep && draft.freeSwapAvailable && !run.bossPrepSwapUsed && activeSlots.length > 0);
-
-  // VIEW 1: REPLACE PICKER VIEW (when 3 slots full and user picked a 4th distinct card)
-  if (pendingReplaceChoiceCardId) {
-    const newCard = sc.getPactCard(pendingReplaceChoiceCardId);
-    const newCardAsset = sc.getPactAssetPath ? sc.getPactAssetPath(newCard.id, 1) : (newCard.assets ? newCard.assets[1] : '');
-    modal.innerHTML = `
-      <div class="sc-draft-header">
-        <div>
-          <h3 class="sc-draft-title">${copy.replaceBtn.replace('…', '')}</h3>
-          <p class="sc-draft-sub">${copy.replacePrompt}</p>
-        </div>
-        <span class="sc-pact-counter">${toFaDigits(activeSlots.length)}/۳</span>
-      </div>
-
-      <div class="sc-replace-box" id="scReplacePickerBox" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:8px;">
-        <div style="display:flex; align-items:center; gap:8px; padding:6px 10px; background:var(--sc-surface-2); border-radius:8px; border:1px solid var(--sc-border);">
-          <img src="./${newCardAsset}" alt="${newCard.titleFa}" style="width:28px; height:42px; object-fit:cover; border-radius:4px; flex-shrink:0;">
-          <div style="flex:1; font-size:var(--sc-fs-small);">
-            <div>پیمان جدید: <strong style="color:var(--sc-accent);">${newCard.titleFa}</strong> (I)</div>
-            <div style="color:var(--sc-text-muted); font-size:0.75rem;">${sc.getPactShortEffect(newCard.id, 1)}</div>
-          </div>
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:6px; flex:1;">
-          <div style="font-size:var(--sc-fs-small); color:var(--sc-text-muted);">پیمان فعال برای خروج را لمس کنید:</div>
-          ${activeSlots.map(s => `
-            <button type="button" class="sc-list-item-row sc-replace-slot-btn" data-replace-id="${s.cardId}">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <img src="./${s.assetPath}" alt="${s.titleFa}" style="width:26px; height:38px; object-fit:cover; border-radius:4px;">
-                <div>
-                  <div style="font-weight:bold; color:var(--sc-text); font-size:var(--sc-fs-small);">${s.titleFa}</div>
-                  <div style="font-size:0.7rem; color:var(--sc-text-muted);">${s.shortEffect}</div>
-                </div>
-              </div>
-              <div style="display:flex; align-items:center; gap:6px;">
-                <span class="sc-tag" style="color:${s.familyInfo ? s.familyInfo.accentHex : 'var(--sc-accent)'};">${s.familyInfo ? s.familyInfo.nameFa : ''}</span>
-                <span class="sc-pact-lvl">${s.levelRoman}</span>
-              </div>
-            </button>
-          `).join('')}
-        </div>
-
-        <button type="button" id="btnCancelReplace" class="sc-btn sc-btn-outline" style="width:100%; min-height:38px;">
-          بازگشت به گزینه‌ها
-        </button>
-      </div>
-    `;
-
-    modal.querySelectorAll('.sc-replace-slot-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        playSelectSound();
-        const replaceId = btn.dataset.replaceId;
-        if (!pendingReplaceChoiceCardId) return;
-        sc.selectDraftCard(pendingReplaceChoiceCardId, replaceId);
-        pendingReplaceChoiceCardId = null;
-        const latestRun = sc.getActiveRun();
-        if (latestRun && latestRun.pendingDraft && latestRun.pendingDraft.isBossPrep) {
-          openScorchedCityDraftOverlay(onDone);
-        } else {
-          overlay.classList.add("hidden");
-          if (typeof onDone === "function") onDone();
-          else startScorchedCityBattle(run.mode, true);
-        }
-      });
-    });
-
-    modal.querySelector('#btnCancelReplace')?.addEventListener('click', () => {
-      playSelectSound();
-      pendingReplaceChoiceCardId = null;
-      openScorchedCityDraftOverlay(onDone);
-    });
-    return;
-  }
-
-  // VIEW 2: BOSS PREP FREE SWAP VIEW
-  if (canDoSwap && isBossPrepSwapPanelOpen) {
-    const allCards = sc.getAllPactCards();
-    const ownedIds = new Set(activeSlots.map(s => s.cardId));
-    const swapCandidates = allCards.filter(c => !ownedIds.has(c.id));
-    if (!selectedBossSwapDiscardId || !ownedIds.has(selectedBossSwapDiscardId)) {
-      selectedBossSwapDiscardId = activeSlots[0] ? activeSlots[0].cardId : null;
-    }
-
-    modal.innerHTML = `
-      <div class="sc-draft-header">
-        <div>
-          <h3 class="sc-draft-title">${copy.freeSwap}</h3>
-          <p class="sc-draft-sub">تعویض رایگان اتاق ۴ با یک پیمان تراز I</p>
-        </div>
-        <button type="button" id="btnCancelBossSwap" class="sc-btn sc-btn-sm sc-btn-outline">بازگشت</button>
-      </div>
-
-      <div class="sc-boss-prep-panel" id="scBossSwapPanel" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:6px;">
-        <div>
-          <div style="font-size:var(--sc-fs-small); color:var(--sc-text-muted); margin-bottom:3px;">۱) پیمان برای خروج:</div>
-          <div style="display:flex; flex-direction:column; gap:4px;">
-            ${activeSlots.map(s => `
-              <button type="button" class="sc-list-item-row sc-swap-discard-btn ${selectedBossSwapDiscardId === s.cardId ? 'is-selected' : ''}" data-discard-id="${s.cardId}">
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <img src="./${s.assetPath}" alt="${s.titleFa}" style="width:22px; height:32px; object-fit:cover; border-radius:3px;">
-                  <span style="font-weight:bold; font-size:var(--sc-fs-small);">${s.titleFa}</span>
-                  <span class="sc-pact-lvl">${s.levelRoman}</span>
-                </div>
-                <span class="sc-tag" style="color:${s.familyInfo ? s.familyInfo.accentHex : 'var(--sc-accent)'};">${s.familyInfo ? s.familyInfo.nameFa : ''}</span>
-              </button>
-            `).join('')}
-          </div>
-        </div>
-
-        <div style="flex:1; display:flex; flex-direction:column;">
-          <div style="font-size:var(--sc-fs-small); color:var(--sc-text-muted); margin-bottom:3px;">۲) پیمان جایگزین جدید (تراز I):</div>
-          <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:5px; flex:1; max-height:210px; overflow-y:auto;">
-            ${swapCandidates.map(c => {
-              const isKeyFam = (c.family === draft.guaranteedKeyFamily);
-              const cardAsset = sc.getPactAssetPath ? sc.getPactAssetPath(c.id, 1) : (c.assets ? c.assets[1] : '');
-              return `
-                <button type="button" class="sc-list-item-row sc-swap-acquire-btn" data-new-id="${c.id}" style="${isKeyFam ? 'border-color:var(--sc-accent); background:rgba(201,162,77,0.12);' : ''}">
-                  <div style="display:flex; align-items:center; gap:6px; overflow:hidden;">
-                    <img src="./${cardAsset}" alt="${c.titleFa}" style="width:20px; height:30px; object-fit:cover; border-radius:3px; flex-shrink:0;">
-                    <div style="font-size:0.75rem; text-align:right; overflow:hidden;">
-                      <div style="font-weight:bold; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${isKeyFam ? scIcon('icon-key') + ' ' : ''}${c.titleFa}</div>
-                      <div style="font-size:0.65rem; color:${c.familyInfo ? c.familyInfo.accentHex : 'var(--sc-text-muted)'};">${c.familyInfo ? c.familyInfo.nameFa : ''}</div>
-                    </div>
-                  </div>
-                </button>
-              `;
-            }).join('')}
-          </div>
-        </div>
-
-        <button type="button" id="btnScToggleBossSwap" class="sc-btn sc-btn-outline" style="width:100%; min-height:36px;">
-          انصراف و بازگشت به درافت
-        </button>
-      </div>
-    `;
-
-    modal.querySelectorAll('.sc-swap-discard-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        playSelectSound();
-        selectedBossSwapDiscardId = btn.dataset.discardId;
-        openScorchedCityDraftOverlay(onDone);
-      });
-    });
-
-    modal.querySelectorAll('.sc-swap-acquire-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        playSelectSound();
-        const newId = btn.dataset.newId;
-        if (selectedBossSwapDiscardId && newId) {
-          sc.performBossPrepFreeSwap(selectedBossSwapDiscardId, newId);
-          isBossPrepSwapPanelOpen = false;
-          selectedBossSwapDiscardId = null;
-          openScorchedCityDraftOverlay(onDone);
-        }
-      });
-    });
-
-    const closeSwap = () => {
-      playSelectSound();
-      isBossPrepSwapPanelOpen = false;
-      openScorchedCityDraftOverlay(onDone);
-    };
-    modal.querySelector('#btnCancelBossSwap')?.addEventListener('click', closeSwap);
-    modal.querySelector('#btnScToggleBossSwap')?.addEventListener('click', closeSwap);
-    return;
-  }
-
-  // VIEW 3: NORMAL DRAFT VIEW (Room 1, 2, 3, 4)
-  const titleText = draft.isBossPrep ? copy.bossPrepTitle : copy.title;
-  const subText = draft.resolved ? "" : (draft.isBossPrep ? "" : copy.subtitle(draft.afterRoom));
-
-  let earlyClueHtml = "";
-  if (draft.earlyKeyFamilyClue && !draft.isBossPrep) {
-    const clue = draft.earlyKeyFamilyClue;
-    earlyClueHtml = `
-      <div class="sc-early-clue-banner" id="scRoom3EarlyClue">
-        <span>${scIcon('icon-key')} خانواده کلیدی باس: <strong>${clue.nameFa}</strong></span>
-        <span class="sc-tag" style="border-color:${clue.accentHex}; color:${clue.accentHex};">${clue.badgeGlyph}</span>
-      </div>
-    `;
-  }
-
-  let bossPrepHtml = "";
-  if (draft.isBossPrep && draft.bossTelegraph) {
-    const tel = draft.bossTelegraph;
-    if (typeof ScorchedBossSpritePlayer !== "undefined") {
-      ScorchedBossSpritePlayer.preloadForBoss(tel);
-    }
-    bossPrepHtml = `
-      <div class="sc-boss-prep-panel" id="scRoom4BossPrepBanner">
-        <div><strong>قانون باس (${tel.bossName}):</strong> ${tel.lawShortFa || tel.lawTitle}</div>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span>هدف: <strong dir="ltr">${toFaDigits(tel.predictedRoom5TargetScore)}</strong></span>
-          <span style="color:var(--sc-accent);">${scIcon('icon-key')} کلید: <strong>${tel.keyFamilyLabel}</strong></span>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
-          ${canDoSwap ? `
-            <button type="button" id="btnScToggleBossSwap" class="sc-btn sc-btn-sm sc-btn-outline" style="min-height:28px; font-size:0.72rem; padding:2px 8px;">
-              ${scIcon('icon-swap')} ${copy.freeSwap}
-            </button>
-          ` : (run.bossPrepSwapUsed ? `<span class="sc-tag" style="color:var(--sc-success);">تعویض انجام شد</span>` : `<span></span>`)}
-        </div>
-      </div>
-    `;
-  }
-
-  const choices = Array.isArray(draft.choices) ? draft.choices : [];
-  if (!selectedDraftCardId || !choices.some(c => c.cardId === selectedDraftCardId)) {
-    selectedDraftCardId = choices[0] ? choices[0].cardId : null;
-  }
-  const selectedChoice = choices.find(c => c.cardId === selectedDraftCardId) || choices[0] || null;
-
-  const cardsHtml = choices.map(ch => {
-    const isSelected = (selectedChoice && selectedChoice.cardId === ch.cardId);
-    const familyHex = (ch.familyInfo && ch.familyInfo.accentHex) ? ch.familyInfo.accentHex : '#c9a24d';
-    const actionBadgeLabel = ch.action === 'upgrade'
-      ? copy.badges.upgrade
-      : (ch.requiresReplacement ? copy.badges.replace : copy.badges.new);
-
-    return `
-      <div class="sc-draft-card-box sc-draft-card ${ch.isBossKeyFamily ? "is-key-family" : ""} ${isSelected ? "is-selected" : ""}"
-           data-card-id="${ch.cardId}"
-           role="button"
-           tabindex="0"
-           aria-label="${ch.titleFa} سطح ${ch.nextLevelRoman}"
-           style="--card-family-color: ${familyHex}; --card-family-glow: ${familyHex}55;">
-        <div class="sc-card-art-cropper">
-          <img class="sc-draft-card-art" src="./${ch.assetPath}" alt="${ch.titleFa}">
-          <div class="sc-card-badge-status">${actionBadgeLabel}</div>
-          <div class="sc-card-top-icons">
-            ${ch.isBossKeyFamily ? `<span class="sc-key-dot" title="${copy.badges.bossKey}"></span>` : ""}
-            ${ch.immuneToBossSeal ? `<span class="sc-shield-badge" title="${copy.badges.immune}">${scIcon('icon-shield')}</span>` : ""}
-          </div>
-          <div class="sc-blood-seal-overlay" id="bloodOverlay_${ch.cardId}"></div>
-        </div>
-        <div class="sc-draft-card-meta">
-          <div class="sc-draft-card-title">${ch.titleFa}</div>
-          <div class="sc-draft-card-subline">
-            <span class="sc-family-dot" style="background:${familyHex};"></span>
-            <span class="sc-pact-lvl">${ch.nextLevelRoman}</span>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join("");
-
-  function renderSelectedDescriptionHtml(choice) {
-    if (!choice) return "";
-    const familyHex = (choice.familyInfo && choice.familyInfo.accentHex) ? choice.familyInfo.accentHex : 'var(--sc-accent)';
-    return `
-      <div class="sc-pact-desc-header">
-        <div class="sc-pact-desc-title-group">
-          <span class="sc-family-dot" style="background:${familyHex};"></span>
-          <span class="sc-pact-desc-name">${choice.titleFa}</span>
-          <span class="sc-pact-lvl">${choice.nextLevelRoman}</span>
-        </div>
-        <span class="sc-tag" style="color:${familyHex}; border-color:${familyHex}55;">
-          ${choice.familyInfo ? choice.familyInfo.nameFa : ""}
-        </span>
-      </div>
-      <div class="sc-pact-desc-effect">${choice.description}</div>
-    `;
-  }
-
-  function getConfirmButtonLabel(choice) {
-    if (draft.resolved) {
-      return `ورود به اتاق ${toFaDigits(draft.nextRoom)} از ۵`;
-    }
-    if (!choice) return "انتخاب پیمان";
-    if (choice.action === "upgrade") {
-      return copy.upgradeBtn(choice.titleFa, choice.nextLevelRoman);
-    }
-    if (choice.requiresReplacement) {
-      return copy.replaceBtn;
-    }
-    return copy.pickBtn(choice.titleFa);
-  }
-
-  modal.innerHTML = `
-    <div class="sc-draft-header">
-      <div>
-        <h3 class="sc-draft-title">${titleText}</h3>
-        <p class="sc-draft-sub">${subText}</p>
-      </div>
-      <span class="sc-pact-counter">${toFaDigits(activeSlots.length)}/۳</span>
-    </div>
-    <div class="sc-active-pacts-strip">${renderScorchedCityPactStripHTML(sc, run)}</div>
-    ${earlyClueHtml}
-    ${bossPrepHtml}
-    <div class="sc-draft-cards-row" id="scDraftCardsRow">${cardsHtml}</div>
-    <div class="sc-pact-desc-panel" id="scPactDescriptionPanel">
-      ${renderSelectedDescriptionHtml(selectedChoice)}
-    </div>
-    <div style="display:flex; flex-direction:column; gap:4px; margin-top:2px; flex-shrink:0;">
-      ${draft.resolved ? `
-        <button type="button" id="btnScProceedNextRoom" class="btn-seal-pact" style="background:var(--sc-success); border-color:var(--sc-success);">
-          ${getConfirmButtonLabel(selectedChoice)}
-        </button>
-      ` : `
-        <button type="button" id="btnConfirmSealPact" class="btn-seal-pact" ${!selectedChoice ? "disabled" : ""}>
-          ${getConfirmButtonLabel(selectedChoice)}
-        </button>
-        <button type="button" id="btnScSkipDraft" class="sc-btn-skip-draft">
-          ${copy.skip}
-        </button>
-      `}
-    </div>
-  `;
-
-  let isSealingPact = false;
-
-  function updateSelectedCardUI(cardId) {
-    selectedDraftCardId = cardId;
-    const currentChoice = choices.find(c => c.cardId === cardId);
-    if (!currentChoice) return;
-
-    modal.querySelectorAll(".sc-draft-card-box").forEach(el => {
-      if (el.dataset.cardId === cardId) {
-        el.classList.add("is-selected");
-      } else {
-        el.classList.remove("is-selected");
-      }
-    });
-
-    const descPanel = modal.querySelector("#scPactDescriptionPanel");
-    if (descPanel) {
-      descPanel.innerHTML = renderSelectedDescriptionHtml(currentChoice);
-    }
-
-    const confirmBtnEl = modal.querySelector("#btnConfirmSealPact");
-    if (confirmBtnEl && !draft.resolved) {
-      confirmBtnEl.innerHTML = getConfirmButtonLabel(currentChoice);
-      confirmBtnEl.disabled = false;
-    }
-  }
-
-  modal.querySelectorAll(".sc-draft-card-box").forEach(cardEl => {
-    cardEl.addEventListener("click", () => {
-      const cardId = cardEl.dataset.cardId;
-      if (!cardId || isSealingPact) return;
-      playSelectSound();
-      updateSelectedCardUI(cardId);
-    });
-  });
-
-  const confirmBtnEl = modal.querySelector("#btnConfirmSealPact");
-  if (confirmBtnEl) {
-    confirmBtnEl.addEventListener("click", () => {
-      if (isSealingPact || !selectedDraftCardId) return;
-      isSealingPact = true;
-      confirmBtnEl.disabled = true;
-      playSelectSound();
-
-      const cardEl = modal.querySelector(`.sc-draft-card-box[data-card-id="${selectedDraftCardId}"]`);
-      const overlayEl = document.getElementById(`bloodOverlay_${selectedDraftCardId}`);
-
-      if (cardEl && overlayEl) {
-        cardEl.classList.add("is-sealing");
-        overlayEl.innerHTML = `
-          <div class="sc-slash-blade"></div>
-          <div class="sc-blood-splat">
-            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 28 C 30 38, 48 48, 88 72" stroke="#ef4444" stroke-width="3" stroke-linecap="round" opacity="0.95"/>
-              <path d="M18 32 C 32 40, 52 50, 82 68" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
-              <circle cx="50" cy="50" r="14" fill="#991b1b" opacity="0.9"/>
-              <circle cx="50" cy="50" r="10" fill="#dc2626" opacity="0.8"/>
-              <circle cx="50" cy="50" r="6" fill="#fca5a5" opacity="0.95"/>
-              <path d="M48 58 Q 50 78, 52 82 Q 53 84, 50 86 Q 47 84, 48 82 Z" fill="#991b1b" opacity="0.95"/>
-              <circle cx="49" cy="89" r="2.5" fill="#ef4444" opacity="0.9"/>
-              <circle cx="36" cy="42" r="3" fill="#7f1d1d" opacity="0.8"/>
-              <circle cx="64" cy="56" r="3.5" fill="#7f1d1d" opacity="0.8"/>
-            </svg>
-          </div>
-        `;
-      }
-
-      setTimeout(() => {
-        isSealingPact = false;
-        const res = sc.selectDraftCard(selectedDraftCardId);
-        if (res && res.needsReplacement) {
-          pendingReplaceChoiceCardId = selectedDraftCardId;
-          openScorchedCityDraftOverlay(onDone);
-          return;
-        }
-        pendingReplaceChoiceCardId = null;
-        const latestRun = sc.getActiveRun();
-        const stillBossPrepOpen = Boolean(latestRun && latestRun.pendingDraft && latestRun.pendingDraft.isBossPrep);
-        if (stillBossPrepOpen) {
-          openScorchedCityDraftOverlay(onDone);
-        } else {
-          overlay.classList.add("hidden");
-          if (typeof onDone === "function") onDone();
-          else startScorchedCityBattle(run.mode, true);
-        }
-      }, 400);
-    });
-  }
-
-  modal.querySelector("#btnScToggleBossSwap")?.addEventListener("click", () => {
-    playSelectSound();
-    isBossPrepSwapPanelOpen = true;
-    selectedBossSwapDiscardId = activeSlots[0] ? activeSlots[0].cardId : null;
-    openScorchedCityDraftOverlay(onDone);
-  });
-
-  modal.querySelector("#btnScProceedNextRoom")?.addEventListener("click", () => {
-    playSelectSound();
-    pendingReplaceChoiceCardId = null;
-    isBossPrepSwapPanelOpen = false;
-    sc.dismissPendingDraft();
-    overlay.classList.add("hidden");
-    if (typeof onDone === "function") onDone();
-    else startScorchedCityBattle(run.mode, true);
-  });
-
-  modal.querySelector("#btnScSkipDraft")?.addEventListener("click", () => {
-    playSelectSound();
-    pendingReplaceChoiceCardId = null;
-    isBossPrepSwapPanelOpen = false;
-    sc.dismissPendingDraft();
-    overlay.classList.add("hidden");
-    if (typeof onDone === "function") onDone();
-    else startScorchedCityBattle(run.mode, true);
-  });
-}
-
-function startScorchedCityBattle(entryMode = "standard", resumeExisting = true) {
-  const sc = (typeof ScorchedCity !== "undefined" && ScorchedCity) ? ScorchedCity : null;
-  if (!sc) return;
+function startQuizBattle(battle, playerRole = "auto") {
+  if (!battle) return;
+  const qb = (typeof QuizBattle !== "undefined") ? QuizBattle : null;
+  if (!qb) return;
 
   const user = appState.students[appState.currentUserCode] || {
     code: appState.currentUserCode || "guest",
-    name: "شوالیه خاکستر",
+    name: "شوالیه واژه‌ها",
     major: "",
     grade: getCurrentUserGrade(),
     xp: 0
   };
-  const grade = getCurrentUserGrade();
-  const bank = (typeof window !== "undefined" && window.CURRICULUM_BANK) || (typeof globalThis !== "undefined" && globalThis.CURRICULUM_BANK) || {};
-  const todayKey = sc.getCalendarDateKey();
 
-  let run = sc.getActiveRun();
-  if (!run && resumeExisting && typeof sc.loadSavedRun === "function") {
-    run = sc.loadSavedRun(bank);
-  }
+  activeQuizBattle = battle;
+  quizBattleAnswers = [];
+  activeGameMode = "quiz_battle";
 
-  const canResume = Boolean(
-    resumeExisting &&
-    run &&
-    String(run.studentCode) === String(user.code) &&
-    run.mode === entryMode &&
-    run.status !== "game_over" &&
-    (entryMode !== "daily" || run.dateKey === todayKey)
-  );
+  const isP1 = String(battle.player1.code) === String(user.code);
+  const myPlayer = isP1 ? battle.player1 : battle.player2;
+  const oppPlayer = isP1 ? battle.player2 : battle.player1;
+  const oppName = oppPlayer ? (oppPlayer.name || "حریف") : "حریف";
 
-  if (!canResume) {
-    run = sc.startNewRun({
-      studentCode: user.code,
-      studentName: user.name || "شوالیه",
-      studentMajor: user.major || "",
-      grade,
-      mode: entryMode,
-      dateKey: todayKey,
-      curriculumBank: bank,
-      nefrinTier: selectedScorchedNefrinTier || 0
-    });
-  }
-
-  activeGameMode = "scorched_city";
-  const isBossRoom = run.room === 5;
-  const activeBossObj = (isBossRoom && run.activeBossSlot && run.activeBossSlot.boss) ? run.activeBossSlot.boss : null;
-  const activeBossName = activeBossObj ? activeBossObj.name : `نگهبان اتاق ${toFaDigits(run.room)}`;
-
-  // Lazy preload ONLY the upcoming cycle boss sprite sheet when Room 4 telegraph is reached
-  if (run.room === 4 && run.telegraphedBoss && typeof ScorchedBossSpritePlayer !== "undefined") {
-    ScorchedBossSpritePlayer.preloadForBoss(run.telegraphedBoss);
-  }
+  const questions = (battle.questions && battle.questions.length > 0)
+    ? battle.questions
+    : qb.generateBattleQuestions({ seed: battle.seed, grade: battle.grade || getCurrentUserGrade(), count: battle.questionCount || 10 });
+  battle.questions = questions;
 
   currentStage = {
-    id: `scorched_city_${run.mode}_c${run.cycle}_r${run.room}`,
+    id: battle.id,
     world: 4,
-    worldTitle: "شهر سوخته",
-    title: isBossRoom ? `شهر سوخته • اتاق ۵ (${activeBossName})` : `شهر سوخته • اتاق ${toFaDigits(run.room)} از ۵`,
-    theme: "scorched",
+    worldTitle: "بتل کوییز ۲ نفره",
+    title: `بتل ۲ نفره: ${user.name || "شما"} VS ${oppName}`,
+    theme: "hell",
     isHellMix: true,
-    isScorchedCity: true,
-    isScorchedBossRoom: isBossRoom,
-    scorchedBossSummary: activeBossObj,
-    roomNumber: run.room,
-    enemyName: activeBossName,
-    words: run.roomQueue || []
+    isQuizBattle: true,
+    enemyName: oppName,
+    words: questions.map(q => ({
+      word: q.word,
+      prompt: q.prompt,
+      correct: q.correctAnswer,
+      meanings: [q.correctAnswer],
+      tag: q.tag,
+      options: q.options
+    }))
   };
 
-  isHellRound = false;
-  quizQueue = (run.roomQueue || []).map(item => ({ ...item }));
-  masteredCount = run.correctInRoom || 0;
-  totalInitialWords = run.questionsInRoomTotal || quizQueue.length || 8;
-  mistakesThisStage = Math.max(0, 3 - (run.candles || 3));
-  comboCount = run.streakInRoom || 0;
+  isHellRound = true;
+  quizQueue = currentStage.words.map(w => ({ ...w }));
+  masteredCount = 0;
+  totalInitialWords = quizQueue.length;
+  mistakesThisStage = 0;
+  comboCount = 0;
   selectedOptionIdx = -1;
-  isCurrentBattleRanked = false; // Scorched City never uses or leaks into main leaderboard rankedAttempts!
+  isCurrentBattleRanked = false;
   battleStartTime = Date.now();
   quickDrawStreak = 0;
-  stageCorrectCount = run.correctInRoom || 0;
-  stageMistakesCount = run.wrongInRoom || 0;
+  stageCorrectCount = 0;
+  stageMistakesCount = 0;
   stageBaseEarnedXP = 0;
 
   clearInterval(arenaTimerInterval);
@@ -14453,61 +12326,31 @@ function startScorchedCityBattle(entryMode = "standard", resumeExisting = true) 
 
   const modeBadge = document.getElementById("arenaModeBadge");
   if (modeBadge) {
-    const nefrinLabel = (run.nefrinTier > 0) ? ` • نفرین ${toFaDigits(run.nefrinTier)}` : "";
-    modeBadge.textContent = run.mode === "daily" ? `چالش روزانه (${run.dateKey || todayKey})${nefrinLabel}` : `شهر سوخته${nefrinLabel}`;
+    modeBadge.textContent = `⚔️ بتل کوییز • ${battle.code || ""}`;
     modeBadge.className = "badge-status status-pending";
-    modeBadge.style.color = "var(--teal)";
-    modeBadge.style.borderColor = "rgba(111,184,168,0.45)";
+    modeBadge.style.color = "var(--ember)";
+    modeBadge.style.borderColor = "rgba(217,112,58,0.45)";
   }
 
   const playerNameEl = document.getElementById("arenaPlayerName");
-  if (playerNameEl) playerNameEl.textContent = user.name || "شوالیه خاکستر";
+  if (playerNameEl) playerNameEl.textContent = user.name || "شوالیه";
 
   const stageScene = document.getElementById("stageScene");
-  if (stageScene) {
-    stageScene.className = "stage-wrapper mode-scorched-city";
-  }
-
-  const hellBadge = document.getElementById("hellBonusBadge");
-  if (hellBadge) hellBadge.classList.add("hidden");
+  if (stageScene) stageScene.className = "stage-wrapper";
 
   const stageTitleEl = document.getElementById("arenaStageTitle");
   if (stageTitleEl) {
     stageTitleEl.textContent = currentStage.title;
     stageTitleEl.setAttribute("title", currentStage.title);
   }
+
   document.getElementById("arenaCounter").textContent = `${masteredCount}/${totalInitialWords}`;
-  document.getElementById("gateGlow")?.classList.remove("gate-open");
-  document.getElementById("gatePrincess")?.classList.add("hidden");
-
-  startArenaAmbient(4);
-  if (typeof AudioEngine !== "undefined") {
-    AudioEngine.startBattleMusic(currentStage, { crossfadeMs: 1000 });
-  }
-  if (typeof BattleEffects !== "undefined") {
-    BattleEffects.start(4);
-  }
-
-  setupArenaEnemy(currentStage);
-  setKnightState("idle");
-  updateEnemyHP();
-  updateScorchedCityCandlesHUD(run.candles);
-  updateComboBadge();
-  updateScorchedCityBattleHud(null);
-
-  const dXp1 = document.getElementById("dialogXP");
-  if (dXp1) dXp1.textContent = `${run.runXp} XP ران`;
-
   showView("viewArena");
-  document.getElementById("viewArena")?.classList.add("sc-arena");
-  if (run.pendingDraft) {
-    openScorchedCityDraftOverlay(() => startScorchedCityBattle(run.mode, true));
-    return;
-  }
-  document.getElementById("scDraftOverlay")?.classList.add("hidden");
+  setupArenaEnemy(currentStage);
+  startArenaAmbient(4);
   renderNextQuizQuestion();
 }
-window.startScorchedCityBattle = startScorchedCityBattle;
+window.startQuizBattle = startQuizBattle;
 
 function startBattleMode(stage, isRanked = false) {
   if (!stage) return;
@@ -14516,7 +12359,7 @@ function startBattleMode(stage, isRanked = false) {
     return;
   }
   activeGameMode = "worlds";
-  document.getElementById("scorchedCityBattleHud")?.classList.add("hidden");
+  
   currentStage = stage;
   isHellRound = !!(stage && (stage.isHellMix || stage.world === 4));
   startArenaAmbient(stage ? (stage.world || 1) : 1);
@@ -14798,20 +12641,18 @@ function renderNextQuizQuestion() {
   const defEl = document.getElementById("phaseDefeat");
   if (defEl) defEl.classList.add("hidden");
 
-  const sc = (activeGameMode === "scorched_city" && typeof ScorchedCity !== "undefined") ? ScorchedCity : null;
   const speakerEl = document.getElementById("speakerTag");
   if (speakerEl) {
-    if (sc) {
-      const scRun = sc.getActiveRun();
-      speakerEl.textContent = (scRun && scRun.room === 5) ? "باس اتاق ۵" : "شهر سوخته";
+    if (activeGameMode === "quiz_battle") {
+      speakerEl.textContent = "بتل ۲ نفره";
     } else {
       speakerEl.textContent = isHellRound ? "دیو دوزخ" : ((currentStage && currentStage.world === 4) ? "باس نهایی" : "هماورد");
     }
   }
 
   if (quizQueue.length === 0) {
-    if (activeGameMode === "scorched_city" && typeof completeScorchedCityRoom === "function") {
-      completeScorchedCityRoom();
+    if (activeGameMode === "quiz_battle") {
+      completeQuizBattle();
     } else {
       completeStageVictory();
     }
@@ -14823,44 +12664,6 @@ function renderNextQuizQuestion() {
   if (sc) {
     const presOut = sc.presentQuestion(currentQuizItem);
     scPresentation = presOut ? presOut.presentation : null;
-  }
-  const quickToolsEl = document.getElementById("scArenaQuickTools");
-  if (quickToolsEl) {
-    if (sc && scPresentation) {
-      const toolParts = [];
-      if (scPresentation.goldenQuillThresholdSec) {
-        toolParts.push(`<span class="sc-family-pill" style="color:var(--gold);">🖋️ قلم زر (&lt;${toFaDigits(scPresentation.goldenQuillThresholdSec)} ثانیه)</span>`);
-      }
-      if (scPresentation.crackedArmorArmed) {
-        toolParts.push(`<span class="sc-family-pill" style="color:var(--teal);">🛡️ زره ترکخورده آماده جبران</span>`);
-      }
-      if (scPresentation.categoryClue) {
-        toolParts.push(`<span class="sc-family-pill" style="color:#d8b4fe;">👁️ سرنخ: ${scPresentation.categoryClue}</span>`);
-      }
-      if (scPresentation.canUsePassageReroute) {
-        toolParts.push(`<button type="button" id="btnScPassageReroute" class="sc-passage-btn">🔮 گذر: جابه‌جایی (${toFaDigits(scPresentation.passageReroutesRemaining)})</button>`);
-      }
-      if (toolParts.length > 0) {
-        quickToolsEl.innerHTML = toolParts.join("");
-        quickToolsEl.classList.remove("hidden");
-        quickToolsEl.querySelector("#btnScPassageReroute")?.addEventListener("click", () => {
-          playSelectSound();
-          const pRes = sc.usePassageTransit(currentQuizItem);
-          if (pRes && pRes.ok) {
-            const shifted = quizQueue.shift();
-            if (shifted) quizQueue.push(shifted);
-            updateScorchedCityBattleHud({ pactNotice: "🔮 پیمان گذر: پرسش با احتیاط به انتهای صف منتقل شد." });
-            renderNextQuizQuestion();
-          }
-        });
-      } else {
-        quickToolsEl.innerHTML = "";
-        quickToolsEl.classList.add("hidden");
-      }
-    } else {
-      quickToolsEl.innerHTML = "";
-      quickToolsEl.classList.add("hidden");
-    }
   }
   const targetWordEl = document.getElementById("stageTargetWord");
   if (targetWordEl) targetWordEl.textContent = currentQuizItem.word;
@@ -15037,130 +12840,12 @@ function showFloatingXP(targetEl, amount) {
   }, 750);
 }
 
-function completeScorchedCityRoom() {
-  clearInterval(arenaTimerInterval);
-  const sc = (typeof ScorchedCity !== "undefined" && ScorchedCity) ? ScorchedCity : null;
-  if (!sc) return;
+function handleQuizBattleAnswer(selectedBtn, isCorrect, item, allBtns) {
+  const qb = (typeof QuizBattle !== "undefined") ? QuizBattle : null;
+  const answerDurationMs = currentQuestionRenderTime
+    ? Math.max(100, Date.now() - currentQuestionRenderTime)
+    : 2500;
 
-  const evalRes = sc.completeRoom();
-  if (!evalRes) return;
-
-  const run = sc.getActiveRun();
-  const durationSec = Math.max(1, Math.round((Date.now() - battleStartTime) / 1000));
-  const totalAnswers = stageCorrectCount + stageMistakesCount;
-  const accuracyPct = totalAnswers > 0 ? Math.round((stageCorrectCount / totalAnswers) * 100) : 100;
-
-  if (!evalRes.passed) {
-    // Only here can a candle be lost (failed to reach room target score)
-    updateScorchedCityCandlesHUD(evalRes.candlesRemaining);
-    setKnightState("kneel");
-    if (typeof AudioEngine !== "undefined" && typeof AudioEngine.handleBattleDefeat === "function") {
-      AudioEngine.handleBattleDefeat({ fadeMs: 1200 });
-    }
-    document.getElementById("phaseQuiz").classList.add("hidden");
-    document.getElementById("phaseVictory").classList.add("hidden");
-    const defEl = document.getElementById("phaseDefeat");
-    if (defEl) {
-      const titleEl = defEl.querySelector(".arena-modal-title");
-      const descEl = defEl.querySelector(".arena-modal-desc");
-      const retryEl = document.getElementById("btnRetryStage");
-      if (evalRes.gameOver) {
-        if (titleEl) titleEl.textContent = "پایان نبرد شهر سوخته";
-        if (descEl) descEl.textContent = (sc && sc.SC_COPY)
-          ? sc.SC_COPY.result.runFailed(evalRes.roomScore, evalRes.roomTargetScore)
-          : `امتیاز ${toFaDigits(evalRes.roomScore)} از هدف ${toFaDigits(evalRes.roomTargetScore)} کمتر بود. شمع‌ها خاموش شدند.`;
-        if (retryEl) retryEl.textContent = "شروع ران جدید";
-      } else if (evalRes.preventedCandleLossBy === "threshold_guardian") {
-        if (titleEl) titleEl.textContent = "سپر نگهبان آستانه فعال شد!";
-        if (descEl) descEl.textContent = (sc && sc.SC_COPY)
-          ? sc.SC_COPY.result.guardianSaved
-          : "نگهبان آستانه یک شمع را نجات داد.";
-        if (retryEl) retryEl.textContent = "تکرار همین اتاق (با حفظ شمع)";
-      } else {
-        if (titleEl) titleEl.textContent = "حد نصاب اتاق حاصل نشد (-۱ شمع)";
-        if (descEl) descEl.textContent = (sc && sc.SC_COPY)
-          ? sc.SC_COPY.result.runFailed(evalRes.roomScore, evalRes.roomTargetScore)
-          : `امتیاز ${toFaDigits(evalRes.roomScore)} از هدف ${toFaDigits(evalRes.roomTargetScore)} کمتر بود. شمع‌ها خاموش شدند.`;
-        if (retryEl) retryEl.textContent = "تکرار همین اتاق";
-      }
-      defEl.classList.remove("hidden");
-    }
-    document.getElementById("speakerTag").textContent = evalRes.gameOver
-      ? "پایان ران"
-      : (evalRes.preventedCandleLossBy === "threshold_guardian" ? "محافظت شمع" : "کاهش ۱ شمع");
-    return;
-  }
-
-  // Room Passed or Boss Cycle Cleared!
-  if (typeof AudioEngine !== "undefined" && typeof AudioEngine.handleBattleVictory === "function") {
-    AudioEngine.handleBattleVictory({ fadeMs: 600 });
-  } else {
-    playVictorySound();
-  }
-  document.getElementById("gateGlow")?.classList.add("gate-open");
-  setKnightState("kneel");
-  document.getElementById("phaseQuiz").classList.add("hidden");
-  document.getElementById("phaseDefeat")?.classList.add("hidden");
-  document.getElementById("phaseVictory")?.classList.remove("hidden");
-  document.getElementById("speakerTag").textContent = evalRes.bossCycleCompleted ? "فتح دور شهر سوخته" : `عبور از اتاق ${toFaDigits(evalRes.clearedRoom)}`;
-
-  const m = String(Math.floor(durationSec / 60)).padStart(2, "0");
-  const s = String(durationSec % 60).padStart(2, "0");
-  document.getElementById("victoryAccuracy").textContent = `${accuracyPct}% (${stageCorrectCount}/${totalAnswers})`;
-  document.getElementById("victoryTime").textContent = `${m}:${s}`;
-  document.getElementById("victorySpeedBonus").textContent = evalRes.bossCycleCompleted
-    ? `دور ${toFaDigits(evalRes.loopReset.clearedCycle)} کامل شد`
-    : `اتاق بعدی: ${toFaDigits(evalRes.nextRoom)} از ۵`;
-  document.getElementById("victoryTotalScore").textContent = `${evalRes.totalRunScore} امتیاز کل`;
-
-  const flawlessRowEl = document.getElementById("victoryFlawlessRow");
-  const flawlessValEl = document.getElementById("victoryFlawlessVal");
-  if (flawlessRowEl && flawlessValEl) {
-    flawlessRowEl.classList.remove("hidden");
-    flawlessValEl.innerHTML = `<span class="victory-flawless-tag">+${toFaDigits(evalRes.runXp)} XP ران</span>`;
-  }
-
-  const modeBadgeEl = document.getElementById("victoryModeBadge");
-  if (modeBadgeEl && run) {
-    modeBadgeEl.innerHTML = run.mode === "daily"
-      ? `<span class="badge-status status-pending">چالش روزانه (${run.dateKey}) — جدول مجزا</span>`
-      : `<span class="badge-status status-pending">شهر سوخته استاندارد — جدول مجزا</span>`;
-  }
-
-  const victoryStatsEl = document.getElementById("victoryStats");
-  if (victoryStatsEl) {
-    if (evalRes.bossCycleCompleted) {
-      victoryStatsEl.textContent = (sc && sc.SC_COPY)
-        ? sc.SC_COPY.result.bossDefeated(evalRes.loopReset.nextCycle)
-        : `باس شکست خورد. دور ${toFaDigits(evalRes.loopReset.nextCycle)} شروع شد.`;
-    } else {
-      victoryStatsEl.textContent = (sc && sc.SC_COPY)
-        ? sc.SC_COPY.result.roomCleared(evalRes.clearedRoom)
-        : `اتاق ${toFaDigits(evalRes.clearedRoom)} پاک شد.`;
-    }
-  }
-
-  const btnCont = document.getElementById("btnVictoryContinue");
-  if (btnCont) {
-    if (evalRes.bossCycleCompleted) {
-      btnCont.textContent = `شروع دور ${toFaDigits(evalRes.loopReset.nextCycle)}`;
-    } else if (evalRes.isBossPrepPhase) {
-      btnCont.textContent = "تدارک باس اتاق ۵ (انتخاب پیمان)";
-    } else if (evalRes.draftOffer) {
-      btnCont.textContent = `انتخاب پیمان و ورود به اتاق ${toFaDigits(evalRes.nextRoom)}`;
-    } else {
-      btnCont.textContent = `ورود به اتاق ${toFaDigits(evalRes.nextRoom)}`;
-    }
-  }
-}
-
-function handleScorchedCityQuizAnswer(selectedBtn, isCorrect, item, allBtns) {
-  const sc = (typeof ScorchedCity !== "undefined" && ScorchedCity) ? ScorchedCity : null;
-  if (!sc) return;
-
-  const answerDurationSec = currentQuestionRenderTime
-    ? Math.max(0.1, (Date.now() - currentQuestionRenderTime) / 1000)
-    : null;
   const checkSvg = `<svg viewBox="0 0 24 24" class="opt-icon" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
   const crossSvg = `<svg viewBox="0 0 24 24" class="opt-icon" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
   const knightEl = document.getElementById("knightSprite");
@@ -15173,123 +12858,93 @@ function handleScorchedCityQuizAnswer(selectedBtn, isCorrect, item, allBtns) {
     if (allBtns) allBtns.forEach(b => { if (b !== selectedBtn) b.classList.add("dimmed"); });
 
     stageCorrectCount++;
-    const ansRes = sc.recordCorrectAnswer({ card: item, answerDurationSec });
-    comboCount = ansRes ? ansRes.streakInRoom : (comboCount + 1);
-    updateComboBadge();
-    showFloatingXP(selectedBtn, ansRes ? ansRes.gainedScore : 150);
-    playCorrectSound();
+    masteredCount++;
+    comboCount++;
+    quickDrawStreak++;
 
-    let pactNotice = null;
-    if (ansRes && Array.isArray(ansRes.firedPacts) && ansRes.firedPacts.length > 0) {
-      const labels = ansRes.firedPacts.map(fp => {
-        const c = sc.getPactCard ? sc.getPactCard(fp.cardId) : null;
-        return c ? c.titleFa : fp.cardId;
-      });
-      pactNotice = (sc && sc.SC_COPY)
-        ? sc.SC_COPY.battle.pactReceipt(labels.join("، "), ansRes.flatPactBonus || 0)
-        : `${labels.join("، ")} +${toFaDigits(ansRes.flatPactBonus || 0)}`;
-    }
+    const earnedScore = qb ? qb.calculateAnswerScore({
+      isCorrect: true,
+      responseTimeMs: answerDurationMs,
+      streak: comboCount
+    }) : 100;
+    stageBaseEarnedXP += earnedScore;
 
-    const dXp = document.getElementById("dialogXP");
-    if (dXp && ansRes) dXp.textContent = `${ansRes.runXp} XP ران`;
+    quizBattleAnswers.push({
+      questionIndex: masteredCount - 1,
+      isCorrect: true,
+      score: earnedScore,
+      selectedAnswer: selectedBtn.querySelector(".opt-text")?.textContent || "",
+      correctAnswer: item.correct || item.correctAnswer || "",
+      responseTimeMs: answerDurationMs
+    });
 
-    playSprite(knightEl, 1, { fps: 10 });
-    setKnightState("attack");
-
-    const tSpark = setTimeout(() => {
-      quizQueue.shift();
-      masteredCount++;
-      updateEnemyHP();
-      updateLocksRow(masteredCount, totalInitialWords);
-      document.getElementById("arenaCounter").textContent = `${masteredCount}/${totalInitialWords}`;
-      updateScorchedCityBattleHud(pactNotice ? { pactNotice } : null);
-
-      if (quizQueue.length === 0) {
-        const proceed = () => {
-          if (currentStage && currentStage.isScorchedBossRoom && typeof ScorchedBossSpritePlayer !== "undefined") {
-            ScorchedBossSpritePlayer.play("death", { fps: 6, holdLast: true });
-          } else {
-            playSprite(enemyEl, 3, { fps: 6, holdLast: true });
-          }
-          const tVic = setTimeout(() => {
-            playSprite(knightEl, 3, { fps: 6, loop: true });
-            const tVicEnd = setTimeout(() => completeScorchedCityRoom(), 550);
-            if (window._arenaCombatTimeouts) window._arenaCombatTimeouts.push(tVicEnd);
-          }, 450);
-          if (window._arenaCombatTimeouts) window._arenaCombatTimeouts.push(tVic);
-        };
-        if (typeof BattleEffects !== "undefined" && typeof BattleEffects.triggerKillMoment === "function") {
-          BattleEffects.triggerKillMoment(proceed);
-        } else {
-          proceed();
-        }
-      } else {
-        if (currentStage && currentStage.isScorchedBossRoom && typeof ScorchedBossSpritePlayer !== "undefined") {
-          ScorchedBossSpritePlayer.play("hit", { fps: 10 });
-        } else {
-          playSprite(enemyEl, 2, { fps: 8 });
-        }
-        const tNext = setTimeout(() => renderNextQuizQuestion(), 600);
-        if (window._arenaCombatTimeouts) window._arenaCombatTimeouts.push(tNext);
-      }
-    }, 200);
-    if (window._arenaCombatTimeouts) window._arenaCombatTimeouts.push(tSpark);
+    if (knightEl) playSprite(knightEl, 2, { fps: 8, loop: false });
+    if (enemyEl) playSprite(enemyEl, 3, { fps: 8, loop: false });
+    showFloatingXP(selectedBtn, `+${earnedScore}`);
   } else {
-    if (typeof BattleEffects !== "undefined" && typeof BattleEffects.triggerWrongPulse === "function") {
-      BattleEffects.triggerWrongPulse();
-    }
     selectedBtn.classList.add("wrong");
     const iconEl = selectedBtn.querySelector(".opt-status-icon");
     if (iconEl) iconEl.innerHTML = crossSvg;
-
-    // Guardrail 2: Always reveal correct answer in UI and return item to practice queue (never erase mistake!)
-    if (allBtns) {
-      allBtns.forEach(b => {
-        if (b.dataset.correct === "true") {
-          b.classList.add("correct", "revealed-correct");
-          const cIcon = b.querySelector(".opt-status-icon");
-          if (cIcon) cIcon.innerHTML = checkSvg;
-        } else if (b !== selectedBtn) {
+    if (allBtns) allBtns.forEach(b => {
+      if (b !== selectedBtn) {
+        const text = b.querySelector(".opt-text")?.textContent?.trim();
+        if (text === item.correct || text === item.correctAnswer) {
+          b.classList.add("revealed");
+        } else {
           b.classList.add("dimmed");
         }
-      });
-    }
-
-    const wrongRes = sc.recordWrongAnswer(item);
-    comboCount = wrongRes ? (wrongRes.streakInRoom || 0) : 0;
-    stageMistakesCount++;
-    updateComboBadge();
-    playWrongSound();
-
-    // Guardrail 3: Boss & wrong answers NEVER remove candle directly!
-    updateScorchedCityCandlesHUD(wrongRes ? wrongRes.candlesRemaining : 3);
-    updateScorchedCityBattleHud({
-      word: item.word,
-      revealedAnswer: wrongRes ? wrongRes.revealedAnswer : item.correct
+      }
     });
 
-    if (currentStage && currentStage.isScorchedBossRoom && typeof ScorchedBossSpritePlayer !== "undefined") {
-      ScorchedBossSpritePlayer.play("attack", { fps: 10 });
+    stageMistakesCount++;
+    comboCount = 0;
+    quickDrawStreak = 0;
+
+    quizBattleAnswers.push({
+      questionIndex: masteredCount + stageMistakesCount - 1,
+      isCorrect: false,
+      score: 0,
+      selectedAnswer: selectedBtn.querySelector(".opt-text")?.textContent || "",
+      correctAnswer: item.correct || item.correctAnswer || "",
+      responseTimeMs: answerDurationMs
+    });
+
+    if (enemyEl) playSprite(enemyEl, 2, { fps: 8, loop: false });
+    if (knightEl) playSprite(knightEl, 3, { fps: 8, loop: false });
+  }
+
+  updateComboBadge(comboCount);
+  document.getElementById("arenaCounter").textContent = `${masteredCount}/${totalInitialWords}`;
+  updateEnemyHP();
+
+  setTimeout(() => {
+    if (quizQueue.length > 0) {
+      renderNextQuizQuestion();
     } else {
-      playSprite(enemyEl, 1, { fps: 10 });
+      completeQuizBattle();
     }
-    const tEnemyHit = setTimeout(() => {
-      triggerScreenShake();
-      playSprite(knightEl, 2, { fps: 8 });
-      setKnightState("damage");
+  }, 480);
+}
 
-      const failed = quizQueue.shift();
-      if (failed) {
-        failed.isRetry = true;
-        quizQueue.push(failed);
-      }
+function completeQuizBattle() {
+  clearInterval(arenaTimerInterval);
+  const qb = (typeof QuizBattle !== "undefined") ? QuizBattle : null;
+  const user = appState.students[appState.currentUserCode] || { code: appState.currentUserCode || "guest", name: "شما" };
+  const elapsedSec = Math.max(1, Math.round((Date.now() - battleStartTime) / 1000));
 
-      const tNextWrong = setTimeout(() => renderNextQuizQuestion(), 850);
-      if (window._arenaCombatTimeouts) window._arenaCombatTimeouts.push(tNextWrong);
-    }, 200);
-    if (window._arenaCombatTimeouts) window._arenaCombatTimeouts.push(tEnemyHit);
+  if (qb && activeQuizBattle) {
+    qb.submitPlayerResult(activeQuizBattle, user.code, {
+      answers: quizBattleAnswers,
+      timeSpentSec: elapsedSec,
+      playerName: user.name
+    });
+    qb.syncBattlesWithCloud(appState);
+    openBattleDetailModal(activeQuizBattle.id);
+  } else {
+    enterDashboard();
   }
 }
+window.completeQuizBattle = completeQuizBattle;
 
 function handleQuizAnswer(selectedBtn, isCorrect, item, allBtns) {
   // Lock all options until animation completes
@@ -15302,8 +12957,8 @@ function handleQuizAnswer(selectedBtn, isCorrect, item, allBtns) {
   const confirmBtn = document.getElementById("btnConfirmAnswer");
   if (confirmBtn) confirmBtn.disabled = true;
 
-  if (activeGameMode === "scorched_city") {
-    handleScorchedCityQuizAnswer(selectedBtn, isCorrect, item, allBtns);
+  if (activeGameMode === "quiz_battle") {
+    handleQuizBattleAnswer(selectedBtn, isCorrect, item, allBtns);
     return;
   }
 
@@ -15704,23 +13359,18 @@ function completeStageVictory() {
 
 document.getElementById("btnBackToMap").addEventListener("click", () => {
   if (typeof AudioEngine !== "undefined" && typeof AudioEngine.dismissJingle === "function") AudioEngine.dismissJingle();
-  if (typeof ScorchedBossSpritePlayer !== "undefined") ScorchedBossSpritePlayer.unmount();
+  
   activeGameMode = "worlds";
-  document.getElementById("scorchedCityBattleHud")?.classList.add("hidden");
-  document.getElementById("scDraftOverlay")?.classList.add("hidden");
+  
+  
   enterDashboard();
 });
 document.getElementById("btnVictoryContinue").addEventListener("click", () => {
   if (typeof AudioEngine !== "undefined" && typeof AudioEngine.dismissJingle === "function") AudioEngine.dismissJingle();
-  if (activeGameMode === "scorched_city" && typeof ScorchedCity !== "undefined") {
-    const run = ScorchedCity.getActiveRun();
-    if (run && run.status !== "game_over") {
-      startScorchedCityBattle(run.mode, true);
-      return;
-    }
+  if (activeGameMode === "quiz_battle") { enterDashboard(); return; }
   }
   activeGameMode = "worlds";
-  document.getElementById("scorchedCityBattleHud")?.classList.add("hidden");
+  
   enterDashboard();
 });
 
@@ -15728,13 +13378,7 @@ const retryBtn = document.getElementById("btnRetryStage");
 if (retryBtn) {
   retryBtn.addEventListener("click", () => {
     if (typeof AudioEngine !== "undefined" && typeof AudioEngine.dismissJingle === "function") AudioEngine.dismissJingle();
-    if (activeGameMode === "scorched_city" && typeof ScorchedCity !== "undefined") {
-      const run = ScorchedCity.getActiveRun();
-      const modeToStart = (run && run.mode) || selectedScorchedEntryMode || "standard";
-      const shouldResumeRoom = Boolean(run && run.status !== "game_over" && run.candles > 0);
-      startScorchedCityBattle(modeToStart, shouldResumeRoom);
-      return;
-    }
+    if (activeGameMode === "quiz_battle") { enterDashboard(); return; }
     promptStartBattle(currentStage);
   });
 }
@@ -15743,7 +13387,7 @@ if (defBackBtn) {
   defBackBtn.addEventListener("click", () => {
     if (typeof AudioEngine !== "undefined" && typeof AudioEngine.dismissJingle === "function") AudioEngine.dismissJingle();
     activeGameMode = "worlds";
-    document.getElementById("scorchedCityBattleHud")?.classList.add("hidden");
+    
     enterDashboard();
   });
 }
@@ -15882,47 +13526,27 @@ function updateLeaderboardTabUI() {
   }
 }
 
-let currentScorchedLeaderboardSubMode = "standard"; // "standard" | "daily"
-
 function updateLeaderboardModeUI() {
   const isOverall = currentLeaderboardMode === "overall";
   const isStage = currentLeaderboardMode === "stage";
-  const isScorched = currentLeaderboardMode === "scorched";
+  const isBattle = currentLeaderboardMode === "battle";
 
   const bOverall = document.getElementById("btnTabLbOverall");
   const bStage = document.getElementById("btnTabLbByStage");
-  const bScorched = document.getElementById("btnTabLbScorched");
+  const bBattle = document.getElementById("btnTabLbBattle");
   const overallScopeTabs = document.getElementById("lbOverallScopeTabs");
   const stageSelectWrap = document.getElementById("lbStageSelectWrap");
-  const scorchedScopeWrap = document.getElementById("lbScorchedScopeWrap");
 
   if (bOverall) bOverall.className = `capsule-tab ${isOverall ? "active" : ""}`;
   if (bStage) bStage.className = `capsule-tab ${isStage ? "active" : ""}`;
-  if (bScorched) bScorched.className = `capsule-tab ${isScorched ? "active" : ""}`;
+  if (bBattle) bBattle.className = `capsule-tab ${isBattle ? "active" : ""}`;
 
   if (overallScopeTabs) overallScopeTabs.classList.toggle("hidden", !isOverall);
   if (stageSelectWrap) stageSelectWrap.classList.toggle("hidden", !isStage);
-  if (scorchedScopeWrap) scorchedScopeWrap.classList.toggle("hidden", !isScorched);
-
-  if (isScorched) {
-    const isDaily = currentScorchedLeaderboardSubMode === "daily";
-    const bStd = document.getElementById("btnTabLbScorchedStandard");
-    const bDaily = document.getElementById("btnTabLbScorchedDaily");
-    const badge = document.getElementById("lbScorchedDailyBadge");
-    if (bStd) bStd.className = `capsule-tab ${!isDaily ? "active" : ""}`;
-    if (bDaily) bDaily.className = `capsule-tab ${isDaily ? "active" : ""}`;
-    if (badge) {
-      const todayKey = (typeof ScorchedCity !== "undefined" && ScorchedCity)
-        ? ScorchedCity.getCalendarDateKey()
-        : new Date().toISOString().slice(0, 10);
-      badge.setAttribute("dir", "ltr");
-      badge.textContent = todayKey;
-    }
-  }
 }
 
-function renderScorchedCityLeaderboard() {
-  const sc = (typeof ScorchedCity !== "undefined" && ScorchedCity) ? ScorchedCity : null;
+function renderQuizBattleLeaderboard() {
+  const qb = (typeof QuizBattle !== "undefined") ? QuizBattle : null;
   const mRankEl = document.getElementById("myMajorRank");
   const gRankEl = document.getElementById("myGlobalRank");
   const mTotEl = document.getElementById("myMajorTotal");
@@ -15931,77 +13555,102 @@ function renderScorchedCityLeaderboard() {
   const gLabelEl = document.getElementById("myGlobalRankLabel");
   const tbody = document.getElementById("studentLeaderboardBody");
 
-  const isDaily = currentScorchedLeaderboardSubMode === "daily";
-  const todayKey = sc ? sc.getCalendarDateKey() : new Date().toISOString().slice(0, 10);
+  if (mLabelEl) mLabelEl.textContent = "رتبه نبرد من";
+  if (gLabelEl) gLabelEl.textContent = "مجموع بردها";
+
+  const allStudents = Object.values(appState.students || {});
+  const battles = qb ? qb.loadBattles() : [];
   const currentUserCode = String(appState.currentUserCode || "");
 
-  if (mLabelEl) mLabelEl.innerHTML = isDaily ? `رتبه من (روزانه <span dir="ltr">${todayKey}</span>)` : "رتبه من (شهر سوخته)";
-  if (gLabelEl) gLabelEl.textContent = "بهترین امتیاز مجزا";
+  const statsMap = {};
+  allStudents.forEach(s => {
+    statsMap[s.code] = {
+      code: s.code,
+      name: s.name || "شوالیه",
+      major: s.major || "-",
+      wins: 0,
+      losses: 0,
+      ties: 0,
+      totalScore: 0,
+      battlesPlayed: 0
+    };
+  });
 
-  if (!sc) {
-    if (tbody) tbody.innerHTML = '<div class="leaderboard-empty">ماژول شهر سوخته بارگذاری نشده است.</div>';
-    return;
-  }
+  battles.filter(b => b.status === "completed").forEach(b => {
+    const p1Code = b.player1?.code;
+    const p2Code = b.player2?.code;
+    if (p1Code && statsMap[p1Code]) {
+      statsMap[p1Code].battlesPlayed++;
+      statsMap[p1Code].totalScore += (b.player1.score || 0);
+      if (b.winner === "player1") statsMap[p1Code].wins++;
+      else if (b.winner === "player2") statsMap[p1Code].losses++;
+      else statsMap[p1Code].ties++;
+    }
+    if (p2Code && statsMap[p2Code]) {
+      statsMap[p2Code].battlesPlayed++;
+      statsMap[p2Code].totalScore += (b.player2.score || 0);
+      if (b.winner === "player2") statsMap[p2Code].wins++;
+      else if (b.winner === "player1") statsMap[p2Code].losses++;
+      else statsMap[p2Code].ties++;
+    }
+  });
 
-  const rankings = isDaily
-    ? sc.leaderboard.getDailyRankings(todayKey)
-    : sc.leaderboard.getStandardRankings();
+  const rankings = Object.values(statsMap).sort((a, b) => {
+    if (b.wins !== a.wins) return b.wins - a.wins;
+    if (b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
+    return b.battlesPlayed - a.battlesPlayed;
+  });
 
-  const myIdx = rankings.findIndex(e => String(e.code) === currentUserCode);
+  const myIdx = rankings.findIndex(r => String(r.code) === currentUserCode);
   const myEntry = myIdx >= 0 ? rankings[myIdx] : null;
 
   if (mRankEl) mRankEl.textContent = myIdx >= 0 ? `${myIdx + 1}` : "-";
-  if (mTotEl) mTotEl.textContent = rankings.length > 0 ? `از ${rankings.length} شوالیه` : "بدون رکورد";
-  if (gRankEl) gRankEl.textContent = myEntry ? `${myEntry.score}` : "-";
-  if (gTotEl) gTotEl.innerHTML = myEntry ? `دور ${myEntry.bestLoop || 1} • اتاق ${myEntry.roomReached || 1}` : (isDaily ? `<span dir="ltr">${todayKey}</span>` : "استاندارد");
+  if (mTotEl) mTotEl.textContent = rankings.length > 0 ? `از ${rankings.length} بازیکن` : "بدون بازی";
+  if (gRankEl) gRankEl.textContent = myEntry ? `${myEntry.wins}` : "۰";
+  if (gTotEl) gTotEl.textContent = myEntry ? `${myEntry.losses} باخت • ${myEntry.ties} تساوی` : "بدون بازی";
 
   if (tbody) {
     tbody.innerHTML = rankings.map((entry, idx) => {
       const rank = idx + 1;
       const isMe = String(entry.code) === currentUserCode;
-      const rankHtml = `<span class="lb-rank-num">${rank}</span>`;
-      const cycleText = `دور ${entry.bestLoop || 1} • اتاق ${entry.roomReached || 1}`;
-      const modeChip = isDaily
-        ? `<span class="lb-badge-tag lb-badge-tag--flawless">📅 روزانه <span dir="ltr">${entry.dateKey || todayKey}</span></span>`
-        : `<span class="lb-badge-tag lb-badge-tag--flawless">⚔️ استاندارد • ${entry.cyclesCleared || 0} چرخه</span>`;
-
+      const winRate = entry.battlesPlayed > 0 ? Math.round((entry.wins / entry.battlesPlayed) * 100) : 0;
       return `
         <div class="leaderboard-row ${isMe ? "is-me" : ""}" role="listitem">
-          <div class="lb-col-rank">${rankHtml}</div>
+          <div class="lb-col-rank"><span class="lb-rank-num">${rank}</span></div>
           <div class="lb-col-info">
             <div class="lb-row-top">
-              <span class="lb-player-name">${entry.name || "شوالیه"}</span>
+              <span class="lb-player-name">${entry.name}</span>
             </div>
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <span class="lb-player-major">${entry.major || "-"} • ${cycleText}</span>
-              ${modeChip}
+              <span class="lb-player-major">${entry.major}</span>
+              <span class="lb-badge-tag lb-badge-tag--flawless">${toFaDigits(entry.wins)} برد (${toFaDigits(winRate)}٪)</span>
+              <span style="font-size:0.72rem; color:var(--text-muted);">${toFaDigits(entry.battlesPlayed)} نبرد</span>
             </div>
           </div>
           <div class="lb-col-xp">
-            <span class="lb-xp-val">${entry.score}</span>
-            <span class="lb-xp-unit">امتیاز</span>
+            <span class="lb-xp-val">${toFaDigits(entry.totalScore)}</span>
+            <span class="lb-xp-unit">امتیاز بتل</span>
           </div>
         </div>
       `;
-    }).join("") || `<div class="leaderboard-empty">${isDaily ? `هنوز رکوردی برای چالش روزانه ${todayKey} ثبت نشده است.` : "هنوز رکوردی در شهر سوخته استاندارد ثبت نشده است."}</div>`;
+    }).join("") || '<div class="leaderboard-empty">هنوز هیچ نبرد ۲ نفره‌ای ثبت نشده است.</div>';
   }
 }
-window.renderScorchedCityLeaderboard = renderScorchedCityLeaderboard;
+window.renderQuizBattleLeaderboard = renderQuizBattleLeaderboard;
 
-function openScorchedCityLeaderboard(subMode = "standard") {
-  currentLeaderboardMode = "scorched";
-  currentScorchedLeaderboardSubMode = (subMode === "daily") ? "daily" : "standard";
+function openQuizBattleLeaderboard() {
+  currentLeaderboardMode = "battle";
   renderLeaderboardTable();
   showView("viewLeaderboard");
 }
-window.openScorchedCityLeaderboard = openScorchedCityLeaderboard;
+window.openQuizBattleLeaderboard = openQuizBattleLeaderboard;
 
 function renderLeaderboardTable() {
   updateLeaderboardModeUI();
   updateLeaderboardTabUI();
 
-  if (currentLeaderboardMode === "scorched") {
-    renderScorchedCityLeaderboard();
+  if (currentLeaderboardMode === "battle") {
+    renderQuizBattleLeaderboard();
     return;
   }
 
@@ -16243,20 +13892,8 @@ document.getElementById("btnTabLbByStage")?.addEventListener("click", () => {
   renderLeaderboardTable();
 });
 
-document.getElementById("btnTabLbScorched")?.addEventListener("click", () => {
-  currentLeaderboardMode = "scorched";
-  updateLeaderboardModeUI();
-  renderLeaderboardTable();
-});
-
-document.getElementById("btnTabLbScorchedStandard")?.addEventListener("click", () => {
-  currentScorchedLeaderboardSubMode = "standard";
-  updateLeaderboardModeUI();
-  renderLeaderboardTable();
-});
-
-document.getElementById("btnTabLbScorchedDaily")?.addEventListener("click", () => {
-  currentScorchedLeaderboardSubMode = "daily";
+document.getElementById("btnTabLbBattle")?.addEventListener("click", () => {
+  currentLeaderboardMode = "battle";
   updateLeaderboardModeUI();
   renderLeaderboardTable();
 });
@@ -16987,20 +14624,7 @@ if (typeof window !== "undefined") {
       enterAsGuest();
       if (urlParams.get("world") === "4" || urlParams.has("sc_draft")) {
         switchWorld(4);
-        if (urlParams.has("sc_draft")) {
-          setTimeout(() => {
-            if (typeof ScorchedCity !== "undefined") {
-              const run = ScorchedCity.startNewRun({
-                studentCode: appState.currentUserCode || "guest",
-                grade: getCurrentUserGrade(),
-                mode: "standard",
-                curriculumBank: typeof CURRICULUM_BANK !== "undefined" ? CURRICULUM_BANK : null
-              });
-              run.room = 2;
-              run.pendingDraft = ScorchedCity.generateDraftOffer(run, 1);
-              openScorchedCityDraftOverlay();
-            }
-          }, 350);
+        }, 350);
         }
       }
     } else {

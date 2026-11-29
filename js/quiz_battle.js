@@ -1,0 +1,593 @@
+/**
+ * QuizBattle - Two-Player Quiz Battle Engine («بتل کوییز ۲ نفره»)
+ * Deterministic seeded 2-player battles with fair questions, accuracy tracking, and sync.
+ * Ghale Vajegan (شوالیه واژه‌ها)
+ */
+
+(function (root, factory) {
+  if (typeof define === "function" && define.amd) {
+    define([], factory);
+  } else if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.QuizBattle = factory();
+  }
+})(typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : this, function () {
+  "use strict";
+
+  const STORAGE_KEY = "gv_quiz_battles";
+
+  // Fallback questions for headless test environments or offline initial boots
+  const FALLBACK_BANK = [
+    { word: "سفینه", correct: "کشتی", distractors: ["هواپیما", "قایق بادبانی", "سفره"], tag: "واژه" },
+    { word: "کفایت", correct: "بسندگی و شایستگی", distractors: ["کمبود", "زیاده‌روی", "ناتوانی"], tag: "واژه" },
+    { word: "مونس", correct: "همدم و انس‌گرفته", distractors: ["دشمن", "بیگانه", "سرگردان"], tag: "واژه" },
+    { word: "التفات", correct: "توجه و نگاه محبت‌آمیز", distractors: ["بی‌اعتنایی", "انکار", "فراموشی"], tag: "واژه" },
+    { word: "حاذق", correct: "چیره‌دست و ماهر", distractors: ["تازه‌کار", "ناتوان", "سست"], tag: "واژه" },
+    { word: "ضایع", correct: "تباه و تلف‌شده", distractors: ["سالم", "ماندگار", "ارزشمند"], tag: "واژه" },
+    { word: "مستغنی", correct: "بی‌نیاز و توانگر", distractors: ["نیازمند", "محتاج", "فقیر"], tag: "واژه" },
+    { word: "مولَع", correct: "حریص و بسیار آزمند", distractors: ["سیرچشم", "بی‌میل", "گریزان"], tag: "واژه" },
+    { word: "دست دراز کردن", correct: "تقاضا و خواهش کردن", distractors: ["سلام کردن", "کتک زدن", "فرار کردن"], tag: "کنایه" },
+    { word: "پنبه در گوش کردن", correct: "نادیده گرفتن سخن و پند", distractors: ["خوابیدن", "درمان گوش‌درد", "شرمنده شدن"], tag: "کنایه" },
+    { word: "آب در هاون کوبیدن", correct: "کار بیهوده و بی‌فایده انجام دادن", distractors: ["صبر و شکیبایی", "خستگی‌ناپذیری", "کسب دانش"], tag: "کنایه" },
+    { word: "گلستان", correct: "سعدی شیرازی", distractors: ["حافظ", "فردوسی", "مولوی"], tag: "تاریخ ادبیات" },
+    { word: "شاهنامه", correct: "ابوالقاسم فردوسی", distractors: ["سعدی", "نظامی", "عطار"], tag: "تاریخ ادبیات" },
+    { word: "مثنوی معنوی", correct: "جلال‌الدین محمد بلخی (مولوی)", distractors: ["سنایی", "عطار", "نظامی"], tag: "تاریخ ادبیات" },
+    { word: "منطق‌الطیر", correct: "فریدالدین عطار نیشابوری", distractors: ["مولوی", "سعدی", "جامی"], tag: "تاریخ ادبیات" }
+  ];
+
+  /**
+   * Mulberry32 Deterministic 32-bit PRNG
+   * Guarantees identical sequence of numbers for both players given the same integer seed.
+   */
+  function createPrng(seed) {
+    let s = Number(seed) >>> 0;
+    if (!s || isNaN(s)) s = 1337;
+    return function () {
+      s |= 0;
+      s = (s + 0x6d2b79f5) | 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /**
+   * Deterministic Fisher-Yates array shuffle with seeded PRNG
+   */
+  function shuffleWithPrng(array, prng) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(prng() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  /**
+   * Generates a 6-digit deterministic integer seed
+   */
+  function generateBattleSeed() {
+    return Math.floor(100000 + Math.random() * 900000);
+  }
+
+  /**
+   * Generates a short 4-digit readable battle code (e.g. B4921)
+   */
+  function generateBattleCode() {
+    return "B" + Math.floor(1000 + Math.random() * 9000);
+  }
+
+  /**
+   * Extracts pool of cards from curriculum bank or fallbacks
+   */
+  function extractCurriculumCards(grade, bank) {
+    const targetBank = bank || (typeof window !== "undefined" && window.CURRICULUM_BANK) || (typeof globalThis !== "undefined" && globalThis.CURRICULUM_BANK) || null;
+    const cards = [];
+
+    if (targetBank && targetBank[String(grade)] && targetBank[String(grade)].worlds) {
+      const worlds = targetBank[String(grade)].worlds;
+      Object.keys(worlds).forEach(wKey => {
+        const w = worlds[wKey];
+        if (Array.isArray(w.cards)) {
+          w.cards.forEach(c => {
+            if (c.word && (c.correct || (Array.isArray(c.meanings) && c.meanings[0]))) {
+              cards.push({
+                word: c.word,
+                correct: c.correct || c.meanings[0],
+                tag: c.tag || (Number(wKey) === 2 ? "کنایه" : Number(wKey) === 3 ? "تاریخ ادبیات" : "واژه"),
+                distractors: Array.isArray(c.meanings) && c.meanings.length > 1 ? c.meanings.slice(1) : []
+              });
+            }
+          });
+        }
+      });
+    }
+
+    if (cards.length >= 8) {
+      return cards;
+    }
+    return FALLBACK_BANK;
+  }
+
+  /**
+   * Generates a deterministic list of quiz questions from seed and grade
+   */
+  function generateBattleQuestions({ seed, grade = "10", count = 10, bank = null }) {
+    const prng = createPrng(seed);
+    const pool = extractCurriculumCards(grade, bank);
+    const shuffledPool = shuffleWithPrng(pool, prng);
+
+    const selectedCards = [];
+    const usedWords = new Set();
+
+    for (let i = 0; i < shuffledPool.length && selectedCards.length < count; i++) {
+      const item = shuffledPool[i];
+      if (!usedWords.has(item.word)) {
+        usedWords.add(item.word);
+        selectedCards.push(item);
+      }
+    }
+
+    // If pool is small, allow repeat with index suffix
+    let fillIdx = 0;
+    while (selectedCards.length < count && pool.length > 0) {
+      selectedCards.push({ ...pool[fillIdx % pool.length] });
+      fillIdx++;
+    }
+
+    // All available distinct answers in the pool for distractor picking
+    const allAnswers = Array.from(new Set(pool.map(c => c.correct).filter(Boolean)));
+
+    const questions = selectedCards.map((card, idx) => {
+      const correctAns = card.correct;
+      // Pick 3 distinct distractors different from correct answer
+      const availableDistractors = allAnswers.filter(a => a !== correctAns);
+      const shuffledDistractors = shuffleWithPrng(availableDistractors, prng);
+      let pickedDistractors = shuffledDistractors.slice(0, 3);
+
+      if (pickedDistractors.length < 3) {
+        const backup = ["گزینه نادرست ۱", "گزینه نادرست ۲", "گزینه نادرست ۳"];
+        while (pickedDistractors.length < 3) {
+          pickedDistractors.push(backup[pickedDistractors.length]);
+        }
+      }
+
+      // 4 options: 1 correct + 3 distractors, shuffled with PRNG
+      const rawOptions = [correctAns, ...pickedDistractors];
+      const finalOptions = shuffleWithPrng(rawOptions, prng);
+
+      let promptLead = "معنای صحیح واژه چیست؟";
+      if (card.tag === "کنایه") promptLead = "مفهوم کنایی عبارت چیست؟";
+      if (card.tag === "تاریخ ادبیات") promptLead = "پدیدآورنده یا صاحب اثر کیست؟";
+
+      return {
+        id: `q_${idx + 1}`,
+        questionIndex: idx,
+        word: card.word,
+        tag: card.tag || "واژه",
+        prompt: promptLead,
+        correctAnswer: correctAns,
+        options: finalOptions
+      };
+    });
+
+    return questions;
+  }
+
+  /**
+   * Calculates score for a single answer:
+   * Base: 100 XP for correct answer
+   * Speed bonus: Up to 50 XP if answered in <= 5 seconds
+   * Streak bonus: streak * 10 (max 50)
+   */
+  function calculateAnswerScore({ isCorrect, responseTimeMs = 3000, streak = 0 }) {
+    if (!isCorrect) return 0;
+    const base = 100;
+    const speedBonus = Math.max(0, Math.min(50, Math.round((5000 - Math.min(5000, responseTimeMs)) / 100)));
+    const streakBonus = Math.min(50, (streak || 0) * 10);
+    return base + speedBonus + streakBonus;
+  }
+
+  /**
+   * Evaluates battle outcome:
+   * If both completed: determines winner (player1, player2, or tie)
+   * If not completed: sets status to pending
+   */
+  function evaluateBattle(battle) {
+    if (!battle) return { status: "pending", winner: null, isComplete: false };
+
+    const p1 = battle.player1;
+    const p2 = battle.player2;
+
+    const p1Done = Boolean(p1 && p1.completed);
+    const p2Done = Boolean(p2 && p2.completed);
+
+    if (p1Done && p2Done) {
+      battle.status = "completed";
+
+      if (p1.score > p2.score) {
+        battle.winner = "player1";
+      } else if (p2.score > p1.score) {
+        battle.winner = "player2";
+      } else {
+        // Equal score -> Tie-breakers:
+        // 1. Accuracy (correct answers count)
+        if (p1.correctCount > p2.correctCount) {
+          battle.winner = "player1";
+        } else if (p2.correctCount > p1.correctCount) {
+          battle.winner = "player2";
+        } else {
+          // 2. Completion speed (faster time wins)
+          const t1 = p1.timeSpentSec || 9999;
+          const t2 = p2.timeSpentSec || 9999;
+          if (t1 < t2) {
+            battle.winner = "player1";
+          } else if (t2 < t1) {
+            battle.winner = "player2";
+          } else {
+            battle.winner = "tie";
+          }
+        }
+      }
+
+      return {
+        status: "completed",
+        winner: battle.winner,
+        isComplete: true,
+        summaryFa:
+          battle.winner === "player1"
+            ? `پیروزی ${p1.name} با امتیاز ${p1.score}`
+            : battle.winner === "player2"
+            ? `پیروزی ${p2.name} با امتیاز ${p2.score}`
+            : "رقابت برابر و تساوی کامل"
+      };
+    }
+
+    battle.status = "pending";
+    battle.winner = null;
+
+    return {
+      status: "pending",
+      winner: null,
+      isComplete: false,
+      summaryFa: p1Done ? `در انتظار تکمیل آزمون توسط ${p2 ? p2.name : "حریف"}` : "در جریان"
+    };
+  }
+
+  /**
+   * Creates a new Two-Player Quiz Battle
+   */
+  function createBattle({ creator, opponent = null, grade = "10", count = 10, seed = null, bank = null, isBot = false }) {
+    if (!creator || !creator.code) {
+      throw new Error("اطلاعات سازنده نبرد الزامی است.");
+    }
+
+    const battleSeed = seed || generateBattleSeed();
+    const battleCode = generateBattleCode();
+    const questions = generateBattleQuestions({ seed: battleSeed, grade, count, bank });
+
+    const oppName = opponent ? opponent.name || "حریف" : isBot ? "هماورد هوشمند (ربات)" : "در انتظار حریف";
+    const oppCode = opponent ? opponent.code : isBot ? "bot_ai_opponent" : null;
+
+    const battle = {
+      id: "battle_" + Date.now() + "_" + Math.floor(Math.random() * 10000),
+      code: battleCode,
+      seed: battleSeed,
+      grade: String(grade || "10"),
+      questionCount: count,
+      isBot: Boolean(isBot),
+      createdAt: new Date().toISOString(),
+      status: "pending", // pending | completed
+      winner: null,
+      questions: questions,
+      player1: {
+        code: String(creator.code),
+        name: creator.name || "بازیکن ۱",
+        score: 0,
+        correctCount: 0,
+        totalQuestions: count,
+        timeSpentSec: 0,
+        completed: false,
+        completedAt: null,
+        answers: []
+      },
+      player2: {
+        code: oppCode,
+        name: oppName,
+        score: 0,
+        correctCount: 0,
+        totalQuestions: count,
+        timeSpentSec: 0,
+        completed: false,
+        completedAt: null,
+        answers: []
+      }
+    };
+
+    // If opponent is a bot, auto-simulate bot answers deterministically
+    if (isBot) {
+      simulateBotPlayer(battle);
+    }
+
+    saveBattle(battle);
+    return battle;
+  }
+
+  /**
+   * Simulates a realistic bot score/answers based on battle seed
+   */
+  function simulateBotPlayer(battle) {
+    const prng = createPrng(battle.seed + 777);
+    const answers = [];
+    let score = 0;
+    let correctCount = 0;
+    let streak = 0;
+    const totalTime = Math.floor(18 + prng() * 20); // 18-38 seconds
+
+    battle.questions.forEach((q, idx) => {
+      // 70%-80% accuracy for the bot
+      const isCorrect = prng() < 0.75;
+      const respTime = Math.floor(1500 + prng() * 2500);
+      streak = isCorrect ? streak + 1 : 0;
+      const qScore = calculateAnswerScore({ isCorrect, responseTimeMs: respTime, streak });
+      if (isCorrect) correctCount++;
+      score += qScore;
+      answers.push({
+        questionIndex: idx,
+        isCorrect,
+        score: qScore,
+        responseTimeMs: respTime
+      });
+    });
+
+    battle.player2.completed = true;
+    battle.player2.completedAt = new Date().toISOString();
+    battle.player2.score = score;
+    battle.player2.correctCount = correctCount;
+    battle.player2.timeSpentSec = totalTime;
+    battle.player2.answers = answers;
+  }
+
+  /**
+   * Submits a player's quiz results to the battle
+   */
+  function submitPlayerResult(battle, playerCode, { answers = [], timeSpentSec = 0, playerName = null }) {
+    if (!battle) throw new Error("نبرد نامعتبر است.");
+    const pCodeStr = String(playerCode);
+
+    let targetPlayerKey = null;
+    if (String(battle.player1.code) === pCodeStr) {
+      targetPlayerKey = "player1";
+    } else if (!battle.player2.code || String(battle.player2.code) === pCodeStr) {
+      targetPlayerKey = "player2";
+    }
+
+    if (!targetPlayerKey) {
+      throw new Error("کد بازیکن در این نبرد ثبت نشده است.");
+    }
+
+    const player = battle[targetPlayerKey];
+    player.code = pCodeStr;
+    if (playerName && (!player.name || player.name === "در انتظار حریف")) {
+      player.name = playerName;
+    }
+
+    let totalScore = 0;
+    let correctCount = 0;
+    let streak = 0;
+
+    const formattedAnswers = answers.map((ans, idx) => {
+      const isCorrect = Boolean(ans.isCorrect);
+      streak = isCorrect ? streak + 1 : 0;
+      const qScore = typeof ans.score === "number" ? ans.score : calculateAnswerScore({
+        isCorrect,
+        responseTimeMs: ans.responseTimeMs || 3000,
+        streak
+      });
+      if (isCorrect) correctCount++;
+      totalScore += qScore;
+      return {
+        questionIndex: idx,
+        isCorrect,
+        score: qScore,
+        selectedAnswer: ans.selectedAnswer || null,
+        correctAnswer: ans.correctAnswer || (battle.questions[idx] && battle.questions[idx].correctAnswer) || null,
+        responseTimeMs: ans.responseTimeMs || 0
+      };
+    });
+
+    player.answers = formattedAnswers;
+    player.score = totalScore;
+    player.correctCount = correctCount;
+    player.timeSpentSec = Math.max(1, Math.round(timeSpentSec || 1));
+    player.completed = true;
+    player.completedAt = new Date().toISOString();
+
+    const evalResult = evaluateBattle(battle);
+    saveBattle(battle);
+
+    return {
+      battle,
+      evaluation: evalResult
+    };
+  }
+
+  /**
+   * Formats player-facing summary for a specific student
+   */
+  function getBattleUserSummary(battle, studentCode) {
+    if (!battle) return null;
+    const sCode = String(studentCode);
+    const isP1 = String(battle.player1.code) === sCode;
+    const isP2 = String(battle.player2.code) === sCode;
+
+    if (!isP1 && !isP2) {
+      return {
+        isParticipant: false,
+        status: battle.status,
+        summaryFa: "شما شرکت‌کننده این نبرد نیستید."
+      };
+    }
+
+    const me = isP1 ? battle.player1 : battle.player2;
+    const opp = isP1 ? battle.player2 : battle.player1;
+
+    let result = "pending";
+    let statusText = "در انتظار پاسخ حریف";
+    let badgeClass = "badge-pending";
+
+    if (!me.completed) {
+      result = "needs_play";
+      statusText = "نوبت شما برای نبرد";
+      badgeClass = "badge-action";
+    } else if (battle.status === "completed") {
+      if (battle.winner === "tie") {
+        result = "tie";
+        statusText = "تساوی کامل 🤝";
+        badgeClass = "badge-tie";
+      } else if ((isP1 && battle.winner === "player1") || (isP2 && battle.winner === "player2")) {
+        result = "win";
+        statusText = "پیروزی شما 🏆";
+        badgeClass = "badge-win";
+      } else {
+        result = "loss";
+        statusText = "شکست";
+        badgeClass = "badge-loss";
+      }
+    }
+
+    return {
+      isParticipant: true,
+      isP1,
+      me,
+      opp,
+      result,
+      statusText,
+      badgeClass,
+      isCompleted: battle.status === "completed"
+    };
+  }
+
+  /**
+   * Storage helpers: load and persist battles
+   */
+  let inMemoryBattles = [];
+
+  function loadBattles() {
+    try {
+      if (typeof localStorage === "undefined" || !localStorage) return inMemoryBattles;
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return inMemoryBattles;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        inMemoryBattles = parsed;
+        return parsed;
+      }
+      return inMemoryBattles;
+    } catch (e) {
+      return inMemoryBattles;
+    }
+  }
+
+  function saveBattles(battles) {
+    inMemoryBattles = battles || [];
+    try {
+      if (typeof localStorage === "undefined" || !localStorage) return;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(battles || []));
+    } catch (e) {
+      console.warn("Failed to persist battles to localStorage:", e);
+    }
+  }
+
+  function saveBattle(battle) {
+    if (!battle || !battle.id) return;
+    const list = loadBattles();
+    const idx = list.findIndex(b => b.id === battle.id || (battle.code && b.code === battle.code));
+    if (idx >= 0) {
+      list[idx] = battle;
+    } else {
+      list.unshift(battle);
+    }
+    // Cap stored battles at 100 for memory efficiency
+    if (list.length > 100) list.length = 100;
+    saveBattles(list);
+  }
+
+  function getBattleById(id) {
+    const list = loadBattles();
+    return list.find(b => b.id === id) || null;
+  }
+
+  function getBattleByCode(code) {
+    if (!code) return null;
+    const cleanCode = String(code).trim().toUpperCase();
+    const list = loadBattles();
+    return list.find(b => b.code && b.code.toUpperCase() === cleanCode) || null;
+  }
+
+  function getUserBattles(studentCode) {
+    if (!studentCode) return [];
+    const codeStr = String(studentCode);
+    const list = loadBattles();
+    return list.filter(b =>
+      String(b.player1.code) === codeStr ||
+      (b.player2.code && String(b.player2.code) === codeStr)
+    );
+  }
+
+  /**
+   * Safe Supabase Sync
+   * Syncs active and completed battles through Supabase REST or graceful fallback
+   */
+  async function syncBattlesWithCloud(appState) {
+    if (!appState || !appState.sbUrl || !appState.sbKey) {
+      return { success: false, reason: "offline_or_unconfigured" };
+    }
+    try {
+      const localBattles = loadBattles();
+      // Sync through gv_state or gv_students stats
+      const userCode = appState.currentUserCode;
+      if (userCode && appState.students && appState.students[userCode]) {
+        const student = appState.students[userCode];
+        student.stats = student.stats || {};
+        student.stats.quizBattles = localBattles.filter(b =>
+          String(b.player1.code) === String(userCode) ||
+          String(b.player2.code) === String(userCode)
+        ).slice(0, 15);
+
+        if (typeof window !== "undefined" && typeof window.syncStudentToCloud === "function") {
+          await window.syncStudentToCloud(student);
+        }
+      }
+      return { success: true };
+    } catch (e) {
+      console.warn("QuizBattle syncBattlesWithCloud offline:", e);
+      return { success: false, error: e };
+    }
+  }
+
+  return {
+    STORAGE_KEY,
+    FALLBACK_BANK,
+    createPrng,
+    shuffleWithPrng,
+    generateBattleSeed,
+    generateBattleCode,
+    generateBattleQuestions,
+    calculateAnswerScore,
+    evaluateBattle,
+    createBattle,
+    submitPlayerResult,
+    getBattleUserSummary,
+    loadBattles,
+    saveBattles,
+    saveBattle,
+    getBattleById,
+    getBattleByCode,
+    getUserBattles,
+    syncBattlesWithCloud
+  };
+});
