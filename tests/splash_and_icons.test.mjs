@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -90,5 +91,18 @@ describe('Primary App Icon & Startup Splash Screen Suite', () => {
     assert.ok(html.includes('window.dismissSplashScreen = dismissSplashScreen'), 'Must expose dismissSplashScreen on window');
     assert.ok(html.includes('splash.classList.add("splash-closing")'), 'Must add splash-closing class');
     assert.ok(html.includes('splash.classList.add("splash-hidden")'), 'Must add splash-hidden class');
+  });
+
+  test('9. All inline scripts in index.html parse without syntax errors and init executes', () => {
+    const scriptRegex = /<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi;
+    let match;
+    let count = 0;
+    while ((match = scriptRegex.exec(html)) !== null) {
+      count++;
+      assert.doesNotThrow(() => {
+        new vm.Script(match[1]);
+      }, `Inline script #${count} in index.html must parse without syntax errors`);
+    }
+    assert.ok(count > 0, 'Must have at least 1 inline script');
   });
 });

@@ -6528,7 +6528,7 @@
         </div>
       </form>
 
-      <div class="auth-version font-pixel footer-ver" id="versionTrigger" data-baseline="v5.1.0">v1.1.0</div>
+      <div class="auth-version font-pixel footer-ver" id="versionTrigger" data-baseline="v5.1.0">v1.1.1</div>
     </div>
   </div>
 
@@ -9572,7 +9572,7 @@ function renderTowerMap() {
 
   if (bannerTitle) bannerTitle.textContent = "";
   if (bannerSub) bannerSub.textContent = currentCfg.name;
-  const scRoomPct = (scActiveRun && scActiveRun.room) ? Math.round((scActiveRun.room / 5) * 100) : 20;
+  const battlePct = 100;
   if (progressRatio) {
     if (currentWorld === 4) {
       progressRatio.textContent = "رقابت دو نفره • سوالات عادلانه با سید مشترک";
@@ -9582,11 +9582,11 @@ function renderTowerMap() {
     progressRatio.style.color = currentCfg.accent;
   }
   if (progressBar) {
-    progressBar.style.width = currentWorld === 4 ? `${scRoomPct}%` : `${pct}%`;
+    progressBar.style.width = currentWorld === 4 ? `${battlePct}%` : `${pct}%`;
     progressBar.style.background = currentCfg.accent;
   }
   if (progressPip) {
-    progressPip.style.left = currentWorld === 4 ? `${scRoomPct}%` : `${pct}%`;
+    progressPip.style.left = currentWorld === 4 ? `${battlePct}%` : `${pct}%`;
     progressPip.style.borderColor = currentCfg.accent;
   }
 
@@ -13368,9 +13368,7 @@ document.getElementById("btnBackToMap").addEventListener("click", () => {
 document.getElementById("btnVictoryContinue").addEventListener("click", () => {
   if (typeof AudioEngine !== "undefined" && typeof AudioEngine.dismissJingle === "function") AudioEngine.dismissJingle();
   if (activeGameMode === "quiz_battle") { enterDashboard(); return; }
-  }
   activeGameMode = "worlds";
-  
   enterDashboard();
 });
 
@@ -14622,10 +14620,8 @@ if (typeof window !== "undefined") {
     if (urlParams && urlParams.has("guest")) {
       dismissSplashScreen();
       enterAsGuest();
-      if (urlParams.get("world") === "4" || urlParams.has("sc_draft")) {
+      if (urlParams.get("world") === "4") {
         switchWorld(4);
-        }, 350);
-        }
       }
     } else {
       await syncGlobalState("pull");
