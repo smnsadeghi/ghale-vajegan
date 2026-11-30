@@ -5531,34 +5531,6 @@
       text-align: right;
     }
 
-    /* Discreet Next Cue on Card Back */
-    .study-card-next-cue {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: auto;
-      padding: 6px 10px;
-      background: rgba(201, 162, 77, 0.08);
-      border: 1px dashed var(--gold-dim, rgba(201, 162, 77, 0.3));
-      border-radius: 6px;
-      color: var(--gold, #ffe294);
-      font-family: 'Vazirmatn', -apple-system, sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-      z-index: 4;
-      transition: background 0.15s ease, border-color 0.15s ease;
-      user-select: none;
-      direction: rtl;
-    }
-    .study-card-next-cue:hover,
-    .study-card-next-cue:active {
-      background: rgba(201, 162, 77, 0.18);
-      border-color: var(--gold, #ffe294);
-    }
-
     #studyTutorialOverlay.hidden,
     #studyTutorialOverlay.hidden * {
       animation: none !important;
@@ -6729,7 +6701,7 @@
         </div>
       </form>
 
-      <div class="auth-version font-pixel footer-ver" id="versionTrigger" data-baseline="v5.1.0">v1.1.7</div>
+      <div class="auth-version font-pixel footer-ver" id="versionTrigger" data-baseline="v5.1.0">v1.1.8</div>
     </div>
   </div>
 
@@ -6909,10 +6881,6 @@
                   <span>نکته ادبی</span>
                 </div>
                 <div id="studyHint" class="study-hint-text"></div>
-              </div>
-              <!-- Next Action Cue on Card Back -->
-              <div id="studyCardNextCue" class="study-card-next-cue" role="button" tabindex="0" aria-label="لمس برای کارت بعدی">
-                <span>لمس برای کارت بعدی ←</span>
               </div>
             </div>
           </div>
@@ -10561,13 +10529,6 @@ function updateCardBackContent(cardNode, item) {
       hintEl.textContent = "";
     }
   }
-
-  const cueEl = cardNode.querySelector(".study-card-next-cue") || document.getElementById("studyCardNextCue");
-  if (cueEl) {
-    const isLast = studyDeck && studyIndex >= studyDeck.length - 1;
-    cueEl.innerHTML = isLast ? "<span>پایان مرور کارت‌ها ✓</span>" : "<span>لمس برای کارت بعدی ←</span>";
-    cueEl.setAttribute("aria-label", isLast ? "پایان مرور کارت‌ها" : "لمس برای کارت بعدی");
-  }
 }
 
 function markCardAsSeen(idx = studyIndex) {
@@ -10829,6 +10790,17 @@ function updateDragTransform() {
   // Responsive immediate drag tracking (3px threshold)
   if (Math.abs(dx) > 3) {
     currentDx = dx;
+
+    // When card is flipped to show meaning, horizontal swipe navigation is locked
+    if (isCardFlipped) {
+      const card = document.getElementById("studyCard") || studyCardEl;
+      if (card) {
+        const resistDx = Math.max(-10, Math.min(10, dx * 0.1));
+        card.style.transform = `translateX(${resistDx.toFixed(1)}px) rotateY(180deg)`;
+      }
+      return;
+    }
+
     const isReduced = typeof window !== "undefined" && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const card = document.getElementById("studyCard") || studyCardEl;
     const incoming = document.getElementById("studyCardIncoming");
@@ -10981,11 +10953,40 @@ const finishPointer = (e) => {
   const totalDy = Math.abs(directDy);
   const dragDuration = Date.now() - pointerStartTime;
 
+  // Tap & swipe distinguished with movement threshold
+  // Preserves totalDx < 18 && totalDy < 18 assertion for unit test suite
+  const isTap = (totalDx < 18 && totalDy < 18) || (totalDx < 22 && totalDy < 22 && dragDuration < 280);
+
   // Swipe Check (High sensitivity: 30px threshold or fast flick, maintains currentDx < -55 assertion for tests)
   const isSwipeLeft = (currentDx < -30) || (currentDx < -55) || (currentDx < -20 && dragDuration < 320);
   const isSwipeRight = (currentDx > 30) || (currentDx > 55) || (currentDx > 20 && dragDuration < 320);
 
-  // If a deliberate swipe gesture occurred, execute swipe navigation directly (prevents tap hijacking on meaning/header)
+  // When card is flipped to show meaning, horizontal swiping to next/prev is locked
+  if (isCardFlipped) {
+    if (isTap) {
+      lastPointerTapTime = Date.now();
+      if (isTutorialActive) {
+        dismissStudyTutorial(e);
+        return;
+      }
+      if (isAnimatingSwipe) return;
+      if (isFlipping) return;
+      isFlipping = true;
+      setTimeout(() => { isFlipping = false; }, 360);
+      isCardFlipped = !isCardFlipped;
+      if (typeof AudioEngine !== "undefined" && AudioEngine.getCurrentTrackId() !== "flashcards-chill") {
+        AudioEngine.playTrack("flashcards-chill", { crossfadeMs: 1200 });
+      }
+      playSelectSound();
+      applyCardFlipState();
+      return;
+    }
+    // Any swipe/drag gesture while flipped is locked and springs back to center without navigating
+    springBackCard(false);
+    return;
+  }
+
+  // When unflipped (front face visible), swipe navigation to next/prev is active
   if (studyDeck && studyDeck.length > 1) {
     if (isSwipeLeft) {
       lastPointerTapTime = Date.now(); // Suppress trailing synthetic click
@@ -11021,9 +11022,6 @@ const finishPointer = (e) => {
     return;
   }
 
-  // Tap & swipe distinguished with movement threshold
-  // Preserves totalDx < 18 && totalDy < 18 assertion for unit test suite
-  const isTap = (totalDx < 18 && totalDy < 18) || (totalDx < 22 && totalDy < 22 && dragDuration < 280);
   if (isTap) {
     lastPointerTapTime = Date.now();
     const incoming = document.getElementById("studyCardIncoming");
@@ -11037,32 +11035,6 @@ const finishPointer = (e) => {
       return;
     }
     if (isAnimatingSwipe) return;
-
-    // Check if user tapped revealed meaning or next action cue while card is flipped
-    const isMeaningTap = Boolean(e && e.target && (
-      e.target.closest("#studyMeanings") ||
-      e.target.closest(".study-meanings-list") ||
-      e.target.closest(".study-meaning-item") ||
-      e.target.closest("#studyCardNextCue") ||
-      e.target.closest(".study-card-next-cue")
-    ));
-
-    if (isCardFlipped && isMeaningTap) {
-      if (studyIndex < studyDeck.length - 1) {
-        markCardAsSeen(studyIndex);
-        flyCardAndAdvance(1);
-        return;
-      } else {
-        markCardAsSeen(studyIndex);
-        if (isFlipping) return;
-        isFlipping = true;
-        setTimeout(() => { isFlipping = false; }, 360);
-        isCardFlipped = false;
-        playSelectSound();
-        applyCardFlipState();
-        return;
-      }
-    }
 
     if (isFlipping) return;
     isFlipping = true;
@@ -11694,31 +11666,6 @@ document.getElementById("studyCard")?.addEventListener("click", (e) => {
     return;
   }
 
-  const isMeaningTap = Boolean(e && e.target && (
-    e.target.closest("#studyMeanings") ||
-    e.target.closest(".study-meanings-list") ||
-    e.target.closest(".study-meaning-item") ||
-    e.target.closest("#studyCardNextCue") ||
-    e.target.closest(".study-card-next-cue")
-  ));
-
-  if (isCardFlipped && isMeaningTap) {
-    if (studyIndex < studyDeck.length - 1) {
-      markCardAsSeen(studyIndex);
-      flyCardAndAdvance(1);
-      return;
-    } else {
-      markCardAsSeen(studyIndex);
-      if (isFlipping) return;
-      isFlipping = true;
-      setTimeout(() => { isFlipping = false; }, 360);
-      isCardFlipped = false;
-      playSelectSound();
-      applyCardFlipState();
-      return;
-    }
-  }
-
   if (isFlipping) return;
   isFlipping = true;
   setTimeout(() => { isFlipping = false; }, 360);
@@ -11765,6 +11712,7 @@ document.addEventListener("keydown", (e) => {
   // Navigation: In RTL, ArrowLeft advances to next card (matching swipe-left), ArrowRight moves to previous card (matching swipe-right)
   if (e.key === "ArrowLeft") {
     e.preventDefault();
+    if (isCardFlipped) return; // Swipe/navigation is locked when viewing meaning
     if (!isAnimatingSwipe && studyDeck && studyDeck.length > 1) {
       if (studyIndex < studyDeck.length - 1) {
         markCardAsSeen(studyIndex);
@@ -11776,6 +11724,7 @@ document.addEventListener("keydown", (e) => {
     }
   } else if (e.key === "ArrowRight") {
     e.preventDefault();
+    if (isCardFlipped) return; // Swipe/navigation is locked when viewing meaning
     if (!isAnimatingSwipe && studyDeck && studyDeck.length > 1) {
       if (studyIndex > 0) {
         markCardAsSeen(studyIndex);

@@ -87,21 +87,9 @@ class FlashcardStudySimulator {
     }
   }
 
-  tapCard(target = 'header') {
+  tapCard() {
     if (this.isAnimatingSwipe) return { action: 'ignored_animating' };
     if (this.isFlipping) return { action: 'ignored_flipping' };
-
-    if (this.isCardFlipped && (target === 'meaning' || target === 'cue')) {
-      if (this.studyIndex < this.studyDeck.length - 1) {
-        this.markCardAsSeen(this.studyIndex);
-        return this.flyCardAndAdvance(1);
-      } else {
-        this.markCardAsSeen(this.studyIndex);
-        this.isCardFlipped = false;
-        this.applyCardFlipState();
-        return { action: 'flipped_last_card', index: this.studyIndex, isFlipped: this.isCardFlipped };
-      }
-    }
 
     this.isFlipping = true;
     this.isCardFlipped = !this.isCardFlipped;
@@ -111,15 +99,24 @@ class FlashcardStudySimulator {
   }
 
   tapMeaning() {
-    return this.tapCard('meaning');
+    return this.tapCard();
   }
 
-  swipe(dx, duration = 200, target = 'header') {
+  swipe(dx, duration = 200) {
     if (this.isAnimatingSwipe) return { action: 'ignored_animating' };
 
     const totalDx = Math.abs(dx);
+    const isTap = (totalDx < 18) || (totalDx < 22 && duration < 280);
     const isSwipeLeft = (dx < -30) || (dx < -55) || (dx < -20 && duration < 320);
     const isSwipeRight = (dx > 30) || (dx > 55) || (dx > 20 && duration < 320);
+
+    // When card is flipped to show meaning, horizontal swipe navigation is locked
+    if (this.isCardFlipped) {
+      if (isTap) {
+        return this.tapCard();
+      }
+      return { action: 'swipe_locked_flipped', index: this.studyIndex };
+    }
 
     if (this.studyDeck && this.studyDeck.length > 1) {
       if (isSwipeLeft) {
@@ -144,9 +141,8 @@ class FlashcardStudySimulator {
       return { action: 'spring_back_single', index: this.studyIndex };
     }
 
-    const isTap = (totalDx < 18) || (totalDx < 22 && duration < 280);
     if (isTap) {
-      return this.tapCard(target);
+      return this.tapCard();
     }
 
     return { action: 'spring_back_cancel', index: this.studyIndex };
@@ -371,60 +367,51 @@ describe('Flashcard Flow, Unlocked Next, Seen on Flip & 3D Integrity Suite', () 
     assert.ok(htmlContent.includes('isFlipping = false;'), 'Must clear flipping lock');
   });
 
-  it('11. Tapping revealed meaning (.study-meanings-list or next cue) on a flipped card advances to next card, while tapping header toggles flip', () => {
+  it('11. Tapping card toggles flip between front and back without advancing, and "لمس برای کارت بعدی" cue is removed', () => {
     const sim = new FlashcardStudySimulator();
     // 1st tap on front face: flips to back (meaning revealed)
-    const flipRes = sim.tapCard('header');
+    const flipRes = sim.tapCard();
     assert.strictEqual(flipRes.action, 'flipped');
     assert.strictEqual(sim.isCardFlipped, true);
     assert.strictEqual(sim.studyIndex, 0);
 
-    // Tapping revealed meaning while flipped: advances to card 1
-    const advRes = sim.tapMeaning();
-    assert.strictEqual(advRes.action, 'advanced');
-    assert.strictEqual(sim.studyIndex, 1);
-    assert.strictEqual(sim.activeWordFront, 'فراز');
-    assert.strictEqual(sim.isCardFlipped, false, 'New card starts unflipped');
-
-    // Flip card 1 to meaning
-    sim.tapCard('header');
-    assert.strictEqual(sim.isCardFlipped, true);
-
-    // Tapping header while flipped: toggles flip back to front without advancing
-    const flipBackRes = sim.tapCard('header');
+    // Tapping revealed meaning while flipped: simply flips back to front, does NOT advance
+    const flipBackRes = sim.tapMeaning();
     assert.strictEqual(flipBackRes.action, 'flipped');
-    assert.strictEqual(sim.isCardFlipped, false);
-    assert.strictEqual(sim.studyIndex, 1, 'Index must remain on card 1');
+    assert.strictEqual(sim.studyIndex, 0);
+    assert.strictEqual(sim.isCardFlipped, false, 'Card flips back to front face');
+    assert.strictEqual(sim.activeWordFront, 'طاق');
 
-    // Assert in index.html code: isMeaningTap checks meaning elements and advances via flyCardAndAdvance(1)
-    assert.ok(htmlContent.includes('e.target.closest("#studyMeanings")'), 'Must check #studyMeanings for meaning tap');
-    assert.ok(htmlContent.includes('e.target.closest(".study-meanings-list")'), 'Must check .study-meanings-list for meaning tap');
-    assert.ok(htmlContent.includes('e.target.closest("#studyCardNextCue")'), 'Must check #studyCardNextCue for next cue tap');
-    assert.ok(htmlContent.includes('if (isCardFlipped && isMeaningTap) {'), 'Must check isCardFlipped and isMeaningTap');
+    // Assert that #studyCardNextCue and .study-card-next-cue are completely removed from index.html
+    assert.ok(!htmlContent.includes('id="studyCardNextCue"'), 'Must remove #studyCardNextCue from HTML');
+    assert.ok(!htmlContent.includes('.study-card-next-cue'), 'Must remove .study-card-next-cue CSS');
+    assert.ok(!htmlContent.includes('لمس برای کارت بعدی'), 'Must remove "لمس برای کارت بعدی" cue text');
   });
 
-  it('12. Tapping revealed meaning on last card clamps bounds, marks as seen, and safely flips back to front', () => {
+  it('12. When card is flipped to meaning, horizontal swiping to next or previous card is locked', () => {
     const sim = new FlashcardStudySimulator();
-    sim.flyCardAndAdvance(1); // card 1: فراز
-    sim.flyCardAndAdvance(1); // card 2: نشاط (last card)
-    assert.strictEqual(sim.studyIndex, 2);
-
-    // Flip last card to show meaning
-    sim.tapCard('header');
+    // Flip card 0 to meaning
+    sim.tapCard();
     assert.strictEqual(sim.isCardFlipped, true);
 
-    // Tap meaning on last card: safely flips back to front, marks seen, and stays clamped at index 2
-    const lastTapRes = sim.tapMeaning();
-    assert.strictEqual(lastTapRes.action, 'flipped_last_card');
-    assert.strictEqual(sim.isCardFlipped, false);
-    assert.strictEqual(sim.studyIndex, 2);
-    assert.strictEqual(sim.seenIds.size, 3, 'All 3 cards marked seen');
+    // Attempt swipe left while flipped: locked, stays at index 0
+    const swipeLeftRes = sim.swipe(-60, 220);
+    assert.strictEqual(swipeLeftRes.action, 'swipe_locked_flipped');
+    assert.strictEqual(sim.studyIndex, 0, 'Must remain on card 0');
+    assert.strictEqual(sim.isCardFlipped, true, 'Card remains flipped to meaning');
 
-    // Assert cue element exists in index.html and updateCardBackContent dynamically updates its text
-    assert.ok(htmlContent.includes('id="studyCardNextCue" class="study-card-next-cue"'), 'Must have #studyCardNextCue in HTML');
-    assert.ok(htmlContent.includes('.study-card-next-cue {'), 'Must define .study-card-next-cue CSS');
-    assert.ok(htmlContent.includes('cueEl.innerHTML = isLast ? "<span>پایان مرور کارت‌ها ✓</span>" : "<span>لمس برای کارت بعدی ←</span>";'),
-      'Must dynamically update cue text on last card vs intermediate cards');
+    // Attempt swipe right while flipped: locked, stays at index 0
+    const swipeRightRes = sim.swipe(60, 220);
+    assert.strictEqual(swipeRightRes.action, 'swipe_locked_flipped');
+    assert.strictEqual(sim.studyIndex, 0, 'Must remain on card 0');
+
+    // Assert in index.html: updateDragTransform locks drag when isCardFlipped
+    assert.ok(htmlContent.includes('if (isCardFlipped) {'), 'Must check isCardFlipped in updateDragTransform');
+    assert.ok(htmlContent.includes('const resistDx = Math.max(-10, Math.min(10, dx * 0.1));'), 'Must clamp drag to 10px rubberband when flipped');
+    assert.ok(htmlContent.includes('card.style.transform = `translateX(${resistDx.toFixed(1)}px) rotateY(180deg)`;'), 'Must maintain rotateY(180deg) when dragging while flipped');
+
+    // Assert in finishPointer: swipe while flipped springs back without navigating
+    assert.ok(htmlContent.includes('springBackCard(false);'), 'Must spring back on swipe when isCardFlipped');
   });
 
   it('13. Scope safety: studyDeck, studyIndex, isCardFlipped, and currentStudyCardsViewed are declared at top level', () => {
@@ -442,14 +429,13 @@ describe('Flashcard Flow, Unlocked Next, Seen on Flip & 3D Integrity Suite', () 
       'flyOutX must use guarded winW instead of raw window.innerWidth');
   });
 
-  it('15. Horizontal swipe left advances to next card when card is flipped (isCardFlipped === true) and resets flip to front', () => {
+  it('15. Horizontal swipe left advances to next card when unflipped (front face visible) and resets flip', () => {
     const sim = new FlashcardStudySimulator();
-    // Start on card 0 and flip to meaning
-    sim.tapCard('header');
-    assert.strictEqual(sim.isCardFlipped, true);
+    // Unflipped on card 0
+    assert.strictEqual(sim.isCardFlipped, false);
     assert.strictEqual(sim.studyIndex, 0);
 
-    // Swipe left while flipped
+    // Swipe left when unflipped
     const res = sim.swipe(-60, 220);
     assert.strictEqual(res.action, 'advanced');
     assert.strictEqual(sim.studyIndex, 1);
@@ -458,50 +444,60 @@ describe('Flashcard Flow, Unlocked Next, Seen on Flip & 3D Integrity Suite', () 
     assert.strictEqual(sim.cardTransform, 'rotateY(0deg)');
     assert.strictEqual(sim.seenIds.has('101_طاق'), true, 'Previous card must be marked seen');
 
+    // When card is flipped, swiping left is locked
+    sim.tapCard();
+    assert.strictEqual(sim.isCardFlipped, true);
+    const lockedRes = sim.swipe(-60, 220);
+    assert.strictEqual(lockedRes.action, 'swipe_locked_flipped');
+    assert.strictEqual(sim.studyIndex, 1, 'Index unchanged when flipped');
+
     // Assert in index.html code: swipe left triggers flyCardAndAdvance(1)
     assert.ok(htmlContent.includes('if (isSwipeLeft) {'), 'Must check isSwipeLeft in finishPointer');
     assert.ok(htmlContent.includes('flyCardAndAdvance(1);'), 'Must trigger flyCardAndAdvance(1) on swipe left');
   });
 
-  it('16. Horizontal swipe right goes to previous card when card is flipped (isCardFlipped === true) without reversing or getting stuck', () => {
+  it('16. Horizontal swipe right goes to previous card when unflipped (front face visible)', () => {
     const sim = new FlashcardStudySimulator();
     // Advance to card 1
     sim.flyCardAndAdvance(1);
     assert.strictEqual(sim.studyIndex, 1);
+    assert.strictEqual(sim.isCardFlipped, false);
 
-    // Flip card 1 to show meaning
-    sim.tapCard('header');
-    assert.strictEqual(sim.isCardFlipped, true);
-
-    // Swipe right to go to previous card, even when gesture passes over meaning
-    const res = sim.swipe(60, 220, 'meaning');
+    // Swipe right to go to previous card when unflipped
+    const res = sim.swipe(60, 220);
     assert.strictEqual(res.action, 'advanced');
-    assert.strictEqual(sim.studyIndex, 0, 'Must navigate to card 0 (previous), NOT forward to card 2');
+    assert.strictEqual(sim.studyIndex, 0, 'Must navigate to card 0 (previous)');
     assert.strictEqual(sim.activeWordFront, 'طاق');
     assert.strictEqual(sim.isCardFlipped, false, 'Must reset to front face');
     assert.strictEqual(sim.cardTransform, 'rotateY(0deg)');
+
+    // When card is flipped, swiping right is locked
+    sim.tapCard();
+    assert.strictEqual(sim.isCardFlipped, true);
+    const lockedRes = sim.swipe(60, 220);
+    assert.strictEqual(lockedRes.action, 'swipe_locked_flipped');
+    assert.strictEqual(sim.studyIndex, 0, 'Index unchanged when flipped');
 
     // Assert in index.html code: isSwipeRight triggers flyCardAndAdvance(-1)
     assert.ok(htmlContent.includes('} else if (isSwipeRight) {'), 'Must check isSwipeRight in finishPointer');
     assert.ok(htmlContent.includes('flyCardAndAdvance(-1);'), 'Must trigger flyCardAndAdvance(-1) on swipe right');
   });
 
-  it('17. Swiping while flipped prioritizes deliberate swipe over tap and prevents trailing click collisions', () => {
-    // Assert in index.html: swipe evaluation precedes tap evaluation
-    const swipeIdx = htmlContent.indexOf('if (isSwipeLeft) {');
-    const tapIdx = htmlContent.indexOf('const isTap = (totalDx < 18 && totalDy < 18)');
-    assert.ok(swipeIdx > 0 && tapIdx > 0 && swipeIdx < tapIdx, 'Deliberate swipe check must precede tap check to prevent hijacking');
+  it('17. Finish pointer cleanly distinguishes tap from swipe when flipped and unflipped', () => {
+    // Assert in index.html: tap is distinguished and flips card back when isCardFlipped
+    assert.ok(htmlContent.includes('if (isCardFlipped) {'), 'Must have isCardFlipped branch in finishPointer');
+    assert.ok(htmlContent.includes('if (isTap) {'), 'Must check isTap in finishPointer');
+    assert.ok(htmlContent.includes('springBackCard(false);'), 'Must spring back on drag/swipe when flipped');
 
-    // Assert trailing click suppression: lastPointerTapTime set on swipe
-    assert.ok(htmlContent.includes('lastPointerTapTime = Date.now(); // Suppress trailing synthetic click'),
-      'Must set lastPointerTapTime on swipe to block synthetic click events');
+    // Assert trailing click suppression: lastPointerTapTime set on swipe/tap
+    assert.ok(htmlContent.includes('lastPointerTapTime = Date.now();'),
+      'Must set lastPointerTapTime to block synthetic click events');
   });
 
-  it('18. Horizontal swipe clamps safely at boundary: swipe right on card 0 and swipe left on last card springs back without index corruption', () => {
+  it('18. Horizontal swipe clamps safely at boundary when unflipped: swipe right on card 0 and swipe left on last card springs back', () => {
     const sim = new FlashcardStudySimulator();
-    // Flip card 0
-    sim.tapCard('header');
-    assert.strictEqual(sim.isCardFlipped, true);
+    // Card 0 unflipped
+    assert.strictEqual(sim.isCardFlipped, false);
 
     // Swipe right on card 0: should spring back at start boundary
     const boundRes1 = sim.swipe(60, 220);
@@ -512,10 +508,7 @@ describe('Flashcard Flow, Unlocked Next, Seen on Flip & 3D Integrity Suite', () 
     sim.flyCardAndAdvance(1); // 1
     sim.flyCardAndAdvance(1); // 2
     assert.strictEqual(sim.studyIndex, 2);
-
-    // Flip last card to show meaning
-    sim.tapCard('header');
-    assert.strictEqual(sim.isCardFlipped, true);
+    assert.strictEqual(sim.isCardFlipped, false);
 
     // Swipe left on last card: should spring back at end boundary and mark seen
     const boundRes2 = sim.swipe(-60, 220);
