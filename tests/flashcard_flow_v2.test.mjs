@@ -114,6 +114,44 @@ class FlashcardStudySimulator {
     return this.tapCard('meaning');
   }
 
+  swipe(dx, duration = 200, target = 'header') {
+    if (this.isAnimatingSwipe) return { action: 'ignored_animating' };
+
+    const totalDx = Math.abs(dx);
+    const isSwipeLeft = (dx < -30) || (dx < -55) || (dx < -20 && duration < 320);
+    const isSwipeRight = (dx > 30) || (dx > 55) || (dx > 20 && duration < 320);
+
+    if (this.studyDeck && this.studyDeck.length > 1) {
+      if (isSwipeLeft) {
+        if (this.studyIndex < this.studyDeck.length - 1) {
+          this.markCardAsSeen(this.studyIndex);
+          return this.flyCardAndAdvance(1);
+        } else {
+          this.markCardAsSeen(this.studyIndex);
+          return { action: 'spring_back_end', index: this.studyIndex };
+        }
+      } else if (isSwipeRight) {
+        if (this.studyIndex > 0) {
+          this.markCardAsSeen(this.studyIndex);
+          return this.flyCardAndAdvance(-1);
+        } else {
+          return { action: 'spring_back_start', index: this.studyIndex };
+        }
+      }
+    }
+
+    if (isSwipeLeft || isSwipeRight) {
+      return { action: 'spring_back_single', index: this.studyIndex };
+    }
+
+    const isTap = (totalDx < 18) || (totalDx < 22 && duration < 280);
+    if (isTap) {
+      return this.tapCard(target);
+    }
+
+    return { action: 'spring_back_cancel', index: this.studyIndex };
+  }
+
   clickNextButton() {
     if (this.btnNext.disabled) return { action: 'button_disabled' };
     if (this.isAnimatingSwipe) return { action: 'ignored_animating' };
@@ -402,5 +440,90 @@ describe('Flashcard Flow, Unlocked Next, Seen on Flip & 3D Integrity Suite', () 
       'Must have fallback for window.innerWidth');
     assert.ok(htmlContent.includes('const flyOutX = -winW * 0.85;'),
       'flyOutX must use guarded winW instead of raw window.innerWidth');
+  });
+
+  it('15. Horizontal swipe left advances to next card when card is flipped (isCardFlipped === true) and resets flip to front', () => {
+    const sim = new FlashcardStudySimulator();
+    // Start on card 0 and flip to meaning
+    sim.tapCard('header');
+    assert.strictEqual(sim.isCardFlipped, true);
+    assert.strictEqual(sim.studyIndex, 0);
+
+    // Swipe left while flipped
+    const res = sim.swipe(-60, 220);
+    assert.strictEqual(res.action, 'advanced');
+    assert.strictEqual(sim.studyIndex, 1);
+    assert.strictEqual(sim.activeWordFront, 'فراز');
+    assert.strictEqual(sim.isCardFlipped, false, 'Card must reset to front face on advance');
+    assert.strictEqual(sim.cardTransform, 'rotateY(0deg)');
+    assert.strictEqual(sim.seenIds.has('101_طاق'), true, 'Previous card must be marked seen');
+
+    // Assert in index.html code: swipe left triggers flyCardAndAdvance(1)
+    assert.ok(htmlContent.includes('if (isSwipeLeft) {'), 'Must check isSwipeLeft in finishPointer');
+    assert.ok(htmlContent.includes('flyCardAndAdvance(1);'), 'Must trigger flyCardAndAdvance(1) on swipe left');
+  });
+
+  it('16. Horizontal swipe right goes to previous card when card is flipped (isCardFlipped === true) without reversing or getting stuck', () => {
+    const sim = new FlashcardStudySimulator();
+    // Advance to card 1
+    sim.flyCardAndAdvance(1);
+    assert.strictEqual(sim.studyIndex, 1);
+
+    // Flip card 1 to show meaning
+    sim.tapCard('header');
+    assert.strictEqual(sim.isCardFlipped, true);
+
+    // Swipe right to go to previous card, even when gesture passes over meaning
+    const res = sim.swipe(60, 220, 'meaning');
+    assert.strictEqual(res.action, 'advanced');
+    assert.strictEqual(sim.studyIndex, 0, 'Must navigate to card 0 (previous), NOT forward to card 2');
+    assert.strictEqual(sim.activeWordFront, 'طاق');
+    assert.strictEqual(sim.isCardFlipped, false, 'Must reset to front face');
+    assert.strictEqual(sim.cardTransform, 'rotateY(0deg)');
+
+    // Assert in index.html code: isSwipeRight triggers flyCardAndAdvance(-1)
+    assert.ok(htmlContent.includes('} else if (isSwipeRight) {'), 'Must check isSwipeRight in finishPointer');
+    assert.ok(htmlContent.includes('flyCardAndAdvance(-1);'), 'Must trigger flyCardAndAdvance(-1) on swipe right');
+  });
+
+  it('17. Swiping while flipped prioritizes deliberate swipe over tap and prevents trailing click collisions', () => {
+    // Assert in index.html: swipe evaluation precedes tap evaluation
+    const swipeIdx = htmlContent.indexOf('if (isSwipeLeft) {');
+    const tapIdx = htmlContent.indexOf('const isTap = (totalDx < 18 && totalDy < 18)');
+    assert.ok(swipeIdx > 0 && tapIdx > 0 && swipeIdx < tapIdx, 'Deliberate swipe check must precede tap check to prevent hijacking');
+
+    // Assert trailing click suppression: lastPointerTapTime set on swipe
+    assert.ok(htmlContent.includes('lastPointerTapTime = Date.now(); // Suppress trailing synthetic click'),
+      'Must set lastPointerTapTime on swipe to block synthetic click events');
+  });
+
+  it('18. Horizontal swipe clamps safely at boundary: swipe right on card 0 and swipe left on last card springs back without index corruption', () => {
+    const sim = new FlashcardStudySimulator();
+    // Flip card 0
+    sim.tapCard('header');
+    assert.strictEqual(sim.isCardFlipped, true);
+
+    // Swipe right on card 0: should spring back at start boundary
+    const boundRes1 = sim.swipe(60, 220);
+    assert.strictEqual(boundRes1.action, 'spring_back_start');
+    assert.strictEqual(sim.studyIndex, 0);
+
+    // Advance to last card (index 2)
+    sim.flyCardAndAdvance(1); // 1
+    sim.flyCardAndAdvance(1); // 2
+    assert.strictEqual(sim.studyIndex, 2);
+
+    // Flip last card to show meaning
+    sim.tapCard('header');
+    assert.strictEqual(sim.isCardFlipped, true);
+
+    // Swipe left on last card: should spring back at end boundary and mark seen
+    const boundRes2 = sim.swipe(-60, 220);
+    assert.strictEqual(boundRes2.action, 'spring_back_end');
+    assert.strictEqual(sim.studyIndex, 2);
+    assert.strictEqual(sim.seenIds.size, 3, 'All 3 cards marked seen');
+
+    // Index bounds remain strictly within 0 to cards.length - 1
+    assert.ok(sim.studyIndex >= 0 && sim.studyIndex <= sim.studyDeck.length - 1);
   });
 });

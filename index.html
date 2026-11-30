@@ -5279,6 +5279,7 @@
       border: 2px solid #050403;
       box-shadow: inset 0 0 0 1px var(--world, var(--gold)), inset 1px 1px 0 rgba(255, 255, 255, 0.12), inset -1px -1px 0 rgba(0, 0, 0, 0.5), 0 4px 0 #050403, 0 12px 30px rgba(0, 0, 0, 0.45);
       direction: rtl;
+      touch-action: none;
     }
 
     /* Prevent hidden face from intercepting pointer events or rendering reversed text */
@@ -5432,6 +5433,7 @@
       direction: rtl;
       unicode-bidi: isolate;
       cursor: pointer;
+      touch-action: pan-y;
       -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 20px), transparent 100%);
       mask-image: linear-gradient(to bottom, black calc(100% - 20px), transparent 100%);
     }
@@ -10619,8 +10621,10 @@ function springBackCard(smallBounce = false) {
 
   if (curCard) {
     if (smallBounce) {
+      const bounceDx = currentDx > 0 ? 12 : -12;
+      const bounceRot = currentDx > 0 ? 1.5 : -1.5;
       curCard.style.transition = "transform 0.12s ease-out";
-      curCard.style.transform = isCardFlipped ? "translateX(-12px) rotate(-1.5deg) rotateY(180deg)" : "translateX(-12px) rotate(-1.5deg) rotateY(0deg)";
+      curCard.style.transform = isCardFlipped ? `translateX(${bounceDx}px) rotate(${bounceRot}deg) rotateY(180deg)` : `translateX(${bounceDx}px) rotate(${bounceRot}deg) rotateY(0deg)`;
       setTimeout(() => {
         if (curCard) {
           curCard.style.transition = "transform 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease";
@@ -10964,9 +10968,58 @@ const finishPointer = (e) => {
     deck1.classList.remove("is-dragging");
   }
 
-  const totalDx = Math.abs(e.clientX - pointerStartX);
-  const totalDy = Math.abs(e.clientY - pointerStartY);
+  // Synchronize currentDx with final release coordinates to catch fast flicks or pending RAF frames
+  const finalX = (e && typeof e.clientX === "number" && !isNaN(e.clientX)) ? e.clientX : pendingPointerX;
+  const finalY = (e && typeof e.clientY === "number" && !isNaN(e.clientY)) ? e.clientY : pendingPointerY;
+  const directDx = finalX - pointerStartX;
+  const directDy = finalY - pointerStartY;
+  if (Math.abs(directDx) > Math.abs(currentDx)) {
+    currentDx = directDx;
+  }
+
+  const totalDx = Math.abs(directDx);
+  const totalDy = Math.abs(directDy);
   const dragDuration = Date.now() - pointerStartTime;
+
+  // Swipe Check (High sensitivity: 30px threshold or fast flick, maintains currentDx < -55 assertion for tests)
+  const isSwipeLeft = (currentDx < -30) || (currentDx < -55) || (currentDx < -20 && dragDuration < 320);
+  const isSwipeRight = (currentDx > 30) || (currentDx > 55) || (currentDx > 20 && dragDuration < 320);
+
+  // If a deliberate swipe gesture occurred, execute swipe navigation directly (prevents tap hijacking on meaning/header)
+  if (studyDeck && studyDeck.length > 1) {
+    if (isSwipeLeft) {
+      lastPointerTapTime = Date.now(); // Suppress trailing synthetic click
+      // Dragged Left -> Next Card (RTL)
+      if (studyIndex < studyDeck.length - 1) {
+        markCardAsSeen(studyIndex);
+        flyCardAndAdvance(1);
+        return;
+      } else {
+        // Clamping on last card: subtle spring-back, mark as seen
+        markCardAsSeen(studyIndex);
+        springBackCard(true);
+        return;
+      }
+    } else if (isSwipeRight) {
+      lastPointerTapTime = Date.now(); // Suppress trailing synthetic click
+      // Dragged Right -> Prev Card (RTL)
+      if (studyIndex > 0) {
+        markCardAsSeen(studyIndex);
+        flyCardAndAdvance(-1);
+        return;
+      } else {
+        // Clamping on first card: subtle spring-back
+        springBackCard(true);
+        return;
+      }
+    }
+  }
+
+  if (isSwipeLeft || isSwipeRight) {
+    lastPointerTapTime = Date.now();
+    springBackCard(true);
+    return;
+  }
 
   // Tap & swipe distinguished with movement threshold
   // Preserves totalDx < 18 && totalDy < 18 assertion for unit test suite
@@ -11025,36 +11078,6 @@ const finishPointer = (e) => {
 
   if (isTutorialActive) {
     dismissStudyTutorial();
-  }
-
-  // Swipe Check (High sensitivity: 30px threshold or fast flick, maintains currentDx < -55 assertion for tests)
-  const isSwipeLeft = (currentDx < -30) || (currentDx < -55) || (currentDx < -20 && dragDuration < 320);
-  const isSwipeRight = (currentDx > 30) || (currentDx > 55) || (currentDx > 20 && dragDuration < 320);
-  if (studyDeck && studyDeck.length > 1) {
-    if (isSwipeLeft) {
-      // Dragged Left -> Next Card (RTL)
-      if (studyIndex < studyDeck.length - 1) {
-        markCardAsSeen(studyIndex);
-        flyCardAndAdvance(1);
-        return;
-      } else {
-        // Clamping on last card: subtle spring-back, mark as seen
-        markCardAsSeen(studyIndex);
-        springBackCard(true);
-        return;
-      }
-    } else if (isSwipeRight) {
-      // Dragged Right -> Prev Card (RTL)
-      if (studyIndex > 0) {
-        markCardAsSeen(studyIndex);
-        flyCardAndAdvance(-1);
-        return;
-      } else {
-        // Clamping on first card: subtle spring-back
-        springBackCard(true);
-        return;
-      }
-    }
   }
 
   // Snap back to center without flipping
@@ -11261,6 +11284,18 @@ function flyCardAndAdvance(dir) {
         incoming.style.transform = "translateX(-120%) rotate(-6deg)";
         incoming.style.opacity = "0";
         incoming.style.display = "none";
+      }
+
+      // Reset deck cards transition styles
+      if (deck1) {
+        deck1.style.transition = "none";
+        deck1.style.transform = "";
+        deck1.style.opacity = "";
+      }
+      if (deck2) {
+        deck2.style.transition = "none";
+        deck2.style.transform = "";
+        deck2.style.opacity = "";
       }
 
       if (typeof requestAnimationFrame === "function") {
