@@ -89,19 +89,6 @@ class FlashcardStudySimulator {
 
   tapCard() {
     if (this.isAnimatingSwipe) return { action: 'ignored_animating' };
-
-    if (this.isCardFlipped) {
-      // Tapping on revealed meaning/card advances to the next card cleanly
-      if (this.isFlipping) return { action: 'ignored_flipping' };
-      if (this.studyIndex < this.studyDeck.length - 1) {
-        this.markCardAsSeen(this.studyIndex);
-        return this.flyCardAndAdvance(1);
-      } else {
-        this.markCardAsSeen(this.studyIndex);
-        return { action: 'spring_back_last_card', index: this.studyIndex };
-      }
-    }
-
     if (this.isFlipping) return { action: 'ignored_flipping' };
     this.isFlipping = true;
     this.isCardFlipped = !this.isCardFlipped;
@@ -190,37 +177,43 @@ describe('Flashcard Flow, Unlocked Next, Seen on Flip & 3D Integrity Suite', () 
     assert.ok(htmlContent.includes('markCardAsSeen(studyIndex);'), 'Must call markCardAsSeen on flip');
   });
 
-  it('3. Tapping on revealed meaning/card advances cleanly to the next card', () => {
+  it('3. Tapping card toggles flip between front and back without automatically advancing', () => {
     const sim = new FlashcardStudySimulator();
     // 1st tap flips to meaning
-    sim.tapCard();
+    const tap1 = sim.tapCard();
+    assert.strictEqual(tap1.action, 'flipped');
     assert.strictEqual(sim.isCardFlipped, true);
     assert.strictEqual(sim.studyIndex, 0);
+    assert.strictEqual(sim.seenIds.has('101_طاق'), true, 'Card marked as seen on flip');
 
-    // 2nd tap on flipped card advances to next card (index 1)
-    const advRes = sim.tapCard();
-    assert.strictEqual(advRes.action, 'advanced');
-    assert.strictEqual(sim.studyIndex, 1);
-    assert.strictEqual(sim.activeWordFront, 'فراز');
-    assert.strictEqual(sim.isCardFlipped, false, 'Next card must reset to front face');
-    assert.strictEqual(sim.cardTransform, 'rotateY(0deg)', 'Transform must reset to 0deg');
+    // 2nd tap on flipped card flips back to front without changing index or auto-advancing
+    const tap2 = sim.tapCard();
+    assert.strictEqual(tap2.action, 'flipped');
+    assert.strictEqual(sim.isCardFlipped, false);
+    assert.strictEqual(sim.studyIndex, 0, 'Must remain on current card, not advance automatically');
+    assert.strictEqual(sim.activeWordFront, 'طاق');
+    assert.strictEqual(sim.cardTransform, 'rotateY(0deg)');
   });
 
-  it('4. Advancing to next card via "Next" button works cleanly whether flipped or unflipped', () => {
+  it('4. Advancing to next/prev card via swipe or Next/Prev button works cleanly whether flipped or unflipped', () => {
     const sim = new FlashcardStudySimulator();
-    // Advancing unflipped via Next button
-    const res = sim.clickNextButton();
+    // Flip card 0
+    sim.tapCard();
+    assert.strictEqual(sim.isCardFlipped, true);
+
+    // Swipe/Next directly while flipped (no manual unflip required first)
+    const res = sim.flyCardAndAdvance(1);
     assert.strictEqual(res.action, 'advanced');
     assert.strictEqual(sim.studyIndex, 1);
     assert.strictEqual(sim.activeWordFront, 'فراز');
-    assert.strictEqual(sim.isCardFlipped, false);
+    assert.strictEqual(sim.isCardFlipped, false, 'Next card must reset to front face');
 
-    // Now flip card 1
+    // Flip card 1
     sim.tapCard();
     assert.strictEqual(sim.isCardFlipped, true);
     assert.strictEqual(sim.seenIds.has('101_فراز'), true);
 
-    // Advancing flipped via Next button
+    // Advancing flipped via Next button directly
     const res2 = sim.clickNextButton();
     assert.strictEqual(res2.action, 'advanced');
     assert.strictEqual(sim.studyIndex, 2);
@@ -241,9 +234,10 @@ describe('Flashcard Flow, Unlocked Next, Seen on Flip & 3D Integrity Suite', () 
     assert.strictEqual(sim.seenIds.has('101_نشاط'), true);
     assert.strictEqual(sim.seenIds.size, 3, 'All 3 cards marked seen');
 
-    // Tap again on last card meaning: must spring back without error or exceeding bounds
+    // Tap again on last card: flips back to front cleanly without errors
     const endRes = sim.tapCard();
-    assert.strictEqual(endRes.action, 'spring_back_last_card');
+    assert.strictEqual(endRes.action, 'flipped');
+    assert.strictEqual(sim.isCardFlipped, false);
     assert.strictEqual(sim.studyIndex, 2, 'Index remains clamped at last card');
 
     // Additional advance attempts must never exceed bounds
@@ -269,9 +263,10 @@ describe('Flashcard Flow, Unlocked Next, Seen on Flip & 3D Integrity Suite', () 
     assert.strictEqual(flipRes.action, 'flipped');
     assert.strictEqual(singleSim.isCardFlipped, true);
     assert.strictEqual(singleSim.seenIds.size, 1);
-    // Tapping on single card meaning springs back
-    const springRes = singleSim.tapCard();
-    assert.strictEqual(springRes.action, 'spring_back_last_card');
+    // Tapping on single card meaning flips it back to front
+    const flipBackRes = singleSim.tapCard();
+    assert.strictEqual(flipBackRes.action, 'flipped');
+    assert.strictEqual(singleSim.isCardFlipped, false);
     assert.strictEqual(singleSim.studyIndex, 0);
   });
 
