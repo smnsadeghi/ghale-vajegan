@@ -446,11 +446,11 @@
     } else if (battle.status === "completed") {
       if (battle.winner === "tie") {
         result = "tie";
-        statusText = "تساوی کامل 🤝";
+        statusText = "تساوی کامل";
         badgeClass = "badge-tie";
       } else if ((isP1 && battle.winner === "player1") || (isP2 && battle.winner === "player2")) {
         result = "win";
-        statusText = "پیروزی شما 🏆";
+        statusText = "پیروزی شما";
         badgeClass = "badge-win";
       } else {
         result = "loss";
@@ -549,6 +549,35 @@
   }
 
   /**
+   * Deletes a battle by ID or code.
+   * If userCode is provided, verifies user is a participant.
+   */
+  function deleteBattle(id, userCode) {
+    if (!id) return false;
+    const list = loadBattles();
+    const cleanId = String(id).toUpperCase();
+    const idx = list.findIndex(b => {
+      if (!b) return false;
+      if (b.id === id) return true;
+      if (b.code && String(b.code).toUpperCase() === cleanId) return true;
+      return false;
+    });
+    if (idx < 0) return false;
+
+    if (userCode) {
+      const b = list[idx];
+      const uCode = String(userCode);
+      const isP1 = b.player1 && String(b.player1.code) === uCode;
+      const isP2 = b.player2 && String(b.player2.code) === uCode;
+      if (!isP1 && !isP2) return false;
+    }
+
+    list.splice(idx, 1);
+    saveBattles(list);
+    return true;
+  }
+
+  /**
    * Safe Supabase Sync
    * Syncs active and completed battles through Supabase REST or graceful fallback
    */
@@ -598,6 +627,7 @@
     getBattleById,
     getBattleByCode,
     getUserBattles,
+    deleteBattle,
     syncBattlesWithCloud
   };
 });

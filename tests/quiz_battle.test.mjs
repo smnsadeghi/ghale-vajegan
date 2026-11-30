@@ -169,7 +169,7 @@ describe('Two-Player Quiz Battle («بتل کوییز ۲ نفره») - Comprehen
 
       const p1Summary = QuizBattle.getBattleUserSummary(res.battle, mockCreator.code);
       assert.equal(p1Summary.result, 'win');
-      assert.equal(p1Summary.statusText, 'پیروزی شما 🏆');
+      assert.equal(p1Summary.statusText, 'پیروزی شما');
 
       const p2Summary = QuizBattle.getBattleUserSummary(res.battle, mockOpponent.code);
       assert.equal(p2Summary.result, 'loss');
@@ -328,6 +328,45 @@ describe('Two-Player Quiz Battle («بتل کوییز ۲ نفره») - Comprehen
 
       const s3 = { xp: 0, duelWins: 3, rankedAttempts: { stg1: { score: 250 } } };
       assert.equal(getScore(s3), 340); // 250 + 3*30 = 340
+    });
+  });
+
+  describe('8. Battle Cancellation/Deletion & Minimal Gothic Design System', () => {
+    const htmlPath = path.join(process.cwd(), 'index.html');
+    const html = fs.readFileSync(htmlPath, 'utf-8');
+
+    it('QuizBattle.deleteBattle removes a created battle cleanly', () => {
+      const b = QuizBattle.createBattle({ creator: mockCreator, opponent: mockOpponent });
+      assert.ok(QuizBattle.getBattleById(b.id), 'Battle should exist before deletion');
+
+      const deleted = QuizBattle.deleteBattle(b.id, mockCreator.code);
+      assert.equal(deleted, true);
+      assert.equal(QuizBattle.getBattleById(b.id), null, 'Battle should no longer exist after deletion');
+    });
+
+    it('QuizBattle.deleteBattle blocks deletion from non-participating student', () => {
+      const b = QuizBattle.createBattle({ creator: mockCreator, opponent: mockOpponent });
+      const strangerCode = '09129999999';
+
+      const deleted = QuizBattle.deleteBattle(b.id, strangerCode);
+      assert.equal(deleted, false, 'Non-participant cannot delete battle');
+      assert.ok(QuizBattle.getBattleById(b.id), 'Battle must still exist');
+
+      // Cleanup
+      QuizBattle.deleteBattle(b.id, mockCreator.code);
+    });
+
+    it('CAPTCHA styling matches dark-fantasy gothic palette and uses inline SVG', () => {
+      assert.ok(!html.includes('background: #0f172a;'), 'CAPTCHA must not use navy blue #0f172a background');
+      assert.ok(html.includes('.captcha-refresh-btn'), 'Must define .captcha-refresh-btn');
+      assert.ok(!html.includes('title="کد جدید" aria-label="تغییر کد امنیتی">🔄'), 'CAPTCHA must not use emoji 🔄');
+    });
+
+    it('Duel hub, modals, and actions strictly enforce zero raw emojis', () => {
+      assert.ok(!html.includes('⚔️ ایجاد دوئل شوالیه‌ها'), 'Create duel modal must not have emoji ⚔️');
+      assert.ok(!html.includes('🔑 ورود با کد نبرد'), 'Join duel modal must not have emoji 🔑');
+      assert.ok(!html.includes('id="qbGradeSelect"'), 'Create duel modal must NOT contain redundant grade select dropdown');
+      assert.ok(html.includes('progressRatio.textContent = "دوستت را به چالش بکش";'), 'World 4 header subtitle must not repeat duel name');
     });
   });
 });
