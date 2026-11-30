@@ -74,10 +74,10 @@
   }
 
   /**
-   * Generates a short 4-digit readable battle code (e.g. B4921)
+   * Generates a short, readable 6-character battle code (e.g. B58392)
    */
   function generateBattleCode() {
-    return "B" + Math.floor(1000 + Math.random() * 9000);
+    return "B" + Math.floor(10000 + Math.random() * 90000);
   }
 
   /**
@@ -523,9 +523,19 @@
 
   function getBattleByCode(code) {
     if (!code) return null;
-    const cleanCode = String(code).trim().toUpperCase();
+    const cleanCode = String(code)
+      .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+      .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+      .trim()
+      .toUpperCase();
     const list = loadBattles();
-    return list.find(b => b.code && b.code.toUpperCase() === cleanCode) || null;
+    return (
+      list.find(b => {
+        if (!b || !b.code) return false;
+        const bCode = String(b.code).toUpperCase();
+        return bCode === cleanCode || bCode.replace(/^B/, "") === cleanCode.replace(/^B/, "");
+      }) || null
+    );
   }
 
   function getUserBattles(studentCode) {

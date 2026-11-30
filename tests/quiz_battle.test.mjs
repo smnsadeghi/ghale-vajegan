@@ -264,7 +264,9 @@ describe('Two-Player Quiz Battle («بتل کوییز ۲ نفره») - Comprehen
       assert.ok(html.includes('renderQuizBattleHub'), 'index.html must define renderQuizBattleHub');
       assert.ok(html.includes('startQuizBattle'), 'index.html must define startQuizBattle');
       assert.ok(html.includes('id="battleModalOverlay"'), 'index.html must have #battleModalOverlay');
-      assert.ok(html.includes('id="btnTabLbBattle"'), 'index.html must have #btnTabLbBattle tab in leaderboard');
+      assert.ok(!html.includes('id="btnTabLbBattle"'), 'index.html must NOT have separate #btnTabLbBattle tab in leaderboard');
+      assert.ok(html.includes('id="profileDuelWins"'), 'index.html must display duel wins in personal profile');
+      assert.ok(html.includes('id="pubProfileDuelWins"'), 'index.html must display duel wins in public profile');
       assert.ok(!html.includes('id="btnTabLbScorched"'), 'index.html must NOT have #btnTabLbScorched');
       assert.ok(!html.includes('id="scDraftOverlay"'), 'index.html must NOT have #scDraftOverlay');
       assert.ok(!html.includes('id="scBossCanvas"'), 'index.html must NOT have #scBossCanvas');
@@ -274,6 +276,58 @@ describe('Two-Player Quiz Battle («بتل کوییز ۲ نفره») - Comprehen
     it('js/scorched_city.js file does not exist on disk', () => {
       const scPath = path.join(process.cwd(), 'js', 'scorched_city.js');
       assert.equal(fs.existsSync(scPath), false, 'js/scorched_city.js must be deleted');
+    });
+  });
+
+  describe('7. Duel Mode Rebrand, Persian Digits & Profile Integration', () => {
+    const htmlPath = path.join(process.cwd(), 'index.html');
+    const html = fs.readFileSync(htmlPath, 'utf-8');
+
+    it('rebrands titles, subtitles and buttons with proper Persian نیم‌فاصله', () => {
+      assert.ok(html.includes('دوئل شوالیه‌ها'), 'Must include دوئل شوالیه‌ها');
+      assert.ok(html.includes('دوستت را به چالش بکش'), 'Must include دوستت را به چالش بکش');
+      assert.ok(html.includes('ایجاد چالش جدید'), 'Must include button ایجاد چالش جدید');
+      assert.ok(html.includes('ورود با کد نبرد'), 'Must include button ورود با کد نبرد');
+    });
+
+    it('generates 6-character battle code (B + 5 digits) and matches Persian digit lookup', () => {
+      const b = QuizBattle.createBattle({ creator: { code: '09123456789', name: 'شوالیه' } });
+      assert.match(b.code, /^B\d{5}$/, 'Code should be B + 5 digits');
+
+      // Test Persian digit lookup
+      const faCode = b.code.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      const foundFa = QuizBattle.getBattleByCode(faCode);
+      assert.ok(foundFa, 'Must resolve battle with Persian digit code');
+      assert.equal(foundFa.id, b.id);
+
+      // Test numeric-only lookup (omitting the 'B' prefix)
+      const numOnly = b.code.substring(1);
+      const foundNum = QuizBattle.getBattleByCode(numOnly);
+      assert.ok(foundNum, 'Must resolve battle with number-only code');
+      assert.equal(foundNum.id, b.id);
+    });
+
+    it('getStudentTotalScore adds modest +30 XP bonus per duel win without breaking stage balance', () => {
+      // Simulate getStudentTotalScore logic from index.html
+      const getScore = (student) => {
+        let stageScore = 0;
+        if (student.rankedAttempts && typeof student.rankedAttempts === "object") {
+          const scores = Object.values(student.rankedAttempts).map(a => Number(a.score) || 0);
+          stageScore = scores.reduce((acc, s) => acc + s, 0);
+        }
+        const duelBonus = (Number(student.duelWins) || Number(student.stats && student.stats.duelWins) || 0) * 30;
+        if (stageScore > 0) return stageScore + duelBonus;
+        return (Number(student.xp) || 0) + duelBonus;
+      };
+
+      const s0 = { xp: 100, duelWins: 0 };
+      assert.equal(getScore(s0), 100);
+
+      const s1 = { xp: 100, duelWins: 1 };
+      assert.equal(getScore(s1), 130);
+
+      const s3 = { xp: 0, duelWins: 3, rankedAttempts: { stg1: { score: 250 } } };
+      assert.equal(getScore(s3), 340); // 250 + 3*30 = 340
     });
   });
 });

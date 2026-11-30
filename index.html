@@ -6317,6 +6317,23 @@
     }
 
     /* Modals & Overlays */
+    .qb-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    .qb-modal-overlay.hidden {
+      display: none !important;
+    }
+
     .qb-modal-card {
       width: 92%;
       max-width: 480px;
@@ -6528,7 +6545,7 @@
         </div>
       </form>
 
-      <div class="auth-version font-pixel footer-ver" id="versionTrigger" data-baseline="v5.1.0">v1.1.1</div>
+      <div class="auth-version font-pixel footer-ver" id="versionTrigger" data-baseline="v5.1.0">v1.1.2</div>
     </div>
   </div>
 
@@ -6564,7 +6581,7 @@
         <span class="portal-counter font-pixel" id="portalCount3">۰/۲</span>
       </button>
 
-      <button class="portal-tab portal-tab--w4" data-world="4" onclick="switchWorld(4)" aria-label="بتل کوییز ۲ نفره" title="بتل کوییز ۲ نفره">
+      <button class="portal-tab portal-tab--w4" data-world="4" onclick="switchWorld(4)" aria-label="دوئل شوالیه‌ها" title="دوئل شوالیه‌ها">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 21h14"/>
           <path d="M7 21V10h10v11"/>
@@ -7028,11 +7045,6 @@
         </div>
       </div>
     </div>
-
-    <!-- TWO-PLAYER QUIZ BATTLE MODAL OVERLAY -->
-    <div id="battleModalOverlay" class="arena-overlay-screen hidden" role="dialog" aria-modal="true">
-      <div class="qb-modal-card glass-card" id="battleModalBody"></div>
-    </div>
   </div>
 
   <!-- VIEW 5: STUDENT LEADERBOARD -->
@@ -7060,11 +7072,10 @@
         </div>
       </div>
 
-      <!-- LEADERBOARD MODE SWITCHER (Overall vs By Stage vs Quiz Battle) -->
+      <!-- LEADERBOARD MODE SWITCHER (Overall vs By Stage) -->
       <div class="capsule-tabs leaderboard-mode-tabs" role="tablist">
         <button id="btnTabLbOverall" type="button" class="capsule-tab active">📊 رده‌بندی کلی</button>
         <button id="btnTabLbByStage" type="button" class="capsule-tab">🎯 به تفکیک مراحل</button>
-        <button id="btnTabLbBattle" type="button" class="capsule-tab">⚔️ بتل ۲ نفره</button>
       </div>
 
       <!-- TOGGLE: رشته من vs کل هنرستان (Overall Mode) -->
@@ -7380,6 +7391,10 @@
           <span class="pub-stat-item-label">بهترین زمان مبارزه:</span>
           <strong id="pubProfileBestTime" class="pub-stat-item-val val-gold">-</strong>
         </div>
+        <div class="pub-stat-item">
+          <span class="pub-stat-item-label">بردهای دوئل:</span>
+          <strong id="pubProfileDuelWins" class="pub-stat-item-val val-ember">۰</strong>
+        </div>
       </div>
 
       <!-- Pinned Achievements Display (Single Horizontal Row) -->
@@ -7446,12 +7461,13 @@
               <div class="stat-tile__label">پاسخ‌های سریع</div>
             </div>
             <div class="stat-tile stat-tile--w4">
-              <div id="profileMaxCombo" class="stat-tile__value">x3</div>
-              <div class="stat-tile__label">ضریب کمبو</div>
+              <div id="profileDuelWins" class="stat-tile__value font-pixel">۰</div>
+              <div class="stat-tile__label">بردهای دوئل</div>
             </div>
           </div>
-          <!-- Hidden compatibility anchor for best time -->
+          <!-- Hidden compatibility anchors -->
           <span id="profileBestTime" class="hidden"></span>
+          <span id="profileMaxCombo" class="hidden"></span>
         </div>
 
         <!-- TAB 2: 12 Achievements Showcase (Hall of Badges) -->
@@ -7487,6 +7503,11 @@
     </div>
   </div>
 
+
+  <!-- GLOBAL DUEL / QUIZ BATTLE MODAL OVERLAY -->
+  <div id="battleModalOverlay" class="qb-modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="qb-modal-card glass-card" id="battleModalBody"></div>
+  </div>
 
   <!-- NATIVE BOTTOM NAVIGATION BAR (Map, Leaderboard, Profile) -->
   <nav id="bottomNav" class="bottom-nav hidden">
@@ -9141,25 +9162,85 @@ let activeQuizBattle = null;
 let quizBattleAnswers = [];
 let currentQuizBattleTab = "my"; // "my" | "pending" | "completed"
 
-function copyBattleCode(code) {
+function copyDuelCode(code) {
   if (!code) return;
+  const str = String(code);
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(code).then(() => {
-      showStudentNotification(`کد نبرد (${code}) با موفقیت کپی شد!`);
+    navigator.clipboard.writeText(str).then(() => {
+      alert("کد دوئل با موفقیت کپی شد:\n" + str);
     }).catch(() => {
-      prompt("کد نبرد را کپی کنید:", code);
+      prompt("کد دوئل را کپی کنید:", str);
     });
   } else {
-    prompt("کد نبرد را کپی کنید:", code);
+    prompt("کد دوئل را کپی کنید:", str);
   }
 }
-window.copyBattleCode = copyBattleCode;
+window.copyDuelCode = copyDuelCode;
+window.copyBattleCode = copyDuelCode;
 
 function toggleOpponentSelectMode(val) {
   const wrap = document.getElementById("qbStudentSelectWrap");
   if (wrap) wrap.classList.toggle("hidden", val !== "student");
 }
 window.toggleOpponentSelectMode = toggleOpponentSelectMode;
+
+function openCreateBattleModal() {
+  const overlay = document.getElementById("battleModalOverlay");
+  const body = document.getElementById("battleModalBody");
+  if (!overlay || !body) return;
+
+  const currentGrade = getCurrentUserGrade();
+  const allStudents = Object.values(appState.students || {}).filter(s => s.code !== appState.currentUserCode);
+  let studentOptions = allStudents.map(s => `<option value="${s.code}">${s.name || s.code} (${s.major || 'هنرستان'})</option>`).join("");
+
+  body.innerHTML = `
+    <div class="qb-modal-header">
+      <h3 class="qb-modal-title">⚔️ ایجاد دوئل شوالیه‌ها</h3>
+      <button type="button" class="btn-ghost btn-sm" onclick="closeBattleModal()" aria-label="بستن">✕</button>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      <div>
+        <label style="font-size:0.82rem; color:var(--text-muted); display:block; margin-bottom:6px;">پایه تحصیلی:</label>
+        <select id="qbGradeSelect" class="form-input" style="width:100%;">
+          <option value="10" ${currentGrade === '10' ? 'selected' : ''}>پایه دهم</option>
+          <option value="11" ${currentGrade === '11' ? 'selected' : ''}>پایه یازدهم</option>
+        </select>
+      </div>
+
+      <div>
+        <label style="font-size:0.82rem; color:var(--text-muted); display:block; margin-bottom:6px;">تعداد سوالات دوئل:</label>
+        <select id="qbCountSelect" class="form-input" style="width:100%;">
+          <option value="5">۵ سوال (دوئل سریع)</option>
+          <option value="10" selected>۱۰ سوال (دوئل استاندارد)</option>
+        </select>
+      </div>
+
+      <div>
+        <label style="font-size:0.82rem; color:var(--text-muted); display:block; margin-bottom:6px;">نوع هماورد:</label>
+        <select id="qbOpponentTypeSelect" class="form-input" style="width:100%;" onchange="toggleOpponentSelectMode(this.value)">
+          <option value="code">کد اشتراکی (ارسال به دوست)</option>
+          <option value="bot">شوالیه تمرینی (ربات هوشمند)</option>
+          <option value="student">انتخاب همکلاسی</option>
+        </select>
+      </div>
+
+      <div id="qbStudentSelectWrap" class="hidden">
+        <label style="font-size:0.82rem; color:var(--text-muted); display:block; margin-bottom:6px;">انتخاب همکلاسی:</label>
+        <select id="qbTargetStudentSelect" class="form-input" style="width:100%;">
+          ${studentOptions || '<option value="">شوالیه دیگری ثبت نشده است</option>'}
+        </select>
+      </div>
+
+      <button type="button" id="btnConfirmCreateBattle" class="btn-primary" style="margin-top:8px; min-height:46px; font-weight:800; font-size:0.95rem;" onclick="confirmCreateBattle()">
+        ایجاد دوئل و دریافت کد ⚔️
+      </button>
+    </div>
+  `;
+
+  overlay.classList.remove("hidden");
+}
+window.openCreateBattleModal = openCreateBattleModal;
 
 function confirmCreateBattle() {
   const qb = (typeof QuizBattle !== "undefined") ? QuizBattle : null;
@@ -9197,93 +9278,52 @@ function confirmCreateBattle() {
     isBot
   });
 
-  closeBattleModal();
-  startQuizBattle(battle);
-}
-window.confirmCreateBattle = confirmCreateBattle;
+  qb.syncBattlesWithCloud(appState);
 
-function confirmJoinBattle() {
-  const qb = (typeof QuizBattle !== "undefined") ? QuizBattle : null;
-  if (!qb) return;
-
-  const codeInput = document.getElementById("qbJoinCodeInput");
-  const errEl = document.getElementById("qbJoinError");
-  const code = codeInput ? codeInput.value.trim().toUpperCase() : "";
-
-  if (!code) {
-    if (errEl) errEl.textContent = "لطفاً کد نبرد را وارد کنید.";
+  // If opponent is a bot, start immediately
+  if (isBot) {
+    closeBattleModal();
+    startQuizBattle(battle);
     return;
   }
 
-  const battle = qb.getBattleByCode(code);
-  if (!battle) {
-    if (errEl) errEl.textContent = "نبردی با این کد یافت نشد. از صحت کد اطمینان حاصل کنید.";
-    return;
-  }
-
-  closeBattleModal();
-  startQuizBattle(battle);
-}
-window.confirmJoinBattle = confirmJoinBattle;
-
-function openCreateBattleModal() {
-  const overlay = document.getElementById("battleModalOverlay");
+  // Display created duel challenge screen with code and copy button
   const body = document.getElementById("battleModalBody");
-  if (!overlay || !body) return;
-
-  const currentGrade = getCurrentUserGrade();
-  const allStudents = Object.values(appState.students || {}).filter(s => s.code !== appState.currentUserCode);
-  let studentOptions = allStudents.map(s => `<option value="${s.code}">${s.name || s.code} (${s.major || 'هنرستان'})</option>`).join("");
+  if (!body) {
+    closeBattleModal();
+    startQuizBattle(battle);
+    return;
+  }
 
   body.innerHTML = `
     <div class="qb-modal-header">
-      <h3 class="qb-modal-title">⚔️ ایجاد چالش نبرد ۲ نفره</h3>
-      <button type="button" class="btn-ghost btn-sm" onclick="closeBattleModal()" aria-label="بستن">✕</button>
+      <h3 class="qb-modal-title">⚔️ دوئل آماده شد!</h3>
+      <button type="button" class="btn-ghost btn-sm" onclick="closeBattleModal(); switchWorld(4);" aria-label="بستن">✕</button>
     </div>
 
-    <div style="display:flex; flex-direction:column; gap:12px;">
-      <div>
-        <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">نوع هماورد:</label>
-        <select id="qbOpponentTypeSelect" class="form-input" style="width:100%;" onchange="toggleOpponentSelectMode(this.value)">
-          <option value="code">کد اشتراکی (ارسال به همکلاسی)</option>
-          <option value="student">انتخاب از فهرست شوالیه‌ها</option>
-          <option value="bot">هماورد آزمایشی (ربات هوشمند)</option>
-        </select>
-      </div>
+    <div style="text-align:center; padding:18px 12px; background:rgba(0,0,0,0.35); border-radius:12px; border:1px solid rgba(217,112,58,0.45); display:flex; flex-direction:column; align-items:center; gap:8px;">
+      <div style="font-size:0.82rem; color:var(--text-muted);">کد دوئل شما:</div>
+      <div class="font-pixel" style="font-size:2.2rem; letter-spacing:4px; color:var(--ember); font-weight:900; user-select:all;" id="displayDuelCode">${battle.code}</div>
+      <button type="button" class="btn-ghost btn-sm" style="margin-top:4px; font-size:0.82rem; border-color:var(--border-accent); min-height:36px; padding:0 16px;" onclick="copyDuelCode('${battle.code}')">
+        📋 کپی کد دوئل
+      </button>
+    </div>
 
-      <div id="qbStudentSelectWrap" class="hidden">
-        <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">انتخاب همکلاسی:</label>
-        <select id="qbTargetStudentSelect" class="form-input" style="width:100%;">
-          ${studentOptions || '<option value="">شوالیه دیگری ثبت نشده است</option>'}
-        </select>
-      </div>
+    <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.6; text-align:center; margin:0;">
+      این کد را برای دوستت بفرست تا از بخش «ورود با کد نبرد» در دوئل شرکت کند. سوالات برای هر دو نفر کاملاً یکسان و عادلانه است.
+    </p>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <div>
-          <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">پایه تحصیلی:</label>
-          <select id="qbGradeSelect" class="form-input" style="width:100%;">
-            <option value="10" ${currentGrade === '10' ? 'selected' : ''}>پایه دهم</option>
-            <option value="11" ${currentGrade === '11' ? 'selected' : ''}>پایه یازدهم</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">تعداد سوالات:</label>
-          <select id="qbCountSelect" class="form-input" style="width:100%;">
-            <option value="5">۵ سوال</option>
-            <option value="10" selected>۱۰ سوال</option>
-          </select>
-        </div>
-      </div>
-
-      <button type="button" id="btnConfirmCreateBattle" class="btn-primary" style="margin-top:8px; min-height:44px; font-weight:800;" onclick="confirmCreateBattle()">
-        ایجاد و ورود به نبرد ⚔️
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+      <button type="button" class="btn-primary" style="min-height:46px; font-weight:800; font-size:0.95rem;" onclick="closeBattleModal(); startQuizBattle(QuizBattle.getBattleById('${battle.id}'))">
+        شروع نبرد من ⚔️
+      </button>
+      <button type="button" class="btn-ghost" style="min-height:40px; font-size:0.85rem;" onclick="closeBattleModal(); switchWorld(4);">
+        بعداً بازی می‌کنم (ثبت در لیست)
       </button>
     </div>
   `;
-
-  overlay.classList.remove("hidden");
 }
-window.openCreateBattleModal = openCreateBattleModal;
+window.confirmCreateBattle = confirmCreateBattle;
 
 function openJoinBattleModal() {
   const overlay = document.getElementById("battleModalOverlay");
@@ -9292,26 +9332,103 @@ function openJoinBattleModal() {
 
   body.innerHTML = `
     <div class="qb-modal-header">
-      <h3 class="qb-modal-title">⚔️ پیوستن به نبرد ۲ نفره</h3>
+      <h3 class="qb-modal-title">🔑 ورود با کد نبرد</h3>
       <button type="button" class="btn-ghost btn-sm" onclick="closeBattleModal()" aria-label="بستن">✕</button>
     </div>
 
     <div style="display:flex; flex-direction:column; gap:12px;">
       <div>
-        <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">کد نبرد (مثلاً B1234):</label>
-        <input type="text" id="qbJoinCodeInput" class="form-input font-pixel" placeholder="B1234" style="width:100%; text-transform:uppercase; text-align:center; font-size:1.2rem; letter-spacing:2px;" />
+        <label style="font-size:0.82rem; color:var(--text-muted); display:block; margin-bottom:6px;">کد دوئل را وارد کنید:</label>
+        <input type="text" id="qbJoinCodeInput" class="form-input font-pixel" placeholder="مثلاً B1234 یا ۴۸۱۹۲" style="width:100%; text-transform:uppercase; text-align:center; font-size:1.3rem; letter-spacing:3px;" />
       </div>
-      <div id="qbJoinError" style="color:var(--rose); font-size:0.78rem; min-height:16px;"></div>
+      <div id="qbJoinError" style="color:var(--rose); font-size:0.8rem; min-height:18px; text-align:center;"></div>
 
-      <button type="button" class="btn-primary" style="min-height:44px; font-weight:800;" onclick="confirmJoinBattle()">
-        ورود به نبرد ⚔️
+      <button type="button" class="btn-primary" style="min-height:46px; font-weight:800; font-size:0.95rem;" onclick="confirmJoinBattle()">
+        ورود به دوئل ⚔️
       </button>
     </div>
   `;
 
   overlay.classList.remove("hidden");
+  setTimeout(() => {
+    document.getElementById("qbJoinCodeInput")?.focus();
+  }, 100);
 }
 window.openJoinBattleModal = openJoinBattleModal;
+
+function confirmJoinBattle() {
+  const qb = (typeof QuizBattle !== "undefined") ? QuizBattle : null;
+  if (!qb) return;
+
+  const codeInput = document.getElementById("qbJoinCodeInput");
+  const errEl = document.getElementById("qbJoinError");
+  const rawCode = codeInput ? codeInput.value : "";
+  const code = toEnDigits(rawCode).trim().toUpperCase();
+
+  if (!code) {
+    if (errEl) errEl.textContent = "لطفاً کد دوئل را وارد کنید.";
+    return;
+  }
+
+  const battle = qb.getBattleByCode(code);
+  if (!battle) {
+    if (errEl) errEl.textContent = "دوئلی با این کد یافت نشد. لطفاً از صحت کد اطمینان حاصل کنید.";
+    return;
+  }
+
+  const user = appState.students[appState.currentUserCode] || {
+    code: appState.currentUserCode || "guest",
+    name: "شوالیه واژه‌ها"
+  };
+
+  // Check if current user is creator (player1)
+  if (String(battle.player1.code) === String(user.code)) {
+    if (battle.player1.completed) {
+      if (errEl) errEl.textContent = "شما قبلاً این دوئل را بازی کرده‌اید!";
+      setTimeout(() => {
+        closeBattleModal();
+        openBattleDetailModal(battle.id);
+      }, 1200);
+      return;
+    } else {
+      closeBattleModal();
+      startQuizBattle(battle);
+      return;
+    }
+  }
+
+  // Check if current user is already player2
+  if (battle.player2 && String(battle.player2.code) === String(user.code)) {
+    if (battle.player2.completed) {
+      if (errEl) errEl.textContent = "شما قبلاً این دوئل را بازی کرده‌اید!";
+      setTimeout(() => {
+        closeBattleModal();
+        openBattleDetailModal(battle.id);
+      }, 1200);
+      return;
+    } else {
+      closeBattleModal();
+      startQuizBattle(battle);
+      return;
+    }
+  }
+
+  // Check if battle already has another opponent
+  if (battle.player2 && battle.player2.code && battle.player2.code !== user.code && battle.player2.code !== "bot_ai_opponent") {
+    if (errEl) errEl.textContent = "ظرفیت این دوئل تکمیل شده است.";
+    return;
+  }
+
+  // Assign user as player2
+  battle.player2.code = user.code;
+  battle.player2.name = user.name || "حریف";
+  qb.saveBattle(battle);
+  qb.syncBattlesWithCloud(appState);
+
+  closeBattleModal();
+  startQuizBattle(battle);
+}
+window.confirmJoinBattle = confirmJoinBattle;
 
 function closeBattleModal() {
   const overlay = document.getElementById("battleModalOverlay");
@@ -9324,6 +9441,7 @@ function openBattleDetailModal(battleId) {
   if (!qb) return;
   const battle = qb.getBattleById(battleId) || activeQuizBattle;
   if (!battle) return;
+  if (typeof awardDuelWinIfNeeded === "function") awardDuelWinIfNeeded(battle);
 
   const user = appState.students[appState.currentUserCode] || { code: appState.currentUserCode || "guest" };
   const summary = qb.getBattleUserSummary(battle, user.code);
@@ -9343,25 +9461,25 @@ function openBattleDetailModal(battleId) {
 
   body.innerHTML = `
     <div class="qb-modal-header">
-      <h3 class="qb-modal-title">⚔️ کارنامه نبرد ۲ نفره</h3>
+      <h3 class="qb-modal-title">⚔️ کارنامه دوئل</h3>
       <button type="button" class="btn-ghost btn-sm" onclick="closeBattleModal()" aria-label="بستن">✕</button>
     </div>
 
     <div style="text-align:center; padding:12px; background:rgba(0,0,0,0.25); border-radius:10px;">
       <div style="font-size:1.2rem; font-weight:900; color:${bannerColor};">${resultTitle}</div>
       <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
-        کد نبرد: <strong class="font-pixel" style="color:var(--gold);">${battle.code}</strong> • پایه ${toFaDigits(battle.grade)}
+        کد دوئل: <strong class="font-pixel" style="color:var(--gold);">${battle.code}</strong> • پایه ${toFaDigits(battle.grade)}
       </div>
     </div>
 
     <div class="qb-scorecard-grid">
       <div class="qb-scorecard-side ${battle.winner === 'player1' ? 'is-winner' : ''}">
         <div style="font-size:0.85rem; font-weight:700; color:var(--text);">${p1.name || "بازیکن ۱"}</div>
-        <div class="qb-scorecard-val font-pixel">${toFaDigits(p1.score)}</div>
-        <div class="qb-scorecard-label">پاسخ درست: ${toFaDigits(p1.correctCount)} از ${toFaDigits(p1.totalQuestions)}</div>
-        <div class="qb-scorecard-label">زمان: ${toFaDigits(p1.timeSpentSec)} ثانیه</div>
+        <div class="qb-scorecard-val font-pixel">${p1.completed ? toFaDigits(p1.score) : "-"}</div>
+        <div class="qb-scorecard-label">پاسخ درست: ${p1.completed ? toFaDigits(p1.correctCount) + ' از ' + toFaDigits(p1.totalQuestions) : "-"}</div>
+        <div class="qb-scorecard-label">زمان: ${p1.completed ? toFaDigits(p1.timeSpentSec) + ' ثانیه' : "-"}</div>
         <div style="font-size:0.7rem; color:${p1.completed ? 'var(--teal)' : 'var(--text-muted)'}; margin-top:4px;">
-          ${p1.completed ? '✓ آزمون انجام شد' : 'در انتظار پاسخ'}
+          ${p1.completed ? '✓ نبرد انجام شد' : 'در انتظار پاسخ'}
         </div>
       </div>
 
@@ -9371,20 +9489,20 @@ function openBattleDetailModal(battleId) {
         <div class="qb-scorecard-label">پاسخ درست: ${p2.completed ? toFaDigits(p2.correctCount) + ' از ' + toFaDigits(p2.totalQuestions) : "-"}</div>
         <div class="qb-scorecard-label">زمان: ${p2.completed ? toFaDigits(p2.timeSpentSec) + ' ثانیه' : "-"}</div>
         <div style="font-size:0.7rem; color:${p2.completed ? 'var(--teal)' : 'var(--text-muted)'}; margin-top:4px;">
-          ${p2.completed ? '✓ آزمون انجام شد' : 'در انتظار پاسخ'}
+          ${p2.completed ? '✓ نبرد انجام شد' : 'در انتظار پاسخ'}
         </div>
       </div>
     </div>
 
-    ${!summary.me.completed ? `
+    ${summary.result === "needs_play" ? `
       <button type="button" class="btn-primary" style="width:100%; min-height:44px; font-weight:800;" onclick="closeBattleModal(); startQuizBattle(QuizBattle.getBattleById('${battle.id}'))">
         شروع نبرد شما ⚔️
       </button>
     ` : ''}
 
     <div style="display:flex; gap:8px;">
-      <button type="button" class="btn-ghost" style="flex:1; min-height:38px; font-size:0.8rem;" onclick="copyBattleCode('${battle.code}')">
-        کپی کد نبرد (${battle.code})
+      <button type="button" class="btn-ghost" style="flex:1; min-height:38px; font-size:0.8rem;" onclick="copyDuelCode('${battle.code}')">
+        کپی کد دوئل (${battle.code})
       </button>
       <button type="button" class="btn-ghost" style="min-height:38px; font-size:0.8rem;" onclick="closeBattleModal(); switchWorld(4);">
         بازگشت
@@ -9415,22 +9533,21 @@ function renderQuizBattleHub(container, user) {
   hub.innerHTML = `
     <div class="qb-hub-header">
       <div>
-        <h2 class="qb-hub-title">⚔️ بتل کوییز ۲ نفره</h2>
-        <p class="qb-hub-subtitle">رقابت همزمان و عادلانه واژگان • سوالات یکسان با سید مشترک</p>
+        <h2 class="qb-hub-title">⚔️ دوئل شوالیه‌ها</h2>
+        <p class="qb-hub-subtitle">دوستت را به چالش بکش</p>
       </div>
-      <button type="button" class="btn-ghost btn-sm" onclick="openQuizBattleLeaderboard()">لیدربورد بتل</button>
     </div>
 
     <div class="qb-actions-grid">
-      <div class="qb-action-card" onclick="openCreateBattleModal()">
+      <div id="btnOpenCreateBattle" class="qb-action-card" role="button" tabindex="0" onclick="openCreateBattleModal()" onkeydown="if(event.key==='Enter'||event.key===' ')openCreateBattleModal()">
         <span class="qb-action-icon">⚔️</span>
         <span class="qb-action-title">ایجاد چالش جدید</span>
-        <span class="qb-action-desc">شروع نبرد با همکلاسی، کد اشتراکی یا ربات</span>
+        <span class="qb-action-desc">ساخت دوئل و دریافت کد برای ارسال به دوست</span>
       </div>
-      <div class="qb-action-card" onclick="openJoinBattleModal()">
+      <div id="btnOpenJoinBattle" class="qb-action-card" role="button" tabindex="0" onclick="openJoinBattleModal()" onkeydown="if(event.key==='Enter'||event.key===' ')openJoinBattleModal()">
         <span class="qb-action-icon">🔑</span>
         <span class="qb-action-title">ورود با کد نبرد</span>
-        <span class="qb-action-desc">پیوستن به چالشی که دوستت ایجاد کرده</span>
+        <span class="qb-action-desc">پیوستن به دوئلی که دوستت ایجاد کرده</span>
       </div>
     </div>
 
@@ -9540,7 +9657,7 @@ function renderTowerMap() {
     1: { name: "گورستان واژه", accent: "var(--gold)", accentGlow: "var(--gold-glow)", hex: "#c9a24d" },
     2: { name: "برج کنایه و ایهام", accent: "var(--teal)", accentGlow: "var(--teal-glow)", hex: "#6fb8a8" },
     3: { name: "معبد تاریخ ادبیات", accent: "var(--rose)", accentGlow: "var(--rose-glow)", hex: "#c9777f" },
-    4: { name: "بتل کوییز ۲ نفره", accent: "var(--ember)", accentGlow: "var(--ember-glow)", hex: "#d9703a" }
+    4: { name: "دوئل شوالیه‌ها", accent: "var(--ember)", accentGlow: "var(--ember-glow)", hex: "#d9703a" }
   };
   const currentCfg = worldConfig[currentWorld] || worldConfig[1];
 
@@ -9575,7 +9692,7 @@ function renderTowerMap() {
   const battlePct = 100;
   if (progressRatio) {
     if (currentWorld === 4) {
-      progressRatio.textContent = "رقابت دو نفره • سوالات عادلانه با سید مشترک";
+      progressRatio.textContent = "دوئل شوالیه‌ها • دوستت را به چالش بکش";
     } else {
       progressRatio.textContent = `${totalStages} مرحله • ${pct}٪ فتح شده`;
     }
@@ -9771,7 +9888,7 @@ function renderTowerMap() {
         <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
       </div>
       <div class="hint-text">
-        <strong>۲ مرحله دیگر</strong> تا باز شدن دروازه «شهر سوخته» و دوئل نهایی با غول واژگان
+        <strong>۲ مرحله دیگر</strong> تا باز شدن دروازه «دوئل شوالیه‌ها» و چالش آنلاین با دوستان
       </div>
     `;
     pathContainer.appendChild(hint);
@@ -10923,6 +11040,12 @@ function openPersonalProfile() {
     animateCounter(comboEl, 0, comboVal, 480, v => `x${v}`);
   }
 
+  const duelWins = Number(user.duelWins || (user.stats && user.stats.duelWins) || 0);
+  const duelWinsEl = document.getElementById("profileDuelWins");
+  if (duelWinsEl) {
+    animateCounter(duelWinsEl, 0, duelWins, 480, v => toFaDigits(v));
+  }
+
   const pTabStats = document.getElementById("tabProfileStats");
   const pTabBadges = document.getElementById("tabProfileBadges");
   const pContentStats = document.getElementById("profileTabContentStats");
@@ -11036,6 +11159,12 @@ function openPublicProfile(code) {
     document.getElementById("pubProfileBestTime").textContent = `${m}:${s}`;
   } else {
     document.getElementById("pubProfileBestTime").textContent = "-";
+  }
+
+  const pubDuelWinsEl = document.getElementById("pubProfileDuelWins");
+  if (pubDuelWinsEl) {
+    const duelWins = Number(student.duelWins || (student.stats && student.stats.duelWins) || 0);
+    pubDuelWinsEl.textContent = toFaDigits(duelWins);
   }
 
   const pinnedListEl = document.getElementById("pubProfilePinnedList");
@@ -11643,12 +11772,16 @@ const ACHIEVEMENTS_DEF = [
 
 function getStudentTotalScore(student) {
   if (!student) return 0;
+  let stageScore = 0;
   if (student.rankedAttempts && typeof student.rankedAttempts === "object") {
     const scores = Object.values(student.rankedAttempts).map(a => Number(a.score) || 0);
-    const sum = scores.reduce((acc, s) => acc + s, 0);
-    if (sum > 0) return sum;
+    stageScore = scores.reduce((acc, s) => acc + s, 0);
   }
-  return Number(student.xp) || 0;
+  const duelBonus = (Number(student.duelWins) || Number(student.stats && student.stats.duelWins) || 0) * 30;
+  if (stageScore > 0) {
+    return stageScore + duelBonus;
+  }
+  return (Number(student.xp) || 0) + duelBonus;
 }
 
 function getStudentBestTime(student) {
@@ -12644,7 +12777,7 @@ function renderNextQuizQuestion() {
   const speakerEl = document.getElementById("speakerTag");
   if (speakerEl) {
     if (activeGameMode === "quiz_battle") {
-      speakerEl.textContent = "بتل ۲ نفره";
+      speakerEl.textContent = "دوئل شوالیه‌ها";
     } else {
       speakerEl.textContent = isHellRound ? "دیو دوزخ" : ((currentStage && currentStage.world === 4) ? "باس نهایی" : "هماورد");
     }
@@ -12660,11 +12793,6 @@ function renderNextQuizQuestion() {
   }
 
   currentQuizItem = quizQueue[0];
-  let scPresentation = null;
-  if (sc) {
-    const presOut = sc.presentQuestion(currentQuizItem);
-    scPresentation = presOut ? presOut.presentation : null;
-  }
   const targetWordEl = document.getElementById("stageTargetWord");
   if (targetWordEl) targetWordEl.textContent = currentQuizItem.word;
   selectedOptionIdx = -1;
@@ -12675,8 +12803,8 @@ function renderNextQuizQuestion() {
   // Prompt Text with animated glowing gradient on target word
   const promptEl = document.getElementById("qzPrompt");
   if (promptEl) {
-    if (sc) {
-      promptEl.innerHTML = formatQuizPrompt(currentQuizItem.word, 4, true, currentQuizItem.prompt, currentQuizItem.tag);
+    if (activeGameMode === "quiz_battle") {
+      promptEl.innerHTML = formatQuizPrompt(currentQuizItem.word, 4, false, currentQuizItem.prompt, currentQuizItem.tag);
     } else {
       const w = (currentStage && currentStage.world) ? currentStage.world : 1;
       promptEl.innerHTML = formatQuizPrompt(currentQuizItem.word, w, isHellRound, currentQuizItem.prompt, currentQuizItem.tag);
@@ -12690,37 +12818,15 @@ function renderNextQuizQuestion() {
   grid.classList.remove("answered");
   grid.innerHTML = "";
 
-  let options;
-  if (sc) {
-    const scRun = sc.getActiveRun();
-    const optRng = sc.createSeededRng(`${(scRun && scRun.seed) || "sc"}-q-${currentQuizItem.word}-${(scRun && scRun.questionsAnsweredInRoom) || 0}`);
-    options = sc.getRoomQuestionOptions(currentQuizItem, (scRun && scRun.poolSnapshot) || currentStage.words, optRng);
-    if (scPresentation && scPresentation.reverseOptions) {
-      options = options.slice().reverse();
-    }
-  } else {
-    options = getQuizOptionsForCard(currentQuizItem, currentStage);
-  }
-
-  // Midnight Eye: eliminate N wrong options cleanly on ON_QUESTION_PRESENT
-  const eliminatedOptIndices = new Set();
-  if (sc && scPresentation && scPresentation.eliminateWrongOptions > 0) {
-    const wrongIndices = options
-      .map((opt, idx) => (opt !== currentQuizItem.correct ? idx : -1))
-      .filter(idx => idx >= 0);
-    for (let i = 0; i < scPresentation.eliminateWrongOptions && i < wrongIndices.length; i++) {
-      eliminatedOptIndices.add(wrongIndices[i]);
-    }
-  }
+  const options = (activeGameMode === "quiz_battle" && Array.isArray(currentQuizItem.options))
+    ? currentQuizItem.options
+    : getQuizOptionsForCard(currentQuizItem, currentStage);
 
   options.forEach((optText, idx) => {
     const btn = document.createElement("button");
-    const isEliminated = eliminatedOptIndices.has(idx);
     btn.className = "rpg-option-btn";
     if (optText && optText.length > 50) btn.classList.add("is-long");
-    if (isEliminated) btn.classList.add("sc-opt-eliminated");
-    btn.disabled = isEliminated;
-    btn.setAttribute("tabindex", isEliminated ? "-1" : "0");
+    btn.setAttribute("tabindex", "0");
     btn.dataset.correct = (optText === currentQuizItem.correct) ? "true" : "false";
     btn.innerHTML = `<span class="opt-box">${idx + 1}</span> <span class="opt-text">${optText}</span><span class="opt-status-icon"></span>`;
     const faDigits = ["۱", "۲", "۳", "۴"];
@@ -12926,6 +13032,31 @@ function handleQuizBattleAnswer(selectedBtn, isCorrect, item, allBtns) {
   }, 480);
 }
 
+function awardDuelWinIfNeeded(battle) {
+  if (!battle || battle.status !== "completed" || battle.xpAwarded) return;
+  const winner = battle.winner;
+  const winnerCode = winner === "player1" 
+    ? (battle.player1 && battle.player1.code) 
+    : winner === "player2" 
+      ? (battle.player2 && battle.player2.code) 
+      : null;
+
+  if (winnerCode && winnerCode !== "bot_ai_opponent" && appState.students && appState.students[winnerCode]) {
+    const winnerStudent = appState.students[winnerCode];
+    winnerStudent.duelWins = (Number(winnerStudent.duelWins) || 0) + 1;
+    winnerStudent.xp = (Number(winnerStudent.xp) || 0) + 30;
+    if (typeof syncStudentData === "function") {
+      syncStudentData(winnerCode);
+    }
+  }
+  battle.xpAwarded = true;
+  if (typeof QuizBattle !== "undefined" && QuizBattle.saveBattle) {
+    QuizBattle.saveBattle(battle);
+  }
+  if (typeof saveState === "function") saveState();
+}
+window.awardDuelWinIfNeeded = awardDuelWinIfNeeded;
+
 function completeQuizBattle() {
   clearInterval(arenaTimerInterval);
   const qb = (typeof QuizBattle !== "undefined") ? QuizBattle : null;
@@ -12938,6 +13069,7 @@ function completeQuizBattle() {
       timeSpentSec: elapsedSec,
       playerName: user.name
     });
+    awardDuelWinIfNeeded(activeQuizBattle);
     qb.syncBattlesWithCloud(appState);
     openBattleDetailModal(activeQuizBattle.id);
   } else {
