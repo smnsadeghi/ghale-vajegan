@@ -5529,6 +5529,34 @@
       text-align: right;
     }
 
+    /* Discreet Next Cue on Card Back */
+    .study-card-next-cue {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: auto;
+      padding: 6px 10px;
+      background: rgba(201, 162, 77, 0.08);
+      border: 1px dashed var(--gold-dim, rgba(201, 162, 77, 0.3));
+      border-radius: 6px;
+      color: var(--gold, #ffe294);
+      font-family: 'Vazirmatn', -apple-system, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      z-index: 4;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+      direction: rtl;
+    }
+    .study-card-next-cue:hover,
+    .study-card-next-cue:active {
+      background: rgba(201, 162, 77, 0.18);
+      border-color: var(--gold, #ffe294);
+    }
+
     #studyTutorialOverlay.hidden,
     #studyTutorialOverlay.hidden * {
       animation: none !important;
@@ -6879,6 +6907,10 @@
                   <span>نکته ادبی</span>
                 </div>
                 <div id="studyHint" class="study-hint-text"></div>
+              </div>
+              <!-- Next Action Cue on Card Back -->
+              <div id="studyCardNextCue" class="study-card-next-cue" role="button" tabindex="0" aria-label="لمس برای کارت بعدی">
+                <span>لمس برای کارت بعدی ←</span>
               </div>
             </div>
           </div>
@@ -10262,7 +10294,11 @@ function useCanBattle(worldIdOrStage, stageId) {
 window.canBattleForStage = canBattleForStage;
 window.useCanBattle = useCanBattle;
 
+let studyDeck = [];
+let studyIndex = 0;
+let isCardFlipped = false;
 let seenIds = new Set();
+let currentStudyCardsViewed = seenIds;
 let isTutorialActive = false;
 let isFlipping = false;
 
@@ -10522,6 +10558,13 @@ function updateCardBackContent(cardNode, item) {
       hintBlock.classList.add("hidden");
       hintEl.textContent = "";
     }
+  }
+
+  const cueEl = cardNode.querySelector(".study-card-next-cue") || document.getElementById("studyCardNextCue");
+  if (cueEl) {
+    const isLast = studyDeck && studyIndex >= studyDeck.length - 1;
+    cueEl.innerHTML = isLast ? "<span>پایان مرور کارت‌ها ✓</span>" : "<span>لمس برای کارت بعدی ←</span>";
+    cueEl.setAttribute("aria-label", isLast ? "پایان مرور کارت‌ها" : "لمس برای کارت بعدی");
   }
 }
 
@@ -10942,6 +10985,32 @@ const finishPointer = (e) => {
     }
     if (isAnimatingSwipe) return;
 
+    // Check if user tapped revealed meaning or next action cue while card is flipped
+    const isMeaningTap = Boolean(e && e.target && (
+      e.target.closest("#studyMeanings") ||
+      e.target.closest(".study-meanings-list") ||
+      e.target.closest(".study-meaning-item") ||
+      e.target.closest("#studyCardNextCue") ||
+      e.target.closest(".study-card-next-cue")
+    ));
+
+    if (isCardFlipped && isMeaningTap) {
+      if (studyIndex < studyDeck.length - 1) {
+        markCardAsSeen(studyIndex);
+        flyCardAndAdvance(1);
+        return;
+      } else {
+        markCardAsSeen(studyIndex);
+        if (isFlipping) return;
+        isFlipping = true;
+        setTimeout(() => { isFlipping = false; }, 360);
+        isCardFlipped = false;
+        playSelectSound();
+        applyCardFlipState();
+        return;
+      }
+    }
+
     if (isFlipping) return;
     isFlipping = true;
     setTimeout(() => { isFlipping = false; }, 360);
@@ -11079,7 +11148,8 @@ function flyCardAndAdvance(dir) {
 
   if (dir === 1) {
     // In RTL: Next (dir === 1) slides left (~250ms fly out)
-    const flyOutX = -window.innerWidth * 0.85;
+    const winW = (typeof window !== "undefined" && window.innerWidth) ? window.innerWidth : 360;
+    const flyOutX = -winW * 0.85;
     const flyRot = -10;
 
     if (curCard) {
@@ -11588,6 +11658,32 @@ document.getElementById("studyCard")?.addEventListener("click", (e) => {
     dismissStudyTutorial(e);
     return;
   }
+
+  const isMeaningTap = Boolean(e && e.target && (
+    e.target.closest("#studyMeanings") ||
+    e.target.closest(".study-meanings-list") ||
+    e.target.closest(".study-meaning-item") ||
+    e.target.closest("#studyCardNextCue") ||
+    e.target.closest(".study-card-next-cue")
+  ));
+
+  if (isCardFlipped && isMeaningTap) {
+    if (studyIndex < studyDeck.length - 1) {
+      markCardAsSeen(studyIndex);
+      flyCardAndAdvance(1);
+      return;
+    } else {
+      markCardAsSeen(studyIndex);
+      if (isFlipping) return;
+      isFlipping = true;
+      setTimeout(() => { isFlipping = false; }, 360);
+      isCardFlipped = false;
+      playSelectSound();
+      applyCardFlipState();
+      return;
+    }
+  }
+
   if (isFlipping) return;
   isFlipping = true;
   setTimeout(() => { isFlipping = false; }, 360);
@@ -12411,7 +12507,7 @@ let quickDrawStreak = 0;
 let stageCorrectCount = 0;
 let stageMistakesCount = 0;
 let stageBaseEarnedXP = 0;
-let currentStudyCardsViewed = new Set();
+currentStudyCardsViewed = seenIds || new Set();
 let pendingBattleStage = null;
 
 function promptStartBattle(stage) {

@@ -87,14 +87,31 @@ class FlashcardStudySimulator {
     }
   }
 
-  tapCard() {
+  tapCard(target = 'header') {
     if (this.isAnimatingSwipe) return { action: 'ignored_animating' };
     if (this.isFlipping) return { action: 'ignored_flipping' };
+
+    if (this.isCardFlipped && (target === 'meaning' || target === 'cue')) {
+      if (this.studyIndex < this.studyDeck.length - 1) {
+        this.markCardAsSeen(this.studyIndex);
+        return this.flyCardAndAdvance(1);
+      } else {
+        this.markCardAsSeen(this.studyIndex);
+        this.isCardFlipped = false;
+        this.applyCardFlipState();
+        return { action: 'flipped_last_card', index: this.studyIndex, isFlipped: this.isCardFlipped };
+      }
+    }
+
     this.isFlipping = true;
     this.isCardFlipped = !this.isCardFlipped;
     this.applyCardFlipState();
     this.isFlipping = false;
     return { action: 'flipped', index: this.studyIndex, isFlipped: this.isCardFlipped };
+  }
+
+  tapMeaning() {
+    return this.tapCard('meaning');
   }
 
   clickNextButton() {
@@ -314,5 +331,76 @@ describe('Flashcard Flow, Unlocked Next, Seen on Flip & 3D Integrity Suite', () 
     assert.ok(htmlContent.includes('window.__swipeSafetyTimer = setTimeout('), 'Must set watchdog safety timer on advance');
     assert.ok(htmlContent.includes('isAnimatingSwipe = false;'), 'Must clear animation lock');
     assert.ok(htmlContent.includes('isFlipping = false;'), 'Must clear flipping lock');
+  });
+
+  it('11. Tapping revealed meaning (.study-meanings-list or next cue) on a flipped card advances to next card, while tapping header toggles flip', () => {
+    const sim = new FlashcardStudySimulator();
+    // 1st tap on front face: flips to back (meaning revealed)
+    const flipRes = sim.tapCard('header');
+    assert.strictEqual(flipRes.action, 'flipped');
+    assert.strictEqual(sim.isCardFlipped, true);
+    assert.strictEqual(sim.studyIndex, 0);
+
+    // Tapping revealed meaning while flipped: advances to card 1
+    const advRes = sim.tapMeaning();
+    assert.strictEqual(advRes.action, 'advanced');
+    assert.strictEqual(sim.studyIndex, 1);
+    assert.strictEqual(sim.activeWordFront, 'فراز');
+    assert.strictEqual(sim.isCardFlipped, false, 'New card starts unflipped');
+
+    // Flip card 1 to meaning
+    sim.tapCard('header');
+    assert.strictEqual(sim.isCardFlipped, true);
+
+    // Tapping header while flipped: toggles flip back to front without advancing
+    const flipBackRes = sim.tapCard('header');
+    assert.strictEqual(flipBackRes.action, 'flipped');
+    assert.strictEqual(sim.isCardFlipped, false);
+    assert.strictEqual(sim.studyIndex, 1, 'Index must remain on card 1');
+
+    // Assert in index.html code: isMeaningTap checks meaning elements and advances via flyCardAndAdvance(1)
+    assert.ok(htmlContent.includes('e.target.closest("#studyMeanings")'), 'Must check #studyMeanings for meaning tap');
+    assert.ok(htmlContent.includes('e.target.closest(".study-meanings-list")'), 'Must check .study-meanings-list for meaning tap');
+    assert.ok(htmlContent.includes('e.target.closest("#studyCardNextCue")'), 'Must check #studyCardNextCue for next cue tap');
+    assert.ok(htmlContent.includes('if (isCardFlipped && isMeaningTap) {'), 'Must check isCardFlipped and isMeaningTap');
+  });
+
+  it('12. Tapping revealed meaning on last card clamps bounds, marks as seen, and safely flips back to front', () => {
+    const sim = new FlashcardStudySimulator();
+    sim.flyCardAndAdvance(1); // card 1: فراز
+    sim.flyCardAndAdvance(1); // card 2: نشاط (last card)
+    assert.strictEqual(sim.studyIndex, 2);
+
+    // Flip last card to show meaning
+    sim.tapCard('header');
+    assert.strictEqual(sim.isCardFlipped, true);
+
+    // Tap meaning on last card: safely flips back to front, marks seen, and stays clamped at index 2
+    const lastTapRes = sim.tapMeaning();
+    assert.strictEqual(lastTapRes.action, 'flipped_last_card');
+    assert.strictEqual(sim.isCardFlipped, false);
+    assert.strictEqual(sim.studyIndex, 2);
+    assert.strictEqual(sim.seenIds.size, 3, 'All 3 cards marked seen');
+
+    // Assert cue element exists in index.html and updateCardBackContent dynamically updates its text
+    assert.ok(htmlContent.includes('id="studyCardNextCue" class="study-card-next-cue"'), 'Must have #studyCardNextCue in HTML');
+    assert.ok(htmlContent.includes('.study-card-next-cue {'), 'Must define .study-card-next-cue CSS');
+    assert.ok(htmlContent.includes('cueEl.innerHTML = isLast ? "<span>پایان مرور کارت‌ها ✓</span>" : "<span>لمس برای کارت بعدی ←</span>";'),
+      'Must dynamically update cue text on last card vs intermediate cards');
+  });
+
+  it('13. Scope safety: studyDeck, studyIndex, isCardFlipped, and currentStudyCardsViewed are declared at top level', () => {
+    assert.ok(htmlContent.includes('let studyDeck = [];'), 'studyDeck must be declared at top level');
+    assert.ok(htmlContent.includes('let studyIndex = 0;'), 'studyIndex must be declared at top level');
+    assert.ok(htmlContent.includes('let isCardFlipped = false;'), 'isCardFlipped must be declared at top level');
+    assert.ok(htmlContent.includes('let currentStudyCardsViewed = seenIds;'), 'currentStudyCardsViewed must be declared at top level');
+    assert.ok(!htmlContent.includes('\nlet currentStudyCardsViewed = new Set();\n'), 'Must not have late let declaration creating TDZ hazard');
+  });
+
+  it('14. flyCardAndAdvance(1) protects against headless or Node window.innerWidth undefined or NaN', () => {
+    assert.ok(htmlContent.includes('const winW = (typeof window !== "undefined" && window.innerWidth) ? window.innerWidth : 360;'),
+      'Must have fallback for window.innerWidth');
+    assert.ok(htmlContent.includes('const flyOutX = -winW * 0.85;'),
+      'flyOutX must use guarded winW instead of raw window.innerWidth');
   });
 });
