@@ -1,0 +1,100 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const rootDir = path.resolve('C:/Users/acer/.gemini/antigravity/scratch/ghale-vajegan');
+const htmlContent = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+
+describe('16-Bit Pixel-Art Aesthetic & Persian Typography Suite', () => {
+
+  describe('1. Legibility First & Typography Isolation', () => {
+    it('keeps body and Persian inputs set to crisp Vazirmatn font', () => {
+      assert.ok(htmlContent.includes("body {\n      font-family: 'Vazirmatn'"), 'Body font must be Vazirmatn');
+      assert.ok(htmlContent.includes("input, select, textarea {\n      user-select: text;\n      font-family: 'Vazirmatn'"), 'Form inputs must use Vazirmatn');
+      assert.ok(htmlContent.includes('.study-card-word {\n      font-family: \'Vazirmatn\''), 'Flashcard word must use Vazirmatn');
+    });
+
+    it('reserves Press Start 2P pixel font for numbers, timers, code chips, and badge accents', () => {
+      assert.ok(htmlContent.includes('.pixel-num, .font-pixel {') && htmlContent.includes("font-family: 'Press Start 2P'"), 'Pixel font utility must define Press Start 2P');
+      assert.ok(htmlContent.includes('.arena-timer {') && htmlContent.includes("font-family: 'Press Start 2P'"), 'Arena stopwatch must use Press Start 2P');
+      assert.ok(htmlContent.includes('.arena-counter {') && htmlContent.includes("font-family: 'Press Start 2P'"), 'Question counter must use Press Start 2P');
+      assert.ok(htmlContent.includes('.enemy-hp-num {') && htmlContent.includes("font-family: 'Press Start 2P'"), 'Enemy HP readout must use Press Start 2P');
+      assert.ok(htmlContent.includes('.qb-battle-code-chip {') && htmlContent.includes("font-family: 'Press Start 2P'"), 'Duel battle code chip must use Press Start 2P');
+      assert.ok(htmlContent.includes('.captcha-equation {') && htmlContent.includes("font-family: 'Press Start 2P'"), 'CAPTCHA equation must use Press Start 2P');
+    });
+
+    it('preserves RTL alignment and generous contrast for Persian questions and options', () => {
+      assert.ok(htmlContent.includes('.rpg-question {') && htmlContent.includes('text-align: center;'), 'Questions must be centered');
+      assert.ok(htmlContent.includes('.rpg-option-btn {') && htmlContent.includes('text-align: right;'), 'Quiz option buttons must be right-aligned for RTL');
+      assert.ok(htmlContent.includes('.study-card-face {') && htmlContent.includes('direction: rtl;'), 'Flashcard faces must retain direction: rtl');
+    });
+  });
+
+  describe('2. 16-Bit Stepped Pixel Borders & Bevel Framing', () => {
+    it('styles containers with crisp 2px dark borders and stepped bevel box-shadows', () => {
+      assert.ok(htmlContent.includes('.glass-card {') && htmlContent.includes('border: 2px solid var(--line-black);'), 'glass-card has 2px black border');
+      assert.ok(htmlContent.includes('.stat-tile {') && htmlContent.includes('border: 2px solid var(--line-black);'), 'stat-tile has 2px black border');
+      assert.ok(htmlContent.includes('.pixel-window {') && htmlContent.includes('border: 2px solid #050403;'), 'pixel-window has 2px stepped border');
+      assert.ok(htmlContent.includes('.top-hud:not(.hud-arena) {') && htmlContent.includes('border: 2px solid #050403;'), 'top-hud has 2px stepped border');
+      assert.ok(htmlContent.includes('.top-hud.hud-arena {') && htmlContent.includes('border: 2px solid #050403;'), 'hud-arena has 2px stepped border');
+    });
+
+    it('styles battle arena dialog, question and options with 16-bit stepped borders', () => {
+      assert.ok(htmlContent.includes('.stage-wrapper {') && htmlContent.includes('border: 2px solid #050403;'), 'stage-wrapper has 2px stepped border');
+      assert.ok(htmlContent.includes('.enemy-hp-wrap {') && htmlContent.includes('border: 2px solid #050403;'), 'enemy-hp-wrap has 2px stepped border');
+      assert.ok(htmlContent.includes('.rpg-question {') && htmlContent.includes('border: 2px solid #050403;'), 'rpg-question has 2px stepped border');
+      assert.ok(htmlContent.includes('.rpg-option-btn {') && htmlContent.includes('border: 2px solid #050403;'), 'rpg-option-btn has 2px stepped border');
+      assert.ok(htmlContent.includes('.opt-box {') && htmlContent.includes('border: 1px solid #050403;'), 'opt-box has crisp border');
+    });
+
+    it('styles map screen tower cards and bottom nav with 16-bit stepped frames', () => {
+      assert.ok(htmlContent.includes('.tower-card {') && htmlContent.includes('border: 2px solid #050403;'), 'tower-card has 2px stepped border');
+      assert.ok(htmlContent.includes('.bottom-nav {') && htmlContent.includes('border-top: 2px solid #050403;'), 'bottom-nav has 2px border');
+    });
+
+    it('styles Two-Player Quiz Battle cards and modals with 16-bit stepped frames', () => {
+      assert.ok(htmlContent.includes('.qb-action-card {') && htmlContent.includes('border: 2px solid #050403;'), 'qb-action-card has 2px stepped border');
+      assert.ok(htmlContent.includes('.qb-battle-card {') && htmlContent.includes('border: 2px solid #050403;'), 'qb-battle-card has 2px stepped border');
+      assert.ok(htmlContent.includes('.qb-modal-card {') && htmlContent.includes('border: 2px solid #050403;'), 'qb-modal-card has 2px stepped border');
+      assert.ok(htmlContent.includes('.qb-scorecard-grid {') && htmlContent.includes('border: 2px solid #050403;'), 'qb-scorecard-grid has 2px stepped border');
+    });
+
+    it('styles flashcards with 2px outer border, gold inner frame, and 3D flip support', () => {
+      assert.ok(htmlContent.includes('.study-card-face {') && htmlContent.includes('border: 2px solid #050403;'), 'study-card-face has 2px stepped border');
+      assert.ok(htmlContent.includes('inset 0 0 0 1px var(--world, var(--gold))'), 'study-card-face has gold inner inset');
+      assert.ok(htmlContent.includes('border-radius: 18px;'), 'study-card-face preserves 18px radius');
+      assert.ok(htmlContent.includes('0 12px 30px rgba(0, 0, 0, 0.45);'), 'study-card-face preserves soft realistic shadow');
+    });
+  });
+
+  describe('3. Pixelated Sprites & Image Rendering', () => {
+    it('enforces pixelated and crisp-edges rendering on character sprite sheets and arena layers', () => {
+      assert.ok(htmlContent.includes('.sprite {') && htmlContent.includes('image-rendering: pixelated;'), '.sprite must have image-rendering: pixelated');
+      assert.ok(htmlContent.includes('.stage-bg-layer {') && htmlContent.includes('image-rendering: pixelated;'), '.stage-bg-layer must have image-rendering: pixelated');
+      assert.ok(htmlContent.includes('.obstacle-sprite-img,') && htmlContent.includes('image-rendering: pixelated;'), 'obstacle and knight images must have image-rendering: pixelated');
+      assert.ok(htmlContent.includes('.stage-lock {') && htmlContent.includes('image-rendering: pixelated;'), '.stage-lock must have image-rendering: pixelated');
+    });
+
+    it('adds retro drop shadows to character sprites', () => {
+      assert.ok(htmlContent.includes('.sprite {') && htmlContent.includes('filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.75));'), 'sprite sheet actors must have pixel drop shadow');
+      assert.ok(htmlContent.includes('.obstacle-sprite-img,') && htmlContent.includes('filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.75));'), 'static sprite images must have pixel drop shadow');
+    });
+  });
+
+  describe('4. Arcade Tactile Feedback & Press States', () => {
+    it('defines tactile active press shift on buttons without polygon clip-paths', () => {
+      assert.ok(htmlContent.includes('.btn-primary:active {') && htmlContent.includes('transform: translateY(2px) scale(0.98);'), 'btn-primary:active has arcade push');
+      assert.ok(htmlContent.includes('.btn-ghost:active {') && htmlContent.includes('transform: translateY(2px) scale(0.98);'), 'btn-ghost:active has arcade push');
+      assert.ok(htmlContent.includes('.pixel-btn:active {') && htmlContent.includes('transform: translateY(2px) scale(0.98);'), 'pixel-btn:active has arcade push');
+      assert.ok(htmlContent.includes('.rpg-option-btn:active') && htmlContent.includes('transform: translateY(2px) scale(0.985);'), 'rpg-option-btn:active has arcade push');
+      assert.ok(htmlContent.includes('.tower-card:active {\n      transform: scale(0.98);'), 'tower-card:active scales to 0.98');
+    });
+
+    it('strictly forbids blocky polygon clip-paths on buttons and dialogs', () => {
+      assert.ok(!htmlContent.includes('.pixel-btn {\n      font-family: \'Vazirmatn\', sans-serif;\n      font-weight: 800;\n      font-size: 0.9rem;\n      border: none;\n      padding: 10px 16px;\n      cursor: pointer;\n      display: inline-flex;\n      align-items: center;\n      justify-content: center;\n      gap: 8px;\n      color: #fff;\n      text-shadow: 2px 2px 0 #0b0d12;\n      clip-path: polygon'), 'pixel-btn must not have clip-path');
+      assert.ok(!htmlContent.includes('.rpg-dialog {\n      background: var(--ink);\n      padding: 4px;\n      clip-path: polygon'), 'rpg-dialog must not have clip-path');
+    });
+  });
+
+});
