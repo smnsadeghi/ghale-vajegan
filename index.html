@@ -42,20 +42,40 @@
       --ember: #d9703a;
       --ember-glow: rgba(217, 112, 58, 0.25);
 
-      /* World Stained Glass Tones */
-      --w1: #d98a85; /* رز (Rose) */
-      --w2: #7fae9f; /* زنگاری (Verdigris) */
-      --w3: #e6d3a8; /* کرم/کهربایی (Amber Cream) */
-      --w4: #c9663a; /* نارنجی سوخته (Burnt Orange) */
-
-      /* Dark High-Contrast Inks on World Backgrounds (Contrast >= 4.5:1) */
+      /* 3-Step World Color Ramps */
+      /* World 1 (Rose) */
+      --w1-light: #e8a5a0;
+      --w1: #d98a85;
+      --w1-dark: #b8625c;
       --w1-ink: #2a1210;
+
+      /* World 2 (Rust / Verdigris) */
+      --w2-light: #9bc4b7;
+      --w2: #7fae9f;
+      --w2-dark: #588a7a;
       --w2-ink: #0f241e;
+
+      /* World 3 (Amber Cream) */
+      --w3-light: #f3e5c4;
+      --w3: #e6d3a8;
+      --w3-dark: #cbb27a;
       --w3-ink: #2b210e;
+
+      /* World 4 (Burnt Orange) */
+      --w4-light: #df8258;
+      --w4: #c9663a;
+      --w4-dark: #a2461d;
       --w4-ink: #180702;
 
+      /* Gold Master Accent 3-Step Ramp */
+      --gold-light: #dfba78;
+      --gold-dark: #9e7b3c;
+      --gold-ink: #0e0c0b;
+
       /* Dynamic World Variable (Default: World 1) */
+      --world-light: var(--w1-light);
       --world: var(--w1);
+      --world-dark: var(--w1-dark);
       --world-ink: var(--w1-ink);
       --world-tint: rgba(217, 138, 133, 0.08);
 
@@ -102,29 +122,50 @@
       --bad: var(--accent-terracotta);
     }
 
+    /* Mild Pixel 16-bit Hard Text Shadow on Headings */
+    .hard-shadow, .pixel-heading {
+      text-shadow: 2px 2px 0 var(--line-black);
+    }
+
+    .pixel-icon {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+      shape-rendering: crispEdges;
+      image-rendering: pixelated;
+    }
+
     body[data-world="1"] {
+      --world-light: var(--gold-light);
       --world: var(--gold);
+      --world-dark: var(--gold-dark);
       --world-glow: var(--gold-glow);
       --world-ink: #0d0b0a;
       --world-tint: rgba(201, 162, 77, 0.12);
     }
 
     body[data-world="2"] {
+      --world-light: var(--w2-light);
       --world: var(--teal);
+      --world-dark: var(--w2-dark);
       --world-glow: var(--teal-glow);
       --world-ink: #0d0b0a;
       --world-tint: rgba(111, 184, 168, 0.12);
     }
 
     body[data-world="3"] {
+      --world-light: var(--w1-light);
       --world: var(--rose);
+      --world-dark: var(--w1-dark);
       --world-glow: var(--rose-glow);
       --world-ink: #0d0b0a;
       --world-tint: rgba(201, 119, 127, 0.12);
     }
 
     body[data-world="4"] {
+      --world-light: var(--w4-light);
       --world: var(--ember);
+      --world-dark: var(--w4-dark);
       --world-glow: var(--ember-glow);
       --world-ink: #0d0b0a;
       --world-tint: rgba(217, 112, 58, 0.12);
@@ -140,27 +181,29 @@
       background-image: linear-gradient(180deg, var(--world-tint) 0%, transparent 100%);
       border: 2px solid var(--line-black);
       box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.12), inset -1px -1px 0 rgba(0, 0, 0, 0.6), inset 0 0 0 1px var(--line-gold), 0 3px 0 var(--line-black), 0 8px 24px rgba(5, 4, 3, 0.6);
-      border-radius: 14px;
+      border-radius: 0;
       position: relative;
       box-sizing: border-box;
     }
 
-    .glass-card--hero {
+    .glass-card--hero,
+    .glass-card--dither {
       position: relative;
       overflow: hidden;
     }
 
-    .glass-card--hero::before {
+    .glass-card--hero::before,
+    .glass-card--dither::before {
       content: '';
       position: absolute;
       inset: 0;
-      border-radius: 14px;
+      border-radius: 0;
       pointer-events: none;
-      opacity: 0.05; /* Max 6% */
+      opacity: 0.04; /* Max 4% subtle 2px dither texture */
       background-image: 
-        repeating-linear-gradient(45deg, var(--ink) 0, var(--ink) 1px, transparent 0, transparent 24px),
-        repeating-linear-gradient(-45deg, var(--ink) 0, var(--ink) 1px, transparent 0, transparent 24px);
-      background-size: 34px 34px;
+        repeating-linear-gradient(0deg, #fff 0px, #fff 1px, transparent 1px, transparent 2px),
+        repeating-linear-gradient(90deg, #fff 0px, #fff 1px, transparent 1px, transparent 2px);
+      background-size: 2px 2px;
       mix-blend-mode: overlay;
     }
 
@@ -172,7 +215,7 @@
       justify-content: center;
       text-align: center;
       padding: 12px 14px;
-      border-radius: 10px;
+      border-radius: 0;
       background: rgba(14, 11, 8, 0.75);
       border: 2px solid var(--line-black);
       box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.08), inset -1px -1px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(143, 114, 71, 0.25), 0 2px 0 var(--line-black);
@@ -203,7 +246,7 @@
       font-family: inherit;
       font-size: 0.9rem;
       padding: 10px 18px;
-      border-radius: 10px;
+      border-radius: 0;
       border: 2px solid var(--line-black);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 3px 0 var(--line-black), 0 4px 14px rgba(5, 4, 3, 0.5);
       cursor: pointer;
@@ -233,7 +276,7 @@
       font-family: inherit;
       font-size: 0.88rem;
       padding: 10px 18px;
-      border-radius: 10px;
+      border-radius: 0;
       border: 2px solid var(--line-black);
       box-shadow: inset 0 0 0 1px var(--line-gold), inset 1px 1px 0 rgba(201, 162, 77, 0.15), inset -1px -1px 0 rgba(0, 0, 0, 0.4), 0 2px 0 var(--line-black);
       cursor: pointer;
@@ -264,11 +307,11 @@
       align-items: center;
       gap: 6px;
       padding: 4px 12px;
-      border-radius: 9999px;
+      border-radius: 0;
       font-size: 0.75rem;
       font-weight: 700;
       border: 1px solid var(--line-black);
-      box-shadow: inset 0 0 0 1px rgba(143, 114, 71, 0.3);
+      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.15), inset -1px -1px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(143, 114, 71, 0.3), 0 2px 0 var(--line-black);
       background: rgba(22, 19, 15, 0.9);
       color: var(--ink);
       white-space: nowrap;
@@ -336,8 +379,8 @@
       width: 100%;
       background: #100e0c;
       border: 2px solid var(--line-black);
-      box-shadow: inset 0 0 0 1px rgba(143, 114, 71, 0.3);
-      border-radius: 12px;
+      box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.6), inset -1px -1px 0 rgba(255, 255, 255, 0.05), inset 0 0 0 1px rgba(143, 114, 71, 0.3);
+      border-radius: 0;
       color: var(--ink);
       padding: 10px 14px;
       font-family: 'Vazirmatn', -apple-system, sans-serif;
@@ -523,7 +566,7 @@
     .pixel-window {
       background: var(--surface);
       border: 2px solid #050403;
-      border-radius: 12px;
+      border-radius: 0;
       padding: 3px;
       margin-bottom: 8px;
       box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.12), inset -1px -1px 0 rgba(0, 0, 0, 0.6), inset 0 0 0 1px var(--border-subtle), 0 4px 0 #050403, 0 10px 28px rgba(0, 0, 0, 0.45);
@@ -539,7 +582,7 @@
 
     .pixel-window-inner {
       background: transparent;
-      border-radius: 10px;
+      border-radius: 0;
       padding: 10px 12px;
       box-sizing: border-box;
       clip-path: none !important;
@@ -551,7 +594,7 @@
       font-weight: 700;
       font-size: 0.86rem;
       border: 2px solid #050403;
-      border-radius: 8px;
+      border-radius: 0;
       padding: 9px 15px;
       cursor: pointer;
       display: inline-flex;
@@ -1860,13 +1903,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 3px 14px;
-      border-radius: 999px;
+      padding: 3px 12px;
+      border-radius: 0;
       font-size: 0.75rem;
-      font-weight: 700;
+      font-weight: 800;
       color: #d6bc82;
       background: rgba(198, 168, 107, 0.14);
       border: 1px solid rgba(198, 168, 107, 0.35);
+      box-shadow: 0 1px 0 var(--line-black);
       letter-spacing: 0.2px;
     }
 
@@ -2476,10 +2520,11 @@
       font-size: 0.72rem;
       font-weight: 800;
       padding: 2px 8px;
-      border-radius: 6px;
+      border-radius: 0;
       background: rgba(201, 162, 77, 0.18);
       color: var(--gold, #c9a24d);
       border: 1px solid rgba(201, 162, 77, 0.35);
+      box-shadow: 0 1px 0 var(--line-black);
       letter-spacing: -0.2px;
     }
     .portal-counter {
@@ -3933,7 +3978,8 @@
       font-size: 0.68rem;
       font-weight: 700;
       padding: 1px 6px;
-      border-radius: 4px;
+      border-radius: 0;
+      box-shadow: 0 1px 0 var(--line-black);
       white-space: nowrap;
       line-height: 1.3;
     }
@@ -3960,7 +4006,8 @@
       background: rgba(16, 185, 129, 0.2);
       color: #34d399;
       border: 1px solid rgba(16, 185, 129, 0.5);
-      border-radius: 6px;
+      border-radius: 0;
+      box-shadow: 0 2px 0 var(--line-black);
       padding: 3px 8px;
       font-size: 0.8rem;
       font-weight: 800;
@@ -6652,7 +6699,7 @@
         </div>
       </form>
 
-      <div class="auth-version font-pixel footer-ver" id="versionTrigger" data-baseline="v5.1.0">v1.1.5</div>
+      <div class="auth-version font-pixel footer-ver" id="versionTrigger" data-baseline="v5.1.0">v1.1.6</div>
     </div>
   </div>
 
