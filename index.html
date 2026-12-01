@@ -3674,9 +3674,10 @@
     .auth-version {
       text-align: center;
       margin-top: 10px;
-      font-size: 0.65rem;
-      color: var(--ink-muted);
-      opacity: 0.55;
+      padding: 4px 12px;
+      font-size: 9px;
+      color: var(--ink-dim);
+      opacity: 0.18;
       cursor: pointer;
     }
 
@@ -6989,7 +6990,7 @@
           <label class="field-label" for="loginCaptchaInput">کد امنیتی</label>
           <div class="captcha-row">
             <div id="loginCaptchaEquation" class="captcha-equation font-pixel" aria-label="کد امنیتی">
-              4 + 3 = ؟
+              ? = 4 + 3
             </div>
             <button type="button" id="btnRefreshCaptcha" class="btn-ghost captcha-refresh-btn" title="کد جدید" aria-label="تغییر کد امنیتی">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -9123,7 +9124,7 @@ function generateLoginCaptcha() {
   const eqEl = document.getElementById("loginCaptchaEquation");
   const inEl = document.getElementById("loginCaptchaInput");
   if (eqEl) {
-    eqEl.textContent = `${n1} ${op} ${n2} = ؟`;
+    eqEl.textContent = `? = ${n1} ${op} ${n2}`;
   }
   if (inEl) {
     inEl.value = "";
