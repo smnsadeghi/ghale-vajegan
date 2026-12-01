@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>کیت دیزاین پیکسلی ملایم (Mild Pixel Design Kit 16-bit) | شوالیه واژه‌ها</title>
+  <title>کیت دیزاین «پیکسلی ملایم» (Mild Pixel Design Kit 16-bit) | شوالیه واژه‌ها</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Vazirmatn:wght@500;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* 16-Bit Mild Pixel Color Foundations */
+      --px: 4px;
+
+      /* 16-Bit Pixel-Art Color Foundations */
       --bg: #0e0c0b;
-      --surface: #141210;
-      --surface-elevated: #1a1714;
-      --surface-card: #181512;
-      --ink: #eadfc8;
+      --surface: #16130f;
+      --surface-elevated: #1e1a14;
+      --ink: #f6eedb;
       --ink-muted: #a39682;
       --line-black: #050403;
       --line-gold: #8f7247;
@@ -26,7 +27,7 @@
       --w1-dark: #b8625c;
       --w1-ink: #2a1210;
 
-      /* World 2: زنگاری / سبزآبی (Rust / Verdigris) */
+      /* World 2: زنگاری / سبزآبی (Verdigris) */
       --w2-light: #9bc4b7;
       --w2: #7fae9f;
       --w2-dark: #588a7a;
@@ -45,56 +46,47 @@
       --w4-ink: #180702;
 
       /* Gold Master Accent 3-Step Ramp */
-      --gold-light: #dfba78;
+      --gold-light: #e2c081;
       --gold: #c9a25e;
-      --gold-dark: #9e7b3c;
-      --gold-ink: #0e0c0b;
+      --gold-dark: #8f7247;
+      --gold-ink: #1a1409;
 
       /* Dynamic World Variable (Default: World 1) */
       --world-light: var(--w1-light);
       --world: var(--w1);
       --world-dark: var(--w1-dark);
       --world-ink: var(--w1-ink);
-      --world-tint: rgba(217, 138, 133, 0.08);
-
-      /* Mild Pixel Borders & Hard Shadows */
-      --border-subtle: #29231c;
-      --border-accent: #3d3328;
-      --shadow-hard-sm: 0 2px 0 var(--line-black);
-      --shadow-hard-md: 0 3px 0 var(--line-black);
-      --shadow-hard-lg: 0 4px 0 var(--line-black);
     }
 
+    [data-world="1"],
     body[data-world="1"] {
       --world-light: var(--w1-light);
       --world: var(--w1);
       --world-dark: var(--w1-dark);
       --world-ink: var(--w1-ink);
-      --world-tint: rgba(217, 138, 133, 0.08);
     }
+    [data-world="2"],
     body[data-world="2"] {
       --world-light: var(--w2-light);
       --world: var(--w2);
       --world-dark: var(--w2-dark);
       --world-ink: var(--w2-ink);
-      --world-tint: rgba(127, 174, 159, 0.08);
     }
+    [data-world="3"],
     body[data-world="3"] {
       --world-light: var(--w3-light);
       --world: var(--w3);
       --world-dark: var(--w3-dark);
       --world-ink: var(--w3-ink);
-      --world-tint: rgba(230, 211, 168, 0.08);
     }
+    [data-world="4"],
     body[data-world="4"] {
       --world-light: var(--w4-light);
       --world: var(--w4);
       --world-dark: var(--w4-dark);
       --world-ink: var(--w4-ink);
-      --world-tint: rgba(201, 102, 58, 0.08);
     }
 
-    /* Base Reset */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -103,80 +95,87 @@
     }
 
     body {
-      background: var(--bg);
+      position: relative;
+      background-color: #0e0c0b;
+      background-image:
+        repeating-conic-gradient(#0000 0 25%, #ffffff07 0 50%),
+        linear-gradient(#2a1a10 0 56px, #1f140d 56px 128px, #160f0a 128px 230px, #0e0c0b 230px);
+      background-size: 4px 4px, 100% 100%;
+      background-position: 0 0, 0 0;
+      background-repeat: repeat, no-repeat;
       color: var(--ink);
       font-family: 'Vazirmatn', -apple-system, sans-serif;
-      font-size: 15px;
+      font-size: 14px;
       direction: rtl;
       padding: 24px 16px 80px;
       line-height: 1.5;
+      image-rendering: pixelated;
+    }
+
+    #pixelEmbers {
+      position: fixed;
+      left: max(0px, calc(50% - 195px));
+      top: 0;
+      width: 3px;
+      height: 3px;
+      background: #e58b5a;
+      pointer-events: none;
+      z-index: 0;
+      box-shadow:
+        48px 30px #c9a25e,
+        310px 52px #e58b5a,
+        352px 128px #c9a25e,
+        20px 190px #e58b5a,
+        180px 8px #f3c16f,
+        262px 244px #8f7247,
+        90px 300px #8f7247,
+        340px 330px #c9663a,
+        120px 110px #8f7247;
     }
 
     .container {
-      max-width: 1040px;
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
-    /* Mild Pixel 16-bit Hard Text Shadow on Headings */
+    /* Typography */
     .hard-shadow {
-      text-shadow: 2px 2px 0 var(--line-black);
+      text-shadow: 0 3px 0 var(--line-black);
     }
 
-    /* Pixel Typography Utility Classes */
     .pixel-num, .font-pixel {
       font-family: 'Press Start 2P', monospace;
       letter-spacing: 0;
       line-height: 1.2;
     }
 
-    /* Header */
     .guide-header {
       text-align: center;
       margin-bottom: 24px;
       padding-bottom: 20px;
       border-bottom: 2px solid var(--line-black);
-      box-shadow: 0 2px 0 var(--border-subtle);
     }
 
     .guide-header h1 {
-      font-size: 1.8rem;
+      font-size: 1.75rem;
       font-weight: 900;
       color: var(--gold);
-      margin-bottom: 6px;
-      letter-spacing: -0.5px;
-      text-shadow: 2px 2px 0 var(--line-black);
+      margin-bottom: 8px;
+      text-shadow: 0 3px 0 var(--line-black);
     }
 
     .guide-header p {
-      font-size: 0.95rem;
+      font-size: 14px;
       color: var(--ink-muted);
       line-height: 1.6;
     }
 
-    .principle-banner {
-      background: var(--surface-elevated);
-      border: 2px solid var(--line-black);
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.12), inset -1px -1px 0 rgba(0, 0, 0, 0.6), inset 0 0 0 1px var(--line-gold), var(--shadow-hard-md);
-      padding: 14px 18px;
-      margin: 16px 0 24px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-
-    .principle-banner strong {
-      color: var(--gold);
-    }
-
     /* World Control Bar */
     .world-switcher-bar {
-      background: var(--surface);
-      border: 2px solid var(--line-black);
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.12), inset -1px -1px 0 rgba(0, 0, 0, 0.6), inset 0 0 0 1px var(--line-gold), var(--shadow-hard-md);
+      margin: 4px 4px 28px;
       padding: 12px 16px;
-      margin-bottom: 28px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -188,8 +187,8 @@
     }
 
     .switcher-title {
-      font-size: 0.88rem;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 900;
       color: var(--ink);
       display: flex;
       align-items: center;
@@ -203,42 +202,42 @@
     }
 
     .world-btn {
-      background: #110e0c;
-      border: 2px solid var(--line-black);
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.1), inset -1px -1px 0 rgba(0, 0, 0, 0.5), 0 2px 0 var(--line-black);
-      color: var(--ink);
-      padding: 6px 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: transform 0.1s ease, filter 0.1s ease;
-      font-family: inherit;
+      gap: 8px;
+      padding: 8px 14px;
+      margin: 4px;
+      border: 0;
+      border-radius: 0;
+      font: 900 13px 'Vazirmatn', sans-serif;
+      background: #1e1a14;
+      color: #d3c6ac;
+      cursor: pointer;
+      box-shadow:
+        0 -4px #050403, 0 4px #050403, -4px 0 #050403, 4px 0 #050403,
+        inset 0 4px #3d3328, inset 0 -4px #0c0a08,
+        0 8px #050403;
     }
 
-    .world-btn:active {
-      transform: translateY(2px) scale(0.98);
-      box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.4), 0 1px 0 var(--line-black);
+    .world-btn.active {
+      color: var(--world-ink);
+      text-shadow: 0 2px var(--world-light);
+      background:
+        linear-gradient(#fffa, #fffa) 6px 6px/8px 4px no-repeat,
+        var(--world);
+      box-shadow:
+        0 -4px #050403, 0 4px #050403, -4px 0 #050403, 4px 0 #050403,
+        inset 0 4px var(--world-light), inset 0 -4px var(--world-dark),
+        0 8px #050403;
     }
 
     .world-btn .dot {
       width: 10px;
       height: 10px;
       border: 1px solid var(--line-black);
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.3);
     }
 
-    .world-btn.active {
-      background: var(--world);
-      color: var(--world-ink);
-      border-color: var(--line-black);
-      font-weight: 900;
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.4), inset -1px -1px 0 rgba(0, 0, 0, 0.4), 0 2px 0 var(--line-black);
-    }
-
-    /* Section Headers */
+    /* Section Titles & Grids */
     .section-title {
       font-size: 1.2rem;
       font-weight: 900;
@@ -249,20 +248,25 @@
       gap: 10px;
       border-right: 4px solid var(--world);
       padding-right: 12px;
-      text-shadow: 2px 2px 0 var(--line-black);
-      transition: border-color 0.2s;
+      text-shadow: 0 3px 0 var(--line-black);
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
     }
 
     .grid-4 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
     }
 
     .grid-5 {
@@ -272,24 +276,28 @@
     }
 
     /* ==========================================================================
-       Mild Pixel 16-Bit Stepped Base Components (No Border-Radius)
+       Reference-Mapped App Components (Zero Border-Radius, Zero Blur)
        ========================================================================== */
 
-    /* 1. Stepped Mild Pixel Card & Hero */
+    /* 1. .glass-card (-> .p), .glass-card--hero (-> .p+.gs), .glass-card--active (-> .p+.gf) */
     .glass-card {
-      background-color: var(--surface);
-      background-image: linear-gradient(180deg, var(--world-tint) 0%, transparent 100%);
-      border: 2px solid var(--line-black);
-      box-shadow: 
-        inset 1px 1px 0 rgba(255, 255, 255, 0.12),
-        inset -1px -1px 0 rgba(0, 0, 0, 0.6),
-        inset 0 0 0 1px var(--world-dark, var(--line-gold)),
-        var(--shadow-hard-md);
-      border-radius: 0;
-      padding: 20px;
       position: relative;
+      margin: var(--px, 4px);
+      background: linear-gradient(#ffffff0a, #0000 45%), #16130f;
+      border: 2px solid var(--line-black);
+      border-radius: 0;
+      padding: 16px;
+      box-shadow:
+        0 -4px #050403,
+        0 4px #050403,
+        -4px 0 #050403,
+        4px 0 #050403,
+        inset 0 4px #2f261c,
+        inset 0 -4px #0c0a08,
+        inset 4px 0 #231c14,
+        inset -4px 0 #231c14,
+        0 8px #050403;
       box-sizing: border-box;
-      transition: background 0.2s ease;
     }
 
     .glass-card--hero,
@@ -298,7 +306,31 @@
       overflow: hidden;
     }
 
-    /* Subtle 2px Mild Pixel Dither Grid (Max 4% opacity to ensure zero visual noise behind text) */
+    .glass-card--hero {
+      background:
+        linear-gradient(#c9a25e, #c9a25e) 8px 8px/6px 6px no-repeat,
+        linear-gradient(#c9a25e, #c9a25e) calc(100% - 8px) 8px/6px 6px no-repeat,
+        linear-gradient(#8f7247, #8f7247) 8px calc(100% - 8px)/6px 6px no-repeat,
+        linear-gradient(#8f7247, #8f7247) calc(100% - 8px) calc(100% - 8px)/6px 6px no-repeat,
+        linear-gradient(#ffffff0a, #0000 45%), #16130f;
+    }
+
+    .glass-card--active {
+      background: linear-gradient(#ffffff0a, #0000 45%), #16130f;
+      border-radius: 0;
+      box-shadow:
+        0 -4px #c9a25e,
+        0 4px #8f7247,
+        -4px 0 #8f7247,
+        4px 0 #c9a25e,
+        0 -8px #050403,
+        8px 0 #050403,
+        -8px 0 #050403,
+        0 12px #050403,
+        inset 0 4px #2f261c,
+        inset 0 -4px #0c0a08;
+    }
+
     .glass-card--hero::before,
     .glass-card--dither::before {
       content: '';
@@ -306,278 +338,258 @@
       inset: 0;
       pointer-events: none;
       opacity: 0.04;
-      background-image: 
+      background-image:
         repeating-linear-gradient(0deg, #fff 0px, #fff 1px, transparent 1px, transparent 2px),
         repeating-linear-gradient(90deg, #fff 0px, #fff 1px, transparent 1px, transparent 2px);
       background-size: 2px 2px;
       mix-blend-mode: overlay;
     }
 
-    /* 2. Stat Tile */
-    .stat-tile {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 14px 16px;
-      border-radius: 0;
-      background: rgba(14, 11, 8, 0.85);
-      border: 2px solid var(--line-black);
-      box-shadow: 
-        inset 1px 1px 0 rgba(255, 255, 255, 0.08),
-        inset -1px -1px 0 rgba(0, 0, 0, 0.5),
-        inset 0 0 0 1px rgba(143, 114, 71, 0.25),
-        var(--shadow-hard-sm);
-    }
-
-    .stat-tile__value {
-      font-size: 36px;
-      font-weight: 900;
-      line-height: 1;
-      color: var(--world);
-      letter-spacing: -0.5px;
-      text-shadow: 2px 2px 0 var(--line-black);
-      transition: color 0.2s;
-    }
-
-    .stat-tile__label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-      margin-top: 6px;
-      line-height: 1.2;
-    }
-
-    /* 3. Mild Pixel Arcade Buttons */
+    /* 2. .btn-primary (-> .b) & .btn-ghost (-> .b.g) */
     .btn-primary {
-      background: var(--world);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 0;
+      font: 900 14px 'Vazirmatn', sans-serif;
       color: var(--world-ink);
-      font-weight: 800;
-      font-family: inherit;
-      font-size: 0.9rem;
-      padding: 10px 18px;
-      border-radius: 0;
-      border: 2px solid var(--line-black);
-      box-shadow: 
-        inset 1px 1px 0 rgba(255, 255, 255, 0.35),
-        inset -1px -1px 0 rgba(0, 0, 0, 0.5),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.2),
-        var(--shadow-hard-md);
+      text-shadow: 0 2px var(--world-light);
+      background:
+        linear-gradient(#fffa, #fffa) 6px 6px/8px 4px no-repeat,
+        var(--world);
+      padding: 11px 18px;
+      margin: var(--px, 4px);
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.12s ease, filter 0.15s ease, background 0.2s ease, color 0.2s ease;
-      user-select: none;
-      text-decoration: none;
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.08);
-      box-shadow: 
-        inset 1px 1px 0 rgba(255, 255, 255, 0.45),
-        inset -1px -1px 0 rgba(0, 0, 0, 0.5),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.3),
-        var(--shadow-hard-md);
-    }
-
-    .btn-primary:active {
-      transform: translateY(2px) scale(0.98);
-      box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.5), 0 1px 0 var(--line-black);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--gold);
-      font-weight: 700;
-      font-family: inherit;
-      font-size: 0.88rem;
-      padding: 10px 18px;
-      border-radius: 0;
-      border: 2px solid var(--line-black);
-      box-shadow: 
-        inset 1px 1px 0 rgba(201, 162, 77, 0.25),
-        inset -1px -1px 0 rgba(0, 0, 0, 0.4),
-        inset 0 0 0 1px var(--line-gold),
-        var(--shadow-hard-sm);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
-      user-select: none;
-      text-decoration: none;
-    }
-
-    .btn-ghost:hover {
-      background: rgba(201, 162, 94, 0.08);
-      color: #fff;
-      box-shadow: 
-        inset 1px 1px 0 rgba(201, 162, 77, 0.35),
-        inset -1px -1px 0 rgba(0, 0, 0, 0.4),
-        inset 0 0 0 1px var(--gold),
-        var(--shadow-hard-sm);
-    }
-
-    .btn-ghost:active {
-      transform: translateY(2px) scale(0.98);
-      box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.4), 0 1px 0 var(--line-black);
-    }
-
-    .pixel-btn {
-      font-family: 'Vazirmatn', sans-serif;
-      font-weight: 700;
-      font-size: 0.86rem;
-      border: 2px solid var(--line-black);
-      border-radius: 0;
-      padding: 9px 15px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      color: #fff;
-      background: #25201b;
-      box-shadow: 
-        inset 1px 1px 0 rgba(255, 255, 255, 0.2),
-        inset -1px -1px 0 rgba(0, 0, 0, 0.5),
-        var(--shadow-hard-md);
+      box-shadow:
+        0 -4px #050403, 0 4px #050403, -4px 0 #050403, 4px 0 #050403,
+        inset 0 4px var(--world-light), inset 0 -4px var(--world-dark),
+        0 8px #050403;
       transition: transform 0.12s ease, filter 0.15s ease;
     }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:active { transform: translateY(2px) scale(0.98); }
 
-    .pixel-btn:active {
-      transform: translateY(2px) scale(0.98);
-      box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.5), 0 1px 0 var(--line-black);
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 0;
+      font: 900 14px 'Vazirmatn', sans-serif;
+      background: #1e1a14;
+      color: #d3c6ac;
+      text-shadow: none;
+      padding: 11px 18px;
+      margin: var(--px, 4px);
+      cursor: pointer;
+      box-shadow:
+        0 -4px #050403, 0 4px #050403, -4px 0 #050403, 4px 0 #050403,
+        inset 0 4px #3d3328, inset 0 -4px #0c0a08,
+        0 8px #050403;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
     }
+    .btn-ghost:hover { background: #28221a; color: #f6eedb; }
+    .btn-ghost:active { transform: translateY(2px) scale(0.98); }
 
-    /* 4. Stepped Status Chips (Zero Border-Radius) */
+    /* 3. .chip (Three-Tone Label) */
     .chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 4px 10px;
       border-radius: 0;
-      font-size: 0.78rem;
+      font-size: 13px;
       font-weight: 800;
       border: 2px solid var(--line-black);
-      box-shadow: 
-        inset 1px 1px 0 rgba(255, 255, 255, 0.15),
-        inset -1px -1px 0 rgba(0, 0, 0, 0.5),
-        var(--shadow-hard-sm);
-      background: var(--surface-elevated);
-      color: var(--ink);
+      background: #1e1a14;
+      color: #f6eedb;
+      box-shadow: inset 0 3px #3d3328, inset 0 -3px #0c0a08, 0 2px 0 var(--line-black);
       white-space: nowrap;
     }
 
     .chip--ready {
-      background: color-mix(in srgb, var(--world) 20%, var(--surface));
+      background: var(--world);
       border-color: var(--line-black);
-      box-shadow: 
-        inset 1px 1px 0 rgba(255, 255, 255, 0.25),
-        inset -1px -1px 0 rgba(0, 0, 0, 0.5),
-        inset 0 0 0 1px var(--world),
-        var(--shadow-hard-sm);
-      color: var(--world);
-      transition: all 0.2s;
+      box-shadow: inset 0 3px var(--world-light), inset 0 -3px var(--world-dark), 0 2px 0 var(--line-black);
+      color: var(--world-ink);
     }
 
     .chip--conquered {
-      background: rgba(67, 160, 71, 0.18);
+      background: #588a7a;
       border-color: var(--line-black);
-      box-shadow: 
-        inset 1px 1px 0 rgba(255, 255, 255, 0.2),
-        inset -1px -1px 0 rgba(0, 0, 0, 0.5),
-        inset 0 0 0 1px #43a047,
-        var(--shadow-hard-sm);
-      color: #72cf78;
+      box-shadow: inset 0 3px #9bc4b7, inset 0 -3px #2e5246, 0 2px 0 var(--line-black);
+      color: #f6eedb;
     }
 
     .chip--locked {
-      background: #110e0c;
+      background: #26201a;
       border-color: var(--line-black);
-      box-shadow: 
-        inset 1px 1px 0 rgba(255, 255, 255, 0.08),
-        inset -1px -1px 0 rgba(0, 0, 0, 0.5),
-        inset 0 0 0 1px rgba(163, 150, 130, 0.2),
-        var(--shadow-hard-sm);
+      box-shadow: inset 0 3px #3d3328, inset 0 -3px #0c0a08, 0 2px 0 var(--line-black);
       color: var(--ink-muted);
-      opacity: 0.8;
+      opacity: 0.85;
     }
 
-    /* 5. Stepped Progress Bar */
+    /* 4. .progress (-> .tr) & .progress__bar (-> .sg) */
     .progress {
       width: 100%;
       height: 12px;
-      background: var(--line-black);
-      border: 2px solid var(--line-black);
-      box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(143, 114, 71, 0.35);
+      background: #2a241c;
+      border: 0;
       border-radius: 0;
-      overflow: visible;
+      overflow: hidden;
       position: relative;
-      box-sizing: border-box;
+      -webkit-mask: repeating-linear-gradient(90deg, #000 0 10px, #0000 10px 14px);
+      mask: repeating-linear-gradient(90deg, #000 0 10px, #0000 10px 14px);
     }
 
     .progress__bar {
       height: 100%;
-      background: var(--world);
+      background: linear-gradient(var(--world-light) 0 4px, var(--world) 4px 8px, var(--world-dark) 8px);
       border-radius: 0;
-      position: relative;
-      transition: width 0.3s ease, background 0.2s ease;
-      min-width: 8px;
-      max-width: 100%;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+      transition: width 0.3s ease;
     }
 
-    .progress__pip {
-      position: absolute;
-      left: -2px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 8px;
-      height: 10px;
-      background: #fff;
-      border: 2px solid var(--line-black);
-      box-shadow: 0 0 4px var(--world);
-      border-radius: 0;
-    }
-
-    /* 6. Form Input with Gold Stepped Focus */
-    .pixel-input {
+    /* 5. .portal-tab (-> .w / .w.off inside .world-portal-grid -> .wr) */
+    .world-portal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
       width: 100%;
-      background: #100e0c;
-      border: 2px solid var(--line-black);
-      box-shadow: 
-        inset 1px 1px 0 rgba(0, 0, 0, 0.6),
-        inset -1px -1px 0 rgba(255, 255, 255, 0.05),
-        inset 0 0 0 1px rgba(143, 114, 71, 0.3);
+      border-bottom: 2px solid #050403;
+      padding: 0 4px;
+      filter: drop-shadow(0 4px 0 #050403);
+    }
+
+    .portal-tab {
+      height: 60px;
+      background: linear-gradient(var(--world) 0 4px, #26201a 4px);
+      border: 0;
+      border-bottom: 2px solid transparent;
       border-radius: 0;
-      color: var(--ink);
-      padding: 10px 14px;
-      font-family: 'Vazirmatn', -apple-system, sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      box-sizing: border-box;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      color: var(--world);
+      padding: 10px 2px 6px;
+      font: 900 13px 'Vazirmatn', sans-serif;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% 100%, 0 100%);
     }
 
-    .pixel-input:focus {
-      outline: none;
-      border-color: var(--line-black);
-      box-shadow: 
-        inset 1px 1px 0 rgba(0, 0, 0, 0.6),
-        inset 0 0 0 2px var(--gold),
-        var(--shadow-hard-sm);
+    .portal-tab.active {
+      color: var(--world-ink);
+      background:
+        linear-gradient(#ffffff55, #ffffff55) 12px 6px/10px 4px no-repeat,
+        linear-gradient(var(--world) 0 62%, var(--world-dark) 62%);
+      border-bottom-color: var(--gold);
     }
 
-    .pixel-input::placeholder {
-      color: var(--ink-muted);
-      opacity: 0.65;
+    /* 6. .stat-tile (-> .w inside .wr) */
+    .stat-tile-wrap {
+      filter: drop-shadow(0 4px 0 #050403);
     }
 
-    /* 7. Crisp 16x16 Pixel SVG Icons (shape-rendering: crispEdges) */
+    .stat-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      padding: 14px 10px 10px;
+      border: 2px solid var(--line-black);
+      border-radius: 0;
+      color: var(--world-ink);
+      background:
+        linear-gradient(#ffffff55, #ffffff55) 12px 6px/10px 4px no-repeat,
+        linear-gradient(var(--world) 0 62%, var(--world-dark) 62%);
+      clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% 100%, 0 100%);
+    }
+
+    .stat-tile__value {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--world-ink);
+    }
+
+    .stat-tile__label {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--world-ink);
+      margin-top: 6px;
+      line-height: 1.2;
+    }
+
+    /* 7. .top-hud (-> .p.gs) & .bottom-nav (-> .p.gs.nv) */
+    .top-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      padding: 0 14px;
+      margin: 4px;
+      border: 2px solid #050403;
+      background:
+        linear-gradient(#c9a25e, #c9a25e) 8px 8px/6px 6px no-repeat,
+        linear-gradient(#c9a25e, #c9a25e) calc(100% - 8px) 8px/6px 6px no-repeat,
+        linear-gradient(#8f7247, #8f7247) 8px calc(100% - 8px)/6px 6px no-repeat,
+        linear-gradient(#8f7247, #8f7247) calc(100% - 8px) calc(100% - 8px)/6px 6px no-repeat,
+        linear-gradient(#ffffff0a, #0000 45%), #16130f;
+      box-shadow:
+        0 -4px #050403, 0 4px #050403, -4px 0 #050403, 4px 0 #050403,
+        inset 0 4px #2f261c, inset 0 -4px #0c0a08,
+        inset 4px 0 #231c14, inset -4px 0 #231c14,
+        0 8px #050403;
+    }
+
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 64px;
+      margin: 4px;
+      padding: 0 4px;
+      align-items: center;
+      text-align: center;
+      border-top: 2px solid #050403;
+      background:
+        linear-gradient(#c9a25e, #c9a25e) 8px 8px/6px 6px no-repeat,
+        linear-gradient(#c9a25e, #c9a25e) calc(100% - 8px) 8px/6px 6px no-repeat,
+        linear-gradient(#8f7247, #8f7247) 8px calc(100% - 8px)/6px 6px no-repeat,
+        linear-gradient(#8f7247, #8f7247) calc(100% - 8px) calc(100% - 8px)/6px 6px no-repeat,
+        linear-gradient(#ffffff0a, #0000 45%), #16130f;
+      box-shadow:
+        0 -4px #050403, 0 4px #050403, -4px 0 #050403, 4px 0 #050403,
+        inset 0 4px #2f261c, inset 0 -4px #0c0a08,
+        inset 4px 0 #231c14, inset -4px 0 #231c14,
+        0 8px #050403;
+    }
+
+    .bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #d3c6ac;
+      padding: 6px 4px;
+      margin: 4px 8px;
+    }
+
+    .bottom-nav-item.active {
+      color: #1a1409;
+      background: #c9a25e;
+      box-shadow: inset 0 4px #e2c081, inset 0 -4px #8f7247;
+    }
+
+    /* Pixel Icons */
     .pixel-icon {
       width: 16px;
       height: 16px;
@@ -588,570 +600,500 @@
       shape-rendering: crispEdges;
       image-rendering: pixelated;
     }
+    .pixel-icon--md { width: 20px; height: 20px; }
+    .pixel-icon--lg { width: 24px; height: 24px; }
 
-    .pixel-icon--md {
-      width: 20px;
-      height: 20px;
-    }
-
-    .pixel-icon--lg {
-      width: 24px;
-      height: 24px;
-    }
-
-    /* 3-Step Swatch Card */
-    .swatch-group-card {
-      background: var(--surface);
-      border: 2px solid var(--line-black);
-      box-shadow: 
-        inset 1px 1px 0 rgba(255, 255, 255, 0.1),
-        inset -1px -1px 0 rgba(0, 0, 0, 0.6),
-        inset 0 0 0 1px var(--border-subtle),
-        var(--shadow-hard-sm);
-      border-radius: 0;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    /* Swatch Cards */
     .swatch-ramp {
       display: flex;
-      height: 38px;
+      height: 36px;
       border: 2px solid var(--line-black);
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.2);
+      margin: 8px 0;
     }
-
     .ramp-step {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 0.72rem;
+      font-weight: 900;
+      font-size: 13px;
       border-left: 1px solid var(--line-black);
     }
-
-    .ramp-step:last-child {
-      border-left: none;
-    }
-
-    .swatch-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .swatch-desc {
-      font-size: 0.74rem;
-      color: var(--ink-muted);
-      line-height: 1.4;
-    }
-
+    .ramp-step:last-child { border-left: none; }
     .swatch-token-row {
       display: flex;
       justify-content: space-between;
-      font-size: 0.7rem;
+      font-size: 13px;
       font-family: monospace;
       color: var(--ink-muted);
     }
 
-    .contrast-badge {
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 0;
-      background: rgba(5, 4, 3, 0.8);
-      border: 1px solid rgba(143, 114, 71, 0.35);
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.08);
-      color: var(--gold);
-      width: fit-content;
-    }
-
-    /* Mobile Container Frame Simulation */
-    .mobile-frame-container {
-      max-width: 480px;
-      margin: 0 auto;
-      border: 2px solid var(--line-black);
-      box-shadow: 
-        inset 1px 1px 0 rgba(255, 255, 255, 0.15),
-        inset -1px -1px 0 rgba(0, 0, 0, 0.8),
-        inset 0 0 0 1px var(--line-gold),
-        var(--shadow-hard-lg);
-      border-radius: 0;
+    /* World Showcase Frame */
+    .world-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       padding: 16px;
-      background: var(--bg);
+    }
+    .showcase-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
     }
   </style>
 </head>
 <body data-world="1">
+  <div id="pixelEmbers" aria-hidden="true"></div>
 
   <div class="container">
     <div class="guide-header">
       <h1 class="hard-shadow">کیت دیزاین «پیکسلی ملایم» (Mild Pixel Design Kit 16-bit)</h1>
-      <p>استاندارد فریم‌های پلکانی بدون گردی، تایپوگرافی خوانای فارسی وزیرمتن (۷۰۰–۹۰۰)، رمپ‌های رنگ ۳ مرحله‌ای، آیکون‌های ۱۶×۱۶ شارپ و بافت دیتر ۲ پیکسلی</p>
+      <p>مرجع بصری هم‌راستا با <code>docs/pixel_reference.css</code> — بدون گوشه گرد، بدون سایهٔ محو، قاب‌های پله‌ای با <code>box-shadow</code>، سه‌تنی و خوانایی کامل فارسی</p>
     </div>
 
-    <!-- Core Principle Banner -->
-    <div class="principle-banner">
-      <svg class="pixel-icon pixel-icon--md" viewBox="0 0 16 16" style="color: var(--gold);"><path d="M7 1h2v2h1v2H9V4H7v1H6V3h1V1zM7 6h2v1H7V6zm-2 2h6v7H5V8zm2 2h2v5H7v-5z"/></svg>
-      <div>
-        <strong>اصل تغییرناپذیر خوانایی در زبان فارسی (RTL):</strong>
-        متون بدنه، معانی واژگان، سوالات و گزینه‌ها منحصراً با فونت <strong>Vazirmatn</strong> (وزن ۷۰۰ تا ۹۰۰ و حداقل ۱۴px) نمایش داده می‌شوند تا چشم کاربر به هیچ وجه خسته نشود. فونت پیکسلی <strong>Press Start 2P</strong> صرفاً به ارقام، تایمرها، شمارنده‌ها و نشان‌ها اختصاص دارد.
-      </div>
-    </div>
-
-    <!-- Active World Controller -->
-    <div class="world-switcher-bar">
+    <!-- Interactive World Switcher -->
+    <div class="glass-card glass-card--hero world-switcher-bar">
       <div class="switcher-title">
         <svg class="pixel-icon" viewBox="0 0 16 16"><path d="M2 2h3v3h2V2h2v3h2V2h3v5h-1v7H3V7H2V2zm3 6h6v6H5V8z"/></svg>
-        جهان فعال (تغییر داینامیک data-world و رمپ رنگ ۳ مرحله‌ای):
+        جهان فعال (تغییر داینامیک data-world و رمپ رنگ سه‌تنی):
       </div>
       <div class="world-pills">
         <button class="world-btn active" onclick="setWorld(1, this)">
-          <span class="dot" style="background: #d98a85;"></span>
-          جهان ۱: رز (Rose)
+          <span class="dot" style="background: var(--w1);"></span>
+          جهان ۱: رز
         </button>
         <button class="world-btn" onclick="setWorld(2, this)">
-          <span class="dot" style="background: #7fae9f;"></span>
-          جهان ۲: زنگاری (Verdigris)
+          <span class="dot" style="background: var(--w2);"></span>
+          جهان ۲: زنگاری
         </button>
         <button class="world-btn" onclick="setWorld(3, this)">
-          <span class="dot" style="background: #e6d3a8;"></span>
-          جهان ۳: کهربایی (Amber)
+          <span class="dot" style="background: var(--w3);"></span>
+          جهان ۳: کهربایی
         </button>
         <button class="world-btn" onclick="setWorld(4, this)">
-          <span class="dot" style="background: #c9663a;"></span>
-          جهان ۴: نارنجی سوخته (Burnt)
+          <span class="dot" style="background: var(--w4);"></span>
+          جهان ۴: نارنجی سوخته
         </button>
       </div>
     </div>
 
-    <!-- Section 1: 3-Step World Color Ramps -->
+    <!-- Section 1: 3-Step Color Ramps -->
     <h2 class="section-title">
       <svg class="pixel-icon pixel-icon--md" viewBox="0 0 16 16"><path d="M5 2h6l4 4-7 8-7-8 4-4zm1 2L4 6h8l-2-2H6zm-1 3l3 5 3-5H5z"/></svg>
-      ۱. رمپ‌های رنگ ۳ مرحله‌ای (3-Step Ramps) و کنتراست متن عمیق
+      ۱. رمپ‌های سه‌تنی (روشن، پایه، تیره) و متغیر --px: 4px
     </h2>
 
     <div class="grid-5">
-      <!-- World 1 -->
-      <div class="swatch-group-card">
-        <div class="swatch-title" style="color: var(--w1);">جهان ۱: رز سربی</div>
+      <div class="glass-card">
+        <div style="font-weight: 900; color: var(--w1);">جهان ۱: رز سربی</div>
         <div class="swatch-ramp">
           <div class="ramp-step" style="background: var(--w1-light); color: var(--w1-ink);">روشن</div>
           <div class="ramp-step" style="background: var(--w1); color: var(--w1-ink);">پایه</div>
           <div class="ramp-step" style="background: var(--w1-dark); color: #fff;">تیره</div>
         </div>
-        <div class="swatch-token-row"><span>--w1-light:</span><span>#e8a5a0</span></div>
-        <div class="swatch-token-row"><span>--w1:</span><span>#d98a85</span></div>
-        <div class="swatch-token-row"><span>--w1-dark:</span><span>#b8625c</span></div>
-        <div class="swatch-token-row"><span>--w1-ink:</span><span>#2a1210</span></div>
-        <div class="contrast-badge">کنتراست جوهر: 6.65:1 ✓</div>
+        <div class="swatch-token-row"><span>--w1-light</span><span>#e8a5a0</span></div>
+        <div class="swatch-token-row"><span>--w1</span><span>#d98a85</span></div>
+        <div class="swatch-token-row"><span>--w1-dark</span><span>#b8625c</span></div>
       </div>
 
-      <!-- World 2 -->
-      <div class="swatch-group-card">
-        <div class="swatch-title" style="color: var(--w2);">جهان ۲: زنگاری</div>
+      <div class="glass-card">
+        <div style="font-weight: 900; color: var(--w2);">جهان ۲: زنگاری</div>
         <div class="swatch-ramp">
           <div class="ramp-step" style="background: var(--w2-light); color: var(--w2-ink);">روشن</div>
           <div class="ramp-step" style="background: var(--w2); color: var(--w2-ink);">پایه</div>
           <div class="ramp-step" style="background: var(--w2-dark); color: #fff;">تیره</div>
         </div>
-        <div class="swatch-token-row"><span>--w2-light:</span><span>#9bc4b7</span></div>
-        <div class="swatch-token-row"><span>--w2:</span><span>#7fae9f</span></div>
-        <div class="swatch-token-row"><span>--w2-dark:</span><span>#588a7a</span></div>
-        <div class="swatch-token-row"><span>--w2-ink:</span><span>#0f241e</span></div>
-        <div class="contrast-badge">کنتراست جوهر: 6.55:1 ✓</div>
+        <div class="swatch-token-row"><span>--w2-light</span><span>#9bc4b7</span></div>
+        <div class="swatch-token-row"><span>--w2</span><span>#7fae9f</span></div>
+        <div class="swatch-token-row"><span>--w2-dark</span><span>#588a7a</span></div>
       </div>
 
-      <!-- World 3 -->
-      <div class="swatch-group-card">
-        <div class="swatch-title" style="color: var(--w3);">جهان ۳: کهربایی</div>
+      <div class="glass-card">
+        <div style="font-weight: 900; color: var(--w3);">جهان ۳: کهربایی</div>
         <div class="swatch-ramp">
           <div class="ramp-step" style="background: var(--w3-light); color: var(--w3-ink);">روشن</div>
           <div class="ramp-step" style="background: var(--w3); color: var(--w3-ink);">پایه</div>
           <div class="ramp-step" style="background: var(--w3-dark); color: var(--w3-ink);">تیره</div>
         </div>
-        <div class="swatch-token-row"><span>--w3-light:</span><span>#f3e5c4</span></div>
-        <div class="swatch-token-row"><span>--w3:</span><span>#e6d3a8</span></div>
-        <div class="swatch-token-row"><span>--w3-dark:</span><span>#cbb27a</span></div>
-        <div class="swatch-token-row"><span>--w3-ink:</span><span>#2b210e</span></div>
-        <div class="contrast-badge">کنتراست جوهر: 10.74:1 ✓</div>
+        <div class="swatch-token-row"><span>--w3-light</span><span>#f3e5c4</span></div>
+        <div class="swatch-token-row"><span>--w3</span><span>#e6d3a8</span></div>
+        <div class="swatch-token-row"><span>--w3-dark</span><span>#cbb27a</span></div>
       </div>
 
-      <!-- World 4 -->
-      <div class="swatch-group-card">
-        <div class="swatch-title" style="color: var(--w4);">جهان ۴: نارنجی</div>
+      <div class="glass-card">
+        <div style="font-weight: 900; color: var(--w4);">جهان ۴: نارنجی</div>
         <div class="swatch-ramp">
           <div class="ramp-step" style="background: var(--w4-light); color: var(--w4-ink);">روشن</div>
           <div class="ramp-step" style="background: var(--w4); color: var(--w4-ink);">پایه</div>
           <div class="ramp-step" style="background: var(--w4-dark); color: #fff;">تیره</div>
         </div>
-        <div class="swatch-token-row"><span>--w4-light:</span><span>#df8258</span></div>
-        <div class="swatch-token-row"><span>--w4:</span><span>#c9663a</span></div>
-        <div class="swatch-token-row"><span>--w4-dark:</span><span>#a2461d</span></div>
-        <div class="swatch-token-row"><span>--w4-ink:</span><span>#180702</span></div>
-        <div class="contrast-badge">کنتراست جوهر: 5.25:1 ✓</div>
+        <div class="swatch-token-row"><span>--w4-light</span><span>#df8258</span></div>
+        <div class="swatch-token-row"><span>--w4</span><span>#c9663a</span></div>
+        <div class="swatch-token-row"><span>--w4-dark</span><span>#a2461d</span></div>
       </div>
 
-      <!-- Gold Accent -->
-      <div class="swatch-group-card">
-        <div class="swatch-title" style="color: var(--gold);">طلای شوالیه</div>
+      <div class="glass-card">
+        <div style="font-weight: 900; color: var(--gold);">طلای شوالیه</div>
         <div class="swatch-ramp">
           <div class="ramp-step" style="background: var(--gold-light); color: var(--gold-ink);">روشن</div>
           <div class="ramp-step" style="background: var(--gold); color: var(--gold-ink);">پایه</div>
           <div class="ramp-step" style="background: var(--gold-dark); color: #fff;">تیره</div>
         </div>
-        <div class="swatch-token-row"><span>--gold-light:</span><span>#dfba78</span></div>
-        <div class="swatch-token-row"><span>--gold:</span><span>#c9a25e</span></div>
-        <div class="swatch-token-row"><span>--gold-dark:</span><span>#9e7b3c</span></div>
-        <div class="swatch-token-row"><span>--gold-ink:</span><span>#0e0c0b</span></div>
-        <div class="contrast-badge">کنتراست جوهر: 8.8:1 ✓</div>
+        <div class="swatch-token-row"><span>--gold-light</span><span>#e2c081</span></div>
+        <div class="swatch-token-row"><span>--gold</span><span>#c9a25e</span></div>
+        <div class="swatch-token-row"><span>--gold-dark</span><span>#8f7247</span></div>
       </div>
     </div>
 
-    <!-- Section 2: Typography & Shadows -->
-    <h2 class="section-title">
-      <svg class="pixel-icon pixel-icon--md" viewBox="0 0 16 16"><path d="M5 2h6v2h2v4h-1v5h-2v1H6v-1H4V8H3V4h2V2zm1 4v2h4V6H6zm-1 4h6v1H5v-1z"/></svg>
-      ۲. تایپوگرافی پیکسلی ملایم با سایه سخت ۲px
-    </h2>
-
-    <div class="grid-2">
-      <div class="glass-card">
-        <div style="font-size: 0.8rem; color: var(--gold); font-weight: 800; margin-bottom: 8px;">تایپوگرافی فارسی وزيرمتن (وزن ۷۰۰–۹۰۰)</div>
-        <h3 class="hard-shadow" style="font-size: 1.3rem; font-weight: 900; color: #fff; margin-bottom: 8px;">
-          دژ واژگان: پیروزی با تمرکز بر ریشه کلمات
-        </h3>
-        <p style="font-size: 0.95rem; font-weight: 700; color: var(--ink); line-height: 1.6; margin-bottom: 12px;">
-          معنی واژه «فروزش»: تابندگی، درخشندگی و روشنایی آتش. این متن با اندازه استاندارد ۱۴+ پیکسل طراحی شده تا در هنگام بازی طولانی و آزمون‌های نفس‌گیر، چشم هرگز خسته نشود.
-        </p>
-        <div style="display: flex; gap: 8px; align-items: center; font-size: 0.82rem; color: var(--ink-muted);">
-          <span>سایه سخت ۲ پیکسلی:</span>
-          <code>text-shadow: 2px 2px 0 #050403;</code>
-        </div>
-      </div>
-
-      <div class="glass-card">
-        <div style="font-size: 0.8rem; color: var(--gold); font-weight: 800; margin-bottom: 8px;">ارقام و نشان‌های آرکید (Press Start 2P)</div>
-        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(5,4,3,0.5); padding: 8px 12px; border: 2px solid var(--line-black); box-shadow: 0 2px 0 var(--line-black);">
-            <span style="font-size: 0.82rem; font-weight: 700; color: var(--ink-muted);">زمان‌سنج نبرد (.arena-timer):</span>
-            <span class="pixel-num" style="color: var(--gold); font-size: 1.1rem;">00:45</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(5,4,3,0.5); padding: 8px 12px; border: 2px solid var(--line-black); box-shadow: 0 2px 0 var(--line-black);">
-            <span style="font-size: 0.82rem; font-weight: 700; color: var(--ink-muted);">شمارنده سوالات (.arena-counter):</span>
-            <span class="pixel-num" style="color: var(--world); font-size: 0.95rem;">Q: 03/08</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(5,4,3,0.5); padding: 8px 12px; border: 2px solid var(--line-black); box-shadow: 0 2px 0 var(--line-black);">
-            <span style="font-size: 0.82rem; font-weight: 700; color: var(--ink-muted);">کد دوئل شوالیه‌ها (.qb-battle-code-chip):</span>
-            <span class="pixel-num" style="color: #72cf78; font-size: 0.9rem;">#9482</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Section 3: Stepped Frames & Dither Texture -->
+    <!-- Section 2: Card Variants & HUD Bars -->
     <h2 class="section-title">
       <svg class="pixel-icon pixel-icon--md" viewBox="0 0 16 16"><path d="M2 2h12v12H2V2zm2 2v8h8V4H4z"/></svg>
-      ۳. فریم‌های پلکانی بدون Border-Radius و بافت دیتر ۲ پیکسلی
+      ۲. کارت‌ها (عادی، Hero، فعال) و نوارهای بالا/پایین
     </h2>
 
-    <div class="grid-2">
-      <!-- Standard Mild Pixel Stepped Card -->
+    <div class="grid-3">
       <div class="glass-card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-          <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--ink);" class="hard-shadow">فریم پلکانی استاندارد (.glass-card)</h3>
-          <span class="chip chip--ready">آماده نبرد</span>
-        </div>
-        <p style="font-size: 0.88rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 16px;">
-          فاقد گوشه گرد (<code>border-radius: 0</code>). مرز بیرونی با خط ۲ پیکسل صلب مشکی، هایلایت لبه بالای ۱ پیکسل و سایه سخت ۳ پیکسلی در پایین فریم ایجاد می‌شود.
+        <h3 class="hard-shadow" style="font-weight: 900; color: var(--ink); margin-bottom: 8px;">کارت استاندارد (.glass-card)</h3>
+        <p style="font-size: 13px; color: var(--ink-muted); margin-bottom: 12px;">
+          پلهٔ مشکی بیرونی ۴px، بول داخلی ۴px و سایهٔ ۸px در پایین. بدون گوشه گرد و بدون سایهٔ محو.
         </p>
-        <div style="display: flex; gap: 8px;">
-          <button class="btn-primary">
-            <svg class="pixel-icon" viewBox="0 0 16 16"><polygon points="3 2 13 8 3 14 3 2"/></svg>
-            شروع مبارزه
-          </button>
-          <button class="btn-ghost">
-            <svg class="pixel-icon" viewBox="0 0 16 16"><path d="M2 2h12v12H2V2zm2 2v8h8V4H4z"/></svg>
-            مرور واژه‌ها
-          </button>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-primary">دکمه اصلی</button>
+          <button class="btn-ghost">دکمه ثانویه</button>
         </div>
       </div>
 
-      <!-- Hero Card with 2px Dither Pattern -->
       <div class="glass-card glass-card--hero">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-          <h3 style="font-size: 1.05rem; font-weight: 900; color: var(--gold);" class="hard-shadow">کارت بزرگ ویژه با بافت دیتر ۲px (.glass-card--hero)</h3>
-          <span class="chip chip--conquered">قلمرو فتح‌شده</span>
-        </div>
-        <p style="font-size: 0.88rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 16px;">
-          بافت شطرنجی دیتر ۲ پیکسلی رترو منحصراً در کارت‌های پس‌زمینه بزرگ با شفافیت نامحسوس ۴٪ فعال است تا حس نمایشگر ۱۶ بیتی اصیل را بدون کاهش خوانایی متن منتقل کند.
+        <h3 class="hard-shadow" style="font-weight: 900; color: var(--gold); margin-bottom: 8px;">کارت Hero (.glass-card--hero)</h3>
+        <p style="font-size: 13px; color: var(--ink-muted); margin-bottom: 12px;">
+          میخ‌های ۶×۶ طلایی در چهار گوشه با بافت دیتر ۲px بسیار ملایم (۴٪).
         </p>
-        <div class="progress" style="margin-bottom: 14px;">
-          <div class="progress__bar" style="width: 75%;">
-            <div class="progress__pip"></div>
-          </div>
+        <div class="progress" style="margin-bottom: 8px;">
+          <div class="progress__bar" id="liveProgressBar" style="width: 65%;"></div>
         </div>
-        <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; color: var(--ink-muted);">
-          <span>پیشرفت تسخیر قلمرو:</span>
-          <span style="color: var(--world); font-weight: 900;">۷۵٪ تکمیل</span>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span class="pixel-num" id="progressPercent" style="font-size: 11px; color: var(--world);">65%</span>
+          <input type="range" min="0" max="100" value="65" style="flex: 1; accent-color: var(--world);" oninput="updateLiveProgress(this.value)">
+        </div>
+      </div>
+
+      <div class="glass-card glass-card--active">
+        <h3 class="hard-shadow" style="font-weight: 900; color: var(--gold); margin-bottom: 8px;">کارت فعال (.glass-card--active)</h3>
+        <p style="font-size: 13px; color: var(--ink-muted); margin-bottom: 12px;">
+          قاب دوبل طلایی-برنزی با لبهٔ بیرونی مشکی ۸px/۱۲px برای کارت مرحلهٔ جاری.
+        </p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <span class="chip chip--ready">آماده نبرد</span>
+          <span class="chip chip--conquered">فتح شد</span>
+          <span class="chip chip--locked">قفل شده</span>
         </div>
       </div>
     </div>
 
-    <!-- Section 4: Interactive Components -->
-    <h2 class="section-title">
-      <svg class="pixel-icon pixel-icon--md" viewBox="0 0 16 16"><path d="M3 2h10v2h1v4h-2v2h-2v2h2v2H4v-2h2v-2H4V8H2V4h1V2zm2 2v4h6V4H5zM3 4H2v3h1V4zm11 0h-1v3h1V4z"/></svg>
-      ۴. کامپوننت‌های تعاملی پیکسلی (دکمه‌های آرکید، چیپ‌های پلکانی، کاشی آمار)
-    </h2>
-
-    <div class="glass-card" style="margin-bottom: 24px;">
-      <div style="display: flex; flex-direction: column; gap: 20px;">
-        
-        <!-- Buttons Group -->
-        <div>
-          <div style="font-size: 0.85rem; color: var(--gold); margin-bottom: 10px; font-weight: 800;">دکمه‌های پیکسلی با افکت فشردگی آرکید (:active translateY(2px) scale(0.98)):</div>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
-            <button class="btn-primary">
-              <svg class="pixel-icon" viewBox="0 0 16 16"><polygon points="3 2 13 8 3 14 3 2"/></svg>
-              دکمه اصلی (.btn-primary)
-            </button>
-            <button class="btn-ghost">
-              <svg class="pixel-icon" viewBox="0 0 16 16"><path d="M5 2h6v2h2v4h-1v5h-2v1H6v-1H4V8H3V4h2V2zm1 4v2h4V6H6zm-1 4h6v1H5v-1z"/></svg>
-              دکمه حاشیه‌ای (.btn-ghost)
-            </button>
-            <button class="pixel-btn">
-              <svg class="pixel-icon" viewBox="0 0 16 16"><path d="M5 2h6l4 4-7 8-7-8 4-4zm1 2L4 6h8l-2-2H6zm-1 3l3 5 3-5H5z"/></svg>
-              دکمه پنل (.pixel-btn)
-            </button>
+    <div class="grid-2" style="margin-top: 16px;">
+      <div>
+        <div class="showcase-label">نوار بالا (.top-hud → .p.gs):</div>
+        <div class="top-hud">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-weight: 900;">شوالیه واژه‌ها</span>
+            <span class="chip chip--ready"><span class="pixel-num" style="font-size: 10px;">420</span> XP</span>
           </div>
+          <span class="chip">تنظیمات</span>
         </div>
-
-        <!-- Chips Group -->
-        <div>
-          <div style="font-size: 0.85rem; color: var(--gold); margin-bottom: 10px; font-weight: 800;">کپسول‌های وضعیت پلکانی بدون Border-Radius (.chip):</div>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <span class="chip chip--ready">
-              <svg class="pixel-icon" style="width: 12px; height: 12px;" viewBox="0 0 16 16"><polygon points="3 2 13 8 3 14 3 2"/></svg>
-              آماده نبرد (.chip--ready)
-            </span>
-            <span class="chip chip--conquered">
-              <svg class="pixel-icon" style="width: 12px; height: 12px;" viewBox="0 0 16 16"><path d="M2 8l4 4 8-8-2-2-6 6-2-2z"/></svg>
-              فتح شد (.chip--conquered)
-            </span>
-            <span class="chip chip--locked">
-              <svg class="pixel-icon" style="width: 12px; height: 12px;" viewBox="0 0 16 16"><path d="M5 2h6v5H5V2zm2 2h2V3H7v1zM3 7h10v8H3V7zm4 3h2v3H7v-3z"/></svg>
-              قفل شده (.chip--locked)
-            </span>
-          </div>
+      </div>
+      <div>
+        <div class="showcase-label">نوار پایین (.bottom-nav → .p.gs.nv):</div>
+        <div class="bottom-nav">
+          <div class="bottom-nav-item active">نقشه</div>
+          <div class="bottom-nav-item">رتبه‌بندی</div>
+          <div class="bottom-nav-item">پروفایل</div>
         </div>
-
-        <!-- Stat Tiles -->
-        <div>
-          <div style="font-size: 0.85rem; color: var(--gold); margin-bottom: 10px; font-weight: 800;">کاشی‌های آمار (.stat-tile با ارقام درشت ۳۶px):</div>
-          <div class="grid-4">
-            <div class="stat-tile">
-              <div class="stat-tile__value">۴۲</div>
-              <div class="stat-tile__label">امتیاز نبرد رسمی</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-tile__value">۸</div>
-              <div class="stat-tile__label">مرحله فتح‌شده</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-tile__value">۹۶٪</div>
-              <div class="stat-tile__label">دقت پاسخگویی</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-tile__value">۳</div>
-              <div class="stat-tile__label">مدال شوالیه</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Progress Bar Interactive -->
-        <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <span style="font-size: 0.85rem; color: var(--gold); font-weight: 800;">نوار پیشرفت پلکانی (.progress با نشانگر مربعی پیکسلی):</span>
-            <span id="progressPercent" class="pixel-num" style="font-size: 0.9rem; font-weight: 800; color: var(--world);">60%</span>
-          </div>
-          <div class="progress" style="margin-bottom: 12px;">
-            <div class="progress__bar" id="liveProgressBar" style="width: 60%;">
-              <div class="progress__pip"></div>
-            </div>
-          </div>
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <span style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted);">تست اسلایدر:</span>
-            <input type="range" min="0" max="100" value="60" style="flex: 1; accent-color: var(--world);" oninput="updateLiveProgress(this.value)">
-          </div>
-        </div>
-
-        <!-- Input Field -->
-        <div>
-          <div style="font-size: 0.85rem; color: var(--gold); margin-bottom: 8px; font-weight: 800;">فیلد ورودی پیکسلی (.pixel-input با کادر طلایی پلکانی در فوکوس):</div>
-          <input type="text" class="pixel-input" placeholder="نام کاربری یا پاسخ خود را به فارسی بنویسید..." style="max-width: 440px;">
-        </div>
-
       </div>
     </div>
 
-    <!-- Section 5: Crisp 16x16 Pixel Icons & 32x32 PWA Grid -->
+    <!-- Section 3: Pixel Icons -->
     <h2 class="section-title">
       <svg class="pixel-icon pixel-icon--md" viewBox="0 0 16 16"><path d="M5 2h6v5H5V2zm2 2h2V3H7v1zM3 7h10v8H3V7zm4 3h2v3H7v-3z"/></svg>
-      ۵. ست آیکون‌های پیکسلی ۱۶×۱۶ و شبکه ۳۲×۳۲ آیکون PWA
+      ۳. آیکون‌های پیکسلی ۱۶×۱۶ شارپ
     </h2>
 
-    <div class="glass-card" style="margin-bottom: 30px;">
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; text-align: center;">
-        
-        <!-- Icon 1: Castle Tower / Navigation Map -->
-        <div style="padding: 12px 10px; background: rgba(5,4,3,0.5); border: 2px solid var(--line-black); box-shadow: 0 2px 0 var(--line-black);">
+    <div class="glass-card">
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center; justify-content: space-around;">
+        <div style="text-align: center;">
           <svg class="pixel-icon pixel-icon--lg" style="color: var(--gold);" viewBox="0 0 16 16"><path d="M2 2h3v3h2V2h2v3h2V2h3v5h-1v7H3V7H2V2zm3 6h6v6H5V8z"/></svg>
-          <div style="font-size: 0.76rem; font-weight: 700; color: var(--ink); margin-top: 6px;">نقشه و دژ</div>
-          <div class="pixel-num" style="font-size: 0.6rem; color: var(--ink-muted); margin-top: 2px;">16x16</div>
+          <div style="font-size: 13px; margin-top: 4px;">دژ</div>
         </div>
-
-        <!-- Icon 2: Trophy / Leaderboard -->
-        <div style="padding: 12px 10px; background: rgba(5,4,3,0.5); border: 2px solid var(--line-black); box-shadow: 0 2px 0 var(--line-black);">
+        <div style="text-align: center;">
           <svg class="pixel-icon pixel-icon--lg" style="color: var(--gold);" viewBox="0 0 16 16"><path d="M3 2h10v2h1v4h-2v2h-2v2h2v2H4v-2h2v-2H4V8H2V4h1V2zm2 2v4h6V4H5zM3 4H2v3h1V4zm11 0h-1v3h1V4z"/></svg>
-          <div style="font-size: 0.76rem; font-weight: 700; color: var(--ink); margin-top: 6px;">جام رتبه‌بندی</div>
-          <div class="pixel-num" style="font-size: 0.6rem; color: var(--ink-muted); margin-top: 2px;">16x16</div>
+          <div style="font-size: 13px; margin-top: 4px;">جام</div>
         </div>
-
-        <!-- Icon 3: Knight Helmet / Profile -->
-        <div style="padding: 12px 10px; background: rgba(5,4,3,0.5); border: 2px solid var(--line-black); box-shadow: 0 2px 0 var(--line-black);">
+        <div style="text-align: center;">
           <svg class="pixel-icon pixel-icon--lg" style="color: var(--gold);" viewBox="0 0 16 16"><path d="M5 2h6v2h2v4h-1v5h-2v1H6v-1H4V8H3V4h2V2zm1 4v2h4V6H6zm-1 4h6v1H5v-1z"/></svg>
-          <div style="font-size: 0.76rem; font-weight: 700; color: var(--ink); margin-top: 6px;">کلاه‌خود شوالیه</div>
-          <div class="pixel-num" style="font-size: 0.6rem; color: var(--ink-muted); margin-top: 2px;">16x16</div>
+          <div style="font-size: 13px; margin-top: 4px;">کلاه‌خود</div>
         </div>
-
-        <!-- Icon 4: Gate Lock -->
-        <div style="padding: 12px 10px; background: rgba(5,4,3,0.5); border: 2px solid var(--line-black); box-shadow: 0 2px 0 var(--line-black);">
+        <div style="text-align: center;">
           <svg class="pixel-icon pixel-icon--lg" style="color: var(--gold);" viewBox="0 0 16 16"><path d="M5 2h6v5H5V2zm2 2h2V3H7v1zM3 7h10v8H3V7zm4 3h2v3H7v-3z"/></svg>
-          <div style="font-size: 0.76rem; font-weight: 700; color: var(--ink); margin-top: 6px;">قفل دروازه</div>
-          <div class="pixel-num" style="font-size: 0.6rem; color: var(--ink-muted); margin-top: 2px;">16x16</div>
+          <div style="font-size: 13px; margin-top: 4px;">قفل</div>
         </div>
-
-        <!-- Icon 5: Candle / Flame of Life -->
-        <div style="padding: 12px 10px; background: rgba(5,4,3,0.5); border: 2px solid var(--line-black); box-shadow: 0 2px 0 var(--line-black);">
+        <div style="text-align: center;">
           <svg class="pixel-icon pixel-icon--lg" style="color: var(--gold);" viewBox="0 0 16 16"><path d="M7 1h2v2h1v2H9V4H7v1H6V3h1V1zM7 6h2v1H7V6zm-2 2h6v7H5V8zm2 2h2v5H7v-5z"/></svg>
-          <div style="font-size: 0.76rem; font-weight: 700; color: var(--ink); margin-top: 6px;">شمع جان</div>
-          <div class="pixel-num" style="font-size: 0.6rem; color: var(--ink-muted); margin-top: 2px;">16x16</div>
+          <div style="font-size: 13px; margin-top: 4px;">شمع</div>
         </div>
-
-        <!-- Icon 6: XP Diamond Gem -->
-        <div style="padding: 12px 10px; background: rgba(5,4,3,0.5); border: 2px solid var(--line-black); box-shadow: 0 2px 0 var(--line-black);">
-          <svg class="pixel-icon pixel-icon--lg" style="color: var(--gold);" viewBox="0 0 16 16"><path d="M5 2h6l4 4-7 8-7-8 4-4zm1 2L4 6h8l-2-2H6zm-1 3l3 5 3-5H5z"/></svg>
-          <div style="font-size: 0.76rem; font-weight: 700; color: var(--ink); margin-top: 6px;">الماس اکس‌پی</div>
-          <div class="pixel-num" style="font-size: 0.6rem; color: var(--ink-muted); margin-top: 2px;">16x16</div>
-        </div>
-
-        <!-- Icon 7: Battle Sword -->
-        <div style="padding: 12px 10px; background: rgba(5,4,3,0.5); border: 2px solid var(--line-black); box-shadow: 0 2px 0 var(--line-black);">
-          <svg class="pixel-icon pixel-icon--lg" style="color: var(--gold);" viewBox="0 0 16 16"><path d="M12 2h2v2h-1v1h-1v1h-1v2h-1v2H8v1H6v1H4v2H2v-2h2v-2h1V9h1V8h2V7h2V6h1V5h1V4h-1V3h-1V2h2zm-4 7l-2 2H5v1H3v1h1v-1h2v-1h1l1-2H8z"/></svg>
-          <div style="font-size: 0.76rem; font-weight: 700; color: var(--ink); margin-top: 6px;">شمشیر نبرد</div>
-          <div class="pixel-num" style="font-size: 0.6rem; color: var(--ink-muted); margin-top: 2px;">16x16</div>
-        </div>
-
-        <!-- Icon 8: Knight Shield -->
-        <div style="padding: 12px 10px; background: rgba(5,4,3,0.5); border: 2px solid var(--line-black); box-shadow: 0 2px 0 var(--line-black);">
-          <svg class="pixel-icon pixel-icon--lg" style="color: var(--gold);" viewBox="0 0 16 16"><path d="M3 2h10v6l-5 6-5-6V2zm2 2v4l3 3 3-3V4H5z"/></svg>
-          <div style="font-size: 0.76rem; font-weight: 700; color: var(--ink); margin-top: 6px;">سپر دفاع</div>
-          <div class="pixel-num" style="font-size: 0.6rem; color: var(--ink-muted); margin-top: 2px;">16x16</div>
-        </div>
-
-      </div>
-
-      <!-- PWA 32x32 Grid Icon Identity -->
-      <div style="margin-top: 20px; padding: 14px; background: rgba(5,4,3,0.4); border: 2px solid var(--line-black); display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-        <div style="width: 64px; height: 64px; background: #0e0c0b; border: 2px solid var(--line-black); box-shadow: 0 2px 0 var(--line-black); display: flex; align-items: center; justify-content: center;">
-          <img src="./assets/icon.svg" alt="PWA Icon" style="width: 48px; height: 48px; image-rendering: pixelated;">
-        </div>
-        <div>
-          <div style="font-size: 0.88rem; font-weight: 800; color: var(--gold);" class="hard-shadow">آیکون اپلیکیشن PWA (منطبق بر شبکه ۳۲×۳۲)</div>
-          <p style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); margin-top: 4px; line-height: 1.5;">
-            حفظ هویت تثبیت‌شده: پنجره طاقی گوتیک، شیشه‌های رنگی رز و زنگاری، ستون سربی مشکی و کلاه‌خود شوالیه با دریچه دید شفاف. کاملاً اسنپ‌شده به شبکه ۳۲×۳۲ پیکسل با ویژگی <code>shape-rendering="crispEdges"</code>.
-          </p>
+        <div style="text-align: center;">
+          <svg class="pixel-icon pixel-icon--lg" style="color: var(--gold);" viewBox="0 0 16 16"><path d="M12 2h2v2h-1v1h-1v1h-1v2h-1v2H8v1H6v1H4v2H2v-2h2v-2h1V9h1V8h2V7h2V6h1V5h1V4h-1V3h-1V2h2z"/></svg>
+          <div style="font-size: 13px; margin-top: 4px;">شمشیر</div>
         </div>
       </div>
     </div>
 
-    <!-- Section 6: 4-World Side-by-Side Comparison -->
+    <!-- Section 4: ALL Components Across All 4 Worlds -->
     <h2 class="section-title">
       <svg class="pixel-icon pixel-icon--md" viewBox="0 0 16 16"><path d="M2 2h5v5H2V2zm7 0h5v5H9V2zm0 7h5v5H9V9zM2 9h5v5H2V9z"/></svg>
-      ۶. پیش‌نمایش موازی ۴ جهان با فریم‌های پیکسلی ملایم در شل موبایل
+      ۴. نمایش کامل همهٔ کامپوننت‌ها در هر چهار جهان
     </h2>
 
     <div class="grid-2">
-      <!-- World 1 Mock -->
-      <div style="--world-light: var(--w1-light); --world: var(--w1); --world-dark: var(--w1-dark); --world-ink: var(--w1-ink); --world-tint: rgba(217, 138, 133, 0.08);">
+      <!-- WORLD 1 SHOWCASE -->
+      <div class="glass-card glass-card--hero world-showcase" data-world="1">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 class="hard-shadow" style="font-weight: 900; color: var(--world);">جهان ۱: گورستان واژه (رز)</h3>
+          <span class="chip chip--ready">آماده</span>
+        </div>
+
+        <div class="world-portal-grid">
+          <button class="portal-tab active" data-world="1">واژگان</button>
+          <button class="portal-tab" data-world="2">کنایه</button>
+          <button class="portal-tab" data-world="3">ادبیات</button>
+          <button class="portal-tab" data-world="4">دوئل</button>
+        </div>
+
+        <div class="glass-card">
+          <div style="font-weight: 900; margin-bottom: 4px;">کارت استاندارد</div>
+          <div style="font-size: 13px; color: var(--ink-muted);">متن فارسی خوانا با قاب پله‌ای .glass-card</div>
+        </div>
+
         <div class="glass-card glass-card--hero">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <span style="font-weight: 900; color: var(--world);" class="hard-shadow">جهان ۱: دژ گورستان (واژگان)</span>
-            <span class="chip chip--ready">رز سربی</span>
+          <div style="font-weight: 900; margin-bottom: 4px;">کارت Hero با میخ‌های طلایی</div>
+          <div style="font-size: 13px; color: var(--ink-muted);">بافت دیتر ۴٪ + گل‌میخ‌های گوشه</div>
+        </div>
+
+        <div class="glass-card glass-card--active">
+          <div style="font-weight: 900; margin-bottom: 4px;">کارت فعال با قاب طلایی</div>
+          <div style="font-size: 13px; color: var(--ink-muted);">کادر برجستهٔ مرحلهٔ فعلی</div>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-primary">ورود به نبرد</button>
+          <button class="btn-ghost">مرور کارت‌ها</button>
+        </div>
+
+        <div class="grid-2" style="gap: 10px;">
+          <div class="stat-tile-wrap">
+            <div class="stat-tile">
+              <div class="stat-tile__value pixel-num" style="font-size: 20px;">8/8</div>
+              <div class="stat-tile__label">مراحل فتح‌شده</div>
+            </div>
           </div>
-          <div class="progress" style="margin-bottom: 12px;">
-            <div class="progress__bar" style="width: 40%;"><div class="progress__pip"></div></div>
+          <div class="stat-tile-wrap">
+            <div class="stat-tile">
+              <div class="stat-tile__value pixel-num" style="font-size: 20px;">94%</div>
+              <div class="stat-tile__label">میانگین دقت</div>
+            </div>
           </div>
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-size: 0.8rem; font-weight: 700; color: var(--ink-muted);">کنتراست جوهر: 6.65:1</span>
-            <button class="btn-primary" style="padding: 6px 14px; font-size: 0.8rem;">ورود به نبرد</button>
-          </div>
+        </div>
+
+        <div class="progress">
+          <div class="progress__bar" style="width: 75%;"></div>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <span class="chip chip--ready">آماده</span>
+          <span class="chip chip--conquered">فتح شد</span>
+          <span class="chip chip--locked">قفل</span>
         </div>
       </div>
 
-      <!-- World 2 Mock -->
-      <div style="--world-light: var(--w2-light); --world: var(--w2); --world-dark: var(--w2-dark); --world-ink: var(--w2-ink); --world-tint: rgba(127, 174, 159, 0.08);">
+      <!-- WORLD 2 SHOWCASE -->
+      <div class="glass-card glass-card--hero world-showcase" data-world="2">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 class="hard-shadow" style="font-weight: 900; color: var(--world);">جهان ۲: برج کنایه و ایهام (زنگاری)</h3>
+          <span class="chip chip--ready">آماده</span>
+        </div>
+
+        <div class="world-portal-grid">
+          <button class="portal-tab" data-world="1">واژگان</button>
+          <button class="portal-tab active" data-world="2">کنایه</button>
+          <button class="portal-tab" data-world="3">ادبیات</button>
+          <button class="portal-tab" data-world="4">دوئل</button>
+        </div>
+
+        <div class="glass-card">
+          <div style="font-weight: 900; margin-bottom: 4px;">کارت استاندارد</div>
+          <div style="font-size: 13px; color: var(--ink-muted);">متن فارسی خوانا با قاب پله‌ای .glass-card</div>
+        </div>
+
         <div class="glass-card glass-card--hero">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <span style="font-weight: 900; color: var(--world);" class="hard-shadow">جهان ۲: شهر ساعت‌دار (کنایه)</span>
-            <span class="chip chip--ready">زنگاری</span>
+          <div style="font-weight: 900; margin-bottom: 4px;">کارت Hero با میخ‌های طلایی</div>
+          <div style="font-size: 13px; color: var(--ink-muted);">بافت دیتر ۴٪ + گل‌میخ‌های گوشه</div>
+        </div>
+
+        <div class="glass-card glass-card--active">
+          <div style="font-weight: 900; margin-bottom: 4px;">کارت فعال با قاب طلایی</div>
+          <div style="font-size: 13px; color: var(--ink-muted);">کادر برجستهٔ مرحلهٔ فعلی</div>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-primary">ورود به نبرد</button>
+          <button class="btn-ghost">مرور کارت‌ها</button>
+        </div>
+
+        <div class="grid-2" style="gap: 10px;">
+          <div class="stat-tile-wrap">
+            <div class="stat-tile">
+              <div class="stat-tile__value pixel-num" style="font-size: 20px;">3/4</div>
+              <div class="stat-tile__label">مراحل فتح‌شده</div>
+            </div>
           </div>
-          <div class="progress" style="margin-bottom: 12px;">
-            <div class="progress__bar" style="width: 65%;"><div class="progress__pip"></div></div>
+          <div class="stat-tile-wrap">
+            <div class="stat-tile">
+              <div class="stat-tile__value pixel-num" style="font-size: 20px;">88%</div>
+              <div class="stat-tile__label">میانگین دقت</div>
+            </div>
           </div>
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-size: 0.8rem; font-weight: 700; color: var(--ink-muted);">کنتراست جوهر: 6.55:1</span>
-            <button class="btn-primary" style="padding: 6px 14px; font-size: 0.8rem;">ورود به نبرد</button>
-          </div>
+        </div>
+
+        <div class="progress">
+          <div class="progress__bar" style="width: 60%;"></div>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <span class="chip chip--ready">آماده</span>
+          <span class="chip chip--conquered">فتح شد</span>
+          <span class="chip chip--locked">قفل</span>
         </div>
       </div>
 
-      <!-- World 3 Mock -->
-      <div style="--world-light: var(--w3-light); --world: var(--w3); --world-dark: var(--w3-dark); --world-ink: var(--w3-ink); --world-tint: rgba(230, 211, 168, 0.08);">
+      <!-- WORLD 3 SHOWCASE -->
+      <div class="glass-card glass-card--hero world-showcase" data-world="3">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 class="hard-shadow" style="font-weight: 900; color: var(--world);">جهان ۳: معبد تاریخ ادبیات (کهربایی)</h3>
+          <span class="chip chip--ready">آماده</span>
+        </div>
+
+        <div class="world-portal-grid">
+          <button class="portal-tab" data-world="1">واژگان</button>
+          <button class="portal-tab" data-world="2">کنایه</button>
+          <button class="portal-tab active" data-world="3">ادبیات</button>
+          <button class="portal-tab" data-world="4">دوئل</button>
+        </div>
+
+        <div class="glass-card">
+          <div style="font-weight: 900; margin-bottom: 4px;">کارت استاندارد</div>
+          <div style="font-size: 13px; color: var(--ink-muted);">متن فارسی خوانا با قاب پله‌ای .glass-card</div>
+        </div>
+
         <div class="glass-card glass-card--hero">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <span style="font-weight: 900; color: var(--world);" class="hard-shadow">جهان ۳: محراب شیشه‌ای (ایهام)</span>
-            <span class="chip chip--ready">کهربایی</span>
+          <div style="font-weight: 900; margin-bottom: 4px;">کارت Hero با میخ‌های طلایی</div>
+          <div style="font-size: 13px; color: var(--ink-muted);">بافت دیتر ۴٪ + گل‌میخ‌های گوشه</div>
+        </div>
+
+        <div class="glass-card glass-card--active">
+          <div style="font-weight: 900; margin-bottom: 4px;">کارت فعال با قاب طلایی</div>
+          <div style="font-size: 13px; color: var(--ink-muted);">کادر برجستهٔ مرحلهٔ فعلی</div>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-primary">ورود به نبرد</button>
+          <button class="btn-ghost">مرور کارت‌ها</button>
+        </div>
+
+        <div class="grid-2" style="gap: 10px;">
+          <div class="stat-tile-wrap">
+            <div class="stat-tile">
+              <div class="stat-tile__value pixel-num" style="font-size: 20px;">2/2</div>
+              <div class="stat-tile__label">مراحل فتح‌شده</div>
+            </div>
           </div>
-          <div class="progress" style="margin-bottom: 12px;">
-            <div class="progress__bar" style="width: 85%;"><div class="progress__pip"></div></div>
+          <div class="stat-tile-wrap">
+            <div class="stat-tile">
+              <div class="stat-tile__value pixel-num" style="font-size: 20px;">100%</div>
+              <div class="stat-tile__label">میانگین دقت</div>
+            </div>
           </div>
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-size: 0.8rem; font-weight: 700; color: var(--ink-muted);">کنتراست جوهر: 10.74:1</span>
-            <button class="btn-primary" style="padding: 6px 14px; font-size: 0.8rem;">ورود به نبرد</button>
-          </div>
+        </div>
+
+        <div class="progress">
+          <div class="progress__bar" style="width: 100%;"></div>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <span class="chip chip--ready">آماده</span>
+          <span class="chip chip--conquered">فتح شد</span>
+          <span class="chip chip--locked">قفل</span>
         </div>
       </div>
 
-      <!-- World 4 Mock -->
-      <div style="--world-light: var(--w4-light); --world: var(--w4); --world-dark: var(--w4-dark); --world-ink: var(--w4-ink); --world-tint: rgba(201, 102, 58, 0.08);">
+      <!-- WORLD 4 SHOWCASE -->
+      <div class="glass-card glass-card--hero world-showcase" data-world="4">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 class="hard-shadow" style="font-weight: 900; color: var(--world);">جهان ۴: دوئل شوالیه‌ها (نارنجی)</h3>
+          <span class="chip chip--ready">آماده</span>
+        </div>
+
+        <div class="world-portal-grid">
+          <button class="portal-tab" data-world="1">واژگان</button>
+          <button class="portal-tab" data-world="2">کنایه</button>
+          <button class="portal-tab" data-world="3">ادبیات</button>
+          <button class="portal-tab active" data-world="4">دوئل</button>
+        </div>
+
+        <div class="glass-card">
+          <div style="font-weight: 900; margin-bottom: 4px;">کارت استاندارد</div>
+          <div style="font-size: 13px; color: var(--ink-muted);">متن فارسی خوانا با قاب پله‌ای .glass-card</div>
+        </div>
+
         <div class="glass-card glass-card--hero">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <span style="font-weight: 900; color: var(--world);" class="hard-shadow">جهان ۴: دژ آتشین (درخت مرده)</span>
-            <span class="chip chip--ready">نارنجی سوخته</span>
+          <div style="font-weight: 900; margin-bottom: 4px;">کارت Hero با میخ‌های طلایی</div>
+          <div style="font-size: 13px; color: var(--ink-muted);">بافت دیتر ۴٪ + گل‌میخ‌های گوشه</div>
+        </div>
+
+        <div class="glass-card glass-card--active">
+          <div style="font-weight: 900; margin-bottom: 4px;">کارت فعال با قاب طلایی</div>
+          <div style="font-size: 13px; color: var(--ink-muted);">کادر برجستهٔ مرحلهٔ فعلی</div>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-primary">ساخت دوئل</button>
+          <button class="btn-ghost">ورود با کد</button>
+        </div>
+
+        <div class="grid-2" style="gap: 10px;">
+          <div class="stat-tile-wrap">
+            <div class="stat-tile">
+              <div class="stat-tile__value pixel-num" style="font-size: 20px;">7</div>
+              <div class="stat-tile__label">بردهای دوئل</div>
+            </div>
           </div>
-          <div class="progress" style="margin-bottom: 12px;">
-            <div class="progress__bar" style="width: 25%;"><div class="progress__pip"></div></div>
+          <div class="stat-tile-wrap">
+            <div class="stat-tile">
+              <div class="stat-tile__value pixel-num" style="font-size: 20px;">+20</div>
+              <div class="stat-tile__label">پاداش XP</div>
+            </div>
           </div>
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-size: 0.8rem; font-weight: 700; color: var(--ink-muted);">کنتراست جوهر: 5.25:1</span>
-            <button class="btn-primary" style="padding: 6px 14px; font-size: 0.8rem;">ورود به نبرد</button>
-          </div>
+        </div>
+
+        <div class="progress">
+          <div class="progress__bar" style="width: 45%;"></div>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <span class="chip chip--ready">آماده</span>
+          <span class="chip chip--conquered">فتح شد</span>
+          <span class="chip chip--locked">قفل</span>
         </div>
       </div>
     </div>
-
   </div>
 
   <script>
