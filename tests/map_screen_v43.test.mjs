@@ -37,17 +37,17 @@ describe('Map Screen & Battle Review Gating Suite (v4.3)', () => {
       assert.ok(htmlContent.includes('height: 64px;') && htmlContent.includes('min-height: 64px;'), 'Tabs must have fixed 64px height');
     });
 
-    it('has 24px line icons with stroke 1.75 across tabs', () => {
+    it('has 24px crisp pixel icons across tabs', () => {
       assert.ok(htmlContent.includes('.portal-tab svg {') && htmlContent.includes('width: 24px;') && htmlContent.includes('height: 24px;'), 'Tab SVG icons must be 24px');
-      assert.ok(htmlContent.includes('stroke-width: 1.75;'), 'SVG icons must use stroke-width 1.75');
+      assert.ok(htmlContent.includes('shape-rendering: crispEdges;') && htmlContent.includes('fill: currentColor;'), 'Tab SVG icons must use crispEdges pixel fill');
     });
 
     it('shows gold underline for active tab and accent color for active label and icon', () => {
       assert.ok(htmlContent.includes('.portal-tab.active {') && htmlContent.includes('border-bottom-color: var(--gold'), 'Active tab must have gold underline');
-      assert.ok(htmlContent.includes('.portal-tab[data-world="1"].active svg { stroke: var(--gold'), 'World 1 active gold');
-      assert.ok(htmlContent.includes('.portal-tab[data-world="2"].active svg { stroke: var(--teal'), 'World 2 active teal');
-      assert.ok(htmlContent.includes('.portal-tab[data-world="3"].active svg { stroke: var(--rose'), 'World 3 active rose');
-      assert.ok(htmlContent.includes('.portal-tab[data-world="4"].active svg { stroke: var(--ember'), 'World 4 active ember');
+      assert.ok(htmlContent.includes('.portal-tab[data-world="1"].active svg { fill: currentColor; color: var(--gold'), 'World 1 active gold');
+      assert.ok(htmlContent.includes('.portal-tab[data-world="2"].active svg { fill: currentColor; color: var(--teal'), 'World 2 active teal');
+      assert.ok(htmlContent.includes('.portal-tab[data-world="3"].active svg { fill: currentColor; color: var(--rose'), 'World 3 active rose');
+      assert.ok(htmlContent.includes('.portal-tab[data-world="4"].active svg { fill: currentColor; color: var(--ember'), 'World 4 active ember');
     });
 
     it('positions the Gothic arch motif watermark ONLY behind world summary title area with <=6% opacity', () => {
@@ -62,14 +62,13 @@ describe('Map Screen & Battle Review Gating Suite (v4.3)', () => {
   });
 
   describe('TASK 3: Icons for World 3 (Iham) and World 4 (Inferno)', () => {
-    it('uses a theatre/venetian mask icon for World 3 (Iham)', () => {
-      // Venetian mask path from lucide
-      assert.ok(htmlContent.includes('data-world="3"') && htmlContent.includes('M2 12a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V7h-3a8 8 0 0 0-5 2 8 8 0 0 0-5-2H2Z'), 'World 3 tab must have venetian/theatre mask SVG');
+    it('uses a theatre/venetian mask pixel icon for World 3 (Iham)', () => {
+      assert.ok(htmlContent.includes('data-world="3"') && htmlContent.includes('href="#ic-mask"'), 'World 3 tab must reference pixel #ic-mask symbol');
       assert.ok(!htmlContent.includes('data-world="3" onclick="switchWorld(3)">\n        <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5'), 'Dollar icon must be completely removed from World 3');
     });
 
-    it('uses a castle tower with flame icon for World 4 (Inferno Fortress)', () => {
-      assert.ok(htmlContent.includes('data-world="4"') && htmlContent.includes('M5 21h14') && htmlContent.includes('M12 1.5c1 1.2'), 'World 4 tab must have castle tower with flame SVG');
+    it('uses a castle tower pixel icon for World 4 (Inferno Fortress)', () => {
+      assert.ok(htmlContent.includes('data-world="4"') && htmlContent.includes('href="#ic-castle"'), 'World 4 tab must reference pixel #ic-castle symbol');
     });
   });
 

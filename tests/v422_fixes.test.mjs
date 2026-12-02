@@ -150,7 +150,7 @@ describe('v5.1.0 Minimalist Gothic UI & Architecture Suite', () => {
 
     it('strictly gates battle button on map view with lock until stage studied', () => {
       assert.ok(htmlContent.includes('user?.stats?.studiedStageIds?.includes(st.id) || completed.includes(st.id)'), 'Must check studied or completed status on map');
-      assert.ok(htmlContent.includes('battleBtn.textContent = "🔒 نبرد";'), 'Must show lock on unstudied battle button');
+      assert.ok(htmlContent.includes('aria-label", "نبرد (قفل - نیاز به مرور)"') && htmlContent.includes('<use href="#ic-lock"></use>'), 'Must show pixel lock icon on unstudied battle button');
     });
 
     it('optimizes World 1 map layout to fit 8 stages inside 100dvh', () => {

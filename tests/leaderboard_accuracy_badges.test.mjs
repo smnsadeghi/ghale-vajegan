@@ -27,16 +27,16 @@ describe('Accuracy Breakdown & Flawless-Only Leaderboard Badges Suite', () => {
 
   it('2. Accuracy score row in victory breakdown shows flawless tag when no mistakes occur', () => {
     assert.ok(htmlContent.includes('if (isFlawlessRun) {'), 'Must check isFlawlessRun');
-    assert.ok(htmlContent.includes('flawlessValEl.innerHTML = `<span class="victory-flawless-tag" title="بدون باخت">⚡ بدون خطا (+${flawlessBonusXP} XP)</span>`;'),
-      'Must render flawless bonus tag when error-free');
+    assert.ok(htmlContent.includes('flawlessValEl.innerHTML = `<span class="victory-flawless-tag" title="بدون باخت"><svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-bolt"></use></svg> بدون خطا (+${flawlessBonusXP} XP)</span>`;'),
+      'Must render flawless bonus tag with pixel bolt icon when error-free');
   });
 
   it('3. Overall Leaderboard ONLY displays "بدون خطا" badge for error-free players, others get no badge', () => {
     // Check that isErrorFree requires flawlessCount > 0 and totalLosses === 0
     assert.ok(htmlContent.includes('const isErrorFree = (flawlessCount > 0 && totalLosses === 0);'),
       'isErrorFree must strictly require flawlessCount > 0 and totalLosses === 0');
-    assert.ok(htmlContent.includes('⚡ بدون خطا</span>'),
-      'Badge text must be "بدون خطا"');
+    assert.ok(htmlContent.includes('<use href="#ic-bolt"></use></svg> بدون خطا</span>'),
+      'Badge text must be "بدون خطا" with pixel bolt icon');
 
     // Check that retry/losses badge was removed from leaderboard rows
     assert.ok(!htmlContent.includes('⚠️ ${totalLosses} باخت'),

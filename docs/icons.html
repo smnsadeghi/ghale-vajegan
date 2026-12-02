@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سیستم آیکون پیکسلی ۱۲×۱۲ | قلعه واژگان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Vazirmatn:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background:
+        repeating-conic-gradient(#0000 0 25%, #ffffff07 0 50%) 0 0 / 4px 4px,
+        linear-gradient(#2a1a10 0 56px, #1f140d 56px 128px, #160f0a 128px 230px, #0e0c0b 230px);
+      background-color: #0e0c0b;
+      color: #f6eedb;
+      font-family: 'Vazirmatn', sans-serif;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .header-box {
+      padding: 16px 20px;
+      margin: 4px 4px 24px;
+      background: linear-gradient(#ffffff0a, #0000 45%), #16130f;
+      box-shadow:
+        0 -4px #050403, 0 4px #050403, -4px 0 #050403, 4px 0 #050403,
+        inset 0 4px #2f261c, inset 0 -4px #0c0a08, inset 4px 0 #231c14, inset -4px 0 #231c14,
+        0 8px #050403;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #c9a25e;
+      text-shadow: 0 3px 0 #050403;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: #d3c6ac;
+      line-height: 1.7;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      margin: 4px;
+      padding: 14px;
+      background: linear-gradient(#ffffff0a, #0000 45%), #16130f;
+      box-shadow:
+        0 -4px #050403, 0 4px #050403, -4px 0 #050403, 4px 0 #050403,
+        inset 0 4px #2f261c, inset 0 -4px #0c0a08, inset 4px 0 #231c14, inset -4px 0 #231c14,
+        0 8px #050403;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    .card.approved {
+      box-shadow:
+        0 -4px #c9a25e, 0 4px #8f7247, -4px 0 #8f7247, 4px 0 #c9a25e,
+        0 -8px #050403, 8px 0 #050403, -8px 0 #050403, 0 12px #050403,
+        inset 0 4px #2f261c, inset 0 -4px #0c0a08;
+    }
+    .card-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 2px solid #26201a;
+      padding-bottom: 8px;
+    }
+    .ic-id {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      color: #f6eedb;
+      direction: ltr;
+    }
+    .tag {
+      font-size: 13px;
+      font-weight: 900;
+      padding: 2px 6px;
+      background: #26201a;
+      color: #d3c6ac;
+    }
+    .card.approved .tag {
+      background: #c9a25e;
+      color: #1a1409;
+    }
+    .previews {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 12px;
+      padding: 8px 0;
+    }
+    .sample {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .stage-18 {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0e0c0b;
+      border: 2px solid #2a241c;
+      color: #f6eedb;
+    }
+    .stage-96 {
+      width: 108px;
+      height: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        repeating-conic-gradient(#120f0d 0 25%, #181410 0 50%) 0 0 / 16px 16px;
+      border: 2px solid #2a241c;
+      color: #c9a25e;
+    }
+    .sz {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      color: #8f7247;
+      direction: ltr;
+    }
+    svg.px-ic {
+      display: block;
+      fill: currentColor;
+      shape-rendering: crispEdges;
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="ic-book" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M1 2h4v7H1zM7 2h4v7H7zM5 3h2v7H5z"/>
+    </symbol>
+    <symbol id="ic-crown" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M1 4h2v2h2V2h2v4h2V4h2v6H1z"/>
+    </symbol>
+    <symbol id="ic-user" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M4 1h4v4H4zM2 7h8v4H2z"/>
+    </symbol>
+    <symbol id="ic-lock" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path fill-rule="evenodd" d="M3 1h6v4h1v6H2V5h1zm2 2v2h2V3z"/>
+    </symbol>
+    <symbol id="ic-sound-on" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M4 2h1v8H4zM9 2h1v1H9zM3 3h1v6H3zM6 3h1v1H6zM10 3h1v6H10zM1 4h2v4H1zM7 4h1v4H7zM6 8h1v1H6zM9 9h1v1H9z"/>
+    </symbol>
+    <symbol id="ic-sound-off" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M4 2h1v8H4zM3 3h1v6H3zM6 3h1v1H6zM10 3h1v1H10zM1 4h2v4H1zM7 4h1v1H7zM9 4h1v1H9zM8 5h1v2H8zM7 7h1v1H7zM9 7h1v1H9zM6 8h1v1H6zM10 8h1v1H10z"/>
+    </symbol>
+    <symbol id="ic-exit" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M1 1h4v2H1zM1 3h2v8H1zM8 3h1v6H8zM9 4h1v4H9zM5 5h3v2H5zM10 5h1v2H10zM3 9h2v2H3z"/>
+    </symbol>
+    <symbol id="ic-back" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M7 2h1v8H7zM8 3h1v6H8zM9 4h1v4H9zM1 5h6v2H1zM10 5h1v2H10z"/>
+    </symbol>
+    <symbol id="ic-close" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M2 2h2v2H2zM8 2h2v2H8zM4 3h1v6H4zM7 3h1v6H7zM3 4h1v1H3zM8 4h1v1H8zM5 5h2v2H5zM3 7h1v3H3zM8 7h1v3H8zM2 8h1v2H2zM9 8h1v2H9z"/>
+    </symbol>
+    <symbol id="ic-clock" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M3 1h6v1H3zM2 2h1v1H2zM9 2h1v1H9zM1 3h1v6H1zM5 3h1v4H5zM10 3h1v6H10zM6 6h3v1H6zM2 9h1v1H2zM9 9h1v1H9zM3 10h6v1H3z"/>
+    </symbol>
+    <symbol id="ic-star" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M5 1h2v7H5zM4 3h1v6H4zM7 3h1v6H7zM1 4h3v1H1zM8 4h3v1H8zM2 5h2v1H2zM8 5h2v1H8zM3 6h1v3H3zM8 6h1v3H8zM2 8h1v2H2zM9 8h1v2H9zM1 9h1v1H1zM10 9h1v1H10z"/>
+    </symbol>
+    <symbol id="ic-check" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M9 2h2v2H9zM8 3h1v3H8zM7 4h1v3H7zM9 4h1v1H9zM1 5h2v2H1zM6 5h1v3H6zM3 6h1v3H3zM5 6h1v3H5zM2 7h1v1H2zM4 7h1v3H4z"/>
+    </symbol>
+    <symbol id="ic-skull" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M3 1h6v3H3zM2 2h1v6H2zM9 2h1v6H9zM1 3h1v4H1zM10 3h1v4H10zM5 4h2v3H5zM3 6h2v3H3zM7 6h2v3H7zM5 8h2v3H5zM3 9h1v2H3zM8 9h1v2H8z"/>
+    </symbol>
+    <symbol id="ic-swords" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M1 1h2v2H1zM9 1h2v2H9zM3 2h1v3H3zM8 2h1v3H8zM2 3h1v1H2zM9 3h1v1H9zM4 4h1v2H4zM7 4h1v2H7zM5 5h2v2H5zM2 7h1v1H2zM4 7h1v1H4zM7 7h1v1H7zM9 7h1v1H9zM3 8h1v1H3zM8 8h1v1H8zM1 9h2v2H1zM4 9h1v1H4zM7 9h1v1H7zM9 9h2v2H9z"/>
+    </symbol>
+    <symbol id="ic-key" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M4 1h4v1H4zM3 2h2v2H3zM7 2h2v2H7zM4 4h4v1H4zM5 5h2v6H5zM7 7h2v1H7zM7 9h3v1H7z"/>
+    </symbol>
+    <symbol id="ic-hourglass" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M2 1h8v1H2zM3 2h1v2H3zM8 2h1v2H8zM4 3h4v2H4zM5 5h2v2H5zM4 7h1v1H4zM7 7h1v1H7zM3 8h1v3H3zM5 8h2v3H5zM8 8h1v3H8zM4 9h1v2H4zM7 9h1v2H7zM2 10h1v1H2zM9 10h1v1H9z"/>
+    </symbol>
+    <symbol id="ic-unlock" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M3 1h6v1H3zM3 2h2v9H3zM7 2h2v1H7zM2 5h1v6H2zM5 5h5v6H5z"/>
+    </symbol>
+    <symbol id="ic-refresh" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M7 1h1v5H7zM2 2h5v2H2zM8 2h1v3H8zM1 3h1v5H1zM9 3h1v1H9zM2 4h1v5H2zM9 6h2v2H9zM3 8h1v2H3zM8 8h2v1H8zM4 9h5v1H4zM4 10h4v1H4z"/>
+    </symbol>
+    <symbol id="ic-mask" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M1 2h4v2H1zM7 2h4v2H7zM5 3h2v7H5zM1 4h2v3H1zM9 4h2v3H9zM3 6h2v3H3zM7 6h2v3H7zM2 7h1v1H2zM9 7h1v1H9z"/>
+    </symbol>
+    <symbol id="ic-castle" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M5 1h2v2H5zM4 2h1v1H4zM7 2h1v1H7zM2 4h2v7H2zM5 4h2v4H5zM8 4h2v7H8zM4 5h1v6H4zM7 5h1v6H7zM1 10h1v1H1zM10 10h1v1H10z"/>
+    </symbol>
+    <symbol id="ic-helmet" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M4 1h4v3H4zM3 2h1v2H3zM8 2h1v2H8zM2 3h1v5H2zM9 3h1v5H9zM3 6h2v4H3zM7 6h2v4H7zM5 9h2v1H5z"/>
+    </symbol>
+    <symbol id="ic-bell" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M5 1h2v10H5zM3 2h2v7H3zM7 2h2v7H7zM2 3h1v6H2zM9 3h1v6H9zM1 7h1v2H1zM10 7h1v2H10z"/>
+    </symbol>
+    <symbol id="ic-chart" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M5 2h2v8H5zM9 4h2v6H9zM1 6h2v4H1zM3 9h2v1H3zM7 9h2v1H7z"/>
+    </symbol>
+    <symbol id="ic-target" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M3 1h6v1H3zM2 2h1v1H2zM9 2h1v1H9zM1 3h1v6H1zM4 3h4v1H4zM10 3h1v6H10zM3 4h1v4H3zM8 4h1v4H8zM5 5h2v2H5zM4 8h4v1H4zM2 9h1v1H2zM9 9h1v1H9zM3 10h6v1H3z"/>
+    </symbol>
+    <symbol id="ic-bolt" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M6 1h3v1H6zM5 2h3v1H5zM4 3h3v1H4zM3 4h3v3H3zM2 5h1v1H2zM6 5h3v3H6zM9 6h1v1H9zM5 8h3v1H5zM4 9h3v1H4zM3 10h2v1H3z"/>
+    </symbol>
+    <symbol id="ic-alert" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M5 1h2v2H5zM4 2h1v9H4zM7 2h1v9H7zM3 3h1v8H3zM8 3h1v8H8zM2 5h1v6H2zM9 5h1v6H9zM1 7h1v4H1zM5 7h2v1H5zM10 7h1v4H10zM5 10h2v1H5z"/>
+    </symbol>
+    <symbol id="ic-map" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M1 2h3v8H1zM8 2h3v8H8zM4 3h4v1H4zM5 4h2v7H5zM4 9h1v2H4zM7 9h1v2H7z"/>
+    </symbol>
+    <symbol id="ic-medal" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M2 1h2v1H2zM8 1h2v1H8zM3 2h2v1H3zM7 2h2v1H7zM4 3h4v2H4zM3 4h1v1H3zM8 4h1v1H8zM2 5h1v5H2zM9 5h1v5H9zM5 6h2v3H5zM4 7h1v1H4zM7 7h1v1H7zM3 10h6v1H3z"/>
+    </symbol>
+    <symbol id="ic-trash" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M4 1h4v2H4zM1 2h3v1H1zM8 2h3v1H8zM2 4h8v1H2zM2 5h1v6H2zM4 5h1v6H4zM7 5h1v6H7zM9 5h1v6H9zM3 10h1v1H3zM5 10h2v1H5zM8 10h1v1H8z"/>
+    </symbol>
+    <symbol id="ic-copy" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M3 1h8v1H3zM3 2h1v9H3zM10 2h1v6H10zM1 4h2v7H1zM4 4h4v7H4zM9 7h1v1H9z"/>
+    </symbol>
+    <symbol id="ic-quill" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M6 1h5v1H6zM5 2h2v2H5zM8 2h3v2H8zM4 3h1v5H4zM7 3h1v3H7zM3 4h1v4H3zM5 4h1v3H5zM8 4h2v1H8zM6 5h1v1H6zM2 6h1v3H2zM1 8h1v3H1zM4 10h7v1H4z"/>
+    </symbol>
+    <symbol id="ic-flag" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M2 1h2v10H2zM4 2h6v1H4zM4 3h5v3H4zM9 5h1v1H9z"/>
+    </symbol>
+    <symbol id="ic-shield" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M1 1h10v2H1zM1 3h4v1H1zM7 3h4v1H7zM1 4h3v2H1zM8 4h3v2H8zM4 5h1v5H4zM7 5h1v5H7zM2 6h2v2H2zM8 6h2v2H8zM5 7h2v4H5zM3 8h1v1H3zM8 8h1v1H8z"/>
+    </symbol>
+    <symbol id="ic-scroll" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M2 1h8v2H2zM3 3h6v1H3zM3 4h1v7H3zM8 4h1v7H8zM4 5h4v1H4zM4 7h4v4H4zM2 9h1v2H2zM9 9h1v2H9z"/>
+    </symbol>
+    <symbol id="ic-flame" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M6 1h1v6H6zM5 2h1v5H5zM7 2h1v6H7zM4 3h1v1H4zM2 4h1v6H2zM8 4h1v7H8zM3 5h2v3H3zM9 5h1v5H9zM1 6h1v3H1zM10 6h1v3H10zM3 8h1v3H3zM4 10h4v1H4z"/>
+    </symbol>
+    <symbol id="ic-eye" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M3 3h6v1H3zM2 4h2v1H2zM8 4h2v1H8zM1 5h2v2H1zM5 5h2v2H5zM9 5h2v2H9zM2 7h2v1H2zM8 7h2v1H8zM3 8h6v1H3z"/>
+    </symbol>
+  </svg>
+
+  <div class="wrap">
+    <div class="header-box">
+      <h1>مجموعه آیکون‌های پیکسلی ۱۲×۱۲ قلعه واژگان</h1>
+      <p class="subtitle">
+        همهٔ آیکون‌ها روی شبکهٔ صحیح ۱۲×۱۲ بدون منحنی، با ویژگی <code dir="ltr">shape-rendering="crispEdges"</code> و <code dir="ltr">fill="currentColor"</code> ساخته شده‌اند و در دو اندازهٔ ۱۸px و ۹۶px روی پس‌زمینهٔ تیره نمایش داده می‌شوند.
+      </p>
+    </div>
+
+    <div class="grid" id="iconGrid"></div>
+  </div>
+
+  <script>
+    const icons = [
+      { id: "ic-book", label: "تأییدشده", approved: true },
+      { id: "ic-crown", label: "تأییدشده", approved: true },
+      { id: "ic-user", label: "تأییدشده", approved: true },
+      { id: "ic-lock", label: "تأییدشده", approved: true },
+      { id: "ic-sound-on", label: "اصلی" },
+      { id: "ic-sound-off", label: "اصلی" },
+      { id: "ic-exit", label: "اصلی" },
+      { id: "ic-back", label: "اصلی" },
+      { id: "ic-close", label: "اصلی" },
+      { id: "ic-clock", label: "اصلی" },
+      { id: "ic-star", label: "اصلی" },
+      { id: "ic-check", label: "اصلی" },
+      { id: "ic-skull", label: "اصلی" },
+      { id: "ic-swords", label: "اصلی" },
+      { id: "ic-key", label: "اصلی" },
+      { id: "ic-hourglass", label: "اصلی" },
+      { id: "ic-unlock", label: "تکمیلی" },
+      { id: "ic-refresh", label: "تکمیلی" },
+      { id: "ic-mask", label: "تکمیلی" },
+      { id: "ic-castle", label: "تکمیلی" },
+      { id: "ic-helmet", label: "تکمیلی" },
+      { id: "ic-bell", label: "تکمیلی" },
+      { id: "ic-chart", label: "تکمیلی" },
+      { id: "ic-target", label: "تکمیلی" },
+      { id: "ic-bolt", label: "تکمیلی" },
+      { id: "ic-alert", label: "تکمیلی" },
+      { id: "ic-map", label: "تکمیلی" },
+      { id: "ic-medal", label: "تکمیلی" },
+      { id: "ic-trash", label: "تکمیلی" },
+      { id: "ic-copy", label: "تکمیلی" },
+      { id: "ic-quill", label: "تکمیلی" },
+      { id: "ic-flag", label: "نشان" },
+      { id: "ic-shield", label: "نشان" },
+      { id: "ic-scroll", label: "نشان" },
+      { id: "ic-flame", label: "نشان" },
+      { id: "ic-eye", label: "نشان" }
+    ];
+
+    const grid = document.getElementById("iconGrid");
+    grid.innerHTML = icons.map(ic => `
+      <div class="card ${ic.approved ? "approved" : ""}">
+        <div class="card-head">
+          <span class="ic-id">#${ic.id}</span>
+          <span class="tag">${ic.label}</span>
+        </div>
+        <div class="previews">
+          <div class="sample">
+            <div class="stage-18">
+              <svg class="px-ic" width="18" height="18"><use href="#${ic.id}"></use></svg>
+            </div>
+            <span class="sz">18px</span>
+          </div>
+          <div class="sample">
+            <div class="stage-96">
+              <svg class="px-ic" width="96" height="96"><use href="#${ic.id}"></use></svg>
+            </div>
+            <span class="sz">96px</span>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>

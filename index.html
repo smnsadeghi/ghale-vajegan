@@ -472,18 +472,34 @@
       opacity: 0.65;
     }
 
-    /* 7. Gothic Linear 2px Icons (No Emojis) */
+    /* 7. Unified 12x12 Pixel Icons (No Emojis) */
     .g-icon {
       width: 20px;
       height: 20px;
-      stroke: currentColor;
-      stroke-width: 2px;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
       vertical-align: middle;
       display: inline-block;
       flex-shrink: 0;
+    }
+    .ic-inline {
+      width: 14px;
+      height: 14px;
+      vertical-align: -2px;
+    }
+    .opt-icon,
+    .badge-lock-icon,
+    .badge-card-icon svg,
+    .lb-badge-mini svg,
+    .capsule-tab svg,
+    .teacher-bell-btn svg,
+    .qb-modal-title svg,
+    .qb-action-icon svg,
+    .qb-delete-btn svg {
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
     }
 
     * {
@@ -1030,7 +1046,8 @@
     .top-hud-round-btn .g-icon {
       width: 20px;
       height: 20px;
-      stroke: currentColor;
+      fill: currentColor;
+      stroke: none;
       display: block;
       margin: auto;
     }
@@ -1141,7 +1158,9 @@
       width: 15px;
       height: 15px;
       flex-shrink: 0;
-      stroke: currentColor;
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
     }
     .arena-timer {
       font-family: 'Press Start 2P', monospace, sans-serif;
@@ -1185,6 +1204,9 @@
       width: 14px;
       height: 14px;
       color: var(--gold, #c9a24d);
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
       flex-shrink: 0;
     }
     .arena-player-name {
@@ -1790,6 +1812,9 @@
       width: 13px;
       height: 13px;
       color: #d6bc82;
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
       flex-shrink: 0;
     }
 
@@ -2723,22 +2748,20 @@
     .portal-tab svg {
       width: 24px;
       height: 24px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      transition: color 0.18s ease, stroke 0.18s ease;
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
+      transition: color 0.18s ease, fill 0.18s ease;
       flex-shrink: 0;
     }
-    .portal-tab[data-world="1"].active svg { stroke: var(--gold, #c9a24d); color: var(--gold, #c9a24d); }
-    .portal-tab[data-world="2"].active svg { stroke: var(--teal, #6fb8a8); color: var(--teal, #6fb8a8); }
-    .portal-tab[data-world="3"].active svg { stroke: var(--rose, #c9777f); color: var(--rose, #c9777f); }
-    .portal-tab[data-world="4"].active svg { stroke: var(--ember, #d9703a); color: var(--ember, #d9703a); }
+    .portal-tab[data-world="1"].active svg { fill: currentColor; color: var(--gold, #c9a24d); }
+    .portal-tab[data-world="2"].active svg { fill: currentColor; color: var(--teal, #6fb8a8); }
+    .portal-tab[data-world="3"].active svg { fill: currentColor; color: var(--rose, #c9777f); }
+    .portal-tab[data-world="4"].active svg { fill: currentColor; color: var(--ember, #d9703a); }
 
     .portal-tab[data-world].active svg,
     .portal-tab[data-world].active .portal-counter {
-      stroke: var(--world-ink, #120c06);
+      fill: var(--world-ink, #120c06);
       color: var(--world-ink, #120c06);
     }
     .portal-tab:not(.active) .portal-counter {
@@ -2967,9 +2990,9 @@
     .path-node--completed svg {
       width: 12px;
       height: 12px;
-      stroke: #090a0d;
-      stroke-width: 3;
-      fill: none;
+      fill: #090a0d;
+      stroke: none;
+      shape-rendering: crispEdges;
     }
 
     /* Stage Tower Cards (.tower-card -> .p, .stage-open -> .p+.gf) */
@@ -3074,9 +3097,9 @@
     .stage-lock-icon svg {
       width: 15px;
       height: 15px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
     }
     .stage-progress-row {
       display: flex;
@@ -3119,9 +3142,9 @@
     .stage-complete-badge svg {
       width: 12px;
       height: 12px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.2;
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
     }
     .stage-progress-count {
       font-size: 13px;
@@ -3188,9 +3211,9 @@
     .hint-icon svg {
       width: 14px;
       height: 14px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
     }
     .hint-text {
       font-size: 0.75rem;
@@ -3258,9 +3281,9 @@
     .boss-badge-icon svg {
       width: 18px;
       height: 18px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
     }
     .boss-content-middle {
       display: flex;
@@ -3297,9 +3320,9 @@
     .boss-lock-label-wrap svg {
       width: 16px;
       height: 16px;
-      stroke: var(--ink-muted);
-      fill: none;
-      stroke-width: 2;
+      fill: var(--ink-muted);
+      stroke: none;
+      shape-rendering: crispEdges;
     }
     .boss-lock-text {
       font-size: 0.75rem;
@@ -3687,6 +3710,12 @@
       margin-bottom: 12px;
     }
     .pending-hourglass {
+      width: 44px;
+      height: 44px;
+      color: var(--gold);
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
       margin-bottom: 8px;
       filter: drop-shadow(0 2px 8px rgba(201, 162, 94, 0.3));
     }
@@ -3768,6 +3797,12 @@
       margin-bottom: 12px;
     }
     .rejected-icon {
+      width: 42px;
+      height: 42px;
+      color: var(--w4);
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
       margin-bottom: 6px;
       filter: drop-shadow(0 2px 8px rgba(201, 125, 125, 0.25));
     }
@@ -4087,8 +4122,14 @@
     }
     .lb-medal {
       display: block;
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
     }
+    .lb-medal--gold { color: #d4af37; }
+    .lb-medal--silver { color: #b0bec5; }
+    .lb-medal--bronze { color: #b07d58; }
     .lb-rank-num {
       font-size: 0.76rem;
       font-weight: 800;
@@ -5350,7 +5391,9 @@
     .study-back-btn svg {
       width: 16px;
       height: 16px;
-      stroke: currentColor;
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
     }
     .study-title {
       font-size: 0.98rem;
@@ -5671,8 +5714,10 @@
     .study-rotate-icon {
       width: 15px;
       height: 15px;
-      stroke: var(--world, var(--gold));
-      stroke-width: 2;
+      color: var(--world, var(--gold));
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
       animation: rotateNudge 3s infinite ease-in-out;
     }
     @keyframes rotateNudge {
@@ -5828,7 +5873,10 @@
     .study-hint-icon {
       width: 13px;
       height: 13px;
-      stroke: var(--gold, #c9a24d);
+      color: var(--gold, #c9a24d);
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
     }
     .study-hint-text {
       font-size: 0.78rem;
@@ -6254,7 +6302,10 @@
     .study-empty-icon {
       width: 48px;
       height: 48px;
-      stroke: var(--text-muted, #8c836f);
+      color: var(--text-muted, #8c836f);
+      fill: currentColor;
+      stroke: none;
+      shape-rendering: crispEdges;
     }
     .study-empty-title {
       font-size: 1.15rem;
@@ -6866,6 +6917,116 @@
 </style>
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="ic-book" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M1 2h4v7H1zM7 2h4v7H7zM5 3h2v7H5z"/>
+    </symbol>
+    <symbol id="ic-crown" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M1 4h2v2h2V2h2v4h2V4h2v6H1z"/>
+    </symbol>
+    <symbol id="ic-user" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M4 1h4v4H4zM2 7h8v4H2z"/>
+    </symbol>
+    <symbol id="ic-lock" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path fill-rule="evenodd" d="M3 1h6v4h1v6H2V5h1zm2 2v2h2V3z"/>
+    </symbol>
+    <symbol id="ic-sound-on" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M4 2h1v8H4zM9 2h1v1H9zM3 3h1v6H3zM6 3h1v1H6zM10 3h1v6H10zM1 4h2v4H1zM7 4h1v4H7zM6 8h1v1H6zM9 9h1v1H9z"/>
+    </symbol>
+    <symbol id="ic-sound-off" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M4 2h1v8H4zM3 3h1v6H3zM6 3h1v1H6zM10 3h1v1H10zM1 4h2v4H1zM7 4h1v1H7zM9 4h1v1H9zM8 5h1v2H8zM7 7h1v1H7zM9 7h1v1H9zM6 8h1v1H6zM10 8h1v1H10z"/>
+    </symbol>
+    <symbol id="ic-exit" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M1 1h4v2H1zM1 3h2v8H1zM8 3h1v6H8zM9 4h1v4H9zM5 5h3v2H5zM10 5h1v2H10zM3 9h2v2H3z"/>
+    </symbol>
+    <symbol id="ic-back" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M7 2h1v8H7zM8 3h1v6H8zM9 4h1v4H9zM1 5h6v2H1zM10 5h1v2H10z"/>
+    </symbol>
+    <symbol id="ic-close" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M2 2h2v2H2zM8 2h2v2H8zM4 3h1v6H4zM7 3h1v6H7zM3 4h1v1H3zM8 4h1v1H8zM5 5h2v2H5zM3 7h1v3H3zM8 7h1v3H8zM2 8h1v2H2zM9 8h1v2H9z"/>
+    </symbol>
+    <symbol id="ic-clock" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M3 1h6v1H3zM2 2h1v1H2zM9 2h1v1H9zM1 3h1v6H1zM5 3h1v4H5zM10 3h1v6H10zM6 6h3v1H6zM2 9h1v1H2zM9 9h1v1H9zM3 10h6v1H3z"/>
+    </symbol>
+    <symbol id="ic-star" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M5 1h2v7H5zM4 3h1v6H4zM7 3h1v6H7zM1 4h3v1H1zM8 4h3v1H8zM2 5h2v1H2zM8 5h2v1H8zM3 6h1v3H3zM8 6h1v3H8zM2 8h1v2H2zM9 8h1v2H9zM1 9h1v1H1zM10 9h1v1H10z"/>
+    </symbol>
+    <symbol id="ic-check" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M9 2h2v2H9zM8 3h1v3H8zM7 4h1v3H7zM9 4h1v1H9zM1 5h2v2H1zM6 5h1v3H6zM3 6h1v3H3zM5 6h1v3H5zM2 7h1v1H2zM4 7h1v3H4z"/>
+    </symbol>
+    <symbol id="ic-skull" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M3 1h6v3H3zM2 2h1v6H2zM9 2h1v6H9zM1 3h1v4H1zM10 3h1v4H10zM5 4h2v3H5zM3 6h2v3H3zM7 6h2v3H7zM5 8h2v3H5zM3 9h1v2H3zM8 9h1v2H8z"/>
+    </symbol>
+    <symbol id="ic-swords" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M1 1h2v2H1zM9 1h2v2H9zM3 2h1v3H3zM8 2h1v3H8zM2 3h1v1H2zM9 3h1v1H9zM4 4h1v2H4zM7 4h1v2H7zM5 5h2v2H5zM2 7h1v1H2zM4 7h1v1H4zM7 7h1v1H7zM9 7h1v1H9zM3 8h1v1H3zM8 8h1v1H8zM1 9h2v2H1zM4 9h1v1H4zM7 9h1v1H7zM9 9h2v2H9z"/>
+    </symbol>
+    <symbol id="ic-key" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M4 1h4v1H4zM3 2h2v2H3zM7 2h2v2H7zM4 4h4v1H4zM5 5h2v6H5zM7 7h2v1H7zM7 9h3v1H7z"/>
+    </symbol>
+    <symbol id="ic-hourglass" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M2 1h8v1H2zM3 2h1v2H3zM8 2h1v2H8zM4 3h4v2H4zM5 5h2v2H5zM4 7h1v1H4zM7 7h1v1H7zM3 8h1v3H3zM5 8h2v3H5zM8 8h1v3H8zM4 9h1v2H4zM7 9h1v2H7zM2 10h1v1H2zM9 10h1v1H9z"/>
+    </symbol>
+    <symbol id="ic-unlock" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M3 1h6v1H3zM3 2h2v9H3zM7 2h2v1H7zM2 5h1v6H2zM5 5h5v6H5z"/>
+    </symbol>
+    <symbol id="ic-refresh" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M7 1h1v5H7zM2 2h5v2H2zM8 2h1v3H8zM1 3h1v5H1zM9 3h1v1H9zM2 4h1v5H2zM9 6h2v2H9zM3 8h1v2H3zM8 8h2v1H8zM4 9h5v1H4zM4 10h4v1H4z"/>
+    </symbol>
+    <symbol id="ic-mask" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M1 2h4v2H1zM7 2h4v2H7zM5 3h2v7H5zM1 4h2v3H1zM9 4h2v3H9zM3 6h2v3H3zM7 6h2v3H7zM2 7h1v1H2zM9 7h1v1H9z"/>
+    </symbol>
+    <symbol id="ic-castle" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M5 1h2v2H5zM4 2h1v1H4zM7 2h1v1H7zM2 4h2v7H2zM5 4h2v4H5zM8 4h2v7H8zM4 5h1v6H4zM7 5h1v6H7zM1 10h1v1H1zM10 10h1v1H10z"/>
+    </symbol>
+    <symbol id="ic-helmet" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M4 1h4v3H4zM3 2h1v2H3zM8 2h1v2H8zM2 3h1v5H2zM9 3h1v5H9zM3 6h2v4H3zM7 6h2v4H7zM5 9h2v1H5z"/>
+    </symbol>
+    <symbol id="ic-bell" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M5 1h2v10H5zM3 2h2v7H3zM7 2h2v7H7zM2 3h1v6H2zM9 3h1v6H9zM1 7h1v2H1zM10 7h1v2H10z"/>
+    </symbol>
+    <symbol id="ic-chart" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M5 2h2v8H5zM9 4h2v6H9zM1 6h2v4H1zM3 9h2v1H3zM7 9h2v1H7z"/>
+    </symbol>
+    <symbol id="ic-target" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M3 1h6v1H3zM2 2h1v1H2zM9 2h1v1H9zM1 3h1v6H1zM4 3h4v1H4zM10 3h1v6H10zM3 4h1v4H3zM8 4h1v4H8zM5 5h2v2H5zM4 8h4v1H4zM2 9h1v1H2zM9 9h1v1H9zM3 10h6v1H3z"/>
+    </symbol>
+    <symbol id="ic-bolt" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M6 1h3v1H6zM5 2h3v1H5zM4 3h3v1H4zM3 4h3v3H3zM2 5h1v1H2zM6 5h3v3H6zM9 6h1v1H9zM5 8h3v1H5zM4 9h3v1H4zM3 10h2v1H3z"/>
+    </symbol>
+    <symbol id="ic-alert" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M5 1h2v2H5zM4 2h1v9H4zM7 2h1v9H7zM3 3h1v8H3zM8 3h1v8H8zM2 5h1v6H2zM9 5h1v6H9zM1 7h1v4H1zM5 7h2v1H5zM10 7h1v4H10zM5 10h2v1H5z"/>
+    </symbol>
+    <symbol id="ic-map" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M1 2h3v8H1zM8 2h3v8H8zM4 3h4v1H4zM5 4h2v7H5zM4 9h1v2H4zM7 9h1v2H7z"/>
+    </symbol>
+    <symbol id="ic-medal" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M2 1h2v1H2zM8 1h2v1H8zM3 2h2v1H3zM7 2h2v1H7zM4 3h4v2H4zM3 4h1v1H3zM8 4h1v1H8zM2 5h1v5H2zM9 5h1v5H9zM5 6h2v3H5zM4 7h1v1H4zM7 7h1v1H7zM3 10h6v1H3z"/>
+    </symbol>
+    <symbol id="ic-trash" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M4 1h4v2H4zM1 2h3v1H1zM8 2h3v1H8zM2 4h8v1H2zM2 5h1v6H2zM4 5h1v6H4zM7 5h1v6H7zM9 5h1v6H9zM3 10h1v1H3zM5 10h2v1H5zM8 10h1v1H8z"/>
+    </symbol>
+    <symbol id="ic-copy" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M3 1h8v1H3zM3 2h1v9H3zM10 2h1v6H10zM1 4h2v7H1zM4 4h4v7H4zM9 7h1v1H9z"/>
+    </symbol>
+    <symbol id="ic-quill" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M6 1h5v1H6zM5 2h2v2H5zM8 2h3v2H8zM4 3h1v5H4zM7 3h1v3H7zM3 4h1v4H3zM5 4h1v3H5zM8 4h2v1H8zM6 5h1v1H6zM2 6h1v3H2zM1 8h1v3H1zM4 10h7v1H4z"/>
+    </symbol>
+    <symbol id="ic-flag" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M2 1h2v10H2zM4 2h6v1H4zM4 3h5v3H4zM9 5h1v1H9z"/>
+    </symbol>
+    <symbol id="ic-shield" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M1 1h10v2H1zM1 3h4v1H1zM7 3h4v1H7zM1 4h3v2H1zM8 4h3v2H8zM4 5h1v5H4zM7 5h1v5H7zM2 6h2v2H2zM8 6h2v2H8zM5 7h2v4H5zM3 8h1v1H3zM8 8h1v1H8z"/>
+    </symbol>
+    <symbol id="ic-scroll" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M2 1h8v2H2zM3 3h6v1H3zM3 4h1v7H3zM8 4h1v7H8zM4 5h4v1H4zM4 7h4v4H4zM2 9h1v2H2zM9 9h1v2H9z"/>
+    </symbol>
+    <symbol id="ic-flame" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M6 1h1v6H6zM5 2h1v5H5zM7 2h1v6H7zM4 3h1v1H4zM2 4h1v6H2zM8 4h1v7H8zM3 5h2v3H3zM9 5h1v5H9zM1 6h1v3H1zM10 6h1v3H10zM3 8h1v3H3zM4 10h4v1H4z"/>
+    </symbol>
+    <symbol id="ic-eye" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor">
+      <path d="M3 3h6v1H3zM2 4h2v1H2zM8 4h2v1H8zM1 5h2v2H1zM5 5h2v2H5zM9 5h2v2H9zM2 7h2v1H2zM8 7h2v1H8zM3 8h6v1H3z"/>
+    </symbol>
+  </svg>
   <div id="pixelEmbers" aria-hidden="true"></div>
   <!-- APP LAUNCH / SPLASH SCREEN -->
   <div id="appSplashScreen" class="app-splash-screen" aria-hidden="true">
@@ -6887,7 +7048,7 @@
   <!-- IN-APP NOTIFICATION BANNER (For Students & Alerts) -->
   <div id="studentNotifBanner" class="hidden" style="margin-bottom:10px; padding:10px 14px; border-radius:4px; font-size:0.82rem; display:flex; justify-content:space-between; align-items:center; background:#141b24; border:1px solid var(--amber); color:var(--amber);">
     <div id="studentNotifMsg"></div>
-    <button id="btnDismissStudentNotif" style="background:transparent; border:none; color:var(--steel); cursor:pointer; font-size:1rem; padding:0 4px;" title="بستن">✕</button>
+    <button id="btnDismissStudentNotif" style="background:transparent; border:none; color:var(--steel); cursor:pointer; font-size:1rem; padding:0 4px;" title="بستن" aria-label="بستن"><svg class="g-icon" style="width:16px;height:16px;"><use href="#ic-close"></use></svg></button>
   </div>
 
 
@@ -6896,24 +7057,20 @@
     <div class="top-hud-right">
       <span id="userGreeting" class="user-greeting" title="مشاهده شناسنامه و نشان‌ها">شوالیه آزمایشی</span>
       <span class="xp-readout chip chip--ready">
-        <svg class="g-icon" style="width:13px;height:13px;" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="g-icon" style="width:13px;height:13px;" aria-hidden="true"><use href="#ic-star"></use></svg>
         <span id="userXP">0</span> XP
       </span>
       <span id="userGradePill" class="grade-indicator-pill" onclick="toggleDemoGrade()">پایه دهم</span>
     </div>
     <div class="top-hud-left">
       <button id="btnAudio" class="top-hud-round-btn" aria-label="تنظیمات صدا" title="تغییر وضعیت صدا">
-        <svg id="svgSoundIcon" class="g-icon" style="width:20px;height:20px;display:block;margin:auto;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        <svg id="svgSoundIcon" class="g-icon" style="width:20px;height:20px;display:block;margin:auto;" aria-hidden="true">
+          <use href="#ic-sound-on"></use>
         </svg>
       </button>
       <button id="btnLogout" class="top-hud-round-btn" aria-label="خروج از حساب" title="خروج از حساب">
-        <svg class="g-icon" style="width:18px;height:18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-          <polyline points="16 17 21 12 16 7" />
-          <line x1="21" y1="12" x2="9" y2="12" />
+        <svg class="g-icon" style="width:18px;height:18px;" aria-hidden="true">
+          <use href="#ic-exit"></use>
         </svg>
       </button>
     </div>
@@ -6993,8 +7150,8 @@
               ? = 4 + 3
             </div>
             <button type="button" id="btnRefreshCaptcha" class="btn-ghost captcha-refresh-btn" title="کد جدید" aria-label="تغییر کد امنیتی">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.19"/>
+              <svg class="g-icon" style="width:18px;height:18px;" aria-hidden="true">
+                <use href="#ic-refresh"></use>
               </svg>
             </button>
             <input type="text" id="loginCaptchaInput" class="field-input pixel-input" placeholder="پاسخ عددی" maxlength="3" inputmode="numeric" style="flex:1; text-align:center; font-size:1rem; height:42px;" autocomplete="off" />
@@ -7022,35 +7179,29 @@
     <!-- 4-WORLD PORTAL GATE SWITCHER (Equal grid, 24px line icons, clean counter, zero name clutter) -->
     <div class="world-portal-grid" id="worldPortalTabs">
       <button class="portal-tab portal-tab--w1 active" data-world="1" onclick="switchWorld(1)" aria-label="گورستان واژه" title="گورستان واژه">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        <svg width="24" height="24" aria-hidden="true">
+          <use href="#ic-book"></use>
         </svg>
         <span class="portal-counter font-pixel" id="portalCount1">۰/۸</span>
       </button>
 
       <button class="portal-tab portal-tab--w2" data-world="2" onclick="switchWorld(2)" aria-label="برج کنایه و ایهام" title="برج کنایه و ایهام">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        <svg width="24" height="24" aria-hidden="true">
+          <use href="#ic-clock"></use>
         </svg>
         <span class="portal-counter font-pixel" id="portalCount2">۰/۴</span>
       </button>
 
       <button class="portal-tab portal-tab--w3" data-world="3" onclick="switchWorld(3)" aria-label="معبد تاریخ ادبیات" title="معبد تاریخ ادبیات">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 12a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V7h-3a8 8 0 0 0-5 2 8 8 0 0 0-5-2H2Z"/>
-          <path d="M6 11c1.5 0 3 .5 3 2-2 0-3 0-3-2Z"/>
-          <path d="M18 11c-1.5 0-3 .5-3 2 2 0 3 0 3-2Z"/>
+        <svg width="24" height="24" aria-hidden="true">
+          <use href="#ic-mask"></use>
         </svg>
         <span class="portal-counter font-pixel" id="portalCount3">۰/۲</span>
       </button>
 
       <button class="portal-tab portal-tab--w4" data-world="4" onclick="switchWorld(4)" aria-label="دوئل شوالیه‌ها" title="دوئل شوالیه‌ها">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 21h14"/>
-          <path d="M7 21V10h10v11"/>
-          <path d="M10 21v-3a2 2 0 0 1 4 0v3"/>
-          <path d="M7 10V7h2v2h2V7h2v2h2V7h2v3"/>
-          <path d="M12 1.5c1 1.2 1.8 2.2 1.8 3.5a1.8 1.8 0 1 1-3.6 0c0-1.3.8-2.3 1.8-3.5z"/>
+        <svg width="24" height="24" aria-hidden="true">
+          <use href="#ic-castle"></use>
         </svg>
         <span class="portal-counter font-pixel" id="portalCount4">۰/۲</span>
       </button>
@@ -7089,7 +7240,7 @@
       <!-- 1. Sleek Top Bar: Back (Right), Title (Center), Counter (Left) -->
       <div class="study-header">
         <button id="btnStudyBack" type="button" class="study-back-btn" aria-label="بازگشت به نقشه" title="بازگشت به نقشه">
-          <svg class="g-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          <svg class="g-icon" aria-hidden="true"><use href="#ic-back"></use></svg>
           <span>بازگشت</span>
         </button>
         <div id="studyStageTitle" class="study-title"></div>
@@ -7112,7 +7263,7 @@
               <span id="studyDeckBack2Tag" class="study-card-tag">واژه</span>
               <div id="studyDeckBack2Word" class="study-card-word">واژه</div>
               <div class="study-flip-hint">
-                <svg class="g-icon study-rotate-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <svg class="g-icon study-rotate-icon" aria-hidden="true"><use href="#ic-refresh"></use></svg>
                 <span>بزن تا معنی رو ببینی</span>
               </div>
             </div>
@@ -7126,7 +7277,7 @@
               <div class="study-meanings-list"></div>
               <div class="study-hint-block">
                 <div class="study-hint-header">
-                  <svg class="g-icon study-hint-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5zM16 8 2 22M17.5 15H9"/></svg>
+                  <svg class="g-icon study-hint-icon" aria-hidden="true"><use href="#ic-quill"></use></svg>
                   <span>نکته ادبی</span>
                 </div>
                 <div class="study-hint-text"></div>
@@ -7139,7 +7290,7 @@
               <span id="studyDeckBack1Tag" class="study-card-tag">واژه</span>
               <div id="studyDeckBack1Word" class="study-card-word">واژه</div>
               <div class="study-flip-hint">
-                <svg class="g-icon study-rotate-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <svg class="g-icon study-rotate-icon" aria-hidden="true"><use href="#ic-refresh"></use></svg>
                 <span>بزن تا معنی رو ببینی</span>
               </div>
             </div>
@@ -7153,7 +7304,7 @@
               <div class="study-meanings-list"></div>
               <div class="study-hint-block">
                 <div class="study-hint-header">
-                  <svg class="g-icon study-hint-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5zM16 8 2 22M17.5 15H9"/></svg>
+                  <svg class="g-icon study-hint-icon" aria-hidden="true"><use href="#ic-quill"></use></svg>
                   <span>نکته ادبی</span>
                 </div>
                 <div class="study-hint-text"></div>
@@ -7168,7 +7319,7 @@
               <span id="studyCardTag" class="study-card-tag">واژه</span>
               <div id="studyCardWord" class="study-card-word">واژه</div>
               <div id="studyFlipHint" class="study-flip-hint">
-                <svg class="g-icon study-rotate-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <svg class="g-icon study-rotate-icon" aria-hidden="true"><use href="#ic-refresh"></use></svg>
                 <span>بزن تا معنی رو ببینی</span>
               </div>
             </div>
@@ -7184,7 +7335,7 @@
               <div id="studyMeanings" class="study-meanings-list"></div>
               <div id="studyHintBlock" class="study-hint-block">
                 <div class="study-hint-header">
-                  <svg class="g-icon study-hint-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5zM16 8 2 22M17.5 15H9"/></svg>
+                  <svg class="g-icon study-hint-icon" aria-hidden="true"><use href="#ic-quill"></use></svg>
                   <span>نکته ادبی</span>
                 </div>
                 <div id="studyHint" class="study-hint-text"></div>
@@ -7254,7 +7405,7 @@
 
           <!-- Friendly Empty State (Task 2 Edge Case) -->
           <div id="studyEmptyState" class="study-empty-state hidden" aria-live="polite">
-            <svg class="g-icon study-empty-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <svg class="g-icon study-empty-icon" aria-hidden="true"><use href="#ic-alert"></use></svg>
             <div class="study-empty-title">کارتی برای یادگیری یافت نشد</div>
             <div class="study-empty-desc">این مرحله در حال حاضر واژه‌ای برای نمایش ندارد.</div>
           </div>
@@ -7280,9 +7431,8 @@
     <div class="study-sheet-panel">
       <div class="study-sheet-handle"></div>
       <div class="study-sheet-icon">
-        <svg viewBox="0 0 24 24" class="g-icon" style="width:24px;height:24px;" aria-hidden="true">
-          <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        <svg class="g-icon" style="width:24px;height:24px;" aria-hidden="true">
+          <use href="#ic-lock"></use>
         </svg>
       </div>
       <div class="study-sheet-title" id="studySheetTitle">نبرد قفل است</div>
@@ -7307,13 +7457,12 @@
       <!-- Row 1: Exit Button (Right), Centered Title, Stopwatch (Left) -->
       <div class="arena-row-1">
         <button id="btnBackToMap" class="arena-exit-btn top-hud-btn" title="بازگشت به نقشه" aria-label="بازگشت به نقشه">
-          <svg class="g-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          <svg class="g-icon" aria-hidden="true"><use href="#ic-back"></use></svg>
         </button>
         <div id="arenaStageTitle" class="arena-title arena-stage-title" title="دوئل واژگان">دوئل واژگان</div>
         <div class="arena-timer-wrap" title="زمان نبرد" aria-label="زمان نبرد" aria-live="off">
-          <svg class="arena-clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"/>
-            <polyline points="12 7 12 12 15 14"/>
+          <svg class="arena-clock-icon" aria-hidden="true">
+            <use href="#ic-clock"></use>
           </svg>
           <span id="arenaTimer" class="font-pixel arena-timer" aria-hidden="true">00:00</span>
         </div>
@@ -7322,8 +7471,8 @@
       <!-- Row 2: Player Name Chip (Right), 3 Lives Candles (Center), Question Counter (Left) -->
       <div class="arena-row-2">
         <div class="arena-player-chip" id="arenaPlayerChip" title="شوالیه">
-          <svg class="arena-helmet-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2a7 7 0 0 0-7 7v4a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V9a7 7 0 0 0-7-7zm-4 9h8v2H8v-2zm-1-3a5 5 0 0 1 10 0v1H7V8zm1 11v1a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-1H8z"/>
+          <svg class="arena-helmet-icon" aria-hidden="true">
+            <use href="#ic-helmet"></use>
           </svg>
           <span id="arenaPlayerName" class="arena-player-name">شوالیه رسمی</span>
           <span id="arenaModeBadge" class="chip chip--ready arena-mode-chip" style="display:none;">رسمی</span>
@@ -7332,32 +7481,32 @@
         <!-- 3 SVG Candles (Lives) with Amber Glow & Smoke Wisp -->
         <div class="hud-candles" id="candlesHud" role="status" aria-label="۳ از ۳ جان باقی مانده" title="۳ از ۳ جان باقی مانده">
           <div id="candle1" class="hud-candle" title="جان ۱">
-            <svg class="candle-svg" viewBox="0 0 18 24" fill="none">
-              <path class="candle-flame" d="M9 2 C10.5 4, 11.5 6, 9.5 8 C8 9.5, 7 8, 7.5 6 C8 4, 8.5 3, 9 2 Z"/>
-              <ellipse class="candle-flame candle-flame-core" cx="9" cy="6" rx="1" ry="2"/>
-              <line class="candle-wick" x1="9" y1="8" x2="9" y2="10.5"/>
-              <rect class="candle-body" x="4.5" y="10.5" width="9" height="12" rx="1.5"/>
-              <path class="candle-smoke" d="M9 9 Q7 6 9 4 T8 1"/>
+            <svg class="candle-svg" viewBox="0 0 18 24" fill="none" shape-rendering="crispEdges">
+              <path class="candle-flame" d="M8 2h2v2h1v3h-1v1H8V7H7V4h1z"/>
+              <rect class="candle-flame candle-flame-core" x="8" y="5" width="2" height="2"/>
+              <line class="candle-wick" x1="9" y1="8" x2="9" y2="11"/>
+              <rect class="candle-body" x="5" y="11" width="8" height="12"/>
+              <path class="candle-smoke" d="M9 8V5M8 4V1"/>
             </svg>
             <img id="candleImg1" class="hidden" alt="Candle 1">
           </div>
           <div id="candle2" class="hud-candle" title="جان ۲">
-            <svg class="candle-svg" viewBox="0 0 18 24" fill="none">
-              <path class="candle-flame" d="M9 2 C10.5 4, 11.5 6, 9.5 8 C8 9.5, 7 8, 7.5 6 C8 4, 8.5 3, 9 2 Z"/>
-              <ellipse class="candle-flame candle-flame-core" cx="9" cy="6" rx="1" ry="2"/>
-              <line class="candle-wick" x1="9" y1="8" x2="9" y2="10.5"/>
-              <rect class="candle-body" x="4.5" y="10.5" width="9" height="12" rx="1.5"/>
-              <path class="candle-smoke" d="M9 9 Q7 6 9 4 T8 1"/>
+            <svg class="candle-svg" viewBox="0 0 18 24" fill="none" shape-rendering="crispEdges">
+              <path class="candle-flame" d="M8 2h2v2h1v3h-1v1H8V7H7V4h1z"/>
+              <rect class="candle-flame candle-flame-core" x="8" y="5" width="2" height="2"/>
+              <line class="candle-wick" x1="9" y1="8" x2="9" y2="11"/>
+              <rect class="candle-body" x="5" y="11" width="8" height="12"/>
+              <path class="candle-smoke" d="M9 8V5M8 4V1"/>
             </svg>
             <img id="candleImg2" class="hidden" alt="Candle 2">
           </div>
           <div id="candle3" class="hud-candle" title="جان ۳">
-            <svg class="candle-svg" viewBox="0 0 18 24" fill="none">
-              <path class="candle-flame" d="M9 2 C10.5 4, 11.5 6, 9.5 8 C8 9.5, 7 8, 7.5 6 C8 4, 8.5 3, 9 2 Z"/>
-              <ellipse class="candle-flame candle-flame-core" cx="9" cy="6" rx="1" ry="2"/>
-              <line class="candle-wick" x1="9" y1="8" x2="9" y2="10.5"/>
-              <rect class="candle-body" x="4.5" y="10.5" width="9" height="12" rx="1.5"/>
-              <path class="candle-smoke" d="M9 9 Q7 6 9 4 T8 1"/>
+            <svg class="candle-svg" viewBox="0 0 18 24" fill="none" shape-rendering="crispEdges">
+              <path class="candle-flame" d="M8 2h2v2h1v3h-1v1H8V7H7V4h1z"/>
+              <rect class="candle-flame candle-flame-core" x="8" y="5" width="2" height="2"/>
+              <line class="candle-wick" x1="9" y1="8" x2="9" y2="11"/>
+              <rect class="candle-body" x="5" y="11" width="8" height="12"/>
+              <path class="candle-smoke" d="M9 8V5M8 4V1"/>
             </svg>
             <img id="candleImg3" class="hidden" alt="Candle 3">
           </div>
@@ -7409,12 +7558,8 @@
     <div class="enemy-scene-hud enemy-hp-wrap" id="enemyHpWrap">
       <div class="enemy-hud-header enemy-hp-meta">
         <div class="enemy-hud-info enemy-hp-speaker-group">
-          <svg class="enemy-skull-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2a7 7 0 0 0-7 7c0 2.4 1.2 4.5 3 5.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3c1.8-1.2 3-3.3 3-5.7a7 7 0 0 0-7-7z"/>
-            <circle cx="9" cy="9" r="1.5" fill="currentColor"/>
-            <circle cx="15" cy="9" r="1.5" fill="currentColor"/>
-            <path d="M10 18v3"/>
-            <path d="M14 18v3"/>
+          <svg class="enemy-skull-icon" aria-hidden="true">
+            <use href="#ic-skull"></use>
           </svg>
           <span class="speaker-tag enemy-hud-chip chip chip--ready" id="speakerTag">هماورد</span>
           <span id="enemyNameLabel" class="enemy-name-label">غول گورستان</span>
@@ -7449,7 +7594,7 @@
     <div id="phaseDefeat" class="arena-overlay-screen hidden">
       <div class="arena-modal-card glass-card">
         <div class="arena-modal-icon-wrap" style="color:var(--bad);">
-          <svg class="g-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          <svg class="g-icon" aria-hidden="true"><use href="#ic-close"></use></svg>
         </div>
         <h2 class="arena-modal-title" style="color:var(--bad);">خاموشی شمع‌های نبرد!</h2>
         <p class="arena-modal-desc">
@@ -7466,7 +7611,7 @@
     <div id="phaseVictory" class="arena-overlay-screen hidden">
       <div class="arena-modal-card glass-card">
         <div class="arena-modal-icon-wrap" style="color:var(--gold);">
-          <svg class="g-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="g-icon" aria-hidden="true"><use href="#ic-star"></use></svg>
         </div>
         <h2 class="arena-modal-title" style="color:var(--gold);">پیروزی در مبارزه!</h2>
         <div id="victoryModeBadge" style="margin-bottom:8px;"></div>
@@ -7479,9 +7624,8 @@
           <div class="victory-stat-row">
             <span>زمان مبارزه:</span>
             <div class="arena-timer-wrap" style="color:var(--gold,#c9a24d); min-width:auto;">
-              <svg class="arena-clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px; height:14px;">
-                <circle cx="12" cy="12" r="9"/>
-                <polyline points="12 7 12 12 15 14"/>
+              <svg class="arena-clock-icon" style="width:14px; height:14px;" aria-hidden="true">
+                <use href="#ic-clock"></use>
               </svg>
               <strong id="victoryTime" class="font-pixel arena-timer" style="color:var(--gold,#c9a24d); font-size:0.85rem;">-</strong>
             </div>
@@ -7515,7 +7659,7 @@
     <div class="glass-card leaderboard-card">
       <div class="leaderboard-header">
         <h3 class="leaderboard-title">جدول رده‌بندی بازیکنان</h3>
-        <button id="btnCloseLeaderboard" type="button" class="btn-ghost btn-sm" aria-label="بستن">✕</button>
+        <button id="btnCloseLeaderboard" type="button" class="btn-ghost btn-sm" aria-label="بستن"><svg class="g-icon" style="width:16px;height:16px;" aria-hidden="true"><use href="#ic-close"></use></svg></button>
       </div>
 
       <!-- MY RANK SUMMARY CARD (Dual Ranking) -->
@@ -7537,8 +7681,8 @@
 
       <!-- LEADERBOARD MODE SWITCHER (Overall vs By Stage) -->
       <div class="capsule-tabs leaderboard-mode-tabs" role="tablist">
-        <button id="btnTabLbOverall" type="button" class="capsule-tab active">📊 رده‌بندی کلی</button>
-        <button id="btnTabLbByStage" type="button" class="capsule-tab">🎯 به تفکیک مراحل</button>
+        <button id="btnTabLbOverall" type="button" class="capsule-tab active"><svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-chart"></use></svg> رده‌بندی کلی</button>
+        <button id="btnTabLbByStage" type="button" class="capsule-tab"><svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-target"></use></svg> به تفکیک مراحل</button>
       </div>
 
       <!-- TOGGLE: رشته من vs کل هنرستان (Overall Mode) -->
@@ -7586,7 +7730,7 @@
           <span id="teacherPendingBadge" class="teacher-pending-pill hidden">0</span>
         </button>
         <div id="teacherNotifBell" class="teacher-bell-btn" title="پیام‌های سیستمی">
-          🔔
+          <svg class="g-icon" style="width:18px;height:18px;" aria-hidden="true"><use href="#ic-bell"></use></svg>
           <span id="teacherNotifCount" class="teacher-badge-count hidden">0</span>
         </div>
       </div>
@@ -7661,7 +7805,7 @@
             <button id="filterApprApproved" type="button" class="teacher-filter-btn btn-slate">تأییدشده (<span id="countFilterApproved">0</span>)</button>
             <button id="filterApprRejected" type="button" class="teacher-filter-btn btn-slate">ردشده (<span id="countFilterRejected">0</span>)</button>
           </div>
-          <button id="btnRefreshApprovals" type="button" class="btn-ghost btn-sm">🔄 به‌روزرسانی لیست</button>
+          <button id="btnRefreshApprovals" type="button" class="btn-ghost btn-sm"><svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-refresh"></use></svg> به‌روزرسانی لیست</button>
         </div>
 
         <!-- Notification banner container in teacher approvals -->
@@ -7709,8 +7853,8 @@
   <div id="viewPending" class="hidden">
     <div class="glass-card glass-card--hero pending-card">
       <div class="pending-header">
-        <svg class="pending-hourglass" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 22h14M5 2h14M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>
+        <svg class="pending-hourglass" width="44" height="44" aria-hidden="true">
+          <use href="#ic-hourglass"></use>
         </svg>
         <h2 class="pending-title">در انتظار تأیید دبیر</h2>
         <p class="pending-desc">درخواست ثبت‌نام شما در انتظار تأیید دبیر ادبیات است؛ پس از بررسی، ورود امکان‌پذیر خواهد بود.</p>
@@ -7753,10 +7897,8 @@
   <div id="viewRejected" class="hidden">
     <div class="glass-card rejected-card">
       <div class="rejected-header">
-        <svg class="rejected-icon" viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="var(--w4)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
-          <line x1="12" y1="9" x2="12" y2="13"/>
-          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        <svg class="rejected-icon" width="42" height="42" aria-hidden="true">
+          <use href="#ic-alert"></use>
         </svg>
         <h2 class="rejected-title">درخواست تأیید نشد</h2>
         <p class="rejected-desc">درخواست ثبت‌نام شما با ذکر دلیل زیر رد شده است.</p>
@@ -7803,9 +7945,9 @@
   <div id="firstTryRankedModal" class="hidden" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); display:flex; align-items:center; justify-content:center; z-index:10000; padding:16px;">
     <div class="pixel-window border-amber" style="max-width:390px; width:100%;">
       <div class="pixel-window-inner text-center">
-        <div style="width:36px; height:36px; margin:0 auto 8px auto;">
-          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="var(--amber)" stroke-width="2" shape-rendering="crispEdges">
-            <path d="M14.5 17.5L3 6V3H6L17.5 14.5M13 19L19 13M16 16L20 20M19 21L21 19" />
+        <div style="width:36px; height:36px; margin:0 auto 8px auto; color:var(--amber);">
+          <svg class="g-icon" style="width:36px; height:36px;" aria-hidden="true">
+            <use href="#ic-swords"></use>
           </svg>
         </div>
         <h3 style="color:var(--amber); margin:0 0 10px 0; font-weight:900; font-size:1.1rem;" class="hard-shadow">
@@ -7834,7 +7976,7 @@
           <h4 id="pubProfileName" class="pub-card-name">-</h4>
           <span id="pubProfileMajor" class="pub-card-major">-</span>
         </div>
-        <button id="btnClosePublicProfile" type="button" class="btn-ghost btn-sm" aria-label="بستن">✕</button>
+        <button id="btnClosePublicProfile" type="button" class="btn-ghost btn-sm" aria-label="بستن"><svg class="g-icon" style="width:16px;height:16px;" aria-hidden="true"><use href="#ic-close"></use></svg></button>
       </div>
 
       <div class="pub-stats-grid">
@@ -7873,7 +8015,7 @@
     <div class="glass-card profile-card">
       <div class="profile-header">
         <h3 class="profile-title">شناسنامه شوالیه واژه‌ها</h3>
-        <button id="btnCloseProfile" type="button" class="btn-ghost btn-sm" aria-label="بازگشت">✕</button>
+        <button id="btnCloseProfile" type="button" class="btn-ghost btn-sm" aria-label="بازگشت"><svg class="g-icon" style="width:16px;height:16px;" aria-hidden="true"><use href="#ic-close"></use></svg></button>
       </div>
 
       <!-- 2 Profile Capsule Tabs: آمار و رتبه vs تالار نشان‌ها -->
@@ -7956,8 +8098,8 @@
   <!-- SLEEK ACHIEVEMENT UNLOCK TOAST -->
   <div id="achievementToast" class="hidden" style="position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#0f1522; border:2px solid var(--amber); border-radius:4px; padding:10px 18px; z-index:11000; box-shadow:0 0 20px rgba(240,181,96,0.3); display:flex; align-items:center; gap:10px; max-width:90vw;">
     <div style="width:28px; height:28px; flex-shrink:0; color:var(--amber); display:flex; align-items:center;">
-      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges">
-        <polygon points="12 2 15 8 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 8 12 2"/>
+      <svg class="g-icon" style="width:28px; height:28px;" aria-hidden="true">
+        <use href="#ic-star"></use>
       </svg>
     </div>
     <div style="text-align:right;">
@@ -7975,15 +8117,15 @@
   <!-- NATIVE BOTTOM NAVIGATION BAR (Map, Leaderboard, Profile) -->
   <nav id="bottomNav" class="bottom-nav hidden">
     <button class="bottom-nav-item active" data-view="viewMap" id="btnNavMap">
-      <svg class="g-icon" viewBox="0 0 24 24"><path d="M14.12 3.88 9.88 2.12a2 2 0 0 0-1.76 0L2.88 4.24A1 1 0 0 0 2.24 5.2v14.56a1 1 0 0 0 1.36.92l4.52-1.76a2 2 0 0 1 1.76 0l4.24 1.76a2 2 0 0 0 1.76 0l5.24-2.12a1 1 0 0 0 .64-.96V3.04a1 1 0 0 0-1.36-.92l-4.52 1.76a2 2 0 0 1-1.76 0Z"/><path d="M8.5 2.5v16.5"/><path d="M15.5 5v16.5"/></svg>
+      <svg class="g-icon" aria-hidden="true"><use href="#ic-map"></use></svg>
       <span>نقشه</span>
     </button>
     <button class="bottom-nav-item" data-view="viewLeaderboard" id="btnNavLeaderboard">
-      <svg class="g-icon" viewBox="0 0 24 24"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+      <svg class="g-icon" aria-hidden="true"><use href="#ic-crown"></use></svg>
       <span>رتبه‌بندی</span>
     </button>
     <button class="bottom-nav-item" data-view="viewProfile" id="btnNavProfile">
-      <svg class="g-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+      <svg class="g-icon" aria-hidden="true"><use href="#ic-user"></use></svg>
       <span>پروفایل</span>
     </button>
   </nav>
@@ -9058,9 +9200,9 @@ function updateAudioUI() {
     ? AudioEngine.isMuted()
     : isAudioMuted;
   if (muted) {
-    icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon><line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line><line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>';
+    icon.innerHTML = '<use href="#ic-sound-off"></use>';
   } else {
-    icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>';
+    icon.innerHTML = '<use href="#ic-sound-on"></use>';
   }
 }
 
@@ -9658,22 +9800,14 @@ function openCreateBattleModal() {
   body.innerHTML = `
     <div class="qb-modal-header">
       <h3 class="qb-modal-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/>
-          <line x1="13" y1="19" x2="19" y2="13"/>
-          <line x1="16" y1="16" x2="20" y2="20"/>
-          <line x1="19" y1="21" x2="21" y2="19"/>
-          <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/>
-          <line x1="5" y1="14" x2="9" y2="18"/>
-          <line x1="7" y1="17" x2="4" y2="20"/>
-          <line x1="3" y1="19" x2="5" y2="21"/>
+        <svg class="g-icon" style="width:18px;height:18px;" aria-hidden="true">
+          <use href="#ic-swords"></use>
         </svg>
         <span>ایجاد دوئل</span>
       </h3>
       <button type="button" class="btn-ghost btn-sm" onclick="closeBattleModal()" aria-label="بستن" style="padding:4px 8px;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"/>
-          <line x1="6" y1="6" x2="18" y2="18"/>
+        <svg class="g-icon" style="width:16px;height:16px;" aria-hidden="true">
+          <use href="#ic-close"></use>
         </svg>
       </button>
     </div>
@@ -9769,16 +9903,14 @@ function confirmCreateBattle() {
   body.innerHTML = `
     <div class="qb-modal-header">
       <h3 class="qb-modal-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-          <polyline points="22 4 12 14.01 9 11.01"/>
+        <svg class="g-icon" style="width:18px;height:18px;" aria-hidden="true">
+          <use href="#ic-check"></use>
         </svg>
         <span>دوئل آماده شد</span>
       </h3>
       <button type="button" class="btn-ghost btn-sm" onclick="closeBattleModal(); switchWorld(4);" aria-label="بستن" style="padding:4px 8px;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"/>
-          <line x1="6" y1="6" x2="18" y2="18"/>
+        <svg class="g-icon" style="width:16px;height:16px;" aria-hidden="true">
+          <use href="#ic-close"></use>
         </svg>
       </button>
     </div>
@@ -9787,9 +9919,8 @@ function confirmCreateBattle() {
       <div style="font-size:0.8rem; color:var(--text-muted);">کد دوئل شما:</div>
       <div class="font-pixel" style="font-size:2rem; letter-spacing:4px; color:var(--ember); font-weight:900; user-select:all;" id="displayDuelCode">${battle.code}</div>
       <button type="button" class="btn-ghost btn-sm" style="font-size:0.8rem; border-color:var(--border-subtle); min-height:36px; padding:0 14px; display:inline-flex; align-items:center; gap:6px;" onclick="copyDuelCode('${battle.code}')">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        <svg class="g-icon" style="width:15px;height:15px;" aria-hidden="true">
+          <use href="#ic-copy"></use>
         </svg>
         <span>کپی کد دوئل</span>
       </button>
@@ -9819,15 +9950,14 @@ function openJoinBattleModal() {
   body.innerHTML = `
     <div class="qb-modal-header">
       <h3 class="qb-modal-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+        <svg class="g-icon" style="width:18px;height:18px;" aria-hidden="true">
+          <use href="#ic-key"></use>
         </svg>
         <span>ورود با کد دوئل</span>
       </h3>
       <button type="button" class="btn-ghost btn-sm" onclick="closeBattleModal()" aria-label="بستن" style="padding:4px 8px;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"/>
-          <line x1="6" y1="6" x2="18" y2="18"/>
+        <svg class="g-icon" style="width:16px;height:16px;" aria-hidden="true">
+          <use href="#ic-close"></use>
         </svg>
       </button>
     </div>
@@ -9991,22 +10121,14 @@ function openBattleDetailModal(battleId) {
   body.innerHTML = `
     <div class="qb-modal-header">
       <h3 class="qb-modal-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/>
-          <line x1="13" y1="19" x2="19" y2="13"/>
-          <line x1="16" y1="16" x2="20" y2="20"/>
-          <line x1="19" y1="21" x2="21" y2="19"/>
-          <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/>
-          <line x1="5" y1="14" x2="9" y2="18"/>
-          <line x1="7" y1="17" x2="4" y2="20"/>
-          <line x1="3" y1="19" x2="5" y2="21"/>
+        <svg class="g-icon" style="width:18px;height:18px;" aria-hidden="true">
+          <use href="#ic-swords"></use>
         </svg>
         <span>کارنامه دوئل</span>
       </h3>
       <button type="button" class="btn-ghost btn-sm" onclick="closeBattleModal()" aria-label="بستن" style="padding:4px 8px;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"/>
-          <line x1="6" y1="6" x2="18" y2="18"/>
+        <svg class="g-icon" style="width:16px;height:16px;" aria-hidden="true">
+          <use href="#ic-close"></use>
         </svg>
       </button>
     </div>
@@ -10025,7 +10147,7 @@ function openBattleDetailModal(battleId) {
         <div class="qb-scorecard-label">پاسخ درست: ${p1.completed ? toFaDigits(p1.correctCount) + ' از ' + toFaDigits(p1.totalQuestions) : "-"}</div>
         <div class="qb-scorecard-label">زمان: ${p1.completed ? toFaDigits(p1.timeSpentSec) + ' ثانیه' : "-"}</div>
         <div style="font-size:0.7rem; color:${p1.completed ? 'var(--teal)' : 'var(--text-muted)'}; margin-top:4px;">
-          ${p1.completed ? '✓ نبرد انجام شد' : 'در انتظار پاسخ'}
+          ${p1.completed ? '<svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-check"></use></svg> نبرد انجام شد' : 'در انتظار پاسخ'}
         </div>
       </div>
 
@@ -10035,7 +10157,7 @@ function openBattleDetailModal(battleId) {
         <div class="qb-scorecard-label">پاسخ درست: ${p2.completed ? toFaDigits(p2.correctCount) + ' از ' + toFaDigits(p2.totalQuestions) : "-"}</div>
         <div class="qb-scorecard-label">زمان: ${p2.completed ? toFaDigits(p2.timeSpentSec) + ' ثانیه' : "-"}</div>
         <div style="font-size:0.7rem; color:${p2.completed ? 'var(--teal)' : 'var(--text-muted)'}; margin-top:4px;">
-          ${p2.completed ? '✓ نبرد انجام شد' : 'در انتظار پاسخ'}
+          ${p2.completed ? '<svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-check"></use></svg> نبرد انجام شد' : 'در انتظار پاسخ'}
         </div>
       </div>
     </div>
@@ -10083,15 +10205,8 @@ function renderQuizBattleHub(container, user) {
     <div class="qb-hub-header">
       <div>
         <h2 class="qb-hub-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/>
-            <line x1="13" y1="19" x2="19" y2="13"/>
-            <line x1="16" y1="16" x2="20" y2="20"/>
-            <line x1="19" y1="21" x2="21" y2="19"/>
-            <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/>
-            <line x1="5" y1="14" x2="9" y2="18"/>
-            <line x1="7" y1="17" x2="4" y2="20"/>
-            <line x1="3" y1="19" x2="5" y2="21"/>
+          <svg class="g-icon" style="width:20px;height:20px;" aria-hidden="true">
+            <use href="#ic-swords"></use>
           </svg>
           <span>دوئل شوالیه‌ها</span>
         </h2>
@@ -10102,15 +10217,8 @@ function renderQuizBattleHub(container, user) {
     <div class="qb-actions-grid">
       <div id="btnOpenCreateBattle" class="qb-action-card" role="button" tabindex="0" onclick="openCreateBattleModal()" onkeydown="if(event.key==='Enter'||event.key===' ')openCreateBattleModal()">
         <span class="qb-action-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/>
-            <line x1="13" y1="19" x2="19" y2="13"/>
-            <line x1="16" y1="16" x2="20" y2="20"/>
-            <line x1="19" y1="21" x2="21" y2="19"/>
-            <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/>
-            <line x1="5" y1="14" x2="9" y2="18"/>
-            <line x1="7" y1="17" x2="4" y2="20"/>
-            <line x1="3" y1="19" x2="5" y2="21"/>
+          <svg class="g-icon" style="width:20px;height:20px;" aria-hidden="true">
+            <use href="#ic-swords"></use>
           </svg>
         </span>
         <span class="qb-action-title">ایجاد چالش جدید</span>
@@ -10118,8 +10226,8 @@ function renderQuizBattleHub(container, user) {
       </div>
       <div id="btnOpenJoinBattle" class="qb-action-card" role="button" tabindex="0" onclick="openJoinBattleModal()" onkeydown="if(event.key==='Enter'||event.key===' ')openJoinBattleModal()">
         <span class="qb-action-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          <svg class="g-icon" style="width:20px;height:20px;" aria-hidden="true">
+            <use href="#ic-key"></use>
           </svg>
         </span>
         <span class="qb-action-title">ورود با کد نبرد</span>
@@ -10153,9 +10261,8 @@ function renderQuizBattleHub(container, user) {
                 <span>پایه ${toFaDigits(b.grade)} • ${toFaDigits(b.questionCount)} سوال</span>
               </div>
               <button type="button" class="qb-delete-btn" onclick="event.stopPropagation(); deleteQuizBattle('${b.id}')" title="حذف دوئل" aria-label="حذف دوئل">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="3 6 5 6 21 6"/>
-                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                <svg class="g-icon" style="width:15px;height:15px;" aria-hidden="true">
+                  <use href="#ic-trash"></use>
                 </svg>
               </button>
             </div>
@@ -10326,7 +10433,7 @@ function renderTowerMap() {
     const node = document.createElement("div");
     if (isCompleted) {
       node.className = "path-node path-node--completed";
-      node.innerHTML = `<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`;
+      node.innerHTML = `<svg aria-hidden="true"><use href="#ic-check"></use></svg>`;
     } else if (isUnlocked) {
       node.className = "path-node path-node--current";
     } else {
@@ -10363,7 +10470,7 @@ function renderTowerMap() {
       </div>
       ${!isUnlocked ? `
         <div class="stage-lock-icon">
-          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <svg aria-hidden="true"><use href="#ic-lock"></use></svg>
         </div>
       ` : ''}
     `;
@@ -10386,7 +10493,7 @@ function renderTowerMap() {
       <div class="stage-progress-meta">
         ${isReviewComplete ? `
           <span class="stage-complete-badge">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg aria-hidden="true"><use href="#ic-check"></use></svg>
             <span>مرور کامل شد</span>
           </span>
         ` : '<span></span>'}
@@ -10417,11 +10524,9 @@ function renderTowerMap() {
         const battleBtn = document.createElement("button");
         battleBtn.className = "btn-ghost tower-btn-action tower-btn-battle-locked";
         battleBtn.setAttribute("aria-label", "نبرد (قفل - نیاز به مرور)");
-        battleBtn.textContent = "🔒 نبرد";
         battleBtn.innerHTML = `
-          <svg viewBox="0 0 24 24" class="g-icon" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-left:4px;stroke:currentColor;fill:none;stroke-width:2;">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          <svg class="g-icon ic-inline" style="margin-left:4px;" aria-hidden="true">
+            <use href="#ic-lock"></use>
           </svg>
           <span>نبرد</span>
         `;
@@ -10469,7 +10574,7 @@ function renderTowerMap() {
     hint.className = "empty-space-hint";
     hint.innerHTML = `
       <div class="hint-icon">
-        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg aria-hidden="true"><use href="#ic-star"></use></svg>
       </div>
       <div class="hint-text">
         <strong>۲ مرحله دیگر</strong> تا باز شدن دروازه «دوئل شوالیه‌ها» و چالش آنلاین با دوستان
@@ -10759,7 +10864,7 @@ function updateStudyBattleButton() {
   } else {
     btn.className = "btn-primary is-locked"; // btn.className = "pixel-btn btn-slate";
     btn.innerHTML = `
-      <svg class="g-icon" viewBox="0 0 24 24" style="width:16px;height:16px;margin-left:6px;" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <svg class="g-icon" style="width:16px;height:16px;margin-left:6px;" aria-hidden="true"><use href="#ic-lock"></use></svg>
       <span>${toFaDigits(seenCount)} از ${toFaDigits(total)} کارت دیده شد</span>
     `;
     btn.disabled = false;
@@ -11717,14 +11822,12 @@ function renderProfileAchievementsGrid(user) {
   const grid = document.getElementById("profileAchievementsGrid");
   if (!grid) return;
 
-  const lockSvg = `<svg class="badge-lock-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="5" y="11" width="14" height="10" rx="2" ry="2"/>
-    <circle cx="12" cy="16" r="1.5" fill="currentColor"/>
-    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+  const lockSvg = `<svg class="badge-lock-icon" width="22" height="22" aria-hidden="true">
+    <use href="#ic-lock"></use>
   </svg>`;
 
   const pinTagSvg = `<div class="badge-pin-tag" title="سنجاق‌شده">
-    <svg viewBox="0 0 12 12" width="9" height="9" fill="currentColor"><path d="M6 1l1.4 3.2 3.6.4-2.6 2.4.7 3.5L6 8.8 2.9 10.5l.7-3.5-2.6-2.4 3.6-.4z"/></svg>
+    <svg width="9" height="9" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><use href="#ic-star"></use></svg>
   </div>`;
 
   grid.innerHTML = ACHIEVEMENTS_DEF.map(ach => {
@@ -12326,73 +12429,73 @@ const ACHIEVEMENTS_DEF = [
     id: "first_conquest",
     title: "نخستین فتح",
     desc: "فتح اولین دروازه قلعه در بازی",
-    icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path d="M4 21V4H14L12 8L14 12H4M4 21H18"/></svg>'
+    icon: '<svg width="22" height="22" class="g-icon" aria-hidden="true"><use href="#ic-flag"></use></svg>'
   },
   {
     id: "unscathed",
     title: "بی‌گزند",
     desc: "پیروزی در مبارزه بدون خاموش شدن حتی یک شمع (۱۰ از ۱۰)",
-    icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path d="M12 2L4 5V11C4 16.5 7.5 21 12 22C16.5 21 20 16.5 20 11V5L12 2Z"/></svg>'
+    icon: '<svg width="22" height="22" class="g-icon" aria-hidden="true"><use href="#ic-shield"></use></svg>'
   },
   {
     id: "first_try_flawless",
     title: "تک‌ضربِ تلاش اول",
     desc: "کسب امتیاز ۱۰ از ۱۰ در اولین تلاش رسمی رده‌بندی هر مرحله",
-    icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>'
+    icon: '<svg width="22" height="22" class="g-icon" aria-hidden="true"><use href="#ic-target"></use></svg>'
   },
   {
     id: "lightning",
     title: "برق‌آسا",
     desc: "پیروزی در دوئل در کمتر از ۴۵ ثانیه با حداقل ۸ پاسخ درست",
-    icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><polygon points="13 2 4 14 11 14 9 22 20 10 13 10 13 2"/></svg>'
+    icon: '<svg width="22" height="22" class="g-icon" aria-hidden="true"><use href="#ic-bolt"></use></svg>'
   },
   {
     id: "quick_draw",
     title: "تیزپاسخ",
     desc: "۵ پاسخ متوالی درست که هرکدام زیر ۳ ثانیه ثبت شود",
-    icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><circle cx="12" cy="13" r="8"/><path d="M12 9V13L15 15M10 2H14M18 5L19 6"/></svg>'
+    icon: '<svg width="22" height="22" class="g-icon" aria-hidden="true"><use href="#ic-clock"></use></svg>'
   },
   {
     id: "vocab_guardian",
     title: "نگهبان واژگان",
     desc: "فتح تمام ۸ مرحله جهان اول (جهان واژگان)",
-    icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5V4.5A2.5 2.5 0 0 1 6.5 2H20V22H6.5A2.5 2.5 0 0 1 4 19.5Z"/></svg>'
+    icon: '<svg width="22" height="22" class="g-icon" aria-hidden="true"><use href="#ic-book"></use></svg>'
   },
   {
     id: "idiom_master",
     title: "کنایه‌شناس",
     desc: "فتح تمام ۴ مرحله جهان دوم (جهان کنایه)",
-    icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path d="M12 21C16.97 21 21 16.97 21 12C21 7.03 16.97 3 12 3C7.03 3 3 7.03 3 12M3 12L7 16M3 12L7 8M8 12H16"/></svg>'
+    icon: '<svg width="22" height="22" class="g-icon" aria-hidden="true"><use href="#ic-scroll"></use></svg>'
   },
   {
     id: "ambiguity_hunter",
     title: "شکارچی ایهام",
     desc: "فتح هر دو مرحله جهان سوم (جهان ایهام)",
-    icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path d="M6 3V21M18 3V21M6 12H18M6 7H18M6 17H18"/></svg>'
+    icon: '<svg width="22" height="22" class="g-icon" aria-hidden="true"><use href="#ic-mask"></use></svg>'
   },
   {
     id: "hell_survivor",
     title: "بازمانده شهر سوخته",
     desc: "فتح مرحله ۱۵ (شهر سوخته)",
-    icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12C11 10 9 8 9 8C9 8 13 8 13 11C13 13 15 14 15 16C15 18.2 13.2 20 11 20C8.8 20 7 18.2 7 16C7 15.4 7.2 14.9 7.5 14.5M12 2L15 6L9 6L12 2Z"/></svg>'
+    icon: '<svg width="22" height="22" class="g-icon" aria-hidden="true"><use href="#ic-flame"></use></svg>'
   },
   {
     id: "knowledge_seeker",
     title: "جوینده دانش",
     desc: "مشاهده ۱۰۰٪ کارت‌های مرور در حداقل ۵ مرحله مختلف",
-    icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z"/><circle cx="12" cy="12" r="3"/></svg>'
+    icon: '<svg width="22" height="22" class="g-icon" aria-hidden="true"><use href="#ic-eye"></use></svg>'
   },
   {
     id: "top_of_major",
     title: "بر فراز صف",
     desc: "کسب رتبه ۱ میان تمام دانش‌آموزان رشته خود در جدول رده‌بندی",
-    icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><polygon points="12 2 15 8 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 8 12 2"/></svg>'
+    icon: '<svg width="22" height="22" class="g-icon" aria-hidden="true"><use href="#ic-star"></use></svg>'
   },
   {
     id: "castle_lord",
     title: "فرمانروای قلعه",
     desc: "فتح کامل هر ۱۵ مرحله قلعه واژگان",
-    icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges"><path d="M3 21H21M5 21V7L8 10L12 5L16 10L19 7V21M9 21V16H15V21"/></svg>'
+    icon: '<svg width="22" height="22" class="g-icon" aria-hidden="true"><use href="#ic-castle"></use></svg>'
   }
 ];
 
@@ -13578,8 +13681,8 @@ function handleQuizBattleAnswer(selectedBtn, isCorrect, item, allBtns) {
     ? Math.max(100, Date.now() - currentQuestionRenderTime)
     : 2500;
 
-  const checkSvg = `<svg viewBox="0 0 24 24" class="opt-icon" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
-  const crossSvg = `<svg viewBox="0 0 24 24" class="opt-icon" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+  const checkSvg = `<svg class="opt-icon" width="15" height="15" aria-hidden="true"><use href="#ic-check"></use></svg>`;
+  const crossSvg = `<svg class="opt-icon" width="15" height="15" aria-hidden="true"><use href="#ic-close"></use></svg>`;
   const knightEl = document.getElementById("knightSprite");
   const enemyEl = document.getElementById("enemySprite");
 
@@ -13720,8 +13823,8 @@ function handleQuizAnswer(selectedBtn, isCorrect, item, allBtns) {
     return;
   }
 
-  const checkSvg = `<svg viewBox="0 0 24 24" class="opt-icon" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
-  const crossSvg = `<svg viewBox="0 0 24 24" class="opt-icon" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+  const checkSvg = `<svg class="opt-icon" width="15" height="15" aria-hidden="true"><use href="#ic-check"></use></svg>`;
+  const crossSvg = `<svg class="opt-icon" width="15" height="15" aria-hidden="true"><use href="#ic-close"></use></svg>`;
 
   const user = appState.students[appState.currentUserCode];
   const knightEl = document.getElementById("knightSprite");
@@ -14092,7 +14195,7 @@ function completeStageVictory() {
   if (flawlessRowEl && flawlessValEl) {
     flawlessRowEl.classList.remove("hidden");
     if (isFlawlessRun) {
-      flawlessValEl.innerHTML = `<span class="victory-flawless-tag" title="بدون باخت">⚡ بدون خطا (+${flawlessBonusXP} XP)</span>`;
+      flawlessValEl.innerHTML = `<span class="victory-flawless-tag" title="بدون باخت"><svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-bolt"></use></svg> بدون خطا (+${flawlessBonusXP} XP)</span>`;
     } else {
       const totalErrors = Math.max(1, (stageMistakesCount || 0) + (stageLosses || 0));
       flawlessValEl.innerHTML = `<span class="victory-retry-tag">${totalErrors} خطا</span>`;
@@ -14455,23 +14558,11 @@ function renderLeaderboardTable() {
         const actualRank = idx + 1;
         let rankHtml = `<span class="lb-rank-num">${actualRank}</span>`;
         if (actualRank === 1) {
-          rankHtml = `<svg class="lb-medal lb-medal--gold" viewBox="0 0 24 24" width="22" height="22" aria-label="مدال طلا">
-            <circle cx="12" cy="13" r="8" fill="#d4af37" stroke="#ffd54f" stroke-width="1.5"/>
-            <path d="M8 2L12 8L16 2" stroke="#c9a25e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="12" y="16.5" text-anchor="middle" font-size="10" font-weight="900" fill="#1a1409" font-family="'Vazirmatn', sans-serif">1</text>
-          </svg>`;
+          rankHtml = `<svg class="lb-medal lb-medal--gold" width="22" height="22" aria-label="مدال طلا"><use href="#ic-medal"></use></svg>`;
         } else if (actualRank === 2) {
-          rankHtml = `<svg class="lb-medal lb-medal--silver" viewBox="0 0 24 24" width="22" height="22" aria-label="مدال نقره">
-            <circle cx="12" cy="13" r="8" fill="#b0bec5" stroke="#eceff1" stroke-width="1.5"/>
-            <path d="M8 2L12 8L16 2" stroke="#90a4ae" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="12" y="16.5" text-anchor="middle" font-size="10" font-weight="900" fill="#10171d" font-family="'Vazirmatn', sans-serif">2</text>
-          </svg>`;
+          rankHtml = `<svg class="lb-medal lb-medal--silver" width="22" height="22" aria-label="مدال نقره"><use href="#ic-medal"></use></svg>`;
         } else if (actualRank === 3) {
-          rankHtml = `<svg class="lb-medal lb-medal--bronze" viewBox="0 0 24 24" width="22" height="22" aria-label="مدال برنز">
-            <circle cx="12" cy="13" r="8" fill="#b07d58" stroke="#d7ccc8" stroke-width="1.5"/>
-            <path d="M8 2L12 8L16 2" stroke="#8d5a36" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="12" y="16.5" text-anchor="middle" font-size="10" font-weight="900" fill="#20120b" font-family="'Vazirmatn', sans-serif">3</text>
-          </svg>`;
+          rankHtml = `<svg class="lb-medal lb-medal--bronze" width="22" height="22" aria-label="مدال برنز"><use href="#ic-medal"></use></svg>`;
         }
 
         const isMe = s.code === appState.currentUserCode;
@@ -14486,7 +14577,7 @@ function renderLeaderboardTable() {
         const isErrorFree = (flawlessCount > 0 && totalLosses === 0);
         const perfBadges = isErrorFree ? `
           <div class="lb-performance-badges">
-            <span class="lb-badge-tag lb-badge-tag--flawless" title="${flawlessCount} مرحله بدون باخت">⚡ بدون خطا</span>
+            <span class="lb-badge-tag lb-badge-tag--flawless" title="${flawlessCount} مرحله بدون باخت"><svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-bolt"></use></svg> بدون خطا</span>
           </div>
         ` : "";
 
@@ -14536,7 +14627,13 @@ function renderLeaderboardTable() {
       if (mRankEl) mRankEl.textContent = `${myStageRankIdx + 1}`;
       if (mTotEl) mTotEl.textContent = `از ${stageStudents.length} بازیکن`;
       if (gRankEl) gRankEl.textContent = `${myStageData.score} XP`;
-      if (gTotEl) gTotEl.textContent = myStageData.flawless ? "بدون خطا ⚡" : (myStageData.attempts > 1 ? `${myStageData.attempts} تلاش` : "تلاش مجدد");
+      if (gTotEl) {
+        if (myStageData.flawless) {
+          gTotEl.innerHTML = `<svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-bolt"></use></svg> بدون خطا`;
+        } else {
+          gTotEl.textContent = myStageData.attempts > 1 ? `${myStageData.attempts} تلاش` : "تلاش مجدد";
+        }
+      }
     } else {
       if (mRankEl) mRankEl.textContent = "-";
       if (mTotEl) mTotEl.textContent = "هنوز فتح نشده";
@@ -14549,23 +14646,11 @@ function renderLeaderboardTable() {
         const actualRank = idx + 1;
         let rankHtml = `<span class="lb-rank-num">${actualRank}</span>`;
         if (actualRank === 1) {
-          rankHtml = `<svg class="lb-medal lb-medal--gold" viewBox="0 0 24 24" width="22" height="22" aria-label="مدال طلا">
-            <circle cx="12" cy="13" r="8" fill="#d4af37" stroke="#ffd54f" stroke-width="1.5"/>
-            <path d="M8 2L12 8L16 2" stroke="#c9a25e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="12" y="16.5" text-anchor="middle" font-size="10" font-weight="900" fill="#1a1409" font-family="'Vazirmatn', sans-serif">1</text>
-          </svg>`;
+          rankHtml = `<svg class="lb-medal lb-medal--gold" width="22" height="22" aria-label="مدال طلا"><use href="#ic-medal"></use></svg>`;
         } else if (actualRank === 2) {
-          rankHtml = `<svg class="lb-medal lb-medal--silver" viewBox="0 0 24 24" width="22" height="22" aria-label="مدال نقره">
-            <circle cx="12" cy="13" r="8" fill="#b0bec5" stroke="#eceff1" stroke-width="1.5"/>
-            <path d="M8 2L12 8L16 2" stroke="#90a4ae" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="12" y="16.5" text-anchor="middle" font-size="10" font-weight="900" fill="#10171d" font-family="'Vazirmatn', sans-serif">2</text>
-          </svg>`;
+          rankHtml = `<svg class="lb-medal lb-medal--silver" width="22" height="22" aria-label="مدال نقره"><use href="#ic-medal"></use></svg>`;
         } else if (actualRank === 3) {
-          rankHtml = `<svg class="lb-medal lb-medal--bronze" viewBox="0 0 24 24" width="22" height="22" aria-label="مدال برنز">
-            <circle cx="12" cy="13" r="8" fill="#b07d58" stroke="#d7ccc8" stroke-width="1.5"/>
-            <path d="M8 2L12 8L16 2" stroke="#8d5a36" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="12" y="16.5" text-anchor="middle" font-size="10" font-weight="900" fill="#20120b" font-family="'Vazirmatn', sans-serif">3</text>
-          </svg>`;
+          rankHtml = `<svg class="lb-medal lb-medal--bronze" width="22" height="22" aria-label="مدال برنز"><use href="#ic-medal"></use></svg>`;
         }
 
         const isMe = s.code === appState.currentUserCode;
@@ -14576,7 +14661,7 @@ function renderLeaderboardTable() {
         }).join("");
 
         const stageBadge = (sData && sData.flawless)
-          ? `<span class="lb-badge-tag lb-badge-tag--flawless" title="بدون باخت">⚡ بدون خطا</span>`
+          ? `<span class="lb-badge-tag lb-badge-tag--flawless" title="بدون باخت"><svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-bolt"></use></svg> بدون خطا</span>`
           : "";
 
         return `
@@ -14727,7 +14812,8 @@ function renderTeacherApprovals() {
   const syncBanner = document.getElementById("teacherSyncStatusBanner");
   if (syncBanner) {
     if (window._lastCloudSyncError) {
-      syncBanner.textContent = `⚠️ ${window._lastCloudSyncError} (لیست ممکن است با سرور ابری همگام نباشد)`;
+      syncBanner.innerHTML = '<svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-alert"></use></svg> ';
+      syncBanner.appendChild(document.createTextNode(`${window._lastCloudSyncError} (لیست ممکن است با سرور ابری همگام نباشد)`));
       syncBanner.className = "teacher-sync-status-banner is-error";
       syncBanner.classList.remove("hidden");
     } else {
@@ -14963,7 +15049,7 @@ async function openTeacherPanel() {
     row.innerHTML = `
       <span class="stage-lock-title">${st.title} (${st.words ? st.words.length : 0} مورد)</span>
       <button class="stage-lock-btn ${st.unlocked ? "is-unlocked" : "is-locked"}" data-world="${worldNum}">
-        ${st.unlocked ? "🔓 باز (قفل کن)" : "🔒 قفل (باز کن)"}
+        ${st.unlocked ? '<svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-unlock"></use></svg> باز (قفل کن)' : '<svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-lock"></use></svg> قفل (باز کن)'}
       </button>
     `;
     row.querySelector("button").addEventListener("click", async () => {
@@ -15182,7 +15268,7 @@ document.getElementById("btnRefreshApprovals")?.addEventListener("click", async 
   renderTeacherApprovals();
   if (btn) {
     btn.disabled = false;
-    btn.textContent = "🔄 به‌روزرسانی لیست";
+    btn.innerHTML = '<svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-refresh"></use></svg> به‌روزرسانی لیست';
   }
   if (syncResult && !syncResult.success) {
     alert(syncResult.error || "خطا در همگام‌سازی با سرور ابری.");
@@ -15224,7 +15310,7 @@ document.getElementById("btnRefreshPending")?.addEventListener("click", async ()
 
   if (btn) {
     btn.disabled = false;
-    btn.textContent = "🔄 بررسی مجدد وضعیت";
+    btn.innerHTML = '<svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-refresh"></use></svg> بررسی مجدد وضعیت';
   }
 
   if (s) {
