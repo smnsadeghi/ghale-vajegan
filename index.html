@@ -3416,20 +3416,24 @@
       justify-content: center;
       width: 100%;
       height: 100%;
+      padding: 8px 10px;
       box-sizing: border-box;
       overflow-y: auto;
     }
 
     /* Common Card Wrappers */
     .auth-card, .pending-card, .rejected-card {
-      width: calc(100% - 8px);
-      max-width: 380px;
-      padding: 14px 18px;
+      width: calc(100% - 12px);
+      max-width: 390px;
+      padding: 14px 16px;
       box-sizing: border-box;
-      margin: auto;
+      margin: 0 auto;
+      border-radius: 0;
     }
 
+    /* Rejected Card with Burnt Orange Frame (--w4) */
     .rejected-card {
+      border: 0;
       box-shadow:
         0 -4px var(--w4),
         0 4px var(--w4-dark),
@@ -3446,7 +3450,7 @@
     /* Auth Header & Brand */
     .auth-brand {
       text-align: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       position: relative;
     }
     .auth-logo-wrap {
@@ -3454,174 +3458,193 @@
       justify-content: center;
       align-items: center;
       position: relative;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .auth-logo-glow {
-      position: absolute;
-      width: 68px;
-      height: 68px;
-      background: radial-gradient(circle, rgba(201, 162, 94, 0.22) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
+      display: none;
     }
     .auth-logo-img {
       position: relative;
       z-index: 2;
-      width: 58px;
-      height: 58px;
-      border-radius: 14px;
-      border: 1px solid rgba(201, 162, 77, 0.35);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
-      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.45));
+      width: 50px;
+      height: 50px;
+      border-radius: 0;
+      border: 2px solid #050403;
+      box-shadow: inset 0 2px #e2c081, inset 0 -2px #8f7247, 0 4px #050403;
+      background: #1a140f;
     }
     .auth-title {
       margin: 0;
-      font-size: 1.32rem;
+      font-size: 22px;
       font-weight: 900;
       font-family: 'Vazirmatn', sans-serif;
-      color: var(--gold);
-      line-height: 1.2;
-      letter-spacing: -0.01em;
+      color: #f6eedb;
+      line-height: 1.25;
+      text-shadow: 0 3px 0 #050403;
     }
     .auth-subtitle {
       margin: 2px 0 0 0;
-      font-size: 0.72rem;
+      font-size: 13px;
       color: var(--ink-muted);
     }
 
-    /* Capsule Pill Tabs */
+    /* .w / .w.off Auth Mode Tabs */
     .auth-tabs {
-      display: flex;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 9999px;
-      padding: 3px;
-      margin-bottom: 8px;
-      gap: 4px;
-    }
-    .auth-tabs button,
-    .auth-tabs .capsule-tab {
-      flex: 1;
-      padding: 6px 0;
-      font-size: 0.8rem;
-      border-radius: 9999px;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      transition: all 0.2s ease;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       background: transparent;
-      color: var(--ink-muted);
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 4px 0 #050403);
+      --c: #c9a25e;
+      --d: #8f7247;
+      --ink: #1a1409;
+    }
+    .auth-tabs button {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-radius: 0;
+      padding: 13px 4px 9px;
+      font: 900 13px 'Vazirmatn', sans-serif;
+      color: var(--ink, #1a1409);
+      cursor: pointer;
       text-align: center;
+      clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% 100%, 0 100%);
+      background:
+        linear-gradient(#ffffff55, #ffffff55) 12px 6px/10px 4px no-repeat,
+        linear-gradient(var(--c) 0 62%, var(--d) 62%);
+      transition: filter 0.15s ease, color 0.15s ease;
     }
-    .auth-tabs .btn-amber,
-    .auth-tabs button.active,
-    .auth-tabs .capsule-tab.active {
-      background: var(--gold) !important;
-      color: #050403 !important;
-      font-weight: 800;
-      box-shadow: 0 2px 8px rgba(201, 162, 94, 0.35);
-    }
-    .auth-tabs .btn-slate,
+    .auth-tabs button.w.off,
     .auth-tabs button:not(.active) {
-      background: transparent !important;
-      color: var(--ink-muted) !important;
+      color: var(--c);
+      background: linear-gradient(var(--c) 0 4px, #26201a 4px);
     }
-    .auth-tabs .btn-slate:hover,
-    .auth-tabs button:not(.active):hover {
-      color: var(--ink) !important;
+    .auth-tabs button.w.active {
+      color: var(--ink, #1a1409);
+      background:
+        linear-gradient(#ffffff55, #ffffff55) 12px 6px/10px 4px no-repeat,
+        linear-gradient(var(--c) 0 62%, var(--d) 62%);
+    }
+    .auth-tabs button:hover {
+      filter: brightness(1.08);
     }
 
-    /* Unified .field System */
+    /* Unified .field System + 4px Stepped Dark Inputs (#0c0a08, Autofill Neutralized) */
     .field {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      margin-bottom: 8px;
+      gap: 4px;
+      margin-bottom: 10px;
       width: 100%;
       box-sizing: border-box;
     }
     .field-label {
-      font-size: 0.73rem;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 800;
       color: var(--ink-muted);
       user-select: none;
     }
     .field-input,
     .pixel-input {
-      background: #090807;
-      border: 1px solid var(--border-subtle);
-      color: var(--ink);
-      border-radius: 8px;
-      padding: 7px 11px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      width: 100%;
+      background-color: #0c0a08 !important;
+      border: 0;
+      border-radius: 0;
+      color: #f6eedb;
+      padding: 8px 11px;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 14px;
+      width: calc(100% - 8px);
+      margin: 4px;
       box-sizing: border-box;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      color-scheme: dark;
+      box-shadow:
+        0 -4px #050403,
+        0 4px #050403,
+        -4px 0 #050403,
+        4px 0 #050403,
+        inset 0 2px #1c1813,
+        inset 0 -2px #050403;
+      transition: box-shadow 0.15s ease;
     }
     .field-input:focus,
     .pixel-input:focus {
       outline: none;
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px var(--accent-gold-glow);
+      box-shadow:
+        0 -4px #c9a25e,
+        0 4px #8f7247,
+        -4px 0 #8f7247,
+        4px 0 #c9a25e,
+        0 -6px #050403,
+        6px 0 #050403,
+        -6px 0 #050403,
+        0 6px #050403;
     }
     .field-input::placeholder,
     .pixel-input::placeholder {
       color: var(--ink-dim);
-      font-size: 0.8rem;
+      font-size: 13px;
+    }
+    .field-input:-webkit-autofill,
+    .field-input:-webkit-autofill:hover,
+    .field-input:-webkit-autofill:focus,
+    .pixel-input:-webkit-autofill,
+    .pixel-input:-webkit-autofill:hover,
+    .pixel-input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #f6eedb !important;
+      -webkit-box-shadow: 0 0 0 1000px #0c0a08 inset, 0 -4px #050403, 0 4px #050403, -4px 0 #050403, 4px 0 #050403 !important;
+      box-shadow: 0 0 0 1000px #0c0a08 inset, 0 -4px #050403, 0 4px #050403, -4px 0 #050403, 4px 0 #050403 !important;
+      background-color: #0c0a08 !important;
+      caret-color: #f6eedb;
+      transition: background-color 99999s ease-in-out 0s;
+    }
+    .field-input:focus:-webkit-autofill,
+    .pixel-input:focus:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px #0c0a08 inset, 0 -4px #c9a25e, 0 4px #8f7247, -4px 0 #8f7247, 4px 0 #c9a25e !important;
+      box-shadow: 0 0 0 1000px #0c0a08 inset, 0 -4px #c9a25e, 0 4px #8f7247, -4px 0 #8f7247, 4px 0 #c9a25e !important;
     }
 
-    /* 2x2 Major Selection Chips */
+    /* 2x2 Grade & Major Selection Chips (.btn-ghost / .btn-primary) */
     .major-chips-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 5px;
+      gap: 8px;
       width: 100%;
       box-sizing: border-box;
+      padding: 2px 0;
     }
     .major-chip {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--ink-muted);
-      border-radius: 8px;
-      padding: 6px 5px;
-      font-size: 0.76rem;
-      font-family: inherit;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
-      user-select: none;
-    }
-    .major-chip:hover {
-      border-color: var(--border-accent);
-      color: var(--ink);
-    }
-    .major-chip.active {
-      background: color-mix(in srgb, var(--gold) 18%, var(--surface-elevated));
-      border-color: var(--gold);
-      color: var(--gold);
+      width: calc(100% - 8px);
+      margin: 2px 4px;
+      padding: 7px 6px;
+      font-size: 13px;
       font-weight: 800;
-      box-shadow: inset 0 0 0 1px var(--gold);
+      border-radius: 0;
+      text-align: center;
+      min-height: 36px;
+      user-select: none;
     }
 
     /* Auth Buttons & Errors */
     .auth-actions {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 6px;
+      gap: 6px;
+      margin-top: 8px;
     }
     .auth-actions .btn-full {
       width: calc(100% - 8px);
     }
     .auth-error {
-      font-size: 0.76rem;
-      color: var(--red);
-      background: rgba(201, 77, 77, 0.12);
-      border: 1px solid rgba(201, 77, 77, 0.35);
-      border-radius: 8px;
+      font-size: 13px;
+      color: var(--rose);
+      background: rgba(201, 77, 77, 0.14);
+      border: 2px solid #7d2828;
+      border-radius: 0;
       padding: 7px 10px;
       margin-bottom: 8px;
       text-align: center;
@@ -3629,60 +3652,86 @@
     }
     .captcha-row {
       display: flex;
-      align-items: center;
+      align-items: stretch;
       gap: 8px;
+      height: 42px;
+      width: 100%;
+      box-sizing: border-box;
     }
     .captcha-equation {
-      background: #090807;
+      background: #0c0a08;
       border: 2px solid #050403;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.95rem;
+      border-radius: 0;
+      height: 42px;
+      padding: 0 10px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
       letter-spacing: 1px;
-      font-weight: 700;
-      color: var(--gold);
-      min-width: 90px;
+      color: var(--gold-light, #e2c081);
+      min-width: 96px;
       text-align: center;
       user-select: none;
       direction: ltr;
       font-family: 'Press Start 2P', monospace;
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.12), inset -1px -1px 0 rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(201, 162, 77, 0.3), 0 2px 0 #050403;
+      box-sizing: border-box;
+      box-shadow: inset 0 2px #1c1813, 0 2px #050403;
+      flex-shrink: 0;
     }
     .captcha-refresh-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 42px;
+      width: 42px;
       height: 42px;
       padding: 0;
-      background: var(--surface-elevated, #17130f);
+      margin: 0;
+      background: #1e1a14;
       border: 2px solid #050403;
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.1), inset -1px -1px 0 rgba(0, 0, 0, 0.5), 0 2px 0 #050403;
-      border-radius: 8px;
+      box-shadow: inset 0 2px #3d3328, inset 0 -2px #0c0a08, 0 2px #050403;
+      border-radius: 0;
       color: var(--ink-muted);
       cursor: pointer;
-      transition: all 0.2s ease;
+      box-sizing: border-box;
       flex-shrink: 0;
     }
     .captcha-refresh-btn:hover {
-      border-color: #050403;
-      color: var(--gold);
-      background: color-mix(in srgb, var(--gold) 12%, var(--surface-elevated, #17130f));
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.15), inset -1px -1px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px var(--gold), 0 2px 0 #050403;
+      color: #f6eedb;
+      background: #28221a;
     }
     .captcha-refresh-btn:active {
-      transform: translateY(1px) scale(0.96);
-      box-shadow: 0 1px 0 #050403;
+      transform: translateY(1px) scale(0.98);
     }
+    .captcha-input {
+      flex: 1;
+      height: 42px !important;
+      margin: 0 !important;
+      padding: 0 8px !important;
+      text-align: center;
+      font-family: 'Press Start 2P', monospace !important;
+      font-size: 13px !important;
+      border: 2px solid #050403 !important;
+      box-shadow: inset 0 2px #1c1813, 0 2px #050403 !important;
     }
+    .captcha-input:focus {
+      box-shadow: inset 0 0 0 2px var(--gold, #c9a25e), 0 2px #050403 !important;
+    }
+    /* #versionTrigger placed OUTSIDE and BELOW .auth-card */
     .auth-version {
+      position: static;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      line-height: 1;
       text-align: center;
       margin-top: 10px;
-      padding: 4px 12px;
-      font-size: 9px;
-      color: var(--ink-dim);
-      opacity: 0.18;
+      padding: 6px 12px;
+      color: var(--ink-dim, #6e6254);
+      opacity: 0.45;
       cursor: pointer;
+      flex-shrink: 0;
+      user-select: none;
     }
 
     /* Pending View Styles */
@@ -3691,37 +3740,39 @@
       margin-bottom: 12px;
     }
     .pending-hourglass {
-      width: 44px;
-      height: 44px;
-      color: var(--gold);
+      width: 48px;
+      height: 48px;
+      color: var(--gold-light, #e2c081);
       fill: currentColor;
       stroke: none;
       shape-rendering: crispEdges;
       margin-bottom: 8px;
-      filter: drop-shadow(0 2px 8px rgba(201, 162, 94, 0.3));
+      filter: drop-shadow(0 3px 0 #050403);
     }
     .pending-title {
       margin: 0 0 6px 0;
-      font-size: 1.15rem;
+      font-size: 18px;
       font-weight: 900;
-      color: var(--gold);
+      color: #f6eedb;
+      text-shadow: 0 3px 0 #050403;
     }
     .pending-desc {
       margin: 0;
-      font-size: 0.82rem;
+      font-size: 13px;
       line-height: 1.55;
       color: var(--ink-muted);
     }
     .pending-details-box {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      background: #0c0a08;
+      border: 2px solid #050403;
+      box-shadow: inset 0 2px #1c1813;
+      border-radius: 0;
+      padding: 10px 12px;
+      margin-bottom: 12px;
     }
     .pending-details-title {
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       color: var(--ink-muted);
       margin-bottom: 8px;
       border-bottom: 1px solid var(--border-subtle);
@@ -3731,7 +3782,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
+      font-size: 13px;
       margin-bottom: 6px;
     }
     .pending-row:last-child {
@@ -3741,26 +3792,26 @@
       color: var(--ink-muted);
     }
     .pending-val-gold {
-      color: var(--gold);
+      color: var(--gold-light, #e2c081);
     }
     .pending-val-cyan {
-      color: var(--cyan);
+      color: var(--w2-light, #9bc4b7);
     }
     .pending-val-dim {
       color: var(--ink-muted);
-      font-size: 0.76rem;
+      font-size: 13px;
     }
     .pending-val-amber {
       color: var(--gold);
     }
     .pending-status-alert {
-      font-size: 0.8rem;
+      font-size: 13px;
       padding: 8px 10px;
-      margin-bottom: 12px;
-      background: rgba(201, 162, 94, 0.12);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #1a140f;
+      border: 2px solid var(--gold);
+      color: var(--gold-light, #e2c081);
+      border-radius: 0;
       text-align: center;
     }
     .pending-actions {
@@ -3775,65 +3826,70 @@
     /* Rejected View Styles */
     .rejected-header {
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .rejected-icon {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       color: var(--w4);
       fill: currentColor;
       stroke: none;
       shape-rendering: crispEdges;
-      margin-bottom: 6px;
-      filter: drop-shadow(0 2px 8px rgba(201, 125, 125, 0.25));
+      margin-bottom: 4px;
+      filter: drop-shadow(0 3px 0 #050403);
     }
     .rejected-title {
-      margin: 0 0 6px 0;
-      font-size: 1.15rem;
+      margin: 0 0 4px 0;
+      font-size: 18px;
       font-weight: 900;
-      color: var(--w4);
+      color: var(--w4-light, #df8258);
+      text-shadow: 0 3px 0 #050403;
     }
     .rejected-desc {
       margin: 0;
-      font-size: 0.82rem;
+      font-size: 13px;
       color: var(--ink-muted);
       line-height: 1.5;
     }
     .rejected-reason-box {
-      background: rgba(201, 125, 125, 0.12);
-      border: 1.5px solid var(--w4);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      box-shadow: inset 0 0 12px rgba(201, 125, 125, 0.08);
+      background: #0c0a08;
+      border: 2px solid var(--w4);
+      box-shadow: inset 0 2px #050403, 0 4px #050403;
+      border-radius: 0;
+      padding: 10px 12px;
+      margin-bottom: 10px;
     }
     .rejected-reason-label {
-      font-size: 0.75rem;
+      font-size: 13px;
       font-weight: 800;
-      color: var(--w4);
+      color: var(--w4-light, #df8258);
       margin-bottom: 4px;
     }
     .rejected-reason-content {
-      color: var(--ink);
-      font-size: 0.85rem;
-      line-height: 1.55;
-      background: rgba(14, 12, 11, 0.7);
+      color: #f6eedb;
+      font-size: 13px;
+      line-height: 1.6;
+      background: #16130f;
       padding: 8px 10px;
-      border: 1px solid rgba(201, 125, 125, 0.3);
-      border-radius: 6px;
+      border: 1px solid var(--w4-dark, #a2461d);
+      border-radius: 0;
     }
     .rejected-form-box {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 8px;
+      background: #16130f;
+      border: 2px solid #050403;
+      box-shadow: inset 0 2px #2f261c;
+      border-radius: 0;
+      padding: 10px 12px;
+      margin-bottom: 4px;
+    }
+    .rejected-form-box .field {
+      margin-bottom: 6px;
     }
     .rejected-form-title {
-      font-size: 0.8rem;
+      font-size: 13px;
       font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 8px;
+      color: var(--gold-light, #e2c081);
+      margin-bottom: 6px;
     }
     .rejected-actions {
       display: flex;
@@ -3844,92 +3900,114 @@
       flex: 1;
     }
 
-    /* Height 550 Compact Optimization */
+    /* Height 550 Compact Optimization (Must fit without scroll at 390x550) */
     @media (max-height: 580px) {
+      #viewAuth, #viewPending, #viewRejected {
+        padding: 4px 8px;
+      }
       .auth-card, .pending-card, .rejected-card {
-        padding: 10px 14px;
-        max-width: 360px;
-      }
-      .auth-logo-img {
-        width: 38px;
-        height: 38px;
-      }
-      .auth-logo-glow {
-        width: 48px;
-        height: 48px;
+        padding: 8px 12px 10px;
+        max-width: 372px;
       }
       .auth-brand {
-        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+      .auth-logo-wrap {
+        margin-bottom: 0;
+      }
+      .auth-logo-img {
+        width: 34px;
+        height: 34px;
       }
       .auth-title {
-        font-size: 1.1rem;
+        font-size: 19px;
       }
       .auth-subtitle {
         display: none;
       }
       .auth-tabs {
         margin-bottom: 6px;
-        padding: 2px;
       }
-      .auth-tabs button,
-      .auth-tabs .capsule-tab {
-        padding: 5px 0;
-        font-size: 0.75rem;
+      .auth-tabs button {
+        padding: 10px 4px 7px;
+        font-size: 13px;
       }
       .field {
         margin-bottom: 5px;
         gap: 2px;
       }
       .field-label {
-        font-size: 0.7rem;
+        font-size: 13px;
       }
       .field-input, .pixel-input {
-        padding: 5px 10px;
-        font-size: 0.82rem;
+        padding: 6px 9px;
+        font-size: 13px;
       }
       .major-chips-grid {
-        gap: 4px;
+        gap: 6px;
       }
       .major-chip {
-        padding: 4px 3px;
-        font-size: 0.72rem;
+        padding: 5px 4px;
+        font-size: 13px;
+        min-height: 32px;
+      }
+      .captcha-row {
+        height: 38px;
+      }
+      .captcha-equation,
+      .captcha-refresh-btn,
+      .captcha-input {
+        height: 38px !important;
+      }
+      .captcha-refresh-btn {
+        width: 38px;
       }
       .auth-actions {
-        margin-top: 4px;
+        margin-top: 6px;
         gap: 4px;
       }
       .auth-actions button {
-        min-height: 32px;
-        font-size: 0.82rem;
+        padding: 9px 12px;
+        font-size: 14px;
       }
       .auth-version {
-        margin-top: 4px;
-        font-size: 0.62rem;
+        margin-top: 6px;
+        padding: 4px 10px;
+        font-size: 8px;
       }
-      .pending-hourglass, .rejected-icon {
-        width: 36px;
-        height: 36px;
+      .pending-hourglass {
+        width: 44px;
+        height: 44px;
         margin-bottom: 4px;
       }
+      .rejected-icon {
+        width: 32px;
+        height: 32px;
+        margin-bottom: 2px;
+      }
       .pending-title, .rejected-title {
-        font-size: 1.05rem;
+        font-size: 16px;
         margin-bottom: 2px;
       }
       .pending-desc, .rejected-desc {
-        font-size: 0.75rem;
-        margin-bottom: 6px;
+        font-size: 13px;
+        margin-bottom: 4px;
       }
       .pending-details-box, .rejected-reason-box, .rejected-form-box {
         padding: 8px 10px;
         margin-bottom: 6px;
       }
       .pending-row {
-        font-size: 0.76rem;
+        font-size: 13px;
         margin-bottom: 3px;
       }
       .rejected-reason-content {
         padding: 5px 8px;
-        font-size: 0.78rem;
+        font-size: 13px;
       }
     }    /* ===================================================
        Leaderboard & Public Profile Modal Redesign
@@ -7239,20 +7317,18 @@
 
   <!-- VIEW 1: AUTH (LOGIN & REGISTRATION) -->
   <div id="viewAuth">
-    <div class="glass-card glass-card--hero auth-card">
+    <div class="glass-card glass-card--hero glass-card--active auth-card">
       <div class="auth-brand">
         <div class="auth-logo-wrap">
-          <div class="auth-logo-glow"></div>
           <img src="./assets/icon.svg" alt="شوالیه واژه‌ها" class="auth-logo-img" />
         </div>
         <h1 class="auth-title">شوالیه واژه‌ها</h1>
-        <p class="auth-subtitle">دوئل کارتی شوالیه‌ها • مسابقه ادبی دهم و یازدهم</p>
       </div>
 
-      <!-- Capsule Segmented Tabs -->
+      <!-- .w / .w.off Auth Tabs -->
       <div class="auth-tabs" role="tablist">
-        <button type="button" id="tabLogin" class="auth-tab-btn capsule-tab btn-amber">ورود به حساب</button>
-        <button type="button" id="tabRegister" class="auth-tab-btn capsule-tab btn-slate">ثبت‌نام جدید</button>
+        <button type="button" id="tabLogin" class="auth-tab-btn w active">ورود به حساب</button>
+        <button type="button" id="tabRegister" class="auth-tab-btn w off">ثبت‌نام جدید</button>
       </div>
 
       <form id="authForm">
@@ -7273,8 +7349,8 @@
               <option value="11">یازدهم</option>
             </select>
             <div class="major-chips-grid">
-              <button type="button" class="major-chip grade-chip active" data-grade="10" onclick="selectAuthGrade(this)">دهم</button>
-              <button type="button" class="major-chip grade-chip" data-grade="11" onclick="selectAuthGrade(this)">یازدهم</button>
+              <button type="button" class="major-chip grade-chip btn-primary active" data-grade="10" onclick="selectAuthGrade(this)">دهم</button>
+              <button type="button" class="major-chip grade-chip btn-ghost" data-grade="11" onclick="selectAuthGrade(this)">یازدهم</button>
             </div>
           </div>
           <div class="field">
@@ -7286,10 +7362,10 @@
               <option value="مکانیک">مکانیک</option>
             </select>
             <div class="major-chips-grid">
-              <button type="button" class="major-chip active" data-major="شبکه و نرم‌افزار" onclick="selectAuthMajor(this)">شبکه و نرم‌افزار</button>
-              <button type="button" class="major-chip" data-major="معماری" onclick="selectAuthMajor(this)">معماری</button>
-              <button type="button" class="major-chip" data-major="حسابداری" onclick="selectAuthMajor(this)">حسابداری</button>
-              <button type="button" class="major-chip" data-major="مکانیک" onclick="selectAuthMajor(this)">مکانیک</button>
+              <button type="button" class="major-chip btn-primary active" data-major="شبکه و نرم‌افزار" onclick="selectAuthMajor(this)">شبکه و نرم‌افزار</button>
+              <button type="button" class="major-chip btn-ghost" data-major="معماری" onclick="selectAuthMajor(this)">معماری</button>
+              <button type="button" class="major-chip btn-ghost" data-major="حسابداری" onclick="selectAuthMajor(this)">حسابداری</button>
+              <button type="button" class="major-chip btn-ghost" data-major="مکانیک" onclick="selectAuthMajor(this)">مکانیک</button>
             </div>
           </div>
           <div class="field hidden" id="groupClassCode">
@@ -7315,7 +7391,7 @@
                 <use href="#ic-refresh"></use>
               </svg>
             </button>
-            <input type="text" id="loginCaptchaInput" class="field-input pixel-input" placeholder="پاسخ عددی" maxlength="3" inputmode="numeric" style="flex:1; text-align:center; font-size:1rem; height:42px;" autocomplete="off" />
+            <input type="text" id="loginCaptchaInput" class="field-input pixel-input captcha-input" placeholder="پاسخ عددی" maxlength="3" inputmode="numeric" autocomplete="off" />
           </div>
         </div>
 
@@ -7325,9 +7401,8 @@
           <button type="submit" id="authSubmitBtn" class="btn-primary btn-full">ورود به بازی</button>
         </div>
       </form>
-
-      <div class="auth-version font-pixel footer-ver" id="versionTrigger" data-baseline="v5.1.0">v1.1.8</div>
     </div>
+    <div class="auth-version font-pixel footer-ver" id="versionTrigger" data-baseline="v5.1.0">v1.1.8</div>
   </div>
 
   <!-- VIEW 2: MAP & STAGES (WORLD HUBS) -->
@@ -7969,13 +8044,13 @@
 
   <!-- VIEW 7: STUDENT PENDING APPROVAL -->
   <div id="viewPending" class="hidden">
-    <div class="glass-card glass-card--hero pending-card">
+    <div class="glass-card glass-card--hero glass-card--active pending-card">
       <div class="pending-header">
-        <svg class="pending-hourglass" width="44" height="44" aria-hidden="true">
+        <svg class="pending-hourglass" width="48" height="48" aria-hidden="true">
           <use href="#ic-hourglass"></use>
         </svg>
         <h2 class="pending-title">در انتظار تأیید دبیر</h2>
-        <p class="pending-desc">درخواست ثبت‌نام شما در انتظار تأیید دبیر ادبیات است؛ پس از بررسی، ورود امکان‌پذیر خواهد بود.</p>
+        <p class="pending-desc">حساب شما پس از تأیید دبیر ادبیات فعال می‌شود.</p>
       </div>
 
       <div class="pending-details-box">
@@ -9353,16 +9428,24 @@ updateAudioUI();
 // 4. AUTHENTICATION & LOGIN/REGISTER VIEW
 // ==========================================
 function selectAuthMajor(btn) {
-  document.querySelectorAll(".major-chip[data-major]").forEach(c => c.classList.remove("active"));
-  btn.classList.add("active");
+  document.querySelectorAll(".major-chip[data-major]").forEach(c => {
+    c.classList.remove("active", "btn-primary");
+    c.classList.add("btn-ghost");
+  });
+  btn.classList.remove("btn-ghost");
+  btn.classList.add("btn-primary", "active");
   const sel = document.getElementById("authMajor");
   if (sel) sel.value = btn.getAttribute("data-major");
 }
 window.selectAuthMajor = selectAuthMajor;
 
 function selectAuthGrade(btn) {
-  document.querySelectorAll(".major-chip[data-grade]").forEach(c => c.classList.remove("active"));
-  btn.classList.add("active");
+  document.querySelectorAll(".major-chip[data-grade]").forEach(c => {
+    c.classList.remove("active", "btn-primary");
+    c.classList.add("btn-ghost");
+  });
+  btn.classList.remove("btn-ghost");
+  btn.classList.add("btn-primary", "active");
   const sel = document.getElementById("authGrade");
   if (sel) sel.value = btn.getAttribute("data-grade");
 }
@@ -9423,8 +9506,8 @@ generateLoginCaptcha();
 
 tabLogin.addEventListener("click", () => {
   isRegisterMode = false;
-  tabLogin.className = "pixel-btn btn-amber";
-  tabRegister.className = "pixel-btn btn-slate";
+  tabLogin.className = "auth-tab-btn w active";
+  tabRegister.className = "auth-tab-btn w off";
   registerFields.classList.add("hidden");
   const loginCaptchaGroup = document.getElementById("loginCaptchaGroup");
   if (loginCaptchaGroup) loginCaptchaGroup.classList.remove("hidden");
@@ -9436,8 +9519,8 @@ tabLogin.addEventListener("click", () => {
 
 tabRegister.addEventListener("click", () => {
   isRegisterMode = true;
-  tabRegister.className = "pixel-btn btn-amber";
-  tabLogin.className = "pixel-btn btn-slate";
+  tabRegister.className = "auth-tab-btn w active";
+  tabLogin.className = "auth-tab-btn w off";
   registerFields.classList.remove("hidden");
   const loginCaptchaGroup = document.getElementById("loginCaptchaGroup");
   if (loginCaptchaGroup) loginCaptchaGroup.classList.add("hidden");
