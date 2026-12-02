@@ -8321,6 +8321,7 @@
 </div>
 
 <script src="./audio/tracks/battle.js"></script>
+<script src="./audio/tracks/menu-chill.js"></script>
 <script src="./audio/tracks/flashcards-chill.js"></script>
 <script src="./audio/tracks/battle-vazhgan.js"></script>
 <script src="./audio/tracks/battle-iham.js"></script>
@@ -9408,6 +9409,9 @@ document.getElementById("btnAudio").addEventListener("click", () => {
     localStorage.setItem("gv_sound_muted", String(nextMuted));
   }
   updateAudioUI();
+  if (!nextMuted && typeof ensureMenuMusic === "function") {
+    ensureMenuMusic();
+  }
 });
 updateAudioUI();
 
@@ -9780,13 +9784,17 @@ function showView(viewId) {
       AudioEngine.dismissJingle();
       const curTrack = AudioEngine.getCurrentTrackId();
       if (curTrack && (curTrack.startsWith("battle") || curTrack === "battle-theme")) {
-        AudioEngine.stopBattleMusic({ fadeMs: 800 });
+        if (viewId === "viewStudy" || (typeof AudioEngine.isMuted === "function" && AudioEngine.isMuted())) {
+          AudioEngine.stopBattleMusic({ fadeMs: 800 });
+        }
       }
     }
   }
   if (viewId !== "viewStudy") {
     if (typeof AudioEngine !== "undefined" && AudioEngine.getCurrentTrackId() === "flashcards-chill") {
-      AudioEngine.stopMusic({ fadeMs: 800 });
+      if (viewId === "viewArena" || (typeof AudioEngine.isMuted === "function" && AudioEngine.isMuted())) {
+        AudioEngine.stopMusic({ fadeMs: 800 });
+      }
     }
     if (window.__studySwipeNudgeTimer) {
       clearTimeout(window.__studySwipeNudgeTimer);
@@ -9862,6 +9870,11 @@ function showView(viewId) {
       });
     }
   }
+
+  // Keep calm knightly hearth theme playing continuously across all menu/idle screens
+  if (viewId !== "viewStudy" && viewId !== "viewArena" && typeof ensureMenuMusic === "function") {
+    ensureMenuMusic();
+  }
 }
 
 
@@ -9889,15 +9902,61 @@ function enterAsGuest() {
 }
 window.enterAsGuest = enterAsGuest;
 
+function isOnMenuMusicView() {
+  const studyEl = document.getElementById("viewStudy");
+  const arenaEl = document.getElementById("viewArena");
+  const inStudy = studyEl && !studyEl.classList.contains("hidden");
+  const inArena = arenaEl && !arenaEl.classList.contains("hidden");
+  return !inStudy && !inArena;
+}
+
+function ensureMenuMusic() {
+  if (typeof AudioEngine === "undefined") return;
+  if (!isOnMenuMusicView()) return;
+  const muted = typeof AudioEngine.isMuted === "function" ? AudioEngine.isMuted() : false;
+  if (muted) return;
+
+  const startMenuTrack = () => {
+    if (!isOnMenuMusicView()) return;
+    if (typeof AudioEngine.isMuted === "function" && AudioEngine.isMuted()) return;
+    if (typeof AudioEngine.dismissJingle === "function") AudioEngine.dismissJingle();
+    if (typeof AudioEngine.setTempoMultiplier === "function") AudioEngine.setTempoMultiplier(1.0);
+    if (typeof AudioEngine.setLayerLevel === "function") AudioEngine.setLayerLevel(3);
+    if (AudioEngine.getCurrentTrackId() !== "menu-chill") {
+      AudioEngine.playTrack("menu-chill", { crossfadeMs: 1200 });
+    }
+  };
+
+  if (typeof AudioEngine.isAudioContextRunning === "function" && AudioEngine.isAudioContextRunning()) {
+    startMenuTrack();
+  } else if (!window.__menuMusicUnlockBound && typeof window !== "undefined") {
+    window.__menuMusicUnlockBound = true;
+    const onFirstMenuGesture = () => {
+      window.__menuMusicUnlockBound = false;
+      window.removeEventListener("pointerdown", onFirstMenuGesture, true);
+      window.removeEventListener("keydown", onFirstMenuGesture, true);
+      window.removeEventListener("touchstart", onFirstMenuGesture, true);
+      if (typeof AudioEngine.initAudio === "function") AudioEngine.initAudio();
+      startMenuTrack();
+    };
+    window.addEventListener("pointerdown", onFirstMenuGesture, true);
+    window.addEventListener("keydown", onFirstMenuGesture, true);
+    window.addEventListener("touchstart", onFirstMenuGesture, true);
+  }
+}
+window.ensureMenuMusic = ensureMenuMusic;
+
 function goBackToMap() {
   if (typeof playSelectSound === "function") playSelectSound();
   if (typeof AudioEngine !== "undefined") {
     if (typeof AudioEngine.dismissJingle === "function") AudioEngine.dismissJingle();
     const curTrack = typeof AudioEngine.getCurrentTrackId === "function" ? AudioEngine.getCurrentTrackId() : null;
     if (curTrack && (curTrack.startsWith("battle") || curTrack === "battle-theme")) {
-      AudioEngine.stopBattleMusic({ fadeMs: 400 });
-    } else if (curTrack === "flashcards-chill") {
-      AudioEngine.stopMusic({ fadeMs: 400 });
+      if (typeof AudioEngine.isMuted === "function" && AudioEngine.isMuted()) {
+        AudioEngine.stopBattleMusic({ fadeMs: 400 });
+      } else if (typeof AudioEngine.setTempoMultiplier === "function") {
+        AudioEngine.setTempoMultiplier(1.0);
+      }
     }
   }
   clearInterval(arenaTimerInterval);
@@ -11079,11 +11138,15 @@ function openStudyMode(stage) {
             if (!document.body.classList.contains("in-study") || !AudioEngine.isJinglePlaying()) {
               clearInterval(checkJingle);
               if (document.body.classList.contains("in-study")) {
+                if (typeof AudioEngine.setTempoMultiplier === "function") AudioEngine.setTempoMultiplier(1.0);
+                if (typeof AudioEngine.setLayerLevel === "function") AudioEngine.setLayerLevel(3);
                 AudioEngine.playTrack("flashcards-chill", { crossfadeMs: 1200 });
               }
             }
           }, 100);
         } else {
+          if (typeof AudioEngine.setTempoMultiplier === "function") AudioEngine.setTempoMultiplier(1.0);
+          if (typeof AudioEngine.setLayerLevel === "function") AudioEngine.setLayerLevel(3);
           AudioEngine.playTrack("flashcards-chill", { crossfadeMs: 1200 });
         }
       }

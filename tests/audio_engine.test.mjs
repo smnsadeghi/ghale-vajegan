@@ -8,6 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Import all track configs and engine in Node environment
+const menuChillTrack = (await import('../audio/tracks/menu-chill.js')).default;
 const flashcardTrack = (await import('../audio/tracks/flashcards-chill.js')).default;
 const battleTrack = (await import('../audio/tracks/battle.js')).default;
 const vazhganTrack = (await import('../audio/tracks/battle-vazhgan.js')).default;
@@ -18,6 +19,7 @@ const AudioEngine = (await import('../audio/engine.js')).default;
 
 describe('Data-Driven Procedural Audio Engine & Tracks Suite', () => {
   const allTracks = [
+    menuChillTrack,
     flashcardTrack,
     battleTrack,
     vazhganTrack,
@@ -557,5 +559,32 @@ describe('Data-Driven Procedural Audio Engine & Tracks Suite', () => {
 
     BattleEffects.stop();
     assert.equal(BattleEffects.isRunning(), false);
+  });
+
+  test('21. "menu-chill" provides steady knightly Dorian hearth loop & integrates in index.html + sw.js', () => {
+    assert.equal(menuChillTrack.id, 'menu-chill');
+    assert.equal(menuChillTrack.bpm, 72);
+    assert.equal(menuChillTrack.swing, 0, 'Menu track uses strictly steady rhythm (swing=0)');
+    assert.equal(menuChillTrack.root, 'E3');
+    assert.deepEqual(menuChillTrack.scale, [0, 2, 3, 5, 7, 9, 10], 'Scale must be E Dorian');
+    assert.equal(menuChillTrack.loopLengthBars, 16);
+    assert.equal(menuChillTrack.chordProgression.length, 16);
+    assert.ok(menuChillTrack.masterGain <= 0.25, 'Menu track must stay calm and soothing');
+
+    ['pad', 'arp', 'bass', 'lead', 'drums', 'vinyl'].forEach(ch => {
+      assert.ok(menuChillTrack.instruments[ch], `Must define ${ch} instrument`);
+      assert.equal(menuChillTrack.patterns[ch].length, 256, `Pattern ${ch} must span full 16-bar 256-step loop`);
+    });
+
+    // Steady 8th-note harp pulse across all 16 bars (128 plucks)
+    const arpHits = menuChillTrack.patterns.arp.filter(Boolean).length;
+    assert.equal(arpHits, 128, 'Harp arpeggio must maintain steady 8th-note pulse');
+
+    const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    const sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
+    assert.ok(html.includes('./audio/tracks/menu-chill.js'), 'index.html must load menu-chill.js');
+    assert.ok(html.includes('function ensureMenuMusic()'), 'index.html must define ensureMenuMusic()');
+    assert.ok(html.includes('playTrack("menu-chill"'), 'index.html must trigger menu-chill across menus');
+    assert.ok(sw.includes('./audio/tracks/menu-chill.js'), 'sw.js must precache menu-chill.js');
   });
 });

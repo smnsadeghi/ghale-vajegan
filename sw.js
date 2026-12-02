@@ -25,7 +25,7 @@
 // const CACHE_NAME = 'shovalie-vajeha-v1.1.7';
 // const CACHE_NAME = 'shovalie-vajeha-v1.1.8';
 // const CACHE_NAME = 'shovalie-vajeha-v1.1.9';
-const CACHE_NAME = 'shovalie-vajeha-v6.0.1';
+const CACHE_NAME = 'shovalie-vajeha-v6.0.2';
 const ASSETS = [
   './',
   './index.html',
@@ -42,6 +42,7 @@ const ASSETS = [
   './audio/engine.js',
   './audio/battle_effects.js',
   './audio/tracks/battle.js',
+  './audio/tracks/menu-chill.js',
   './audio/tracks/flashcards-chill.js',
   './audio/tracks/battle-vazhgan.js',
   './audio/tracks/battle-iham.js',
