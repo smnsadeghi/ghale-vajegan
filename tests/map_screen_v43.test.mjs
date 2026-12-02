@@ -22,53 +22,50 @@ describe('Map Screen & Battle Review Gating Suite (v4.3)', () => {
       assert.ok(htmlContent.includes('class="xp-readout'), 'Must have XP chip next to greeting');
     });
 
-    it('contains two compact round icon buttons with accessible labels on the left', () => {
-      assert.ok(htmlContent.includes('.top-hud-round-btn {'), 'Must have .top-hud-round-btn style');
-      assert.ok(htmlContent.includes('border-radius: 50%;'), 'Must be round');
-      assert.ok(htmlContent.includes('min-width: 40px;') || htmlContent.includes('min-width: 42px;'), 'Touch target must be 40-44px');
-      assert.ok(htmlContent.includes('id="btnAudio"') && htmlContent.includes('aria-label="تنظیمات صدا"'), 'Sound button must have aria-label');
-      assert.ok(htmlContent.includes('id="btnLogout"') && htmlContent.includes('aria-label="خروج از حساب"'), 'Logout button must have aria-label');
+    it('contains two 36px square .btn-ghost icon buttons with accessible labels on the left', () => {
+      assert.ok(htmlContent.includes('.top-hud-icon-btn {') && htmlContent.includes('width: 36px;') && htmlContent.includes('height: 36px;'), 'Must define 36px square .top-hud-icon-btn style');
+      assert.ok(htmlContent.includes('id="btnAudio"') && htmlContent.includes('class="btn-ghost top-hud-icon-btn"') && htmlContent.includes('aria-label="تنظیمات صدا"'), 'Sound button must be .btn-ghost with aria-label');
+      assert.ok(htmlContent.includes('id="btnLogout"') && htmlContent.includes('class="btn-ghost top-hud-icon-btn"') && htmlContent.includes('aria-label="خروج از حساب"'), 'Logout button must be .btn-ghost with aria-label');
     });
   });
 
-  describe('TASK 2: World Tabs - 4-Column Equal Grid & Structure', () => {
-    it('defines .world-portal-grid with repeat(4, 1fr) and equal-width tabs', () => {
+  describe('TASK 2: World Tabs - 4-Column Equal Grid & Map Canvas Banner', () => {
+    it('defines .world-portal-grid with repeat(4, 1fr) and .w / .w.off stepped tabs', () => {
       assert.ok(htmlContent.includes('grid-template-columns: repeat(4, 1fr);'), 'Tabs must be equal-width grid');
-      assert.ok(htmlContent.includes('height: 64px;') && htmlContent.includes('min-height: 64px;'), 'Tabs must have fixed 64px height');
+      assert.ok(htmlContent.includes('.portal-tab.w.off,') && htmlContent.includes('class="portal-tab w active"'), 'World tabs must use .w and .w.off styles');
+      assert.ok(htmlContent.includes('>واژگان<') && htmlContent.includes('>کنایه<') && htmlContent.includes('>تاریخ<') && htmlContent.includes('>دوئل<'), 'Tabs must have clean labels: واژگان، کنایه، تاریخ، دوئل');
     });
 
-    it('has 24px crisp pixel icons across tabs', () => {
-      assert.ok(htmlContent.includes('.portal-tab svg {') && htmlContent.includes('width: 24px;') && htmlContent.includes('height: 24px;'), 'Tab SVG icons must be 24px');
-      assert.ok(htmlContent.includes('shape-rendering: crispEdges;') && htmlContent.includes('fill: currentColor;'), 'Tab SVG icons must use crispEdges pixel fill');
+    it('uses Press Start 2P exclusively for XP capsule and world progress percentage, and moves stage count to worldBanner', () => {
+      assert.ok(htmlContent.includes("font-family: 'Press Start 2P', monospace;") && htmlContent.includes('font-size: 10px;'), 'XP capsule must use 10px Press Start 2P');
+      assert.ok(!htmlContent.includes('id="portalCount1"'), 'Stage ratio counters must be removed from world tabs');
+      assert.ok(htmlContent.includes('id="worldBannerCount"'), 'World banner must host stage completion count');
     });
 
-    it('shows gold underline for active tab and accent color for active label and icon', () => {
-      assert.ok(htmlContent.includes('.portal-tab.active {') && htmlContent.includes('border-bottom-color: var(--gold'), 'Active tab must have gold underline');
-      assert.ok(htmlContent.includes('.portal-tab[data-world="1"].active svg { fill: currentColor; color: var(--gold'), 'World 1 active gold');
-      assert.ok(htmlContent.includes('.portal-tab[data-world="2"].active svg { fill: currentColor; color: var(--teal'), 'World 2 active teal');
-      assert.ok(htmlContent.includes('.portal-tab[data-world="3"].active svg { fill: currentColor; color: var(--rose'), 'World 3 active rose');
-      assert.ok(htmlContent.includes('.portal-tab[data-world="4"].active svg { fill: currentColor; color: var(--ember'), 'World 4 active ember');
+    it('uses world-colored stepped tabs without crosses or gothic arch watermark', () => {
+      assert.ok(htmlContent.includes('.portal-tab.active {') && htmlContent.includes('transform: scale(1.04);'), 'Active tab scales smoothly');
+      assert.ok(!htmlContent.includes('gothic-arch-bg'), 'Gothic arch cross watermark must be removed from worldBanner');
     });
 
-    it('positions the Gothic arch motif watermark ONLY behind world summary title area with <=6% opacity', () => {
-      assert.ok(htmlContent.includes('.gothic-arch-bg {') && htmlContent.includes('opacity: 0.055;'), 'Arch watermark opacity must be 5-6%');
-      assert.ok(htmlContent.includes('<div id="worldBanner" class="section-summary">\n      <!-- Subtle Gothic Arch Motif Watermark ONLY behind world summary title area -->'), 'Arch watermark must be inside worldBanner, not crossing tabs');
+    it('renders #worldBanner as .glass-card--hero with 21px gold-light title and segmented progress bar', () => {
+      assert.ok(htmlContent.includes('id="worldBanner" class="glass-card glass-card--hero section-summary"'), 'worldBanner must be a .glass-card--hero card');
+      assert.ok(htmlContent.includes('font-size: 21px;') && htmlContent.includes('color: var(--gold-light, #e2c081);'), 'World banner title must be 21px gold-light');
+      assert.ok(htmlContent.includes('class="progress progress-bar-track"'), 'Segmented progress bar must appear below banner header');
     });
 
-    it('has clean portal-counter without label clutter and keeps portal-xp-chip CSS', () => {
-      assert.ok(htmlContent.includes('id="portalCount4">۰/۲</span>'), 'World 4 must have clean counter');
-      assert.ok(htmlContent.includes('.portal-xp-chip {'), 'Must have portal-xp-chip CSS styling');
+    it('restricts internal scrolling strictly to #towersList and renders 4px rail + 12px square nodes', () => {
+      assert.ok(htmlContent.includes('#towersList {') && htmlContent.includes('overflow-y: auto;'), '#towersList must hold internal scroll');
+      assert.ok(htmlContent.includes('width: 4px;') && htmlContent.includes('background: var(--gold-dark, #8f7247);'), 'Spine rail must be 4px dark gold');
+      assert.ok(htmlContent.includes('.path-node {') && htmlContent.includes('width: 12px;') && htmlContent.includes('height: 12px;'), 'Timeline nodes must be 12px squares');
     });
   });
 
-  describe('TASK 3: Icons for World 3 (Iham) and World 4 (Inferno)', () => {
-    it('uses a theatre/venetian mask pixel icon for World 3 (Iham)', () => {
-      assert.ok(htmlContent.includes('data-world="3"') && htmlContent.includes('href="#ic-mask"'), 'World 3 tab must reference pixel #ic-mask symbol');
-      assert.ok(!htmlContent.includes('data-world="3" onclick="switchWorld(3)">\n        <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5'), 'Dollar icon must be completely removed from World 3');
-    });
-
-    it('uses a castle tower pixel icon for World 4 (Inferno Fortress)', () => {
-      assert.ok(htmlContent.includes('data-world="4"') && htmlContent.includes('href="#ic-castle"'), 'World 4 tab must reference pixel #ic-castle symbol');
+  describe('TASK 3: Map Canvas Stage Card States & 68px Bottom Nav', () => {
+    it('styles completed, current (.gf), and locked (opacity 0.5) cards and 68px bottom nav (.nv .on)', () => {
+      assert.ok(htmlContent.includes('stage-conquered-label') && htmlContent.includes('فتح شد'), 'Completed card must show "فتح شد" in verdigris');
+      assert.ok(htmlContent.includes('stage-open glass-card--active gf'), 'Current stage card must use .gf gold frame');
+      assert.ok(htmlContent.includes('.tower-card.stage-locked {\n      opacity: 0.5;'), 'Locked card must have opacity 0.5');
+      assert.ok(htmlContent.includes('height: 68px;') && htmlContent.includes('.nv .on {') && htmlContent.includes('#ic-book') && htmlContent.includes('#ic-crown') && htmlContent.includes('#ic-user'), 'Bottom nav must be 68px with .nv .on and ic-book, ic-crown, ic-user');
     });
   });
 

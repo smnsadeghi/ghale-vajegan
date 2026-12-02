@@ -973,9 +973,10 @@
       flex: 1;
     }
     .top-hud:not(.hud-arena) .user-greeting {
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: var(--text, #f1e8d4);
+      font-weight: 900;
+      font-size: 16px;
+      color: #f6eedb;
+      text-shadow: 0 3px 0 #050403;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -983,7 +984,7 @@
       flex-shrink: 1;
       min-width: 0;
       cursor: pointer;
-      line-height: 1.2;
+      line-height: 1.25;
       text-decoration: none !important;
       border-bottom: none !important;
     }
@@ -991,15 +992,19 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 8px;
-      font-size: 13px;
-      font-weight: 900;
+      padding: 7px 8px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--gold-light, #e2c081);
+      background: #1a1409;
+      border: 2px solid var(--gold-dark, #8f7247);
+      box-shadow: inset 0 2px #2f261c, 0 2px 0 #050403;
       border-radius: 0;
       flex-shrink: 0;
-    }
-    .top-hud:not(.hud-arena) .xp-readout .g-icon {
-      width: 14px;
-      height: 14px;
+      white-space: nowrap;
+      direction: ltr;
     }
     #userGradePill {
       display: none !important;
@@ -1012,40 +1017,24 @@
       flex-shrink: 0;
     }
 
-    .top-hud-round-btn {
-      width: 40px;
-      height: 40px;
-      min-width: 40px;
-      min-height: 40px;
-      border-radius: 50%;
-      background: var(--surface, #181410);
-      border: 2px solid #050403;
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.15), inset -1px -1px 0 rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(201, 162, 77, 0.25), 0 2px 0 #050403;
-      color: var(--text-muted, #8c836f);
+    .top-hud-icon-btn {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, background 0.18s ease, box-shadow 0.15s ease;
       flex-shrink: 0;
       box-sizing: border-box;
       touch-action: manipulation;
     }
-    .top-hud-round-btn:hover {
-      color: var(--gold, #c9a24d);
-      border-color: #050403;
-      background: #251f18;
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.25), inset -1px -1px 0 rgba(0, 0, 0, 0.6), inset 0 0 0 1px var(--gold, #c9a24d), 0 2px 0 #050403;
-      transform: scale(1.05);
-    }
-    .top-hud-round-btn:active {
-      transform: translateY(1px) scale(0.95);
-      box-shadow: 0 1px 0 #050403;
-    }
-    .top-hud-round-btn .g-icon {
-      width: 20px;
-      height: 20px;
+    .top-hud-icon-btn .g-icon {
+      width: 18px;
+      height: 18px;
       fill: currentColor;
       stroke: none;
       display: block;
@@ -2699,42 +2688,43 @@
     .world-portal-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      margin: 0;
+      gap: 6px;
+      margin: 4px 0 6px;
       width: 100%;
       flex-shrink: 0;
-      border-bottom: 2px solid #050403;
       padding: 0 4px;
       box-sizing: border-box;
       filter: drop-shadow(0 4px 0 #050403);
     }
     .portal-tab {
-      height: 64px;
-      min-height: 64px;
-      max-height: 64px;
-      background: linear-gradient(var(--world, #c9a25e) 0 4px, #26201a 4px);
+      display: block;
+      width: 100%;
       border: 0;
-      border-bottom: 2px solid transparent;
       border-radius: 0;
-      color: var(--world, #c9a25e);
-      padding: 10px 2px 6px;
+      padding: 14px 4px 10px;
       font: 900 13px 'Vazirmatn', sans-serif;
+      color: var(--world-ink, #120c06);
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
       position: relative;
-      transition: color 0.18s ease;
+      transition: color 0.18s ease, filter 0.15s ease, transform 0.15s ease;
       clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% 100%, 0 100%);
+      background:
+        linear-gradient(#ffffff55, #ffffff55) 12px 6px/10px 4px no-repeat,
+        linear-gradient(var(--world, #c9a25e) 0 62%, var(--world-dark, #8f7247) 62%);
       box-shadow: none;
       text-decoration: none;
+      text-align: center;
       box-sizing: border-box;
-      width: 100%;
+      white-space: nowrap;
+      line-height: 1.2;
     }
     .portal-tab:hover {
       filter: brightness(1.08);
+    }
+    .portal-tab.w.off,
+    .portal-tab:not(.active) {
+      color: var(--world, #c9a25e);
+      background: linear-gradient(var(--world, #c9a25e) 0 4px, #26201a 4px);
     }
     .portal-tab.active {
       color: var(--world-ink, #120c06);
@@ -2743,45 +2733,9 @@
         linear-gradient(var(--world, #c9a25e) 0 62%, var(--world-dark, #8f7247) 62%);
       transform: scale(1.04);
       z-index: 2;
-      border-bottom-color: var(--gold, #c9a24d);
     }
     .portal-tab svg {
-      width: 24px;
-      height: 24px;
-      fill: currentColor;
-      stroke: none;
-      shape-rendering: crispEdges;
-      transition: color 0.18s ease, fill 0.18s ease;
-      flex-shrink: 0;
-    }
-    .portal-tab[data-world="1"].active svg { fill: currentColor; color: var(--gold, #c9a24d); }
-    .portal-tab[data-world="2"].active svg { fill: currentColor; color: var(--teal, #6fb8a8); }
-    .portal-tab[data-world="3"].active svg { fill: currentColor; color: var(--rose, #c9777f); }
-    .portal-tab[data-world="4"].active svg { fill: currentColor; color: var(--ember, #d9703a); }
-
-    .portal-tab[data-world].active svg,
-    .portal-tab[data-world].active .portal-counter {
-      fill: var(--world-ink, #120c06);
-      color: var(--world-ink, #120c06);
-    }
-    .portal-tab:not(.active) .portal-counter {
-      color: var(--world, var(--ink-muted));
-    }
-
-    .portal-tab[data-world="1"].active .portal-name { color: var(--gold, #c9a24d); }
-    .portal-tab[data-world="2"].active .portal-name { color: var(--teal, #6fb8a8); }
-    .portal-tab[data-world="3"].active .portal-name { color: var(--rose, #c9777f); }
-    .portal-tab[data-world="4"].active .portal-name { color: var(--ember, #d9703a); }
-
-    .portal-name {
-      font-weight: 900;
-      font-size: 13px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-      transition: color 0.18s ease;
-      line-height: 1.2;
+      display: none;
     }
     .grade-indicator-pill {
       font-size: 0.72rem;
@@ -2818,17 +2772,6 @@
       box-shadow: 0 1px 0 var(--line-black);
       letter-spacing: -0.2px;
     }
-    .portal-counter {
-      font-size: 0.65rem;
-      color: var(--text-muted, #8c836f);
-      line-height: 1;
-      height: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-      transition: color 0.18s ease;
-    }
     .portal-xp-chip {
       display: inline-flex;
       align-items: center;
@@ -2844,28 +2787,19 @@
       line-height: 1;
     }
 
-    /* Section Summary & Subtle Gothic Arch Watermark (Placed ONLY behind world summary) */
+    /* World Banner (.glass-card--hero) */
     #worldBanner, .section-summary {
       position: relative;
       overflow: hidden;
-      padding: 8px 14px 12px;
+      padding: 12px 14px;
+      margin: 4px 4px 6px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 10px;
       flex-shrink: 0;
-      border-bottom: 1px solid rgba(41, 34, 27, 0.4);
-    }
-    .gothic-arch-bg {
-      position: absolute;
-      top: -20px;
-      right: 10px;
-      width: 140px;
-      height: 180px;
-      pointer-events: none;
-      opacity: 0.055;
-      z-index: 0;
     }
     .summary-text-row,
+    .summary-bar-row,
     .progress-bar-track {
       position: relative;
       z-index: 1;
@@ -2874,19 +2808,47 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 8px;
     }
     .summary-title {
-      font-size: 0.88rem;
+      font-size: 21px;
       font-weight: 900;
-      color: var(--ink);
+      color: var(--gold-light, #e2c081);
+      text-shadow: 0 3px 0 #050403;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .summary-percent {
-      font-size: 0.95rem;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-muted, #a39682);
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .summary-percent .font-pixel {
+      font-size: 10px;
+      color: var(--gold-light, #e2c081);
+    }
+    .summary-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .summary-done-count {
+      font-size: 13px;
       font-weight: 900;
-      color: var(--gold);
+      color: var(--gold-light, #e2c081);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .progress-bar-track {
       height: 12px;
+      flex: 1;
       background: #2a241c;
       border-radius: 0;
       position: relative;
@@ -2898,7 +2860,6 @@
       height: 100%;
       border-radius: 0;
       background: linear-gradient(var(--world-light, #f0d49a) 0 4px, var(--world, #c9a25e) 4px 8px, var(--world-dark, #8f7247) 8px);
-      box-shadow: inset 0 4px var(--world-light, #f0d49a), inset 0 -4px var(--world-dark, #8f7247);
       transition: width 0.4s ease;
       position: relative;
     }
@@ -2906,19 +2867,28 @@
       display: none;
     }
 
-    /* Vertical Stepped Timeline & Stage List */
+    /* Vertical Stepped Timeline & Scrollable #towersList Only */
     .towers-scroll-area {
       flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+    #towersList {
+      flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      padding: 10px 14px 16px;
+      padding: 8px 10px 16px;
       position: relative;
       scrollbar-width: thin;
       scrollbar-color: #2a221b transparent;
     }
-    .towers-scroll-area::-webkit-scrollbar {
+    #towersList::-webkit-scrollbar {
       width: 4px;
     }
-    .towers-scroll-area::-webkit-scrollbar-thumb {
+    #towersList::-webkit-scrollbar-thumb {
       background: #2a221b;
       border-radius: 0;
     }
@@ -2927,15 +2897,15 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding-right: 24px;
+      padding-right: 26px;
     }
     .path-spine-line {
       position: absolute;
-      top: 24px;
-      bottom: 24px;
-      right: 9px;
-      width: 2px;
-      background: #4f4130;
+      top: 20px;
+      bottom: 20px;
+      right: 8px;
+      width: 4px;
+      background: var(--gold-dark, #8f7247);
       border-radius: 0;
     }
     .stage-row {
@@ -2945,60 +2915,37 @@
     }
     .path-node {
       position: absolute;
-      right: -24px;
-      width: 20px;
-      height: 20px;
+      right: -22px;
+      width: 12px;
+      height: 12px;
       border-radius: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 5;
-      background: var(--surface);
-      border: 2px solid #050403;
-      box-shadow: inset 0 2px #2f261c, inset 0 -2px #0c0a08;
+      background: #0e0c0b;
+      border: 2px solid var(--gold-dark, #8f7247);
+      box-sizing: border-box;
       transition: all 0.2s ease;
     }
     .path-node--locked {
-      background: #14110e;
-      border-color: #2d251e;
-    }
-    .path-node--locked::after {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 0;
-      background: #2d251e;
+      background: #0e0c0b;
+      border: 2px solid var(--gold-dark, #8f7247);
     }
     .path-node--current {
-      background: var(--surface);
-      border-color: #050403;
-      box-shadow: inset 0 0 0 2px var(--world, var(--gold));
-    }
-    .path-node--current::after {
-      content: '';
-      width: 8px;
-      height: 8px;
-      border-radius: 0;
-      background: var(--world, var(--gold));
+      background: var(--gold, #c9a25e);
+      border: 2px solid #0e0c0b;
+      box-shadow: 0 0 0 2px var(--gold, #c9a25e);
     }
     .path-node--completed {
-      background: var(--teal);
-      border-color: #050403;
-      color: #0b0d12;
-      box-shadow: inset 0 2px var(--w2-light), inset 0 -2px var(--w2-dark);
-    }
-    .path-node--completed svg {
-      width: 12px;
-      height: 12px;
-      fill: #090a0d;
-      stroke: none;
-      shape-rendering: crispEdges;
+      background: var(--w2, #7fae9f);
+      border: 2px solid #050403;
     }
 
     /* Stage Tower Cards (.tower-card -> .p, .stage-open -> .p+.gf) */
     .tower-card {
       flex: 1;
-      min-height: 58px;
+      min-height: 54px;
       background: linear-gradient(#ffffff0a, #0000 45%), #16130f;
       border-radius: 0;
       border: 2px solid #050403;
@@ -3026,20 +2973,24 @@
       transform: scale(0.98);
     }
     .tower-card.stage-locked {
-      opacity: 0.6;
-      border: 2px dashed rgba(60, 50, 40, 0.8);
+      opacity: 0.5;
       background: #14110e;
-      box-shadow: 0 4px #050403;
+      padding: 10px 14px;
+    }
+    .tower-card.stage-locked .stage-card-main {
+      margin-bottom: 0;
+      align-items: center;
     }
     .tower-card.stage-open {
       opacity: 1;
+      margin: 8px 4px;
       border: 2px solid #050403;
       background: linear-gradient(#ffffff0a, #0000 45%), #16130f;
       box-shadow:
-        0 -4px var(--world, #c9a25e),
-        0 4px var(--world-dark, #8f7247),
-        -4px 0 var(--world-dark, #8f7247),
-        4px 0 var(--world, #c9a25e),
+        0 -4px #c9a25e,
+        0 4px #8f7247,
+        -4px 0 #8f7247,
+        4px 0 #c9a25e,
         0 -8px #050403,
         8px 0 #050403,
         -8px 0 #050403,
@@ -3048,32 +2999,32 @@
         inset 0 -4px #0c0a08;
     }
     .tower-card.stage-completed {
-      opacity: 0.95;
-      border: 2px solid #050403;
-      box-shadow:
-        0 -4px var(--w2-dark),
-        0 4px #050403,
-        -4px 0 #050403,
-        4px 0 #050403,
-        inset 0 4px #2f261c,
-        inset 0 -4px #0c0a08,
-        0 8px #050403;
-      background: linear-gradient(#ffffff0a, #0000 45%), #16130f;
+      opacity: 1;
+      cursor: pointer;
+    }
+    .stage-conquered-label {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--w2, #7fae9f);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .stage-card-main {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      gap: 8px;
       margin-bottom: 6px;
     }
     .stage-text-block {
       display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0;
     }
     .stage-title {
-      font-size: 0.95rem;
+      font-size: 15px;
       font-weight: 900;
       color: var(--ink);
       line-height: 1.3;
@@ -3091,12 +3042,11 @@
       align-items: center;
       justify-content: center;
       color: var(--ink-muted);
-      opacity: 0.7;
       flex-shrink: 0;
     }
     .stage-lock-icon svg {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       fill: currentColor;
       stroke: none;
       shape-rendering: crispEdges;
@@ -3104,13 +3054,13 @@
     .stage-progress-row {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
       margin-top: 4px;
       width: 100%;
     }
     .stage-progress-track {
       width: 100%;
-      height: 6px;
+      height: 8px;
       background: #2a241c;
       border-radius: 0;
       overflow: hidden;
@@ -3118,12 +3068,14 @@
     .stage-progress-fill {
       height: 100%;
       border-radius: 0;
-      background: var(--world, var(--gold));
+      background: linear-gradient(var(--world-light, #f0d49a) 0 3px, var(--world, #c9a25e) 3px 5px, var(--world-dark, #8f7247) 5px);
       transition: width 0.3s ease;
     }
+    .stage-progress-fill--verdigris {
+      background: linear-gradient(var(--w2-light, #9bc4b7) 0 3px, var(--w2, #7fae9f) 3px 5px, var(--w2-dark, #588a7a) 5px) !important;
+    }
     .stage-progress-fill--complete {
-      background: var(--gold, #c9a24d) !important;
-      box-shadow: inset 0 2px var(--gold-light);
+      background: linear-gradient(var(--gold-light, #dfba78) 0 3px, var(--gold, #c9a25e) 3px 5px, var(--gold-dark, #8f7247) 5px) !important;
     }
     .stage-progress-meta {
       display: flex;
@@ -3134,7 +3086,7 @@
     .stage-complete-badge {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       font-size: 13px;
       font-weight: 700;
       color: var(--gold, #c9a24d);
@@ -3147,11 +3099,13 @@
       shape-rendering: crispEdges;
     }
     .stage-progress-count {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-muted);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      color: var(--gold-light, #e2c081);
       white-space: nowrap;
-      margin-right: auto;
+      flex-shrink: 0;
+      line-height: 1.2;
+      direction: ltr;
     }
     .stage-card-actions {
       display: flex;
@@ -3165,6 +3119,7 @@
       font-size: 13px;
       padding: 6px 10px;
       border-radius: 0;
+      margin: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -3175,15 +3130,14 @@
       font-weight: 900;
     }
     .tower-btn-battle-locked {
-      opacity: 0.65;
-      color: var(--text-muted, #8c836f) !important;
+      opacity: 0.75;
+      color: var(--ink-muted, #a39682) !important;
       cursor: pointer;
     }
     .tower-btn-battle-locked:hover,
     .tower-btn-battle-locked:active {
-      opacity: 0.9;
+      opacity: 0.95;
       color: var(--text, #f1e8d4) !important;
-    }
     }
 
     /* Empty Space Hint Card */
@@ -3340,7 +3294,7 @@
       position: relative;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      height: 64px;
+      height: 68px;
       margin: 4px 4px 8px;
       padding: 0 4px;
       align-items: center;
@@ -3377,11 +3331,12 @@
       border: none;
       color: #d3c6ac;
       font-family: 'Vazirmatn', sans-serif;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 900;
+      line-height: 1.2;
       cursor: pointer;
-      padding: 6px 4px;
-      margin: 4px 8px;
+      padding: 6px 0;
+      margin: 6px 8px;
       border-radius: 0;
       transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
     }
@@ -3390,9 +3345,16 @@
       background: #c9a25e;
       border: 0;
       margin: 6px 8px;
-      padding: 6px 4px;
+      padding: 6px 0;
       box-shadow: inset 0 4px #e2c081, inset 0 -4px #8f7247;
       transform: scale(1.04);
+    }
+    .nv .on {
+      color: #1a1409;
+      background: #c9a25e;
+      margin: 6px 8px;
+      padding: 6px 0;
+      box-shadow: inset 0 4px #e2c081, inset 0 -4px #8f7247;
     }
     .bottom-nav-item svg {
       width: 18px;
@@ -7052,23 +7014,22 @@
   </div>
 
 
-  <!-- TOP HUD BAR (Active when logged in - Task 1: Single compact row, 56-64px) -->
+  <!-- TOP HUD BAR (Active when logged in) -->
   <div id="topBar" class="top-hud hidden">
     <div class="top-hud-right">
       <span id="userGreeting" class="user-greeting" title="مشاهده شناسنامه و نشان‌ها">شوالیه آزمایشی</span>
-      <span class="xp-readout chip chip--ready">
-        <svg class="g-icon" style="width:13px;height:13px;" aria-hidden="true"><use href="#ic-star"></use></svg>
-        <span id="userXP">0</span> XP
-      </span>
       <span id="userGradePill" class="grade-indicator-pill" onclick="toggleDemoGrade()">پایه دهم</span>
     </div>
     <div class="top-hud-left">
-      <button id="btnAudio" class="top-hud-round-btn" aria-label="تنظیمات صدا" title="تغییر وضعیت صدا">
-        <svg id="svgSoundIcon" class="g-icon" style="width:20px;height:20px;display:block;margin:auto;" aria-hidden="true">
+      <span class="xp-readout" aria-label="امتیاز XP">
+        <span id="userXP">0</span> XP
+      </span>
+      <button id="btnAudio" class="btn-ghost top-hud-icon-btn" aria-label="تنظیمات صدا" title="تغییر وضعیت صدا">
+        <svg id="svgSoundIcon" class="g-icon" style="width:18px;height:18px;display:block;margin:auto;" aria-hidden="true">
           <use href="#ic-sound-on"></use>
         </svg>
       </button>
-      <button id="btnLogout" class="top-hud-round-btn" aria-label="خروج از حساب" title="خروج از حساب">
+      <button id="btnLogout" class="btn-ghost top-hud-icon-btn" aria-label="خروج از حساب" title="خروج از حساب">
         <svg class="g-icon" style="width:18px;height:18px;" aria-hidden="true">
           <use href="#ic-exit"></use>
         </svg>
@@ -7176,55 +7137,28 @@
       <button id="btnOpenLeaderboard" class="btn-ghost">جدول رتبه‌ها</button>
     </div>
 
-    <!-- 4-WORLD PORTAL GATE SWITCHER (Equal grid, 24px line icons, clean counter, zero name clutter) -->
-    <div class="world-portal-grid" id="worldPortalTabs">
-      <button class="portal-tab portal-tab--w1 active" data-world="1" onclick="switchWorld(1)" aria-label="گورستان واژه" title="گورستان واژه">
-        <svg width="24" height="24" aria-hidden="true">
-          <use href="#ic-book"></use>
-        </svg>
-        <span class="portal-counter font-pixel" id="portalCount1">۰/۸</span>
-      </button>
-
-      <button class="portal-tab portal-tab--w2" data-world="2" onclick="switchWorld(2)" aria-label="برج کنایه و ایهام" title="برج کنایه و ایهام">
-        <svg width="24" height="24" aria-hidden="true">
-          <use href="#ic-clock"></use>
-        </svg>
-        <span class="portal-counter font-pixel" id="portalCount2">۰/۴</span>
-      </button>
-
-      <button class="portal-tab portal-tab--w3" data-world="3" onclick="switchWorld(3)" aria-label="معبد تاریخ ادبیات" title="معبد تاریخ ادبیات">
-        <svg width="24" height="24" aria-hidden="true">
-          <use href="#ic-mask"></use>
-        </svg>
-        <span class="portal-counter font-pixel" id="portalCount3">۰/۲</span>
-      </button>
-
-      <button class="portal-tab portal-tab--w4" data-world="4" onclick="switchWorld(4)" aria-label="دوئل شوالیه‌ها" title="دوئل شوالیه‌ها">
-        <svg width="24" height="24" aria-hidden="true">
-          <use href="#ic-castle"></use>
-        </svg>
-        <span class="portal-counter font-pixel" id="portalCount4">۰/۲</span>
-      </button>
+    <!-- 4-WORLD PORTAL GATE SWITCHER (Equal 4-column grid, .w / .w.off tabs) -->
+    <div class="world-portal-grid wr" id="worldPortalTabs">
+      <button class="portal-tab w active" data-world="1" onclick="switchWorld(1)" aria-label="گورستان واژه" title="گورستان واژه">واژگان</button>
+      <button class="portal-tab w off" data-world="2" onclick="switchWorld(2)" aria-label="برج کنایه و ایهام" title="برج کنایه و ایهام">کنایه</button>
+      <button class="portal-tab w off" data-world="3" onclick="switchWorld(3)" aria-label="معبد تاریخ ادبیات" title="معبد تاریخ ادبیات">تاریخ</button>
+      <button class="portal-tab w off" data-world="4" onclick="switchWorld(4)" aria-label="دوئل شوالیه‌ها" title="دوئل شوالیه‌ها">دوئل</button>
     </div>
 
-    <!-- SECTION SUMMARY (Progress bar with marker pip & focal percentage) -->
-    <div id="worldBanner" class="section-summary">
-      <!-- Subtle Gothic Arch Motif Watermark ONLY behind world summary title area -->
-      <svg class="gothic-arch-bg" viewBox="0 0 200 260" fill="none" stroke="var(--gold)" stroke-width="1.2" aria-hidden="true">
-        <path d="M20 260 V 100 Q 20 20 100 0 Q 180 20 180 100 V 260" />
-        <path d="M40 260 V 110 Q 40 40 100 20 Q 160 40 160 110 V 260" />
-        <circle cx="100" cy="80" r="28" />
-        <path d="M100 52 V 108 M72 80 H 128" />
-      </svg>
+    <!-- WORLD SUMMARY BANNER (.glass-card--hero) -->
+    <div id="worldBanner" class="glass-card glass-card--hero section-summary">
       <div id="worldBannerTitle" style="display:none;"></div>
       <div class="summary-text-row">
         <span id="worldBannerSub" class="summary-title">گورستان واژه</span>
-        <span id="worldProgressRatio" class="summary-percent font-pixel">۸ مرحله • ۰٪ فتح شده</span>
+        <span id="worldProgressRatio" class="summary-percent">۸ مرحله · <span class="font-pixel">0%</span></span>
       </div>
-      <div class="progress-bar-track">
-        <div id="worldProgressBar" class="progress-bar-fill" style="width:0%;">
-          <div class="progress-bar-marker" id="worldProgressPip" style="left:0%;"></div>
+      <div class="summary-bar-row">
+        <div class="progress progress-bar-track">
+          <div id="worldProgressBar" class="progress__bar progress-bar-fill" style="width:0%;">
+            <div class="progress-bar-marker" id="worldProgressPip" style="left:0%;"></div>
+          </div>
         </div>
+        <span id="worldBannerCount" class="summary-done-count">۰/۸</span>
       </div>
     </div>
 
@@ -8115,9 +8049,9 @@
   </div>
 
   <!-- NATIVE BOTTOM NAVIGATION BAR (Map, Leaderboard, Profile) -->
-  <nav id="bottomNav" class="bottom-nav hidden">
-    <button class="bottom-nav-item active" data-view="viewMap" id="btnNavMap">
-      <svg class="g-icon" aria-hidden="true"><use href="#ic-map"></use></svg>
+  <nav id="bottomNav" class="bottom-nav nv hidden">
+    <button class="bottom-nav-item active on" data-view="viewMap" id="btnNavMap">
+      <svg class="g-icon" aria-hidden="true"><use href="#ic-book"></use></svg>
       <span>نقشه</span>
     </button>
     <button class="bottom-nav-item" data-view="viewLeaderboard" id="btnNavLeaderboard">
@@ -9645,7 +9579,9 @@ function showView(viewId) {
     bottomNav.classList.toggle("hidden", !showNav);
     if (showNav) {
       document.querySelectorAll(".bottom-nav-item").forEach(item => {
-        item.classList.toggle("active", item.dataset.view === viewId);
+        const isActive = item.dataset.view === viewId;
+        item.classList.toggle("active", isActive);
+        item.classList.toggle("on", isActive);
       });
     }
   }
@@ -10337,10 +10273,12 @@ function renderTowerMap() {
     p4.textContent = pendingBattlesCount > 0 ? `${toFaDigits(pendingBattlesCount)} در جریان` : "۲ نفره";
   }
 
-  // 2. Highlight active portal tab
+  // 2. Highlight active portal tab (.w active vs .w.off)
   document.querySelectorAll(".portal-tab").forEach(tab => {
     const wId = parseInt(tab.dataset.world, 10);
-    tab.classList.toggle("active", wId === currentWorld);
+    const isActive = wId === currentWorld;
+    tab.classList.toggle("active", isActive);
+    tab.classList.toggle("off", !isActive);
   });
 
   // Category Accent Metadata
@@ -10356,6 +10294,7 @@ function renderTowerMap() {
   const bannerTitle = document.getElementById("worldBannerTitle");
   const bannerSub = document.getElementById("worldBannerSub");
   const progressRatio = document.getElementById("worldProgressRatio");
+  const bannerCount = document.getElementById("worldBannerCount");
   const progressBar = document.getElementById("worldProgressBar");
   const progressPip = document.getElementById("worldProgressPip");
 
@@ -10385,13 +10324,19 @@ function renderTowerMap() {
     if (currentWorld === 4) {
       progressRatio.textContent = "دوستت را به چالش بکش";
     } else {
-      progressRatio.textContent = `${totalStages} مرحله • ${pct}٪ فتح شده`;
+      progressRatio.innerHTML = `${toFaDigits(totalStages)} مرحله · <span class="font-pixel">${pct}%</span>`;
     }
-    progressRatio.style.color = currentCfg.accent;
+  }
+  if (bannerCount) {
+    if (currentWorld === 4) {
+      bannerCount.textContent = pendingBattlesCount > 0 ? `${toFaDigits(pendingBattlesCount)} در جریان` : "۲ نفره";
+    } else {
+      bannerCount.textContent = `${toFaDigits(doneCount)}/${toFaDigits(totalStages)}`;
+    }
   }
   if (progressBar) {
     progressBar.style.width = currentWorld === 4 ? `${battlePct}%` : `${pct}%`;
-    progressBar.style.background = currentCfg.accent;
+    progressBar.style.background = "";
   }
   if (progressPip) {
     progressPip.style.left = currentWorld === 4 ? `${battlePct}%` : `${pct}%`;
@@ -10429,11 +10374,10 @@ function renderTowerMap() {
     stageRow.style.setProperty("--accent-color", currentCfg.accent);
     stageRow.style.setProperty("--accent-glow", currentCfg.accentGlow);
 
-    // Stepped Timeline Node
+    // Stepped 12px Square Timeline Node
     const node = document.createElement("div");
     if (isCompleted) {
       node.className = "path-node path-node--completed";
-      node.innerHTML = `<svg aria-hidden="true"><use href="#ic-check"></use></svg>`;
     } else if (isUnlocked) {
       node.className = "path-node path-node--current";
     } else {
@@ -10441,9 +10385,9 @@ function renderTowerMap() {
     }
     stageRow.appendChild(node);
 
-    // Simplified Stage Card
+    // Stage Card (Completed = simple + verdigris; Current = .gf gold frame + Press Start counter + 2 buttons; Locked = opacity .5 + lock icon)
     const card = document.createElement("div");
-    const stateClass = isCompleted ? "stage-completed" : (isUnlocked ? "stage-open" : "stage-locked");
+    const stateClass = isCompleted ? "stage-completed" : (isUnlocked ? "stage-open glass-card--active gf" : "stage-locked");
     card.className = `tower-card glass-card world-${st.world} ${stateClass}`;
 
     const numStr = String(idxInWorld + 1).padStart(2, '0');
@@ -10461,22 +10405,6 @@ function renderTowerMap() {
       subtitleText = st.title.split(":")[1].trim();
     }
 
-    const cardMain = document.createElement("div");
-    cardMain.className = "stage-card-main";
-    cardMain.innerHTML = `
-      <div class="stage-text-block">
-        <div class="stage-title">${titleText}</div>
-        <div class="stage-subtitle">${subtitleText}</div>
-      </div>
-      ${!isUnlocked ? `
-        <div class="stage-lock-icon">
-          <svg aria-hidden="true"><use href="#ic-lock"></use></svg>
-        </div>
-      ` : ''}
-    `;
-    card.appendChild(cardMain);
-
-    // Real review seen count from loadSeenIds(st) (Task 4)
     const isStudied = user?.stats?.studiedStageIds?.includes(st.id) || completed.includes(st.id);
     const totalWords = (st.words && Array.isArray(st.words)) ? st.words.length : 0;
     const seenSet = loadSeenIds(st);
@@ -10484,32 +10412,72 @@ function renderTowerMap() {
     const isReviewComplete = canBattleForStage(st);
     const progressPct = totalWords > 0 ? Math.min(100, Math.round((seenCount / totalWords) * 100)) : 100;
 
-    const progressRow = document.createElement("div");
-    progressRow.className = "stage-progress-row";
-    progressRow.innerHTML = `
-      <div class="stage-progress-track">
-        <div class="stage-progress-fill ${isReviewComplete ? "stage-progress-fill--complete" : ""}" style="width: ${progressPct}%; background: ${isReviewComplete ? "var(--gold)" : currentCfg.accent};"></div>
-      </div>
-      <div class="stage-progress-meta">
-        ${isReviewComplete ? `
-          <span class="stage-complete-badge">
-            <svg aria-hidden="true"><use href="#ic-check"></use></svg>
-            <span>مرور کامل شد</span>
-          </span>
-        ` : '<span></span>'}
-        <span class="stage-progress-count">${toFaDigits(seenCount)}/${toFaDigits(totalWords)}</span>
-      </div>
-    `;
-    card.appendChild(progressRow);
+    if (isCompleted) {
+      // Completed: simple card with "فتح شد" in verdigris & full verdigris bar
+      card.innerHTML = `
+        <div class="stage-card-main">
+          <div class="stage-text-block">
+            <div class="stage-title">${titleText}</div>
+            <div class="stage-subtitle">${subtitleText}</div>
+          </div>
+          <span class="stage-conquered-label">فتح شد</span>
+        </div>
+        <div class="stage-progress-track">
+          <div class="stage-progress-fill stage-progress-fill--verdigris" style="width: 100%;"></div>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        playSelectSound();
+        openStudyMode(st);
+      });
+    } else if (!isUnlocked) {
+      // Locked: opacity 0.5 with lock icon
+      card.innerHTML = `
+        <div class="stage-card-main">
+          <div class="stage-text-block">
+            <div class="stage-title">${titleText}</div>
+            <div class="stage-subtitle">${subtitleText}</div>
+          </div>
+          <div class="stage-lock-icon">
+            <svg aria-hidden="true"><use href="#ic-lock"></use></svg>
+          </div>
+        </div>
+      `;
+    } else {
+      // Current / Open: gold frame (.gf), title, Press Start 2P counter, progress bar, and Study/Battle buttons
+      const cardMain = document.createElement("div");
+      cardMain.className = "stage-card-main";
+      cardMain.innerHTML = `
+        <div class="stage-text-block">
+          <div class="stage-title">${titleText}</div>
+          <div class="stage-subtitle">${subtitleText}</div>
+        </div>
+        <span class="stage-progress-count font-pixel" dir="ltr">${seenCount}/${totalWords}</span>
+      `;
+      card.appendChild(cardMain);
 
-    // Actions when unlocked (Task 4: Button Emphasis & Gating)
-    if (isUnlocked) {
+      const progressRow = document.createElement("div");
+      progressRow.className = "stage-progress-row";
+      progressRow.innerHTML = `
+        <div class="stage-progress-track">
+          <div class="stage-progress-fill ${isReviewComplete ? "stage-progress-fill--complete" : ""}" style="width: ${progressPct}%;"></div>
+        </div>
+        ${isReviewComplete ? `
+          <div class="stage-progress-meta">
+            <span class="stage-complete-badge">
+              <svg aria-hidden="true"><use href="#ic-check"></use></svg>
+              <span>مرور کامل شد</span>
+            </span>
+          </div>
+        ` : ''}
+      `;
+      card.appendChild(progressRow);
+
       const actionsDiv = document.createElement("div");
       actionsDiv.className = "stage-card-actions";
 
       if (!isReviewComplete) {
-        // While review is incomplete:
-        // "مرور" is PRIMARY filled
+        // While review is incomplete: "مرور" is primary filled, "نبرد" is ghost with lock icon
         const studyBtn = document.createElement("button");
         studyBtn.className = "btn-primary tower-btn-action tower-btn-study-primary";
         studyBtn.textContent = "مرور";
@@ -10520,7 +10488,6 @@ function renderTowerMap() {
         });
         actionsDiv.appendChild(studyBtn);
 
-        // "نبرد" is SECONDARY in locked look (muted, lock icon, dimmed text) that is still tappable
         const battleBtn = document.createElement("button");
         battleBtn.className = "btn-ghost tower-btn-action tower-btn-battle-locked";
         battleBtn.setAttribute("aria-label", "نبرد (قفل - نیاز به مرور)");
@@ -10537,8 +10504,7 @@ function renderTowerMap() {
         });
         actionsDiv.appendChild(battleBtn);
       } else {
-        // When review is complete:
-        // "مرور" is OUTLINED (ghost)
+        // When review is complete: "مرور" is ghost, "نبرد" is primary filled
         const studyBtn = document.createElement("button");
         studyBtn.className = "btn-ghost tower-btn-action";
         studyBtn.textContent = "مرور";
@@ -10549,7 +10515,6 @@ function renderTowerMap() {
         });
         actionsDiv.appendChild(studyBtn);
 
-        // "نبرد" is PRIMARY filled
         const battleBtn = document.createElement("button");
         battleBtn.className = "btn-primary tower-btn-action tower-btn-battle-ready";
         battleBtn.textContent = "نبرد";
