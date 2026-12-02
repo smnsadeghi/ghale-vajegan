@@ -1056,6 +1056,8 @@
       padding: 0 12px;
       margin: 4px 4px 8px;
       flex-shrink: 0;
+      position: relative;
+      z-index: 30;
       box-sizing: border-box;
       clip-path: none !important;
       gap: 10px;
@@ -1126,6 +1128,8 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      position: relative;
+      z-index: 30;
       box-sizing: border-box;
       touch-action: manipulation;
     }
@@ -1170,9 +1174,12 @@
       padding: 0 10px;
       margin: 4px 4px 4px;
       flex-shrink: 0;
+      position: relative;
+      z-index: 30;
       box-sizing: border-box;
       clip-path: none !important;
       position: relative;
+      z-index: 30;
     }
 
     /* Battle Header Single Row: Exit+Title on right, 3 Candles center, Timer on left */
@@ -1215,6 +1222,9 @@
       transition: color 0.18s ease, background 0.18s ease, transform 0.12s ease;
       touch-action: manipulation;
       flex-shrink: 0;
+      position: relative;
+      z-index: 31;
+      pointer-events: auto;
     }
     .arena-exit-btn:hover,
     .arena-exit-btn:active,
@@ -2005,6 +2015,7 @@
       overflow: visible;
       clip-path: none !important;
       position: relative;
+      z-index: 30;
     }
 
     .rpg-dialog-inner {
@@ -5572,6 +5583,8 @@
       margin: 4px;
       padding: 6px 10px;
       flex-shrink: 0;
+      position: relative;
+      z-index: 30;
       box-sizing: border-box;
       border-radius: 0;
       border: 2px solid #050403;
@@ -5616,6 +5629,10 @@
         inset 0 -2px #0c0a08;
       transition: transform 0.12s ease, background 0.15s ease;
       flex-shrink: 0;
+      position: relative;
+      z-index: 31;
+      touch-action: manipulation;
+      pointer-events: auto;
     }
     .study-back-btn:hover {
       background: #28221a;
@@ -5768,6 +5785,7 @@
     }
     .study-card-box.is-flipped {
       cursor: pointer;
+      touch-action: pan-y;
     }
     .study-card-box.is-dragging,
     .study-card-deck-stack.is-dragging {
@@ -5788,6 +5806,13 @@
       overflow: hidden;
       contain: paint;
       transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.25s ease;
+    }
+    .study-card-scene.is-flipping-card .study-card-deck-stack,
+    .study-card-scene.is-card-flipped .study-card-deck-stack {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transition: none !important;
     }
     .study-card-deck-stack .study-card-back {
       display: none !important;
@@ -5879,14 +5904,16 @@
       touch-action: none;
     }
 
-    /* Prevent hidden face from intercepting pointer events or rendering reversed text */
+    /* Prevent hidden face from intercepting pointer events or rendering reversed text without mid-flip blank gap */
     .study-card-box.is-flipped .study-card-front {
       pointer-events: none;
       visibility: hidden;
+      transition: visibility 0s linear 0.18s;
     }
     .study-card-box:not(.is-flipped) .study-card-back {
       pointer-events: none;
       visibility: hidden;
+      transition: visibility 0s linear 0.18s;
     }
 
     /* Front Face (.gf + .gs Pixel Frame with Gold Corner Studs) */
@@ -5926,7 +5953,6 @@
         repeating-linear-gradient(0deg, #fff 0px, #fff 1px, transparent 1px, transparent 2px),
         repeating-linear-gradient(90deg, #fff 0px, #fff 1px, transparent 1px, transparent 2px);
       background-size: 2px 2px;
-      transform: translateZ(0);
     }
 
     /* Lesson Tag chip positioned at top corner inside frame */
@@ -7806,7 +7832,7 @@
 
         <div class="arena-modal-actions">
           <button id="btnVictoryContinue" class="btn-primary arena-modal-btn">ادامه</button>
-          <button id="btnVictoryBackToMap" class="btn-ghost arena-modal-btn" onclick="playSelectSound(); if (typeof AudioEngine !== 'undefined') AudioEngine.dismissJingle(); showView('viewMap'); renderTowerMap();">بازگشت به نقشه</button>
+          <button id="btnVictoryBackToMap" type="button" class="btn-ghost arena-modal-btn">بازگشت به نقشه</button>
         </div>
       </div>
     </div>
@@ -9801,6 +9827,20 @@ function showView(viewId) {
   const target = document.getElementById(viewId);
   if (target) target.classList.remove("hidden");
 
+  // Push lightweight browser history state for subviews so mobile hardware Back returns to Map
+  const subViewsForHistory = ["viewStudy", "viewArena", "viewLeaderboard", "viewProfile", "viewTeacher"];
+  if (typeof history !== "undefined" && typeof history.pushState === "function" && !window.__handlingPopstate) {
+    if (subViewsForHistory.includes(viewId)) {
+      if (!history.state || history.state.gvView !== viewId) {
+        try { history.pushState({ gvView: viewId }, ""); } catch (_) {}
+      }
+    } else if (viewId === "viewMap") {
+      if (!history.state || history.state.gvView !== "viewMap") {
+        try { history.replaceState({ gvView: "viewMap" }, ""); } catch (_) {}
+      }
+    }
+  }
+
   if (viewId === "viewAuth" && typeof generateLoginCaptcha === "function") {
     generateLoginCaptcha();
   }
@@ -9848,6 +9888,66 @@ function enterAsGuest() {
   enterDashboard();
 }
 window.enterAsGuest = enterAsGuest;
+
+function goBackToMap() {
+  if (typeof playSelectSound === "function") playSelectSound();
+  if (typeof AudioEngine !== "undefined") {
+    if (typeof AudioEngine.dismissJingle === "function") AudioEngine.dismissJingle();
+    const curTrack = typeof AudioEngine.getCurrentTrackId === "function" ? AudioEngine.getCurrentTrackId() : null;
+    if (curTrack && (curTrack.startsWith("battle") || curTrack === "battle-theme")) {
+      AudioEngine.stopBattleMusic({ fadeMs: 400 });
+    } else if (curTrack === "flashcards-chill") {
+      AudioEngine.stopMusic({ fadeMs: 400 });
+    }
+  }
+  clearInterval(arenaTimerInterval);
+  stopArenaAmbient();
+  cleanupArenaTimersAndSprites();
+
+  isPointerDown = false;
+  isAnimatingSwipe = false;
+  isFlipping = false;
+  clearTimeout(window.__swipeSafetyTimer);
+  clearTimeout(window.__studyFlipTimer);
+  clearTimeout(window.__studySwipeNudgeTimer);
+  clearTimeout(window.__lastCardViewTimer);
+  if (typeof dismissStudyTutorial === "function") dismissStudyTutorial();
+
+  ["phaseVictory", "phaseDefeat", "studyLockedSheet", "modalPublicProfile", "firstTryRankedModal", "battleModalOverlay", "rejectReasonModal"].forEach(id => {
+    document.getElementById(id)?.classList.add("hidden");
+  });
+
+  activeGameMode = "worlds";
+  enterDashboard();
+}
+window.goBackToMap = goBackToMap;
+
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  window.addEventListener("popstate", () => {
+    window.__handlingPopstate = true;
+    try {
+      const openModal = ["modalPublicProfile", "studyLockedSheet", "firstTryRankedModal", "battleModalOverlay", "rejectReasonModal"]
+        .find(id => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains("hidden");
+        });
+      if (openModal) {
+        document.getElementById(openModal)?.classList.add("hidden");
+        return;
+      }
+      const activeSubView = ["viewStudy", "viewArena", "viewLeaderboard", "viewProfile", "viewTeacher"]
+        .find(id => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains("hidden");
+        });
+      if (activeSubView) {
+        goBackToMap();
+      }
+    } finally {
+      window.__handlingPopstate = false;
+    }
+  });
+}
 
 function enterDashboard() {
   const user = appState.students[appState.currentUserCode];
@@ -11215,6 +11315,10 @@ function springBackCard(smallBounce = false) {
 function renderStudyCard() {
   const emptyEl = document.getElementById("studyEmptyState");
   const cardBox = document.getElementById("studyCard");
+  const sceneEl = document.getElementById("studyCardScene");
+  if (sceneEl) {
+    sceneEl.classList.remove("is-flipping-card", "is-card-flipped");
+  }
   const btnPrev = document.getElementById("btnStudyPrev");
   const btnNext = document.getElementById("btnStudyNext");
 
@@ -11336,10 +11440,28 @@ function rotateDeckPoolBackward() {
 
 function applyCardFlipState() {
   const card = document.getElementById("studyCard");
+  const scene = document.getElementById("studyCardScene");
+  const incoming = document.getElementById("studyCardIncoming");
   if (!card) return;
   card.setAttribute("aria-pressed", isCardFlipped ? "true" : "false");
 
   const isReducedMotion = typeof window !== "undefined" && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (incoming) {
+    incoming.style.display = "none";
+  }
+  if (scene) {
+    clearTimeout(window.__studyFlipTimer);
+    scene.classList.toggle("is-card-flipped", isCardFlipped);
+    if (!isReducedMotion) {
+      scene.classList.add("is-flipping-card");
+      window.__studyFlipTimer = setTimeout(() => {
+        scene.classList.remove("is-flipping-card");
+      }, 370);
+    } else {
+      scene.classList.remove("is-flipping-card");
+    }
+  }
+
   if (isReducedMotion) {
     card.style.transition = "opacity 0.12s ease";
   } else {
@@ -11392,13 +11514,8 @@ function updateDragTransform() {
   if (Math.abs(dx) > 3) {
     currentDx = dx;
 
-    // When card is flipped to show meaning, horizontal swipe navigation is locked
+    // When card is flipped to show meaning, card is strictly locked with ZERO movement or peeking
     if (isCardFlipped) {
-      const card = document.getElementById("studyCard") || studyCardEl;
-      if (card) {
-        const resistDx = Math.max(-10, Math.min(10, dx * 0.1));
-        card.style.transform = `translateX(${resistDx.toFixed(1)}px) rotateY(180deg)`;
-      }
       return;
     }
 
@@ -11503,6 +11620,11 @@ function onCardPointerDown(e) {
   pendingPointerY = e.clientY;
   currentDx = 0;
 
+  if (isCardFlipped) {
+    // Back face is strictly locked: no dragging, no transform shift, no grabbing cursor
+    return;
+  }
+
   card.classList.add("is-dragging");
   const deck1 = document.getElementById("studyDeckBack1");
   if (deck1) deck1.classList.add("is-dragging");
@@ -11513,7 +11635,7 @@ function onCardPointerDown(e) {
 }
 
 function onCardPointerMove(e) {
-  if (!isPointerDown || isAnimatingSwipe) return;
+  if (!isPointerDown || isAnimatingSwipe || isCardFlipped) return;
   pendingPointerX = e.clientX;
   pendingPointerY = e.clientY;
   if (!dragRafId) {
@@ -11534,7 +11656,7 @@ const finishPointer = (e) => {
   const deck1 = document.getElementById("studyDeckBack1");
   if (curCard) {
     curCard.classList.remove("is-dragging");
-    curCard.style.cursor = "grab";
+    curCard.style.cursor = isCardFlipped ? "pointer" : "grab";
     try { curCard.releasePointerCapture(e.pointerId); } catch (_) {}
   }
   if (deck1) {
@@ -11582,8 +11704,7 @@ const finishPointer = (e) => {
       applyCardFlipState();
       return;
     }
-    // Any swipe/drag gesture while flipped is locked and springs back to center without navigating
-    springBackCard(false);
+    // When flipped to meaning, any swipe/drag has ZERO action and zero movement until flipped back
     return;
   }
 
@@ -12207,7 +12328,7 @@ document.getElementById("studySheetBackdrop")?.addEventListener("click", () => {
 
 document.getElementById("studyProgressDots")?.addEventListener("click", (e) => {
   const dot = e.target.closest(".study-dot");
-  if (!dot || isAnimatingSwipe) return;
+  if (!dot || isAnimatingSwipe || isCardFlipped || isFlipping) return;
   const idx = parseInt(dot.dataset.idx, 10);
   if (!isNaN(idx) && idx >= 0 && idx < (studyDeck ? studyDeck.length : 0) && idx !== studyIndex) {
     markCardAsSeen(studyIndex);
@@ -12219,7 +12340,7 @@ document.getElementById("studyProgressDots")?.addEventListener("click", (e) => {
 });
 
 document.getElementById("btnStudyPrev")?.addEventListener("click", () => {
-  if (isAnimatingSwipe) return;
+  if (isAnimatingSwipe || isCardFlipped || isFlipping) return;
   if (studyIndex > 0) {
     markCardAsSeen(studyIndex);
     flyCardAndAdvance(-1);
@@ -12229,7 +12350,7 @@ document.getElementById("btnStudyPrev")?.addEventListener("click", () => {
 });
 
 document.getElementById("btnStudyNext")?.addEventListener("click", () => {
-  if (isAnimatingSwipe) return;
+  if (isAnimatingSwipe || isCardFlipped || isFlipping) return;
   if (studyIndex < studyDeck.length - 1) {
     markCardAsSeen(studyIndex);
     flyCardAndAdvance(1);
@@ -12403,7 +12524,7 @@ document.getElementById("btnNavProfile")?.addEventListener("click", () => {
 
 // Profile & First-Try Modal Listeners
 document.getElementById("userGreeting")?.addEventListener("click", openPersonalProfile);
-document.getElementById("btnCloseProfile")?.addEventListener("click", () => showView("viewMap"));
+document.getElementById("btnCloseProfile")?.addEventListener("click", goBackToMap);
 document.getElementById("btnClosePublicProfile")?.addEventListener("click", () => {
   document.getElementById("modalPublicProfile")?.classList.add("hidden");
 });
@@ -12429,7 +12550,7 @@ document.getElementById("btnCancelRankedBattle")?.addEventListener("click", () =
   }
 });
 
-document.getElementById("btnStudyBack").addEventListener("click", enterDashboard);
+document.getElementById("btnStudyBack")?.addEventListener("click", goBackToMap);
 
 // ==========================================
 // 7. BATTLE ARENA ENGINE (نبرد دروازه)
@@ -14400,37 +14521,21 @@ function completeStageVictory() {
   if (btnCont) btnCont.textContent = "ادامه";
 }
 
-document.getElementById("btnBackToMap").addEventListener("click", () => {
-  if (typeof AudioEngine !== "undefined" && typeof AudioEngine.dismissJingle === "function") AudioEngine.dismissJingle();
-  
-  activeGameMode = "worlds";
-  
-  
-  enterDashboard();
-});
-document.getElementById("btnVictoryContinue").addEventListener("click", () => {
-  if (typeof AudioEngine !== "undefined" && typeof AudioEngine.dismissJingle === "function") AudioEngine.dismissJingle();
-  if (activeGameMode === "quiz_battle") { enterDashboard(); return; }
-  activeGameMode = "worlds";
-  enterDashboard();
-});
+document.getElementById("btnBackToMap")?.addEventListener("click", goBackToMap);
+document.getElementById("btnVictoryBackToMap")?.addEventListener("click", goBackToMap);
+document.getElementById("btnVictoryContinue")?.addEventListener("click", goBackToMap);
 
 const retryBtn = document.getElementById("btnRetryStage");
 if (retryBtn) {
   retryBtn.addEventListener("click", () => {
     if (typeof AudioEngine !== "undefined" && typeof AudioEngine.dismissJingle === "function") AudioEngine.dismissJingle();
-    if (activeGameMode === "quiz_battle") { enterDashboard(); return; }
+    if (activeGameMode === "quiz_battle") { goBackToMap(); return; }
     promptStartBattle(currentStage);
   });
 }
 const defBackBtn = document.getElementById("btnDefeatBackToMap");
 if (defBackBtn) {
-  defBackBtn.addEventListener("click", () => {
-    if (typeof AudioEngine !== "undefined" && typeof AudioEngine.dismissJingle === "function") AudioEngine.dismissJingle();
-    activeGameMode = "worlds";
-    
-    enterDashboard();
-  });
+  defBackBtn.addEventListener("click", goBackToMap);
 }
 
 // ==========================================
@@ -14954,7 +15059,7 @@ if (pTabStats && pTabBadges && pContentStats && pContentBadges) {
   });
 }
 
-document.getElementById("btnCloseLeaderboard").addEventListener("click", enterDashboard);
+document.getElementById("btnCloseLeaderboard")?.addEventListener("click", goBackToMap);
 
 // ==========================================
 // 9. HIDDEN TEACHER ADMIN PANEL (3 CLICKS + 431380)
@@ -15204,18 +15309,15 @@ window.handleMarkNotif = async function(id) {
   await loadTeacherNotifications();
 };
 
-async function openTeacherPanel() {
-  await syncGlobalState("pull");
-  await fetchAllStudentsFromCloud();
+function renderTeacherPanelContent() {
   document.getElementById("teacherClassLock").value = appState.classLock;
   document.getElementById("sbUrl").value = appState.sbUrl;
   document.getElementById("sbKey").value = appState.sbKey;
   renderTeacherApprovals();
-  loadTeacherNotifications();
 
-  // Stages Toggle Control
   const stageBox = document.getElementById("teacherStagesControl");
   const stageSelect = document.getElementById("newWordStage");
+  if (!stageBox || !stageSelect) return;
   stageBox.innerHTML = "";
   stageSelect.innerHTML = "";
 
@@ -15232,8 +15334,8 @@ async function openTeacherPanel() {
     row.querySelector("button").addEventListener("click", async () => {
       st.unlocked = !st.unlocked;
       saveLocal();
-      await syncGlobalState("push");
-      openTeacherPanel();
+      try { await syncGlobalState("push"); } catch (_) {}
+      renderTeacherPanelContent();
     });
     stageBox.appendChild(row);
 
@@ -15245,8 +15347,8 @@ async function openTeacherPanel() {
     }
   });
 
-  // Students Performance Table
   const tbody = document.getElementById("teacherStudentsBody");
+  if (!tbody) return;
   const studentsList = Object.values(appState.students).sort((a, b) => b.xp - a.xp);
   tbody.innerHTML = studentsList.map(s => {
     const topMistakes = Object.entries(s.mistakes || {})
@@ -15268,8 +15370,17 @@ async function openTeacherPanel() {
       </tr>
     `;
   }).join("") || `<tr><td colspan="5" style="text-align:center;">دانش‌آموزی ثبت نشده است.</td></tr>`;
+}
 
+async function openTeacherPanel() {
+  renderTeacherPanelContent();
   showView("viewTeacher");
+  try {
+    await syncGlobalState("pull");
+    await fetchAllStudentsFromCloud();
+    renderTeacherPanelContent();
+    loadTeacherNotifications();
+  } catch (_) {}
 }
 
 window.resetStudentPin = async function(code) {
@@ -15586,10 +15697,7 @@ document.getElementById("resubmitForm")?.addEventListener("submit", async (e) =>
   }
 });
 
-document.getElementById("btnExitTeacher").addEventListener("click", () => {
-  if (appState.currentUserCode) enterDashboard();
-  else showView("viewAuth");
-});
+document.getElementById("btnExitTeacher")?.addEventListener("click", goBackToMap);
 
 // ==========================================
 // 10. PWA SERVICE WORKER

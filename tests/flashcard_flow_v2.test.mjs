@@ -405,13 +405,15 @@ describe('Flashcard Flow, Unlocked Next, Seen on Flip & 3D Integrity Suite', () 
     assert.strictEqual(swipeRightRes.action, 'swipe_locked_flipped');
     assert.strictEqual(sim.studyIndex, 0, 'Must remain on card 0');
 
-    // Assert in index.html: updateDragTransform locks drag when isCardFlipped
-    assert.ok(htmlContent.includes('if (isCardFlipped) {'), 'Must check isCardFlipped in updateDragTransform');
-    assert.ok(htmlContent.includes('const resistDx = Math.max(-10, Math.min(10, dx * 0.1));'), 'Must clamp drag to 10px rubberband when flipped');
-    assert.ok(htmlContent.includes('card.style.transform = `translateX(${resistDx.toFixed(1)}px) rotateY(180deg)`;'), 'Must maintain rotateY(180deg) when dragging while flipped');
+    // Assert in index.html: flipped card has ZERO drag movement, ZERO action, and hides background deck
+    assert.ok(htmlContent.includes('if (isCardFlipped) {\n      return;\n    }'), 'updateDragTransform must return with zero movement when flipped');
+    assert.ok(!htmlContent.includes('Math.max(-10, Math.min(10, dx * 0.1))'), 'Must NOT allow rubber-band peeking when flipped');
+    assert.ok(htmlContent.includes('.study-card-scene.is-flipping-card .study-card-deck-stack') && htmlContent.includes('.study-card-scene.is-card-flipped .study-card-deck-stack'),
+      'Deck stack behind active card must hide during flip and while flipped');
 
-    // Assert in finishPointer: swipe while flipped springs back without navigating
-    assert.ok(htmlContent.includes('springBackCard(false);'), 'Must spring back on swipe when isCardFlipped');
+    // Assert unified back buttons & hardware back (popstate) support
+    assert.ok(htmlContent.includes('function goBackToMap()'), 'Must define unified goBackToMap() helper');
+    assert.ok(htmlContent.includes('window.addEventListener("popstate"'), 'Must handle browser/mobile hardware Back via popstate');
   });
 
   it('13. Scope safety: studyDeck, studyIndex, isCardFlipped, and currentStudyCardsViewed are declared at top level', () => {

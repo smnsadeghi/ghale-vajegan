@@ -25,7 +25,7 @@
 // const CACHE_NAME = 'shovalie-vajeha-v1.1.7';
 // const CACHE_NAME = 'shovalie-vajeha-v1.1.8';
 // const CACHE_NAME = 'shovalie-vajeha-v1.1.9';
-const CACHE_NAME = 'shovalie-vajeha-v6.0.0';
+const CACHE_NAME = 'shovalie-vajeha-v6.0.1';
 const ASSETS = [
   './',
   './index.html',
