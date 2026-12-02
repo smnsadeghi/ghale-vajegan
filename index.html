@@ -2543,12 +2543,15 @@
       padding: 20px 18px;
       text-align: center;
       box-sizing: border-box;
-      animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: 0;
+      animation: modalPop 0.18s steps(3, end);
     }
 
     @keyframes modalPop {
-      0% { transform: scale(0.92); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
+      0% { transform: scale(0.88) translateY(8px); opacity: 0; }
+      33% { transform: scale(0.95) translateY(3px); opacity: 0.6; }
+      66% { transform: scale(1.01) translateY(0); opacity: 0.9; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
     }
 
     .arena-modal-icon-wrap {
@@ -4483,7 +4486,7 @@
       flex-direction: column;
       gap: 12px;
       box-sizing: border-box;
-      animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: modalPop 0.18s steps(3, end);
     }
     .pub-card-head {
       display: flex;
@@ -4634,208 +4637,229 @@
     }
 
     /* ===================================================
-       Teacher Panel Redesign (Phase 2 Alignment)
+       Teacher Panel Redesign (#viewTeacher)
        =================================================== */
     .teacher-card {
       display: flex;
       flex-direction: column;
       flex: 1;
       min-height: 0;
-      padding: 16px;
-      gap: 12px;
+      padding: 12px;
+      gap: 10px;
       box-sizing: border-box;
       max-width: 600px;
       width: calc(100% - 8px);
       margin: 4px auto;
       overflow-y: auto;
+      border-radius: 0;
     }
     .teacher-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border-subtle);
+      flex-shrink: 0;
     }
     .teacher-title-wrap h3 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 16px;
       font-weight: 900;
-      color: var(--gold);
+      color: var(--gold-light, #e2c081);
+      text-shadow: 0 3px 0 #050403;
     }
     .teacher-subtitle {
-      font-size: 0.74rem;
+      font-size: 13px;
       color: var(--ink-muted);
     }
 
-    /* Teacher Capsule Tabs */
+    /* Teacher .w / .w.off Tabs */
     .teacher-tabs {
-      display: flex;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 9999px;
-      padding: 3px;
-      gap: 4px;
-      align-items: center;
-    }
-    .teacher-tabs button,
-    .teacher-tabs .capsule-tab {
-      flex: 1;
-      padding: 7px 12px;
-      font-size: 0.8rem;
-      border-radius: 9999px;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      transition: all 0.2s ease;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
       background: transparent;
-      color: var(--ink-muted);
-      text-align: center;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      align-items: center;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 0 #050403);
+      --c: #c9a25e;
+      --d: #8f7247;
+      --ink: #1a1409;
+    }
+    .teacher-tabs button {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      width: 100%;
+      border: 0;
+      border-radius: 0;
+      padding: 12px 6px 8px;
+      font: 900 13px 'Vazirmatn', sans-serif;
+      color: var(--ink, #1a1409);
+      cursor: pointer;
+      text-align: center;
+      clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% 100%, 0 100%);
+      background:
+        linear-gradient(#ffffff55, #ffffff55) 12px 6px/10px 4px no-repeat,
+        linear-gradient(var(--c) 0 62%, var(--d) 62%);
+      transition: filter 0.15s ease, color 0.15s ease;
     }
-    .teacher-tabs .btn-amber,
-    .teacher-tabs button.active {
-      background: var(--gold) !important;
-      color: #050403 !important;
-      font-weight: 800;
-      box-shadow: 0 2px 8px rgba(201, 162, 94, 0.35);
+    .teacher-tabs button.w.off,
+    .teacher-tabs button:not(.active) {
+      color: var(--c);
+      background: linear-gradient(var(--c) 0 4px, #26201a 4px);
     }
-    .teacher-tabs .btn-slate {
-      background: transparent !important;
-      color: var(--ink-muted) !important;
-    }
-    .teacher-tabs .btn-slate:hover {
-      color: var(--ink) !important;
+    .teacher-tabs button.w.active {
+      color: var(--ink, #1a1409);
+      background:
+        linear-gradient(#ffffff55, #ffffff55) 12px 6px/10px 4px no-repeat,
+        linear-gradient(var(--c) 0 62%, var(--d) 62%);
     }
     .teacher-bell-btn {
-      padding: 4px 10px;
+      width: 38px;
+      height: 38px;
+      padding: 0;
       cursor: pointer;
       position: relative;
-      font-size: 1.05rem;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: #1e1a14;
+      border: 2px solid #050403;
+      box-shadow: inset 0 2px #3d3328, inset 0 -2px #0c0a08;
+      color: #d3c6ac;
     }
     .teacher-badge-count {
       position: absolute;
-      top: -2px;
-      left: -2px;
+      top: -4px;
+      left: -4px;
       background: var(--gold);
       color: #050403;
-      font-size: 0.62rem;
-      font-weight: 900;
-      border-radius: 50%;
-      width: 15px;
-      height: 15px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      border: 2px solid #050403;
+      border-radius: 0;
+      min-width: 16px;
+      height: 16px;
       text-align: center;
-      line-height: 15px;
+      line-height: 16px;
     }
     .teacher-pending-pill {
       background: var(--w4);
-      color: #fff;
-      border-radius: 10px;
+      color: #f6eedb;
+      border: 1px solid #050403;
+      border-radius: 0;
       padding: 1px 6px;
-      font-size: 0.7rem;
-      font-weight: 900;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
     }
 
     /* Teacher Content Sections */
     .teacher-section-box {
-      background: rgba(14, 12, 11, 0.65);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
+      background: #141210;
+      border: 2px solid #050403;
+      box-shadow: inset 0 2px #26201a, 0 4px #050403;
+      border-radius: 0;
+      padding: 10px 12px;
+      margin-bottom: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
     .teacher-section-title {
       font-weight: 800;
-      font-size: 0.85rem;
-      color: var(--gold);
+      font-size: 13px;
+      color: var(--gold-light, #e2c081);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    /* Stage Locks List with World Colors */
+    /* Simple Card Rows for Stage Locks + 24px Square Switch */
     .stage-locks-container {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
     .stage-lock-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 6px;
-      border-bottom: 1px solid var(--border-subtle);
-      border-radius: 6px;
-    }
-    .stage-lock-row:last-child {
-      border-bottom: none;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #1a1612;
+      border: 2px solid #050403;
+      box-shadow: inset 0 2px #2a231b;
+      border-radius: 0;
     }
     .stage-lock-title {
-      font-size: 0.82rem;
-      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      color: #f6eedb;
     }
     .stage-lock-btn {
-      padding: 4px 10px;
-      font-size: 0.74rem;
-      border-radius: 6px;
-      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border-radius: 0;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.15s ease;
-      font-family: inherit;
+      border: 2px solid #050403;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: filter 0.12s ease, transform 0.12s ease;
     }
-    .stage-lock-btn[data-world="1"].is-unlocked { background: rgba(127, 174, 159, 0.2); border-color: var(--w1); color: var(--w1); }
-    .stage-lock-btn[data-world="2"].is-unlocked { background: rgba(137, 169, 201, 0.2); border-color: var(--w2); color: var(--w2); }
-    .stage-lock-btn[data-world="3"].is-unlocked { background: rgba(176, 137, 201, 0.2); border-color: var(--w3); color: var(--w3); }
-    .stage-lock-btn[data-world="4"].is-unlocked { background: rgba(201, 125, 125, 0.2); border-color: var(--w4); color: var(--w4); }
+    .stage-lock-btn[data-world="1"].is-unlocked { background: var(--w1); color: var(--w1-ink); box-shadow: inset 0 2px var(--w1-light), inset 0 -2px var(--w1-dark); }
+    .stage-lock-btn[data-world="2"].is-unlocked { background: var(--w2); color: var(--w2-ink); box-shadow: inset 0 2px var(--w2-light), inset 0 -2px var(--w2-dark); }
+    .stage-lock-btn[data-world="3"].is-unlocked { background: var(--w3); color: var(--w3-ink); box-shadow: inset 0 2px var(--w3-light), inset 0 -2px var(--w3-dark); }
+    .stage-lock-btn[data-world="4"].is-unlocked { background: var(--w4); color: var(--w4-ink); box-shadow: inset 0 2px var(--w4-light), inset 0 -2px var(--w4-dark); }
     .stage-lock-btn.is-locked {
-      background: rgba(26, 22, 20, 0.8);
-      border-color: var(--border-subtle);
-      color: var(--ink-muted);
+      background: #1e1a14;
+      color: #6e6254;
+      box-shadow: inset 0 2px #0c0a08;
     }
-    .stage-lock-btn.is-locked:hover {
-      border-color: var(--gold);
-      color: var(--gold);
+    .stage-lock-btn:hover {
+      filter: brightness(1.1);
     }
 
-    /* Teacher Tables */
+    /* Teacher Tables (Internal Scroll Only Inside .table-wrap) */
+    .table-wrap,
     .teacher-table-wrap {
-      overflow-x: auto;
-      max-height: 380px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      background: rgba(9, 8, 7, 0.6);
+      overflow: auto;
+      max-height: 340px;
+      border: 2px solid #050403;
+      border-radius: 0;
+      background: #0c0a08;
       scrollbar-width: thin;
       scrollbar-color: var(--border-subtle) transparent;
     }
     .teacher-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.8rem;
+      font-size: 13px;
     }
     .teacher-table th {
-      background: var(--surface-elevated);
-      color: var(--gold);
+      background: #1e1a14;
+      color: var(--gold-light, #e2c081);
       font-weight: 800;
-      padding: 8px 10px;
+      padding: 7px 8px;
       text-align: right;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 2px solid #050403;
       position: sticky;
       top: 0;
       z-index: 1;
+      white-space: nowrap;
     }
     .teacher-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border-subtle);
+      padding: 6px 8px;
+      border-bottom: 1px solid #26201a;
       color: var(--ink);
     }
     .teacher-table tr:hover td {
@@ -4847,81 +4871,52 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
       gap: 6px;
     }
     .teacher-filter-group {
       display: flex;
-      gap: 4px;
-      background: var(--surface-elevated);
-      padding: 2px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
+      gap: 6px;
+      flex-wrap: wrap;
     }
     .teacher-filter-btn {
       padding: 5px 9px;
-      font-size: 0.74rem;
-      border: none;
-      background: transparent;
-      color: var(--ink-muted);
-      border-radius: 6px;
+      font-size: 13px;
+      border-radius: 0;
       cursor: pointer;
       font-family: inherit;
-      font-weight: 700;
-      transition: all 0.15s ease;
-    }
-    .teacher-filter-btn.active,
-    .teacher-filter-btn.btn-amber {
-      background: var(--gold) !important;
-      color: #050403 !important;
+      font-weight: 800;
     }
 
-    /* Compact Action Buttons for Approvals */
+    /* Compact Action Buttons for Approvals (.btn-primary & .btn-ghost) */
     .approval-actions-compact {
       display: flex;
       gap: 6px;
+      align-items: center;
     }
-    .action-btn-compact {
-      padding: 4px 8px;
-      font-size: 0.72rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: 700;
-      border: none;
-      transition: all 0.15s ease;
-    }
-    .action-btn-approve {
-      background: var(--w1);
-      color: #050403;
-    }
-    .action-btn-approve:hover {
-      background: #95c4b4;
-    }
-    .action-btn-reject {
-      background: var(--w4);
-      color: #fff;
-    }
-    .action-btn-reject:hover {
-      background: #db8a8a;
+    .approval-actions-compact .btn-xs {
+      padding: 4px 10px;
+      font-size: 13px;
+      margin: 2px;
+      min-height: 30px;
     }
 
     .teacher-resub-tag {
-      font-size: 0.7rem;
+      font-size: 13px;
       color: var(--gold);
       margin-right: 4px;
     }
     .teacher-major-cell {
       color: var(--w2);
-      font-size: 0.78rem;
+      font-size: 13px;
     }
     .teacher-time-cell {
-      font-size: 0.75rem;
+      font-size: 13px;
       color: var(--ink-muted);
     }
     .teacher-rej-reason-cell {
-      font-size: 0.72rem;
+      font-size: 13px;
       color: var(--w4);
       max-width: 140px;
       overflow: hidden;
@@ -4929,8 +4924,8 @@
       white-space: nowrap;
     }
     .teacher-active-label {
-      font-size: 0.75rem;
-      color: var(--w1);
+      font-size: 13px;
+      color: var(--w2-light, #9bc4b7);
     }
     .teacher-add-word-grid {
       display: grid;
@@ -4940,9 +4935,10 @@
     .teacher-class-lock-row {
       display: flex;
       gap: 8px;
+      align-items: center;
     }
     .teacher-supabase-details {
-      font-size: 0.75rem;
+      font-size: 13px;
       color: var(--ink-muted);
       margin-top: 6px;
       display: flex;
@@ -4959,20 +4955,20 @@
       line-height: 1.5;
     }
     .teacher-notif-box {
-      margin-bottom: 12px;
-      background: #0b0e14;
-      border: 1px solid var(--gold);
+      margin-bottom: 10px;
+      background: #0c0a08;
+      border: 2px solid var(--gold);
       padding: 8px;
-      border-radius: 6px;
-      font-size: 0.75rem;
+      border-radius: 0;
+      font-size: 13px;
       max-height: 120px;
       overflow-y: auto;
     }
     .teacher-sync-status-banner {
-      margin-bottom: 10px;
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-size: 0.78rem;
+      margin-bottom: 8px;
+      padding: 8px 10px;
+      border-radius: 0;
+      font-size: 13px;
       line-height: 1.4;
       display: flex;
       align-items: center;
@@ -4980,40 +4976,42 @@
     }
     .teacher-sync-status-banner.is-error {
       background: rgba(220, 38, 38, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.45);
+      border: 2px solid #7d2828;
       color: #fca5a5;
     }
     .teacher-sync-status-banner.is-success {
       background: rgba(34, 197, 94, 0.15);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      color: #86efac;
+      border: 2px solid #588a7a;
+      color: #9bc4b7;
     }
 
     /* Rejection Modal */
     .modal-reject-card {
-      max-width: 420px;
+      max-width: 400px;
       width: 100%;
-      padding: 20px;
+      padding: 18px;
+      border-radius: 0;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      border: 1px solid rgba(201, 125, 125, 0.45) !important;
-      border-top: 3px solid var(--w4) !important;
+      animation: modalPop 0.18s steps(3, end);
     }
     .modal-reject-title {
-      color: var(--w4);
+      color: var(--w4-light, #df8258);
       margin: 0;
       font-weight: 900;
-      font-size: 1.05rem;
+      font-size: 17px;
+      text-shadow: 0 3px 0 #050403;
     }
     .modal-reject-desc {
-      font-size: 0.8rem;
+      font-size: 13px;
       color: var(--ink-muted);
       margin: 0;
+      line-height: 1.55;
     }
     .modal-student-name {
-      color: var(--ink);
-      font-weight: 700;
+      color: #f6eedb;
+      font-weight: 800;
     }
     .modal-reject-actions {
       display: flex;
@@ -6206,122 +6204,90 @@
       z-index: 1;
       width: 100%;
       max-width: 440px;
-      background: var(--surface, #181410);
-      border-top: 1px solid var(--gold-dim, rgba(201, 162, 77, 0.25));
-      border-radius: 20px 20px 0 0;
-      padding: 18px 22px 26px;
+      background: linear-gradient(#ffffff0a, #0000 45%), #16130f;
+      border: 2px solid #050403;
+      border-top: 4px solid #c9a25e;
+      border-radius: 0;
+      padding: 16px 20px 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
-      box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.7);
-      animation: sheetSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      gap: 10px;
+      box-shadow: 0 -8px #050403, inset 0 4px #2f261c;
+      animation: modalPop 0.18s steps(3, end);
     }
     .study-sheet-handle {
       width: 36px;
       height: 4px;
-      border-radius: 2px;
-      background: var(--gold-dim, rgba(201, 162, 77, 0.25));
+      border-radius: 0;
+      background: #8f7247;
       margin-bottom: 2px;
     }
     .study-sheet-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: rgba(201, 162, 77, 0.1);
-      border: 1px solid var(--gold-dim, rgba(201, 162, 77, 0.3));
+      width: 44px;
+      height: 44px;
+      border-radius: 0;
+      background: #1e1a14;
+      border: 2px solid #050403;
+      box-shadow: inset 0 2px #3d3328, inset 0 -2px #0c0a08;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--accent-gold, #c9a24d);
+      color: var(--gold-light, #e2c081);
     }
     .study-sheet-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--text, #f1e8d4);
+      font-size: 17px;
+      font-weight: 900;
+      color: #f6eedb;
+      text-shadow: 0 3px 0 #050403;
     }
     .study-sheet-msg {
-      font-size: 0.9rem;
-      color: var(--text-muted, #8c836f);
+      font-size: 13px;
+      color: var(--ink-muted);
       line-height: 1.65;
-      max-width: 290px;
+      max-width: 300px;
     }
     .study-sheet-progress-segs {
       display: flex;
       gap: 4px;
       width: 100%;
       max-width: 260px;
-      height: 4px;
-      margin: 4px 0;
+      height: 6px;
+      margin: 2px 0;
     }
     .study-sheet-seg {
       flex: 1;
       height: 100%;
-      border-radius: 2px;
-      background: rgba(255, 255, 255, 0.08);
-      transition: all 0.2s ease;
+      border-radius: 0;
+      background: #26201a;
+      border: 1px solid #050403;
     }
     .study-sheet-seg.seen {
-      background: var(--world, var(--gold));
-      box-shadow: 0 0 5px var(--world);
+      background: var(--world, #c9a25e);
     }
     .study-sheet-count {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--gold, #c9a24d);
-      background: rgba(201, 162, 77, 0.08);
-      padding: 4px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-dim, rgba(201, 162, 77, 0.25));
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-light, #e2c081);
+      background: #1e1a14;
+      padding: 4px 12px;
+      border-radius: 0;
+      border: 2px solid #050403;
     }
     .study-sheet-actions {
       display: flex;
       flex-direction: column;
       gap: 8px;
       width: 100%;
-      margin-top: 6px;
+      margin-top: 4px;
     }
     .study-sheet-btn-primary,
-    .study-sheet-btn-close {
-      width: 100%;
-      padding: 12px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      border-radius: 12px;
-      background: var(--gold, #c9a24d);
-      color: #0d0b0a;
-      border: none;
-      cursor: pointer;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.18s ease;
-    }
-    .study-sheet-btn-primary:hover,
-    .study-sheet-btn-close:hover {
-      background: #dbb562;
-    }
+    .study-sheet-btn-close,
     .study-sheet-btn-secondary {
-      width: 100%;
-      padding: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--text-muted, #8c836f);
-      border: 1px solid var(--gold-dim, rgba(201, 162, 77, 0.25));
-      cursor: pointer;
-      min-height: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: color 0.18s ease, border-color 0.18s ease;
-    }
-    .study-sheet-btn-secondary:hover {
-      color: var(--text, #f1e8d4);
-      border-color: var(--gold, #c9a24d);
+      width: calc(100% - 8px);
+      min-height: 44px;
+      border-radius: 0;
     }
     @keyframes sheetSlideUp {
       from { transform: translateY(100%); }
@@ -7066,9 +7032,7 @@
       position: fixed;
       inset: 0;
       z-index: 10000;
-      background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(5, 4, 3, 0.88);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -7084,18 +7048,15 @@
       max-width: 440px;
       max-height: 88dvh;
       overflow-y: auto;
-      background: rgba(14, 11, 8, 0.96);
       border: 2px solid #050403;
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.12), inset -1px -1px 0 rgba(0, 0, 0, 0.6), inset 0 0 0 1px var(--border-accent), 0 16px 40px rgba(0, 0, 0, 0.9);
-      border-radius: 12px;
-      padding: 18px;
+      border-radius: 0;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       box-sizing: border-box;
       direction: rtl;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      animation: modalPop 0.18s steps(3, end);
     }
 
     .qb-modal-header {
@@ -7638,7 +7599,7 @@
   <!-- 5. Bottom Sheet: Locked Notice Modal (Global Component for Map and Study - Task 4) -->
   <div id="studyLockedSheet" class="study-bottom-sheet hidden" aria-modal="true" role="dialog" aria-labelledby="studySheetTitle" tabindex="-1">
     <div id="studySheetBackdrop" class="study-sheet-backdrop"></div>
-    <div class="study-sheet-panel">
+    <div class="study-sheet-panel glass-card--hero">
       <div class="study-sheet-handle"></div>
       <div class="study-sheet-icon">
         <svg class="g-icon" style="width:24px;height:24px;" aria-hidden="true">
@@ -7906,20 +7867,20 @@
 
   <!-- VIEW 6: HIDDEN TEACHER ADMIN PANEL -->
   <div id="viewTeacher" class="hidden">
-    <div class="glass-card teacher-card">
+    <div class="glass-card glass-card--hero teacher-card">
       <div class="teacher-header">
         <div class="teacher-title-wrap">
           <h3 class="teacher-title">پنل مدیریت دبیر</h3>
-          <span class="teacher-subtitle">کنترل مراحل، تأیید ثبت‌نام‌ها و همگام‌سازی ابری</span>
+          <span class="teacher-subtitle">کنترل مراحل، تأیید عضویت و همگام‌سازی ابری</span>
         </div>
         <button id="btnExitTeacher" type="button" class="btn-ghost btn-sm">خروج از پنل</button>
       </div>
 
-      <!-- Teacher Navigation Tabs -->
+      <!-- Teacher .w / .w.off Tabs -->
       <div class="capsule-tabs teacher-tabs" role="tablist">
-        <button id="btnTeacherTabCurriculum" type="button" class="capsule-tab active btn-amber">تنظیمات مراحل و کلاس</button>
-        <button id="btnTeacherTabApprovals" type="button" class="capsule-tab btn-slate">
-          تأیید ثبت‌نام‌ها
+        <button id="btnTeacherTabCurriculum" type="button" class="w active">مدیریت مراحل و محتوا</button>
+        <button id="btnTeacherTabApprovals" type="button" class="w off">
+          تأیید عضویت
           <span id="teacherPendingBadge" class="teacher-pending-pill hidden">0</span>
         </button>
         <div id="teacherNotifBell" class="teacher-bell-btn" title="پیام‌های سیستمی">
@@ -7942,7 +7903,7 @@
             <span>۲. عملکرد دانش‌آموزان و واژه‌های چالشی:</span>
             <button id="btnExportCSV" type="button" class="btn-primary btn-sm">خروجی فایل CSV</button>
           </div>
-          <div class="teacher-table-wrap">
+          <div class="table-wrap teacher-table-wrap">
             <table class="teacher-table">
               <thead>
                 <tr>
@@ -7993,10 +7954,10 @@
       <div id="teacherContentApprovals" class="hidden">
         <div class="teacher-filter-bar">
           <div class="teacher-filter-group">
-            <button id="filterApprPending" type="button" class="teacher-filter-btn active btn-amber">در انتظار (<span id="countFilterPending">0</span>)</button>
-            <button id="filterApprAll" type="button" class="teacher-filter-btn btn-slate">همه (<span id="countFilterAll">0</span>)</button>
-            <button id="filterApprApproved" type="button" class="teacher-filter-btn btn-slate">تأییدشده (<span id="countFilterApproved">0</span>)</button>
-            <button id="filterApprRejected" type="button" class="teacher-filter-btn btn-slate">ردشده (<span id="countFilterRejected">0</span>)</button>
+            <button id="filterApprPending" type="button" class="teacher-filter-btn btn-primary active">در انتظار (<span id="countFilterPending">0</span>)</button>
+            <button id="filterApprAll" type="button" class="teacher-filter-btn btn-ghost">همه (<span id="countFilterAll">0</span>)</button>
+            <button id="filterApprApproved" type="button" class="teacher-filter-btn btn-ghost">تأییدشده (<span id="countFilterApproved">0</span>)</button>
+            <button id="filterApprRejected" type="button" class="teacher-filter-btn btn-ghost">ردشده (<span id="countFilterRejected">0</span>)</button>
           </div>
           <button id="btnRefreshApprovals" type="button" class="btn-ghost btn-sm"><svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-refresh"></use></svg> به‌روزرسانی لیست</button>
         </div>
@@ -8006,7 +7967,7 @@
         <div id="teacherNotifList" class="teacher-notif-box hidden"></div>
 
         <!-- Approvals List Table -->
-        <div class="teacher-table-wrap">
+        <div class="table-wrap teacher-table-wrap">
           <table class="teacher-table">
             <thead>
               <tr>
@@ -8028,7 +7989,7 @@
 
   <!-- REJECTION REASON MODAL -->
   <div id="rejectReasonModal" class="modal-backdrop hidden">
-    <div class="glass-card modal-reject-card">
+    <div class="glass-card glass-card--hero glass-card--active modal-reject-card">
       <h4 class="modal-reject-title">رد درخواست ثبت‌نام</h4>
       <p class="modal-reject-desc">
         لطفاً دلیل رد درخواست را برای دانش‌آموز (<span id="modalRejectStudentName" class="modal-student-name"></span>) ذکر کنید:
@@ -8037,7 +7998,7 @@
       <div id="modalRejectError" class="auth-error hidden"></div>
       <div class="modal-reject-actions">
         <button id="btnCancelRejectModal" type="button" class="btn-ghost">انصراف</button>
-        <button id="btnConfirmRejectModal" type="button" class="btn-primary action-btn-reject">ثبت رد با دلیل</button>
+        <button id="btnConfirmRejectModal" type="button" class="btn-primary">ثبت رد با دلیل</button>
       </div>
     </div>
   </div>
@@ -8135,28 +8096,24 @@
   </div>
 
   <!-- FIRST-TRY RANKED BATTLE CONFIRMATION MODAL -->
-  <div id="firstTryRankedModal" class="hidden" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); display:flex; align-items:center; justify-content:center; z-index:10000; padding:16px;">
-    <div class="pixel-window border-amber" style="max-width:390px; width:100%;">
-      <div class="pixel-window-inner text-center">
-        <div style="width:36px; height:36px; margin:0 auto 8px auto; color:var(--amber);">
-          <svg class="g-icon" style="width:36px; height:36px;" aria-hidden="true">
-            <use href="#ic-swords"></use>
-          </svg>
-        </div>
-        <h3 style="color:var(--amber); margin:0 0 10px 0; font-weight:900; font-size:1.1rem;" class="hard-shadow">
-          دوئل رسمی واژگان
-        </h3>
-        <p style="color:var(--steel); font-size:0.84rem; line-height:1.7; margin:0 0 16px 0; text-align:right; background:#0b0e14; padding:12px; border:1px solid var(--line); border-radius:3px;">
-          توجه: فقط امتیاز اولین تلاش شما در این مرحله در جدول رده‌بندی ثبت می‌شود. تلاش‌های بعدی صرفاً تمرینی خواهند بود.
-        </p>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <button id="btnConfirmRankedBattle" class="pixel-btn btn-amber" style="width:100%; min-height:44px; font-size:0.88rem; font-weight:900;">
-            آماده‌ام · شروع نبرد رسمی
-          </button>
-          <button id="btnCancelRankedBattle" class="pixel-btn btn-slate" style="width:100%; min-height:40px; font-size:0.82rem;">
-            بازگشت به مرور
-          </button>
-        </div>
+  <div id="firstTryRankedModal" class="modal-backdrop hidden">
+    <div class="glass-card glass-card--hero glass-card--active arena-modal-card">
+      <div class="arena-modal-icon-wrap" style="color:var(--gold-light, #e2c081);">
+        <svg class="g-icon" aria-hidden="true"><use href="#ic-swords"></use></svg>
+      </div>
+      <h3 style="color:var(--gold-light, #e2c081); margin:0 0 10px 0; font-weight:900; font-size:18px; text-shadow:0 3px 0 #050403;">
+        دوئل رسمی واژگان
+      </h3>
+      <p style="color:#d3c6ac; font-size:13px; line-height:1.75; margin:0 0 14px 0; text-align:right; background:#0c0a08; padding:12px; border:2px solid #050403; box-shadow:inset 0 2px #050403;">
+        توجه: فقط امتیاز اولین تلاش شما در این مرحله در جدول رده‌بندی ثبت می‌شود. تلاش‌های بعدی صرفاً تمرینی خواهند بود.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button id="btnConfirmRankedBattle" class="btn-primary btn-full">
+          آماده‌ام · شروع نبرد رسمی
+        </button>
+        <button id="btnCancelRankedBattle" class="btn-ghost btn-full">
+          بازگشت به مرور
+        </button>
       </div>
     </div>
   </div>
@@ -8313,7 +8270,7 @@
 
   <!-- GLOBAL DUEL / QUIZ BATTLE MODAL OVERLAY -->
   <div id="battleModalOverlay" class="qb-modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="qb-modal-card glass-card" id="battleModalBody"></div>
+    <div class="qb-modal-card glass-card glass-card--hero glass-card--active" id="battleModalBody"></div>
   </div>
 
   <!-- NATIVE BOTTOM NAVIGATION BAR (Map, Leaderboard, Profile) -->
@@ -15145,8 +15102,8 @@ function renderTeacherApprovals() {
     if (status === "pending") {
       actionBtns = `
         <div class="approval-actions-compact">
-          <button class="action-btn-compact action-btn-approve" onclick="handleTeacherApprove('${s.code}')">تأیید</button>
-          <button class="action-btn-compact action-btn-reject" onclick="openRejectModal('${s.code}')">رد با دلیل</button>
+          <button class="btn-primary btn-xs" onclick="handleTeacherApprove('${s.code}')">تأیید</button>
+          <button class="btn-ghost btn-xs" onclick="openRejectModal('${s.code}')">رد</button>
         </div>
       `;
     } else if (status === "rejected") {
@@ -15303,8 +15260,8 @@ async function openTeacherPanel() {
     const worldNum = st.world || 1;
     row.innerHTML = `
       <span class="stage-lock-title">${st.title} (${st.words ? st.words.length : 0} مورد)</span>
-      <button class="stage-lock-btn ${st.unlocked ? "is-unlocked" : "is-locked"}" data-world="${worldNum}">
-        ${st.unlocked ? '<svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-unlock"></use></svg> باز (قفل کن)' : '<svg class="g-icon ic-inline" aria-hidden="true"><use href="#ic-lock"></use></svg> قفل (باز کن)'}
+      <button type="button" class="stage-lock-btn ${st.unlocked ? "is-unlocked" : "is-locked"}" data-world="${worldNum}" title="${st.unlocked ? "باز (کلیک برای قفل)" : "قفل (کلیک برای باز کردن)"}" aria-label="${st.unlocked ? "باز (قفل کن)" : "قفل (باز کن)"}">
+        ${st.unlocked ? '<svg class="g-icon" style="width:14px;height:14px;" aria-hidden="true"><use href="#ic-unlock"></use></svg>' : '<svg class="g-icon" style="width:14px;height:14px;" aria-hidden="true"><use href="#ic-lock"></use></svg>'}
       </button>
     `;
     row.querySelector("button").addEventListener("click", async () => {
@@ -15474,17 +15431,17 @@ document.getElementById("btnExportCSV").addEventListener("click", () => {
 // APPROVAL SYSTEM EVENT LISTENERS
 // ==========================================
 
-// Teacher Panel Tab Switching
+// Teacher Panel Tab Switching (.w / .w.off)
 document.getElementById("btnTeacherTabCurriculum")?.addEventListener("click", () => {
-  document.getElementById("btnTeacherTabCurriculum").className = "pixel-btn btn-amber active";
-  document.getElementById("btnTeacherTabApprovals").className = "pixel-btn btn-slate";
+  document.getElementById("btnTeacherTabCurriculum").className = "w active";
+  document.getElementById("btnTeacherTabApprovals").className = "w off";
   document.getElementById("teacherContentCurriculum")?.classList.remove("hidden");
   document.getElementById("teacherContentApprovals")?.classList.add("hidden");
 });
 
 document.getElementById("btnTeacherTabApprovals")?.addEventListener("click", () => {
-  document.getElementById("btnTeacherTabCurriculum").className = "pixel-btn btn-slate";
-  document.getElementById("btnTeacherTabApprovals").className = "pixel-btn btn-amber active";
+  document.getElementById("btnTeacherTabCurriculum").className = "w off";
+  document.getElementById("btnTeacherTabApprovals").className = "w active";
   document.getElementById("teacherContentCurriculum")?.classList.add("hidden");
   document.getElementById("teacherContentApprovals")?.classList.remove("hidden");
   renderTeacherApprovals();
@@ -15503,10 +15460,10 @@ document.getElementById("teacherNotifBell")?.addEventListener("click", () => {
   document.getElementById(btnId)?.addEventListener("click", () => {
     ["filterApprPending", "filterApprAll", "filterApprApproved", "filterApprRejected"].forEach(id => {
       const b = document.getElementById(id);
-      if (b) b.className = "pixel-btn btn-slate";
+      if (b) b.className = "teacher-filter-btn btn-ghost";
     });
     const activeBtn = document.getElementById(btnId);
-    if (activeBtn) activeBtn.className = "pixel-btn btn-amber";
+    if (activeBtn) activeBtn.className = "teacher-filter-btn btn-primary active";
     currentApprovalsFilter = btnId.replace("filterAppr", "").toLowerCase();
     renderTeacherApprovals();
   });
