@@ -425,11 +425,10 @@ describe('Phase 7: Real Pixel-Art Graphics & Animated Assets Integration', () =>
     assert.ok(htmlContent.includes('obstacle-hit-recoil'), 'Hit recoil animation applied to obstacle on hit');
   });
 
-  it('verifies 3D HUD Candles and Map Locks using WebP with fallback protection', () => {
-    assert.ok(htmlContent.includes('assets/hud_candle_lit.webp'), 'HUD uses hud_candle_lit.webp');
-    assert.ok(htmlContent.includes('assets/hud_candle_unlit.webp'), 'HUD uses hud_candle_unlit.webp');
-    assert.ok(htmlContent.includes('assets/map_lock_unlocked.webp'), 'Checkpoint path uses map_lock_unlocked.webp');
-    assert.ok(htmlContent.includes('assets/map_lock_locked.webp'), 'Checkpoint path uses map_lock_locked.webp');
+  it('verifies HUD Candles and Tower Map lock states after dead locksRow cleanup', () => {
+    assert.ok(htmlContent.includes('hud-candle'), 'HUD uses .hud-candle elements');
+    assert.ok(htmlContent.includes('extinguished'), 'HUD candles toggle extinguished state');
+    assert.ok(htmlContent.includes('#ic-lock'), 'Tower Map uses #ic-lock SVG symbol for locked stages');
   });
 
   it('verifies service worker caches all 15 Phase 7 assets with offline fallback', () => {

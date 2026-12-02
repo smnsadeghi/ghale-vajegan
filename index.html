@@ -488,6 +488,70 @@
       height: 14px;
       vertical-align: -2px;
     }
+    .ic-14 { width: 14px; height: 14px; }
+    .ic-16 { width: 16px; height: 16px; }
+    .ic-18 { width: 18px; height: 18px; }
+    .ic-24 { width: 24px; height: 24px; }
+    .ic-28 { width: 28px; height: 28px; }
+    .ic-sound-svg { width: 18px; height: 18px; display: block; margin: auto; }
+    .ic-lock-inline { width: 16px; height: 16px; margin-left: 6px; }
+    .u-hidden { display: none; }
+
+    /* Extracted Static Utility Classes */
+    .student-notif-banner {
+      margin-bottom: 10px;
+      padding: 10px 14px;
+      border-radius: 0;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #16130f;
+      border: 2px solid #050403;
+      box-shadow: inset 0 2px #c9a25e, 0 4px #050403;
+      color: var(--gold-light, #e2c081);
+    }
+    .student-notif-dismiss {
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 4px;
+    }
+    .arena-modal-icon-wrap--bad,
+    .arena-modal-title--bad { color: var(--bad, #c9777f); }
+    .arena-modal-icon-wrap--gold,
+    .arena-modal-title--gold,
+    .victory-val-gold { color: var(--gold-light, #e2c081); }
+    .victory-val-world { color: var(--world, #c9a25e); font-size: 15px; }
+    .victory-mode-badge { margin-bottom: 8px; }
+    .victory-timer-wrap { color: var(--gold-light, #e2c081); min-width: auto; }
+    .victory-time-val { color: var(--gold-light, #e2c081); font-size: 13px; }
+    .arena-modal-btn { flex: 1; }
+    .first-try-icon { color: var(--gold-light, #e2c081); }
+    .first-try-title { color: var(--gold-light, #e2c081); margin: 0 0 10px; font-weight: 900; font-size: 18px; text-shadow: 0 3px 0 #050403; }
+    .first-try-desc { color: #d3c6ac; font-size: 13px; line-height: 1.75; margin: 0 0 14px; text-align: right; background: #0c0a08; padding: 12px; border: 2px solid #050403; box-shadow: inset 0 2px #050403; }
+    .first-try-actions { display: flex; flex-direction: column; gap: 8px; }
+    .achievement-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16130f;
+      border: 2px solid #050403;
+      box-shadow: 0 -2px #c9a25e, 0 2px #8f7247, -2px 0 #8f7247, 2px 0 #c9a25e, 0 6px #050403;
+      border-radius: 0;
+      padding: 10px 16px;
+      z-index: 11000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 90vw;
+    }
+    .achievement-toast-icon { width: 28px; height: 28px; flex-shrink: 0; color: var(--gold-light, #e2c081); display: flex; align-items: center; }
+    .achievement-toast-body { text-align: right; }
+    .achievement-toast-sub { font-size: 13px; color: var(--ink-muted); }
+    .achievement-toast-title { font-weight: 900; font-size: 14px; color: var(--gold-light, #e2c081); }
     .opt-icon,
     .badge-lock-icon,
     .badge-card-icon svg,
@@ -584,10 +648,6 @@
       font-family: 'Press Start 2P', 'Vazirmatn', monospace;
       font-size: 0.85rem;
       letter-spacing: -0.5px;
-    }
-
-    .hard-shadow {
-      text-shadow: 0 3px 0 #050403;
     }
 
     input, select, textarea {
@@ -951,25 +1011,6 @@
         inset 0 4px #b8565f,
         inset 0 -4px #632026,
         0 8px #050403;
-    }
-
-    /* Stepped Pixel Inputs */
-    .pixel-input {
-      font-family: 'Vazirmatn', sans-serif;
-      background: var(--surface-elevated);
-      border: 2px solid #050403;
-      border-radius: 0;
-      box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.6), inset 0 0 0 1px var(--border-subtle), 0 2px 0 #050403;
-      color: var(--ink);
-      padding: 9px 12px;
-      font-size: 0.9rem;
-      width: 100%;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .pixel-input:focus {
-      border-color: #050403;
-      box-shadow: inset 0 0 0 2px var(--accent-gold), 0 2px 0 #050403;
     }
 
     .form-group {
@@ -1430,14 +1471,6 @@
         );
     }
     .stage-wrapper.theme-amber .win-glow { fill: var(--amber); }
-    .stage-wrapper.theme-amber .gate-glow {
-      background: var(--amber);
-      box-shadow: 0 0 16px 6px var(--amber);
-    }
-    .stage-wrapper.theme-amber .gate-glow.gate-open {
-      background: var(--amber-hi);
-      box-shadow: 0 0 36px 16px var(--amber-hi);
-    }
 
     /* THEME 2: Cyan / Nocturnal Teal (جهان کنایه) */
     .stage-wrapper.theme-cyan {
@@ -1460,20 +1493,6 @@
         );
     }
     .stage-wrapper.theme-cyan .win-glow { fill: var(--xp); }
-    .stage-wrapper.theme-cyan .gate-glow {
-      background: var(--xp);
-      box-shadow: 0 0 18px 8px var(--xp);
-    }
-    .stage-wrapper.theme-cyan .gate-glow.gate-open {
-      background: #b8f6fb;
-      box-shadow: 0 0 36px 16px var(--xp);
-    }
-    .stage-wrapper.theme-cyan .hanging-board {
-      border-color: #224e6b;
-    }
-    .stage-wrapper.theme-cyan .board-word {
-      color: #d4f9fc;
-    }
 
     /* THEME 3: Emerald / Moonlit Forest (جهان ایهام) */
     .stage-wrapper.theme-ok {
@@ -1496,20 +1515,6 @@
         );
     }
     .stage-wrapper.theme-ok .win-glow { fill: var(--ok); }
-    .stage-wrapper.theme-ok .gate-glow {
-      background: var(--ok);
-      box-shadow: 0 0 18px 8px var(--ok);
-    }
-    .stage-wrapper.theme-ok .gate-glow.gate-open {
-      background: #7ee09b;
-      box-shadow: 0 0 36px 16px var(--ok);
-    }
-    .stage-wrapper.theme-ok .hanging-board {
-      border-color: #184230;
-    }
-    .stage-wrapper.theme-ok .board-word {
-      color: #d2f9df;
-    }
 
     /* THEME 4: Hell / Volcanic Crimson (دژ جهنمی) */
     .stage-wrapper.hell-mode {
@@ -1532,20 +1537,6 @@
         );
     }
     .stage-wrapper.hell-mode .win-glow { fill: #ff5a5f; }
-    .stage-wrapper.hell-mode .gate-glow {
-      background: #ff5a5f;
-      box-shadow: 0 0 20px 8px #ff5a5f;
-    }
-    .stage-wrapper.hell-mode .gate-glow.gate-open {
-      background: #ff859b;
-      box-shadow: 0 0 40px 18px #ff5a5f;
-    }
-    .stage-wrapper.hell-mode .hanging-board {
-      border-color: #661f29;
-    }
-    .stage-wrapper.hell-mode .board-word {
-      color: #ffd2d6;
-    }
 
     .pixel-moon {
       position: absolute;
@@ -1605,18 +1596,6 @@
       transform-origin: left center;
     }
 
-    .gate-glow {
-      position: absolute;
-      bottom: 48px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 28px;
-      height: 38px;
-      opacity: 0.85;
-      z-index: 3;
-      transition: width 0.4s steps(4), height 0.4s steps(4), box-shadow 0.4s steps(4);
-    }
-
     .stone-road {
       position: absolute;
       bottom: 0;
@@ -1633,83 +1612,6 @@
       );
     }
 
-    .hanging-board-wrap {
-      position: absolute;
-      top: 38px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      z-index: 6;
-      pointer-events: none;
-    }
-    .hanging-chains {
-      display: flex;
-      justify-content: space-between;
-      width: 150px;
-      height: 16px;
-    }
-    .chain-line {
-      width: 4px;
-      height: 16px;
-      background: repeating-linear-gradient(
-        to bottom,
-        var(--steel) 0px, var(--steel) 3px,
-        #0b0d12 3px, #0b0d12 5px
-      );
-    }
-    .hanging-board {
-      background: #3a2012;
-      border: 3px solid var(--amber-lo);
-      box-shadow: 0 5px 0 #130a05;
-      padding: 6px 20px;
-      min-width: 170px;
-      text-align: center;
-      clip-path: polygon(
-        0 4px, 4px 4px, 4px 0,
-        calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
-        100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
-        4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)
-      );
-    }
-    .hanging-board .board-word {
-      color: #ffe3a3;
-      font-size: 1.55rem;
-      font-weight: 900;
-      text-shadow: 2px 2px 0 #130a05;
-      margin: 0;
-    }
-
-    .stage-locks-row {
-      position: absolute;
-      top: 6px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 20px);
-      max-width: 440px;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      z-index: 7;
-      background: rgba(10, 13, 20, 0.85);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 3px 6px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(2px);
-    }
-    .stage-locks-row::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 8px;
-      right: 8px;
-      height: 1px;
-      border-top: 2px dotted #4d5f78;
-      z-index: 1;
-      pointer-events: none;
-    }
     .stage-lock {
       width: 14px;
       height: 16px;
@@ -7349,9 +7251,9 @@
 <div class="container" id="appRoot">
 
   <!-- IN-APP NOTIFICATION BANNER (For Students & Alerts) -->
-  <div id="studentNotifBanner" class="hidden" style="margin-bottom:10px; padding:10px 14px; border-radius:4px; font-size:0.82rem; display:flex; justify-content:space-between; align-items:center; background:#141b24; border:1px solid var(--amber); color:var(--amber);">
+  <div id="studentNotifBanner" class="hidden student-notif-banner">
     <div id="studentNotifMsg"></div>
-    <button id="btnDismissStudentNotif" style="background:transparent; border:none; color:var(--steel); cursor:pointer; font-size:1rem; padding:0 4px;" title="بستن" aria-label="بستن"><svg class="g-icon" style="width:16px;height:16px;"><use href="#ic-close"></use></svg></button>
+    <button id="btnDismissStudentNotif" class="student-notif-dismiss" title="بستن" aria-label="بستن"><svg class="g-icon ic-16"><use href="#ic-close"></use></svg></button>
   </div>
 
 
@@ -7366,12 +7268,12 @@
         <span id="userXP">0</span> XP
       </span>
       <button id="btnAudio" class="btn-ghost top-hud-icon-btn" aria-label="تنظیمات صدا" title="تغییر وضعیت صدا">
-        <svg id="svgSoundIcon" class="g-icon" style="width:18px;height:18px;display:block;margin:auto;" aria-hidden="true">
+        <svg id="svgSoundIcon" class="g-icon ic-sound-svg" aria-hidden="true">
           <use href="#ic-sound-on"></use>
         </svg>
       </button>
       <button id="btnLogout" class="btn-ghost top-hud-icon-btn" aria-label="خروج از حساب" title="خروج از حساب">
-        <svg class="g-icon" style="width:18px;height:18px;" aria-hidden="true">
+        <svg class="g-icon ic-18" aria-hidden="true">
           <use href="#ic-exit"></use>
         </svg>
       </button>
@@ -7450,7 +7352,7 @@
               ? = 4 + 3
             </div>
             <button type="button" id="btnRefreshCaptcha" class="btn-ghost captcha-refresh-btn" title="کد جدید" aria-label="تغییر کد امنیتی">
-              <svg class="g-icon" style="width:18px;height:18px;" aria-hidden="true">
+              <svg class="g-icon ic-18" aria-hidden="true">
                 <use href="#ic-refresh"></use>
               </svg>
             </button>
@@ -7465,12 +7367,12 @@
         </div>
       </form>
     </div>
-    <div class="auth-version font-pixel footer-ver" id="versionTrigger" data-baseline="v5.1.0">v1.1.8</div>
+    <div class="auth-version font-pixel footer-ver" id="versionTrigger" data-baseline="v5.1.0">v2.0.0</div>
   </div>
 
   <!-- VIEW 2: MAP & STAGES (WORLD HUBS) -->
   <div id="viewMap" class="hidden">
-    <div class="map-header-bar" style="display:none;">
+    <div class="map-header-bar u-hidden">
       <div>رشته: <strong id="mapMajor"></strong></div>
       <button id="btnOpenLeaderboard" class="btn-ghost">جدول رتبه‌ها</button>
     </div>
@@ -7485,7 +7387,7 @@
 
     <!-- WORLD SUMMARY BANNER (.glass-card--hero) -->
     <div id="worldBanner" class="glass-card glass-card--hero section-summary">
-      <div id="worldBannerTitle" style="display:none;"></div>
+      <div id="worldBannerTitle" class="u-hidden"></div>
       <div class="summary-text-row">
         <span id="worldBannerSub" class="summary-title">گورستان واژه</span>
         <span id="worldProgressRatio" class="summary-percent">۸ مرحله · <span class="font-pixel">0%</span></span>
@@ -7690,7 +7592,7 @@
       <!-- 4. Bottom CTA: Full-width .btn-primary (Ready) or .btn-ghost (Locked) -->
       <div class="study-bottom-action">
         <button id="btnStudyEnterBattle" type="button" class="btn-ghost btn-full is-locked" aria-label="مرور باقیمانده برای ورود به نبرد">
-          <svg class="g-icon" style="width:16px;height:16px;margin-left:6px;" aria-hidden="true"><use href="#ic-lock"></use></svg>
+          <svg class="g-icon ic-lock-inline" aria-hidden="true"><use href="#ic-lock"></use></svg>
           <span>مرور باقیمانده</span>
         </button>
       </div>
@@ -7704,7 +7606,7 @@
     <div class="study-sheet-panel glass-card--hero">
       <div class="study-sheet-handle"></div>
       <div class="study-sheet-icon">
-        <svg class="g-icon" style="width:24px;height:24px;" aria-hidden="true">
+        <svg class="g-icon ic-24" aria-hidden="true">
           <use href="#ic-lock"></use>
         </svg>
       </div>
@@ -7782,7 +7684,7 @@
       <canvas id="arenaAmbientCanvas" class="arena-ambient-canvas"></canvas>
 
       <!-- Target Word Plaque (Hidden: Word is now embedded directly inside quiz prompt) -->
-      <div class="stage-target-plaque" style="display:none;">
+      <div class="stage-target-plaque u-hidden">
         <span class="board-word" id="stageTargetWord">واژه</span>
       </div>
 
@@ -7849,16 +7751,16 @@
     <!-- OVERLAY: PHASE DEFEAT (Candles Extinguished) -->
     <div id="phaseDefeat" class="arena-overlay-screen hidden">
       <div class="arena-modal-card glass-card glass-card--hero">
-        <div class="arena-modal-icon-wrap" style="color:var(--bad);">
+        <div class="arena-modal-icon-wrap arena-modal-icon-wrap--bad">
           <svg class="g-icon" aria-hidden="true"><use href="#ic-close"></use></svg>
         </div>
-        <h2 class="arena-modal-title" style="color:var(--bad);">خاموشی شمع‌های نبرد!</h2>
+        <h2 class="arena-modal-title arena-modal-title--bad">خاموشی شمع‌های نبرد!</h2>
         <p class="arena-modal-desc">
           هر ۳ شمع نبرد شما در این مرحله خاموش شدند. برای پیروزی در دوئل واژگان، باید با تمرکز بیشتر دوباره مبارزه کنید.
         </p>
         <div class="arena-modal-actions">
-          <button id="btnRetryStage" class="btn-primary" style="flex:1;">تلاش مجدد</button>
-          <button id="btnDefeatBackToMap" class="btn-ghost" style="flex:1;">نقشه قلعه</button>
+          <button id="btnRetryStage" class="btn-primary arena-modal-btn">تلاش مجدد</button>
+          <button id="btnDefeatBackToMap" class="btn-ghost arena-modal-btn">نقشه قلعه</button>
         </div>
       </div>
     </div>
@@ -7866,33 +7768,33 @@
     <!-- OVERLAY: PHASE VICTORY -->
     <div id="phaseVictory" class="arena-overlay-screen hidden">
       <div class="arena-modal-card glass-card glass-card--hero">
-        <div class="arena-modal-icon-wrap" style="color:var(--gold);">
+        <div class="arena-modal-icon-wrap arena-modal-icon-wrap--gold">
           <svg class="g-icon" aria-hidden="true"><use href="#ic-star"></use></svg>
         </div>
-        <h2 class="arena-modal-title" style="color:var(--gold);">پیروزی در مبارزه!</h2>
-        <div id="victoryModeBadge" style="margin-bottom:8px;"></div>
+        <h2 class="arena-modal-title arena-modal-title--gold">پیروزی در مبارزه!</h2>
+        <div id="victoryModeBadge" class="victory-mode-badge"></div>
 
         <div class="victory-stat-card">
           <div class="victory-stat-row">
             <span>دقت پاسخ‌دهی:</span>
-            <strong id="victoryAccuracy" style="color:var(--gold);">-</strong>
+            <strong id="victoryAccuracy" class="victory-val-gold">-</strong>
           </div>
           <div class="victory-stat-row">
             <span>زمان مبارزه:</span>
-            <div class="arena-timer-wrap" style="color:var(--gold,#c9a24d); min-width:auto;">
-              <svg class="arena-clock-icon" style="width:14px; height:14px;" aria-hidden="true">
+            <div class="arena-timer-wrap victory-timer-wrap">
+              <svg class="arena-clock-icon ic-14" aria-hidden="true">
                 <use href="#ic-clock"></use>
               </svg>
-              <strong id="victoryTime" class="font-pixel arena-timer" style="color:var(--gold,#c9a24d); font-size:0.85rem;">-</strong>
+              <strong id="victoryTime" class="font-pixel arena-timer victory-time-val">-</strong>
             </div>
           </div>
           <div class="victory-stat-row">
             <span>امتیاز سرعت:</span>
-            <strong id="victorySpeedBonus" class="font-pixel" style="color:var(--gold);">-</strong>
+            <strong id="victorySpeedBonus" class="font-pixel victory-val-gold">-</strong>
           </div>
           <div class="victory-stat-row victory-stat-row--total">
             <span>امتیاز کل نبرد:</span>
-            <strong id="victoryTotalScore" class="font-pixel" style="color:var(--world); font-size:1.05rem;">-</strong>
+            <strong id="victoryTotalScore" class="font-pixel victory-val-world">-</strong>
           </div>
           <div id="victoryFlawlessRow" class="victory-stat-row hidden">
             <span>امتیاز دقت پاسخ:</span>
@@ -7903,8 +7805,8 @@
         <p id="victoryStats" class="arena-modal-desc"></p>
 
         <div class="arena-modal-actions">
-          <button id="btnVictoryContinue" class="btn-primary" style="flex:1;">ادامه</button>
-          <button id="btnVictoryBackToMap" class="btn-ghost" style="flex:1;" onclick="playSelectSound(); if (typeof AudioEngine !== 'undefined') AudioEngine.dismissJingle(); showView('viewMap'); renderTowerMap();">بازگشت به نقشه</button>
+          <button id="btnVictoryContinue" class="btn-primary arena-modal-btn">ادامه</button>
+          <button id="btnVictoryBackToMap" class="btn-ghost arena-modal-btn" onclick="playSelectSound(); if (typeof AudioEngine !== 'undefined') AudioEngine.dismissJingle(); showView('viewMap'); renderTowerMap();">بازگشت به نقشه</button>
         </div>
       </div>
     </div>
@@ -7915,7 +7817,7 @@
     <div class="glass-card leaderboard-card">
       <div class="leaderboard-header">
         <h3 class="leaderboard-title">جدول رده‌بندی بازیکنان</h3>
-        <button id="btnCloseLeaderboard" type="button" class="btn-ghost btn-sm" aria-label="بستن"><svg class="g-icon" style="width:16px;height:16px;" aria-hidden="true"><use href="#ic-close"></use></svg></button>
+        <button id="btnCloseLeaderboard" type="button" class="btn-ghost btn-sm" aria-label="بستن"><svg class="g-icon ic-16" aria-hidden="true"><use href="#ic-close"></use></svg></button>
       </div>
 
       <!-- MY RANK SUMMARY CARD (.glass-card--hero + Gold Frame) -->
@@ -7986,7 +7888,7 @@
           <span id="teacherPendingBadge" class="teacher-pending-pill hidden">0</span>
         </button>
         <div id="teacherNotifBell" class="teacher-bell-btn" title="پیام‌های سیستمی">
-          <svg class="g-icon" style="width:18px;height:18px;" aria-hidden="true"><use href="#ic-bell"></use></svg>
+          <svg class="g-icon ic-18" aria-hidden="true"><use href="#ic-bell"></use></svg>
           <span id="teacherNotifCount" class="teacher-badge-count hidden">0</span>
         </div>
       </div>
@@ -8200,16 +8102,16 @@
   <!-- FIRST-TRY RANKED BATTLE CONFIRMATION MODAL -->
   <div id="firstTryRankedModal" class="modal-backdrop hidden">
     <div class="glass-card glass-card--hero glass-card--active arena-modal-card">
-      <div class="arena-modal-icon-wrap" style="color:var(--gold-light, #e2c081);">
+      <div class="arena-modal-icon-wrap first-try-icon">
         <svg class="g-icon" aria-hidden="true"><use href="#ic-swords"></use></svg>
       </div>
-      <h3 style="color:var(--gold-light, #e2c081); margin:0 0 10px 0; font-weight:900; font-size:18px; text-shadow:0 3px 0 #050403;">
+      <h3 class="first-try-title">
         دوئل رسمی واژگان
       </h3>
-      <p style="color:#d3c6ac; font-size:13px; line-height:1.75; margin:0 0 14px 0; text-align:right; background:#0c0a08; padding:12px; border:2px solid #050403; box-shadow:inset 0 2px #050403;">
+      <p class="first-try-desc">
         توجه: فقط امتیاز اولین تلاش شما در این مرحله در جدول رده‌بندی ثبت می‌شود. تلاش‌های بعدی صرفاً تمرینی خواهند بود.
       </p>
-      <div style="display:flex; flex-direction:column; gap:8px;">
+      <div class="first-try-actions">
         <button id="btnConfirmRankedBattle" class="btn-primary btn-full">
           آماده‌ام · شروع نبرد رسمی
         </button>
@@ -8228,7 +8130,7 @@
           <h4 id="pubProfileName" class="pub-card-name">-</h4>
           <span id="pubProfileMajor" class="pub-card-major">-</span>
         </div>
-        <button id="btnClosePublicProfile" type="button" class="btn-ghost btn-sm" aria-label="بستن"><svg class="g-icon" style="width:16px;height:16px;" aria-hidden="true"><use href="#ic-close"></use></svg></button>
+        <button id="btnClosePublicProfile" type="button" class="btn-ghost btn-sm" aria-label="بستن"><svg class="g-icon ic-16" aria-hidden="true"><use href="#ic-close"></use></svg></button>
       </div>
 
       <div class="pub-stats-grid">
@@ -8267,7 +8169,7 @@
     <div class="glass-card profile-card">
       <div class="profile-header">
         <h3 class="profile-title">شناسنامه شوالیه واژه‌ها</h3>
-        <button id="btnCloseProfile" type="button" class="btn-ghost btn-sm" aria-label="بازگشت"><svg class="g-icon" style="width:16px;height:16px;" aria-hidden="true"><use href="#ic-close"></use></svg></button>
+        <button id="btnCloseProfile" type="button" class="btn-ghost btn-sm" aria-label="بازگشت"><svg class="g-icon ic-16" aria-hidden="true"><use href="#ic-close"></use></svg></button>
       </div>
 
       <!-- 2 Pixel Tabs: آمار و رتبه (.btn-primary) vs تالار نشان‌ها (.btn-ghost) -->
@@ -8357,15 +8259,15 @@
   </div>
 
   <!-- SLEEK ACHIEVEMENT UNLOCK TOAST -->
-  <div id="achievementToast" class="hidden" style="position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#0f1522; border:2px solid var(--amber); border-radius:4px; padding:10px 18px; z-index:11000; box-shadow:0 0 20px rgba(240,181,96,0.3); display:flex; align-items:center; gap:10px; max-width:90vw;">
-    <div style="width:28px; height:28px; flex-shrink:0; color:var(--amber); display:flex; align-items:center;">
-      <svg class="g-icon" style="width:28px; height:28px;" aria-hidden="true">
+  <div id="achievementToast" class="hidden achievement-toast">
+    <div class="achievement-toast-icon">
+      <svg class="g-icon ic-28" aria-hidden="true">
         <use href="#ic-star"></use>
       </svg>
     </div>
-    <div style="text-align:right;">
-      <div style="font-size:0.68rem; color:var(--steel);">نشان افتخار جدید آزاد شد!</div>
-      <div id="achievementToastTitle" style="font-weight:900; font-size:0.85rem; color:var(--amber);"></div>
+    <div class="achievement-toast-body">
+      <div class="achievement-toast-sub">نشان افتخار جدید آزاد شد!</div>
+      <div id="achievementToastTitle" class="achievement-toast-title"></div>
     </div>
   </div>
 
@@ -10594,20 +10496,6 @@ function renderTowerMap() {
   const w3Completed = w3Stages.filter(s => completed.includes(s.id)).length;
   const w4Completed = w4Stages.filter(s => completed.includes(s.id)).length;
 
-  const p1 = document.getElementById("portalCount1");
-  const p2 = document.getElementById("portalCount2");
-  const p3 = document.getElementById("portalCount3");
-  const p4 = document.getElementById("portalCount4");
-  const qbModule = (typeof QuizBattle !== "undefined" && QuizBattle) ? QuizBattle : null;
-  const userBattles = qbModule ? qbModule.getUserBattles(user.code || appState.currentUserCode) : [];
-  const pendingBattlesCount = userBattles.filter(b => b.status === "pending").length;
-  if (p1) p1.textContent = `${toFaDigits(w1Completed)}/${toFaDigits(w1Stages.length)}`;
-  if (p2) p2.textContent = `${toFaDigits(w2Completed)}/${toFaDigits(w2Stages.length)}`;
-  if (p3) p3.textContent = `${toFaDigits(w3Completed)}/${toFaDigits(w3Stages.length)}`;
-  if (p4) {
-    p4.textContent = pendingBattlesCount > 0 ? `${toFaDigits(pendingBattlesCount)} در جریان` : "۲ نفره";
-  }
-
   // 2. Highlight active portal tab (.w active vs .w.off)
   document.querySelectorAll(".portal-tab").forEach(tab => {
     const wId = parseInt(tab.dataset.world, 10);
@@ -12604,23 +12492,6 @@ function updateKnightPosition(progressPct) {
   }
 }
 
-function updateLocksRow(mastered, total) {
-  const row = document.getElementById("locksRow");
-  if (!row) return;
-  row.innerHTML = "";
-  for (let i = 0; i < total; i++) {
-    const isBroken = i < mastered;
-    const lockImg = document.createElement("img");
-    lockImg.className = `stage-lock ${isBroken ? "broken" : ""}`;
-    lockImg.src = isBroken ? "assets/map_lock_unlocked.webp" : "assets/map_lock_locked.webp";
-    lockImg.alt = isBroken ? "Unlocked Checkpoint" : "Locked Checkpoint";
-    lockImg.onerror = function() {
-      this.src = isBroken ? "assets/sprites/obs_spike_trap.png" : "assets/sprites/obs_spike_trap.png";
-    };
-    row.appendChild(lockImg);
-  }
-}
-
 function updateComboBadge() {
   const badge = document.getElementById("comboBadge");
   if (!badge) return;
@@ -13671,21 +13542,15 @@ function startBattleMode(stage, isRanked = false) {
     stageTitleEl.setAttribute("title", fullStageTitle);
   }
   document.getElementById("arenaCounter").textContent = `0/${totalInitialWords}`;
-  document.getElementById("gateGlow")?.classList.remove("gate-open");
 
-  // Reset Actors & Princess
-  const princessEl = document.getElementById("gatePrincess");
-  if (princessEl) princessEl.classList.add("hidden");
+  // Reset Actors
   setupArenaEnemy(stage);
   setKnightState("idle");
   updateEnemyHP();
 
-  const dXp1 = document.getElementById("dialogXP"); if (dXp1) dXp1.textContent = `${user.xp || 0} XP`;
-
   updateCandlesHUD();
   updateComboBadge();
   updateKnightPosition(0);
-  updateLocksRow(0, totalInitialWords);
 
   showView("viewArena");
   renderNextQuizQuestion();
@@ -14142,8 +14007,6 @@ function handleQuizAnswer(selectedBtn, isCorrect, item, allBtns) {
     grid.style.pointerEvents = "none";
     grid.classList.add("answered");
   }
-  const confirmBtn = document.getElementById("btnConfirmAnswer");
-  if (confirmBtn) confirmBtn.disabled = true;
 
   if (activeGameMode === "quiz_battle") {
     handleQuizBattleAnswer(selectedBtn, isCorrect, item, allBtns);
@@ -14200,7 +14063,6 @@ function handleQuizAnswer(selectedBtn, isCorrect, item, allBtns) {
     stageBaseEarnedXP += baseXP;
     user.xp += baseXP;
     document.getElementById("userXP").textContent = user.xp;
-    const dXp = document.getElementById("dialogXP"); if (dXp) dXp.textContent = `${user.xp} XP`;
     showFloatingXP(selectedBtn, baseXP);
 
     playCorrectSound();
@@ -14215,7 +14077,6 @@ function handleQuizAnswer(selectedBtn, isCorrect, item, allBtns) {
       quizQueue.shift();
       masteredCount++;
       updateEnemyHP();
-      updateLocksRow(masteredCount, totalInitialWords);
       document.getElementById("arenaCounter").textContent = `${masteredCount}/${totalInitialWords}`;
       scheduleSaveLocal(450);
 
@@ -14491,14 +14352,9 @@ function completeStageVictory() {
   } else {
     playVictorySound();
   }
-  document.getElementById("gateGlow")?.classList.add("gate-open");
-
-  const princessEl = document.getElementById("gatePrincess");
-  if (princessEl) princessEl.classList.remove("hidden");
   setKnightState("kneel");
 
   updateKnightPosition(100);
-  updateLocksRow(totalInitialWords, totalInitialWords);
 
   document.getElementById("phaseQuiz").classList.add("hidden");
   const defEl = document.getElementById("phaseDefeat");
@@ -14506,7 +14362,6 @@ function completeStageVictory() {
   document.getElementById("phaseVictory").classList.remove("hidden");
   document.getElementById("speakerTag").textContent = "فتح دروازه";
   document.getElementById("userXP").textContent = user.xp;
-  const dXp = document.getElementById("dialogXP"); if (dXp) dXp.textContent = `${user.xp} XP`;
 
   // Render Victory UI breakdown
   const m = String(Math.floor(durationSec / 60)).padStart(2, "0");
@@ -14715,17 +14570,14 @@ function updateLeaderboardTabUI() {
 function updateLeaderboardModeUI() {
   const isOverall = currentLeaderboardMode === "overall";
   const isStage = currentLeaderboardMode === "stage";
-  const isBattle = currentLeaderboardMode === "battle";
 
   const bOverall = document.getElementById("btnTabLbOverall");
   const bStage = document.getElementById("btnTabLbByStage");
-  const bBattle = document.getElementById("btnTabLbBattle");
   const overallScopeTabs = document.getElementById("lbOverallScopeTabs");
   const stageSelectWrap = document.getElementById("lbStageSelectWrap");
 
   if (bOverall) bOverall.className = `capsule-tab w ${isOverall ? "active" : "off"}`;
   if (bStage) bStage.className = `capsule-tab w ${isStage ? "active" : "off"}`;
-  if (bBattle) bBattle.className = `capsule-tab w ${isBattle ? "active" : "off"}`;
 
   if (overallScopeTabs) overallScopeTabs.classList.toggle("hidden", !isOverall);
   if (stageSelectWrap) stageSelectWrap.classList.toggle("hidden", !isStage);
@@ -15060,12 +14912,6 @@ document.getElementById("btnTabLbOverall")?.addEventListener("click", () => {
 document.getElementById("btnTabLbByStage")?.addEventListener("click", () => {
   currentLeaderboardMode = "stage";
   populateLbStageSelect();
-  updateLeaderboardModeUI();
-  renderLeaderboardTable();
-});
-
-document.getElementById("btnTabLbBattle")?.addEventListener("click", () => {
-  currentLeaderboardMode = "battle";
   updateLeaderboardModeUI();
   renderLeaderboardTable();
 });
@@ -15416,8 +15262,8 @@ async function openTeacherPanel() {
         <td class="pixel-num" style="color:var(--amber);">${s.xp}</td>
         <td style="color:var(--red); font-size:0.75rem;">${topMistakes}</td>
         <td>
-          <button onclick="resetStudentPin('${s.code}')" class="pixel-btn btn-slate" style="padding:3px 7px; font-size:0.7rem;" title="بازنشانی رمز">کلید</button>
-          <button onclick="deleteStudent('${s.code}')" class="pixel-btn btn-crimson" style="padding:3px 7px; font-size:0.7rem;" title="حذف">حذف</button>
+          <button onclick="resetStudentPin('${s.code}')" class="btn-ghost" style="padding:3px 8px; font-size:13px;" title="بازنشانی رمز">کلید</button>
+          <button onclick="deleteStudent('${s.code}')" class="btn-primary" style="padding:3px 8px; font-size:13px;" title="حذف">حذف</button>
         </td>
       </tr>
     `;
