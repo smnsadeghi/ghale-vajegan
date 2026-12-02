@@ -17,7 +17,7 @@ describe('Battle Screen Layout & Polish Suite (v4.4)', () => {
       assert.ok(!enemyHudSlice.includes('id="comboBadge"'), '#comboBadge must not be inside enemy-scene-hud');
 
       // Must be inside .rpg-question
-      const questionStart = htmlContent.indexOf('class="rpg-question"');
+      const questionStart = htmlContent.indexOf('class="rpg-question');
       const questionEnd = htmlContent.indexOf('class="rpg-options-list"');
       const questionSlice = htmlContent.slice(questionStart, questionEnd);
       assert.ok(questionSlice.includes('id="comboBadge"'), '#comboBadge must be inside .rpg-question');
@@ -55,13 +55,13 @@ describe('Battle Screen Layout & Polish Suite (v4.4)', () => {
   });
 
   describe('Task 2: Battle Header Row Optimization', () => {
-    it('Row 1 has icon-only back button with chevron SVG and 44px min touch target', () => {
+    it('Row 1 has icon-only back button with chevron SVG and 36px+ touch target', () => {
       const exitBtnStart = htmlContent.indexOf('id="btnBackToMap"');
       const exitBtnEnd = htmlContent.indexOf('</button>', exitBtnStart);
       const exitBtnHtml = htmlContent.slice(exitBtnStart, exitBtnEnd);
       assert.ok(!exitBtnHtml.includes('<span>نقشه</span>'), 'Must remove text "نقشه" from back button');
       assert.ok(exitBtnHtml.includes('<svg'), 'Must keep chevron SVG in back button');
-      assert.ok(htmlContent.includes('min-width: 44px;') && htmlContent.includes('min-height: 44px;'), 'Must have 44px minimum touch target');
+      assert.ok(htmlContent.includes('min-width: 36px;') && htmlContent.includes('min-height: 36px;'), 'Must have 36px+ touch target');
     });
 
     it('Row 1 title uses responsive clamp(13px, 3.8vw, 15px) and 2-line clamp', () => {
@@ -75,11 +75,12 @@ describe('Battle Screen Layout & Polish Suite (v4.4)', () => {
       assert.ok(htmlContent.includes('id="arenaTimer" class="font-pixel arena-timer"'), 'Timer must have font-pixel monospace numbers');
     });
 
-    it('Row 2 has player chip, 3 candles, and LTR question counter in outlined chip', () => {
-      assert.ok(htmlContent.includes('id="arenaPlayerChip"'), 'Player chip must exist in Row 2');
-      assert.ok(htmlContent.includes('id="candlesHud"'), 'Candles HUD must exist in Row 2');
+    it('Row 1 has 60px single-row header with title, 3 pure CSS pixel candles, and Press Start timer', () => {
+      assert.ok(htmlContent.includes('height: 60px;') && htmlContent.includes('.top-hud.hud-arena {'), 'HUD must be 60px height');
+      assert.ok(htmlContent.includes('id="candlesHud"'), 'Candles HUD must exist');
+      assert.ok(htmlContent.includes('background: #eadfc8;') && htmlContent.includes('background: #3d3328;'), 'Candles must use CSS 10x18px #eadfc8 and #3d3328 extinguished');
+      assert.ok(!htmlContent.includes('id="candleImg1"'), 'Candle img tags must be replaced with CSS pixel candles');
       assert.ok(htmlContent.includes('id="arenaCounter" class="arena-counter font-pixel" dir="ltr"'), 'Question counter must have dir="ltr"');
-      assert.ok(htmlContent.includes('border-radius: 9999px;') && htmlContent.includes('.arena-counter-wrap'), 'Counter wrap must be styled as outlined chip');
     });
   });
 
@@ -97,33 +98,35 @@ describe('Battle Screen Layout & Polish Suite (v4.4)', () => {
       assert.ok(htmlContent.includes('#phaseQuiz {') && htmlContent.includes('flex: 1;'), '#phaseQuiz must have flex: 1');
     });
 
-    it('.rpg-question has min-height 96px, max-height 190px, and prominent ember-orange target word', () => {
-      assert.ok(htmlContent.includes('min-height: 96px;'), '.rpg-question must have min-height 96px');
-      assert.ok(htmlContent.includes('max-height: 190px;'), '.rpg-question must have max-height 190px');
-      assert.ok(htmlContent.includes('font-size: clamp(22px, 3.4dvh, 30px);'), 'Target word must use clamp(22px, 3.4dvh, 30px)');
-      assert.ok(htmlContent.includes('#d9703a'), 'Target word must use ember-orange #d9703a');
+    it('.rpg-question is a .glass-card--hero with 13px badge and 28px gold-light target word', () => {
+      assert.ok(htmlContent.includes('class="rpg-question glass-card glass-card--hero"'), '.rpg-question must be hero card');
+      assert.ok(htmlContent.includes('font-size: 13px;'), 'Badge chip must be 13px');
+      assert.ok(htmlContent.includes('font-size: 28px;'), 'Target word must use 28px heading');
+      assert.ok(htmlContent.includes('var(--gold-light, #e2c081)'), 'Target word must use gold-light');
     });
 
-    it('options list anchors to bottom with 1-column layout on viewport height >= 700px', () => {
+    it('options list renders 4 full-width .btn-ghost buttons >= 48px with Press Start 2P gold tiles 1-4 and 15px text', () => {
       assert.ok(htmlContent.includes('.rpg-options-list {') && htmlContent.includes('margin-top: auto;'), 'Options must anchor to bottom via margin-top: auto');
-      assert.ok(htmlContent.includes('min-height: clamp(60px, 8.5dvh, 88px);'), 'Option buttons must use clamp(60px, 8.5dvh, 88px)');
-      assert.ok(htmlContent.includes('font-size: 16px;'), 'Option text must use generous 16px font');
+      assert.ok(htmlContent.includes('min-height: 48px;'), 'Option buttons must be at least 48px tall');
+      assert.ok(htmlContent.includes('font-size: 15px;'), 'Option text must use 15px font');
+      assert.ok(htmlContent.includes('btn.classList.add("btn-ghost");'), 'Options must use .btn-ghost styling');
     });
 
-    it('defines 1-column vs 2-column breakpoint at 700px viewport height', () => {
-      assert.ok(htmlContent.includes('@media (max-height: 699px)'), 'Must define breakpoint at max-height: 699px (height < 700px)');
-      const breakStart = htmlContent.indexOf('@media (max-height: 699px)');
+    it('compresses stage scene height at max-height 620px (550px viewports) without shrinking 48px options', () => {
+      assert.ok(htmlContent.includes('@media (max-height: 620px)'), 'Must define short-viewport compression breakpoint');
+      const breakStart = htmlContent.indexOf('@media (max-height: 620px)');
       const breakEnd = htmlContent.indexOf('}\n    }', breakStart);
       const breakCss = htmlContent.slice(breakStart, breakEnd + 10);
-      assert.ok(breakCss.includes('grid-template-columns: 1fr 1fr;'), 'Must switch to 2x2 grid when height < 700px');
+      assert.ok(breakCss.includes('.stage-wrapper {') && breakCss.includes('min-height: 48px;'), 'Must compress stage scene while preserving 48px option height');
     });
   });
 
   describe('Task 4: Polish & Safety Checks', () => {
-    it('HARD CONSTRAINT: .stage-wrapper maintains exact 16:9 aspect ratio and constraints', () => {
-      assert.ok(htmlContent.includes('aspect-ratio: 16 / 9;'), 'Must retain aspect-ratio: 16 / 9');
-      assert.ok(htmlContent.includes('max-height: 270px;'), 'Must retain max-height: 270px');
-      assert.ok(htmlContent.includes('min-height: 160px;'), 'Must retain min-height: 160px');
+    it('HARD CONSTRAINT: .stage-wrapper uses .gf gold frame and clamp(150px, 24dvh, 200px) height', () => {
+      assert.ok(htmlContent.includes('class="stage-wrapper glass-card--active gf theme-amber"'), '#stageScene must use .gf gold frame');
+      assert.ok(htmlContent.includes('height: clamp(150px, 24dvh, 200px);'), 'Must use clamp(150px, 24dvh, 200px) height');
+      assert.ok(htmlContent.includes('#ee7a7a 0 3px, #c24a4a 3px 7px, #7d2828 7px'), 'Enemy HP bar must use 3-tone red gradient');
+      assert.ok(htmlContent.includes('id="phaseVictory" class="arena-overlay-screen hidden"') && htmlContent.includes('class="arena-modal-card glass-card glass-card--hero"'), 'Victory/Defeat overlays must use hero card');
     });
 
     it('visual effects overlay #battleEffectsOverlay remains strictly aligned inside #stageScene', () => {

@@ -614,6 +614,10 @@
       animation: viewFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
+    body.in-battle .container {
+      padding: 0 8px;
+    }
+
     /* Battle Screen Full Viewport Flex Layout - Zero-Scroll 100dvh Fit */
     #viewArena:not(.hidden) {
       flex: 1 1 auto;
@@ -623,14 +627,14 @@
       max-height: 100dvh;
       display: flex;
       flex-direction: column;
-      gap: clamp(6px, 1.1dvh, 9px);
+      gap: clamp(5px, 1dvh, 8px);
       overflow: hidden;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: max(8px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
+      padding: max(4px, env(safe-area-inset-top)) 4px max(8px, env(safe-area-inset-bottom));
       padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
       box-sizing: border-box;
-      background: #0d0b0a;
+      background: transparent;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1041,15 +1045,17 @@
       margin: auto;
     }
 
-    /* Top HUD / Arena Battle Header - 2 Distinct Rows & Natural Height (.top-hud -> .p.gs) */
+    /* Top HUD / Arena Battle Header - 60px Single Row (.top-hud.hud-arena -> .p.gs) */
     .top-hud.hud-arena {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       width: calc(100% - 8px);
-      height: auto;
-      min-height: auto;
-      max-height: none;
+      height: 60px;
+      min-height: 60px;
+      max-height: 60px;
       background:
         linear-gradient(#c9a25e, #c9a25e) 8px 8px/6px 6px no-repeat,
         linear-gradient(#c9a25e, #c9a25e) calc(100% - 8px) 8px/6px 6px no-repeat,
@@ -1068,41 +1074,52 @@
         inset -4px 0 #231c14,
         0 8px #050403;
       border-radius: 0;
-      padding: 8px 10px;
-      margin: 4px 4px 8px;
+      padding: 0 10px;
+      margin: 4px 4px 4px;
       flex-shrink: 0;
       box-sizing: border-box;
       clip-path: none !important;
       position: relative;
     }
 
-    /* Battle Header Row 1: Exit button on right (chevron 44px), Centered lesson title, Stopwatch on left */
+    /* Battle Header Single Row: Exit+Title on right, 3 Candles center, Timer on left */
     .arena-row-1 {
       display: flex;
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      min-height: 36px;
+      height: 100%;
       gap: 8px;
+    }
+    .arena-title-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
     }
     .arena-exit-btn,
     .top-hud-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 44px;
-      min-height: 44px;
-      width: 44px;
-      height: 44px;
+      min-width: 36px;
+      min-height: 36px;
+      width: 36px;
+      height: 36px;
       padding: 0;
-      background: transparent;
-      border: none;
-      color: var(--text-muted, #8c836f);
+      margin: 0;
+      background: #1e1a14;
+      border: 0;
+      color: #d3c6ac;
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
-      border-radius: 8px;
-      transition: color 0.18s ease, background 0.18s ease;
+      border-radius: 0;
+      box-shadow:
+        0 -2px #050403, 0 2px #050403, -2px 0 #050403, 2px 0 #050403,
+        inset 0 2px #3d3328, inset 0 -2px #0c0a08;
+      transition: color 0.18s ease, background 0.18s ease, transform 0.12s ease;
       touch-action: manipulation;
       flex-shrink: 0;
     }
@@ -1110,22 +1127,23 @@
     .arena-exit-btn:active,
     .top-hud-btn:hover,
     .top-hud-btn:active {
-      color: var(--gold, #c9a24d);
-      background: rgba(201, 162, 77, 0.1);
+      color: var(--gold-light, #e2c081);
+      background: #28221a;
     }
     .arena-exit-btn .g-icon,
     .top-hud-btn .g-icon {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
     }
     .arena-title,
     .arena-stage-title {
       flex: 1;
-      text-align: center;
+      text-align: right;
       font-size: clamp(13px, 3.8vw, 15px);
-      font-weight: 800;
+      font-weight: 900;
       line-height: 1.25;
-      color: var(--text, #f1e8d4);
+      color: #f6eedb;
+      text-shadow: 0 2px 0 #050403;
       padding: 0 4px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -1139,13 +1157,13 @@
       align-items: center;
       justify-content: flex-end;
       gap: 5px;
-      min-width: 72px;
-      color: var(--gold, #c9a24d);
+      min-width: 68px;
+      color: var(--gold-light, #e2c081);
       flex-shrink: 0;
     }
     .arena-clock-icon {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       flex-shrink: 0;
       fill: currentColor;
       stroke: none;
@@ -1153,23 +1171,17 @@
     }
     .arena-timer {
       font-family: 'Press Start 2P', monospace, sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 400;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.5px;
-      color: var(--gold, #c9a24d);
+      color: var(--gold-light, #e2c081);
+      direction: ltr;
     }
 
-    /* Battle Header Row 2: Player name chip with helmet, 3 candles, Counter */
+    /* Hidden compatibility anchor container for Row 2 meta IDs */
     .arena-row-2 {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      min-height: 34px;
-      gap: 8px;
-      padding: 0 2px;
-      box-sizing: border-box;
+      display: none;
     }
     .arena-player-chip {
       display: inline-flex;
@@ -1177,10 +1189,9 @@
       gap: 5px;
       background: rgba(198, 168, 107, 0.10);
       border: 2px solid #050403;
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.1), inset -1px -1px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(198, 168, 107, 0.28), 0 1px 0 #050403;
-      border-radius: 20px;
+      border-radius: 0;
       padding: 3px 10px;
-      font-size: 0.78rem;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text, #f1e8d4);
       max-width: 135px;
@@ -1220,87 +1231,78 @@
       color: var(--gold);
     }
 
-    /* Lives Candles HUD */
+    /* Pure CSS Pixel Lives Candles HUD (10x18px #eadfc8 + 4x6 orange / 2px yellow flame) */
     .hud-candles {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
       gap: 8px;
-      flex: 1;
+      flex-shrink: 0;
+      padding-bottom: 2px;
     }
     .hud-candle {
       position: relative;
-      width: 18px;
-      height: 24px;
+      width: 12px;
+      height: 28px;
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-    }
-    .candle-svg {
-      width: 18px;
-      height: 24px;
-      overflow: visible;
+      justify-content: flex-end;
     }
     .candle-body {
-      fill: #dfd7c6;
-      stroke: #3d352b;
-      stroke-width: 0.75;
-      transition: fill 0.38s ease, opacity 0.38s ease;
-    }
-    .candle-wick {
-      stroke: #2e2820;
-      stroke-width: 1.2;
-      stroke-linecap: round;
-      transition: stroke 0.38s ease;
+      width: 10px;
+      height: 18px;
+      background: #eadfc8;
+      border: 1px solid #050403;
+      box-shadow: inset 0 -4px #b8aa90, 0 2px 0 #050403;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+      flex-shrink: 0;
     }
     .candle-flame {
-      fill: #ffb300;
-      transform-origin: 9px 8px;
-      filter: drop-shadow(0 0 4px #ff9100) drop-shadow(0 0 7px rgba(255, 180, 0, 0.8));
-      animation: flameFlicker 1.8s infinite ease-in-out;
-      transition: opacity 0.38s ease, transform 0.38s ease;
+      position: relative;
+      width: 4px;
+      height: 6px;
+      margin-bottom: 2px;
+      background: #e58b5a;
+      box-shadow: 0 -2px 0 #e58b5a;
+      transform-origin: center bottom;
+      animation: flameFlicker 1.8s infinite steps(2, end);
+      transition: opacity 0.25s ease;
+      flex-shrink: 0;
     }
-    .candle-flame-core {
-      fill: #ffffff;
-      opacity: 0.92;
+    .candle-flame::before {
+      content: '';
+      position: absolute;
+      left: 1px;
+      bottom: -2px;
+      width: 2px;
+      height: 2px;
+      background: #2e2820;
     }
-    .candle-smoke {
-      stroke: rgba(210, 200, 185, 0.75);
-      stroke-width: 1.2;
-      stroke-linecap: round;
-      fill: none;
-      opacity: 0;
-      pointer-events: none;
+    .candle-flame::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      bottom: 0;
+      width: 2px;
+      height: 2px;
+      background: #f3c16f;
     }
 
     @keyframes flameFlicker {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      25% { transform: scale(1.08, 0.94) rotate(1.5deg); }
-      50% { transform: scale(0.96, 1.05) rotate(-1deg); }
-      75% { transform: scale(1.04, 0.97) rotate(0.8deg); }
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.85); }
     }
 
-    /* Extinguished Candle State (When a life is lost - ~400ms transition) */
+    /* Extinguished Candle State: #3d3328 without flame */
     .hud-candle.extinguished .candle-flame {
       opacity: 0;
-      transform: scale(0.2) translateY(5px);
+      visibility: hidden;
+      animation: none;
     }
     .hud-candle.extinguished .candle-body {
-      fill: #787065;
-      stroke: #25201a;
-      opacity: 0.55;
-    }
-    .hud-candle.extinguished .candle-wick {
-      stroke: #181410;
-    }
-    .hud-candle.extinguished .candle-smoke {
-      opacity: 0.75;
-      animation: smokePuff 0.7s ease-out forwards;
-    }
-    @keyframes smokePuff {
-      0% { opacity: 0.8; stroke-dasharray: 2 4; transform: translateY(0) scale(0.8); }
-      60% { opacity: 0.6; stroke-dasharray: 4 6; transform: translateY(-4px) scale(1.1); }
-      100% { opacity: 0; transform: translateY(-8px) scale(1.3); }
+      background: #3d3328;
+      box-shadow: inset 0 -4px #241d17, 0 2px 0 #050403;
     }
 
     /* Prefers-reduced-motion overrides */
@@ -1308,9 +1310,6 @@
       .candle-flame {
         animation: none !important;
         transition: none !important;
-      }
-      .candle-smoke {
-        animation: none !important;
       }
     }
 
@@ -1322,7 +1321,6 @@
       flex-shrink: 0;
       padding: 3px 8px;
       border: 2px solid #050403;
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.1), inset -1px -1px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(201, 162, 77, 0.28), 0 1px 0 #050403;
       border-radius: 9999px;
       background: rgba(14, 12, 10, 0.85);
       box-sizing: border-box;
@@ -1738,19 +1736,28 @@
       transform: none !important;
     }
 
-    /* 16:9 Stage Scene */
+    /* Battle Stage Scene inside Gold Frame (.gf) */
     .stage-wrapper {
       position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      height: clamp(160px, 24dvh, 205px);
-      max-height: 270px;
-      min-height: 160px;
-      border-radius: 12px;
+      width: calc(100% - 8px);
+      margin: 4px;
+      height: clamp(150px, 24dvh, 200px);
+      max-height: 200px;
+      min-height: 150px;
+      border-radius: 0;
       border: 2px solid #050403;
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.12), inset -1px -1px 0 rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(143, 114, 71, 0.35), 0 4px 0 #050403, 0 8px 24px rgba(5, 4, 3, 0.6);
+      box-shadow:
+        0 -4px #c9a25e,
+        0 4px #8f7247,
+        -4px 0 #8f7247,
+        4px 0 #c9a25e,
+        0 -8px #050403,
+        8px 0 #050403,
+        -8px 0 #050403,
+        0 12px #050403,
+        inset 0 4px #2f261c,
+        inset 0 -4px #0c0a08;
       overflow: hidden;
-      margin-bottom: 0;
       flex-shrink: 0;
       background: var(--bg);
       box-sizing: border-box;
@@ -1769,15 +1776,24 @@
 
     .enemy-hp-wrap {
       position: relative;
-      width: 100%;
+      width: calc(100% - 8px);
+      margin: 4px;
       flex-shrink: 0;
-      background: #100d0b;
+      background: linear-gradient(#ffffff0a, #0000 45%), #16130f;
       border: 2px solid #050403;
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.1), inset -1px -1px 0 rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(198, 168, 107, 0.25), 0 3px 0 #050403;
-      border-radius: 8px;
-      padding: clamp(5px, 0.8dvh, 7px) 10px;
+      box-shadow:
+        0 -4px #050403,
+        0 4px #050403,
+        -4px 0 #050403,
+        4px 0 #050403,
+        inset 0 4px #2f261c,
+        inset 0 -4px #0c0a08,
+        inset 4px 0 #231c14,
+        inset -4px 0 #231c14,
+        0 8px #050403;
+      border-radius: 0;
+      padding: 7px 12px;
       box-sizing: border-box;
-      margin-bottom: 0;
     }
 
     .enemy-hp-meta {
@@ -1798,9 +1814,9 @@
     }
 
     .enemy-skull-icon {
-      width: 13px;
-      height: 13px;
-      color: #d6bc82;
+      width: 14px;
+      height: 14px;
+      color: #ee7a7a;
       fill: currentColor;
       stroke: none;
       shape-rendering: crispEdges;
@@ -1808,25 +1824,16 @@
     }
 
     .enemy-hud-chip {
-      font-size: 0.72rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(198, 168, 107, 0.14);
-      border: 1px solid rgba(198, 168, 107, 0.35);
-      color: #d6bc82;
-      font-weight: 700;
-      line-height: 1.2;
-      white-space: nowrap;
-      flex-shrink: 0;
+      display: none;
     }
 
     .enemy-name-label {
-      font-size: 0.82rem;
+      font-size: 14px;
       font-weight: 800;
-      color: #efe6d5;
+      color: #f6eedb;
       white-space: nowrap;
-      overflow: visible;
-      text-overflow: clip;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .enemy-hp-status-group {
@@ -1837,30 +1844,32 @@
     }
 
     .enemy-hp-num {
-      font-size: 0.76rem;
-      color: #f3c87a;
-      font-weight: 800;
-      letter-spacing: 0.5px;
+      font-size: 10px;
+      color: #f6eedb;
+      font-weight: 400;
+      letter-spacing: 0;
       direction: ltr;
       unicode-bidi: isolate;
       font-family: 'Press Start 2P', monospace, sans-serif;
     }
 
     .enemy-hp-track {
-      height: 4px;
-      margin-top: 5px;
-      background: rgba(0, 0, 0, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 2px;
+      height: 10px;
+      margin-top: 6px;
+      background: #2b1313;
+      border: 0;
+      border-radius: 0;
       overflow: hidden;
       width: 100%;
+      -webkit-mask: repeating-linear-gradient(90deg, #000 0 10px, #0000 10px 14px);
+      mask: repeating-linear-gradient(90deg, #000 0 10px, #0000 10px 14px);
     }
 
     .enemy-hp-fill {
       height: 100%;
-      background: linear-gradient(90deg, #b32635, #e63946);
-      box-shadow: 0 0 6px rgba(230, 57, 70, 0.6);
-      border-radius: 2px;
+      background: linear-gradient(#ee7a7a 0 3px, #c24a4a 3px 7px, #7d2828 7px);
+      box-shadow: none;
+      border-radius: 0;
       transition: width 300ms cubic-bezier(0.2, 0.8, 0.3, 1);
     }
 
@@ -1869,9 +1878,9 @@
     }
 
     @keyframes hpWhiteFlash {
-      0% { filter: brightness(2.8); background: #ffffff; }
-      50% { filter: brightness(1.7); }
-      100% { filter: brightness(1); background: linear-gradient(90deg, #c9777f, #df9098); }
+      0% { filter: brightness(2.5); background: #ffffff; }
+      50% { filter: brightness(1.5); }
+      100% { filter: brightness(1); background: linear-gradient(#ee7a7a 0 3px, #c24a4a 3px 7px, #7d2828 7px); }
     }
 
     /* ============================================================ */
@@ -2130,22 +2139,36 @@
 
     .rpg-question {
       position: relative;
-      background: #14110f;
+      width: calc(100% - 8px);
+      margin: 4px;
+      background:
+        linear-gradient(#c9a25e, #c9a25e) 8px 8px/6px 6px no-repeat,
+        linear-gradient(#c9a25e, #c9a25e) calc(100% - 8px) 8px/6px 6px no-repeat,
+        linear-gradient(#8f7247, #8f7247) 8px calc(100% - 8px)/6px 6px no-repeat,
+        linear-gradient(#8f7247, #8f7247) calc(100% - 8px) calc(100% - 8px)/6px 6px no-repeat,
+        linear-gradient(#ffffff0a, #0000 45%), #16130f;
       border: 2px solid #050403;
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.1), inset -1px -1px 0 rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(198, 168, 107, 0.28), 0 4px 0 #050403, 0 8px 24px rgba(0, 0, 0, 0.5);
-      border-radius: 12px;
-      padding: clamp(10px, 1.8dvh, 20px) 14px;
-      margin-bottom: 0;
+      box-shadow:
+        0 -4px #050403,
+        0 4px #050403,
+        -4px 0 #050403,
+        4px 0 #050403,
+        inset 0 4px #2f261c,
+        inset 0 -4px #0c0a08,
+        inset 4px 0 #231c14,
+        inset -4px 0 #231c14,
+        0 8px #050403;
+      border-radius: 0;
+      padding: clamp(8px, 1.5dvh, 16px) 14px;
       flex: 1 1 auto;
-      min-height: 96px;
-      max-height: 190px;
-      max-height: clamp(190px, 28dvh, 270px);
+      min-height: 76px;
+      max-height: clamp(130px, 22dvh, 190px);
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(6px, 1.2dvh, 12px);
+      gap: 4px;
       box-sizing: border-box;
     }
 
@@ -2156,7 +2179,7 @@
       justify-content: center;
       width: 100%;
       text-align: center;
-      gap: 6px;
+      gap: 4px;
     }
 
     .quiz-prompt-header {
@@ -2170,15 +2193,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 3px 12px;
+      padding: 0;
       border-radius: 0;
-      font-size: 0.75rem;
+      font-size: 13px;
       font-weight: 800;
-      color: #d6bc82;
-      background: rgba(198, 168, 107, 0.14);
-      border: 1px solid rgba(198, 168, 107, 0.35);
-      box-shadow: 0 1px 0 var(--line-black);
-      letter-spacing: 0.2px;
+      color: var(--ink-muted, #a39682);
+      background: transparent;
+      border: 0;
+      box-shadow: none;
     }
 
     .quiz-prompt-lead {
@@ -2189,28 +2211,22 @@
     .quiz-word-highlight {
       display: block;
       width: 100%;
-      font-size: clamp(22px, 3.4dvh, 30px);
-      font-size: clamp(1.25rem, 5vw, 1.65rem);
+      font-size: 28px;
       font-weight: 900;
-      color: var(--ember, #d9703a);
-      color: #f4ca78 !important;
-      -webkit-text-fill-color: #f4ca78 !important;
-      line-height: 1.3;
+      color: var(--gold-light, #e2c081) !important;
+      -webkit-text-fill-color: var(--gold-light, #e2c081) !important;
+      text-shadow: 0 3px 0 #050403;
+      line-height: 1.25;
       text-align: center;
       word-break: break-word;
       overflow-wrap: break-word;
-      letter-spacing: 0.4px;
     }
 
     .quiz-target-word.is-long-phrase {
-      font-size: clamp(1.02rem, 3.8vw, 1.18rem) !important;
-      line-height: 1.4 !important;
-    }
+      font-size: clamp(18px, 4.4vw, 22px) !important;
+      line-height: 1.35 !important;
       word-break: break-word;
       overflow-wrap: break-word;
-      letter-spacing: 0.4px;
-      text-shadow: 0 0 12px rgba(217, 112, 58, 0.4);
-      filter: drop-shadow(0 0 6px rgba(217, 112, 58, 0.3));
     }
 
     /* 250ms Smooth Question & Options Entry Transition */
@@ -2284,7 +2300,7 @@
     .rpg-options-list {
       display: flex;
       flex-direction: column;
-      gap: clamp(6px, 1dvh, 9px);
+      gap: 8px;
       width: 100%;
       margin-top: auto;
       flex-shrink: 0;
@@ -2292,74 +2308,88 @@
 
     .rpg-option-btn {
       position: relative;
-      width: 100%;
+      width: calc(100% - 8px);
       flex-shrink: 0;
-      min-height: clamp(60px, 8.5dvh, 88px);
-      height: clamp(56px, 8.5dvh, 76px);
-      padding: clamp(8px, 1.2dvh, 12px) 14px;
-      font-family: inherit;
-      font-size: 16px;
-      font-size: clamp(0.92rem, 3.6vw, 1.05rem);
-      font-weight: 700;
-      line-height: 1.3;
-      border-radius: 10px;
+      min-height: 48px;
+      height: auto;
+      padding: 8px 12px;
+      margin: 2px 4px;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+      border-radius: 0;
       border: 2px solid #050403;
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.1), inset -1px -1px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(198, 168, 107, 0.22), 0 3px 0 #050403;
-      background: #161311;
-      color: #efe6d5;
+      box-shadow:
+        0 -4px #050403,
+        0 4px #050403,
+        -4px 0 #050403,
+        4px 0 #050403,
+        inset 0 4px #3d3328,
+        inset 0 -4px #0c0a08,
+        0 8px #050403;
+      background: #1e1a14;
+      color: #f6eedb;
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
       text-align: right;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, opacity 0.2s ease, box-shadow 0.12s ease;
+      transition: transform 0.12s ease, background 0.15s ease, opacity 0.2s ease;
       box-sizing: border-box;
       clip-path: none !important;
       touch-action: manipulation;
     }
 
     .rpg-option-btn:hover {
-      background: rgba(198, 168, 107, 0.1);
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.15), inset -1px -1px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(243, 200, 122, 0.45), 0 3px 0 #050403;
+      background: #28221a;
+      color: #f6eedb;
     }
 
     .rpg-option-btn:active,
     .rpg-option-btn.selected {
-      background: rgba(198, 168, 107, 0.14);
-      box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px #f3c87a, 0 1px 0 #050403;
+      background: #28221a;
+      box-shadow:
+        0 -4px #050403,
+        0 4px #050403,
+        -4px 0 #050403,
+        4px 0 #050403,
+        inset 0 4px #0c0a08,
+        0 4px #050403;
       transform: translateY(2px) scale(0.985);
     }
 
     .rpg-option-btn:focus-visible {
-      outline: 2px solid #f3c87a;
+      outline: 2px solid var(--gold-light, #e2c081);
       outline-offset: 2px;
     }
 
     .rpg-option-btn .opt-box {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      background: #0d0b0a;
-      border: 1px solid #050403;
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.12), inset -1px -1px 0 rgba(0, 0, 0, 0.6), 0 1px 0 #050403;
-      color: #e5c37b;
+      width: 28px;
+      height: 28px;
+      border-radius: 0;
+      background: var(--gold, #c9a25e);
+      border: 2px solid #050403;
+      box-shadow: inset 0 3px var(--gold-light, #e2c081), inset 0 -3px var(--gold-dark, #8f7247), 0 2px 0 #050403;
+      color: #1a1409;
       font-family: 'Press Start 2P', monospace;
-      font-size: 0.72rem;
-      font-weight: 800;
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 1;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: color 0.15s ease, background 0.15s ease;
     }
 
     .rpg-option-btn .opt-text {
       flex: 1;
       text-align: right;
-      font-size: clamp(0.84rem, 3.5vw, 0.96rem);
-      font-weight: 700;
-      color: #efe6d5;
-      line-height: 1.3;
+      font-size: 15px;
+      font-weight: 800;
+      color: #f6eedb;
+      line-height: 1.35;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -2368,61 +2398,55 @@
       word-break: break-word;
     }
 
-    /* Short Viewport Breakpoint: 2-column (2x2) grid when viewport height < 700px */
-    @media (max-height: 699px) {
-      .stage-wrapper {
-        height: clamp(120px, 20dvh, 150px);
-        max-height: 180px;
-        min-height: 140px;
-        margin-bottom: 2px;
+    /* Short Viewport Compression (550px): shrink scene & gaps, NEVER shrink 48px options */
+    @media (max-height: 620px) {
+      #viewArena:not(.hidden) {
+        gap: 4px;
+        padding-top: 4px;
+        padding-bottom: 6px;
       }
       .top-hud.hud-arena {
-        padding: 4px 8px;
-        gap: 3px;
-        margin-bottom: 2px;
+        height: 52px;
+        min-height: 52px;
+        max-height: 52px;
+        margin: 2px 4px;
       }
-      .arena-row-1 {
-        min-height: 34px;
+      .stage-wrapper {
+        height: clamp(92px, 18dvh, 118px);
+        max-height: 118px;
+        min-height: 92px;
+        margin: 2px 4px;
       }
-      .rpg-dialog {
-        padding: 0;
+      .enemy-hp-wrap {
+        padding: 5px 10px;
+        margin: 2px 4px;
+      }
+      .enemy-hp-track {
+        height: 8px;
+        margin-top: 4px;
       }
       .rpg-question {
-        padding: clamp(6px, 1.2dvh, 10px) 10px;
-        min-height: 70px;
-        max-height: 140px;
-        max-height: none;
-        flex: 1 1 auto;
-      }
-      .quiz-prompt-lead {
-        font-size: 0.75rem;
+        padding: 6px 10px;
+        min-height: 58px;
+        max-height: 86px;
+        margin: 2px 4px;
+        flex: 0 1 auto;
       }
       .quiz-target-word,
       .quiz-word-highlight {
-        font-size: 1.15rem;
+        font-size: 24px;
       }
       .rpg-options-list {
-        display: flex;
-        flex-direction: column;
-        grid-template-columns: 1fr 1fr;
-        gap: 5px;
+        gap: 6px;
         margin-top: auto;
       }
       .rpg-option-btn {
-        min-height: 44px;
-        height: clamp(44px, 7.2dvh, 52px);
-        padding: 6px 12px;
-        font-size: 0.86rem;
-        gap: 10px;
-      }
-      .rpg-option-btn .opt-box {
-        width: 22px;
-        height: 22px;
-        font-size: 0.75rem;
-        border-radius: 5px;
+        min-height: 48px;
+        padding: 6px 10px;
+        margin: 1px 4px;
       }
       .rpg-option-btn .opt-text {
-        font-size: 0.86rem;
+        font-size: 15px;
       }
     }
 
@@ -2501,9 +2525,7 @@
       position: absolute;
       inset: 0;
       z-index: 100;
-      background: rgba(10, 8, 7, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(5, 4, 3, 0.88);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2518,11 +2540,6 @@
     .arena-modal-card {
       width: 100%;
       max-width: 380px;
-      background-color: var(--surface);
-      background-image: linear-gradient(180deg, var(--world-tint) 0%, transparent 100%);
-      border: 2px solid var(--line-black);
-      box-shadow: inset 0 0 0 1px var(--line-gold), 0 16px 40px rgba(0, 0, 0, 0.8);
-      border-radius: 18px;
       padding: 20px 18px;
       text-align: center;
       box-sizing: border-box;
@@ -2535,15 +2552,16 @@
     }
 
     .arena-modal-icon-wrap {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(14, 12, 11, 0.8);
-      border: 1px solid var(--line-gold);
+      width: 40px;
+      height: 40px;
+      border-radius: 0;
+      background: #1e1a14;
+      border: 2px solid #050403;
+      box-shadow: inset 0 2px #3d3328, inset 0 -2px #0c0a08, 0 2px 0 #050403;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 10px;
+      margin: 0 auto 12px;
     }
     .arena-modal-icon-wrap .g-icon {
       width: 22px;
@@ -2551,15 +2569,16 @@
     }
 
     .arena-modal-title {
-      font-size: 1.25rem;
+      font-size: 22px;
       font-weight: 900;
-      margin: 0 0 8px 0;
+      text-shadow: 0 3px 0 #050403;
+      margin: 0 0 10px 0;
     }
 
     .arena-modal-desc {
-      font-size: 0.82rem;
+      font-size: 13px;
       color: var(--ink-muted);
-      line-height: 1.6;
+      line-height: 1.65;
       margin: 0 0 16px 0;
     }
 
@@ -7386,14 +7405,32 @@
 
   <!-- VIEW 4: 1v1 ARENA DUEL (دوئل واژگان) -->
   <div id="viewArena" class="hidden">
-    <!-- Arena HUD (2 Distinct Clean Rows) -->
+    <!-- Arena HUD (60px Single Row: Title Right, 3 CSS Pixel Candles Center, Timer Left) -->
     <div class="top-hud hud-arena arena-header">
-      <!-- Row 1: Exit Button (Right), Centered Title, Stopwatch (Left) -->
       <div class="arena-row-1">
-        <button id="btnBackToMap" class="arena-exit-btn top-hud-btn" title="بازگشت به نقشه" aria-label="بازگشت به نقشه">
-          <svg class="g-icon" aria-hidden="true"><use href="#ic-back"></use></svg>
-        </button>
-        <div id="arenaStageTitle" class="arena-title arena-stage-title" title="دوئل واژگان">دوئل واژگان</div>
+        <div class="arena-title-group">
+          <button id="btnBackToMap" class="arena-exit-btn top-hud-btn btn-ghost" title="بازگشت به نقشه" aria-label="بازگشت به نقشه">
+            <svg class="g-icon" aria-hidden="true"><use href="#ic-back"></use></svg>
+          </button>
+          <div id="arenaStageTitle" class="arena-title arena-stage-title" title="دوئل واژگان">دوئل واژگان</div>
+        </div>
+
+        <!-- 3 Pure CSS Pixel Candles (Lives: 10x18px cream + 4x6px flame) -->
+        <div class="hud-candles" id="candlesHud" role="status" aria-label="۳ از ۳ جان باقی مانده" title="۳ از ۳ جان باقی مانده">
+          <div id="candle1" class="hud-candle" title="جان ۱">
+            <span class="candle-flame" aria-hidden="true"></span>
+            <span class="candle-body" aria-hidden="true"></span>
+          </div>
+          <div id="candle2" class="hud-candle" title="جان ۲">
+            <span class="candle-flame" aria-hidden="true"></span>
+            <span class="candle-body" aria-hidden="true"></span>
+          </div>
+          <div id="candle3" class="hud-candle" title="جان ۳">
+            <span class="candle-flame" aria-hidden="true"></span>
+            <span class="candle-body" aria-hidden="true"></span>
+          </div>
+        </div>
+
         <div class="arena-timer-wrap" title="زمان نبرد" aria-label="زمان نبرد" aria-live="off">
           <svg class="arena-clock-icon" aria-hidden="true">
             <use href="#ic-clock"></use>
@@ -7402,8 +7439,8 @@
         </div>
       </div>
 
-      <!-- Row 2: Player Name Chip (Right), 3 Lives Candles (Center), Question Counter (Left) -->
-      <div class="arena-row-2">
+      <!-- Compatibility ID anchors (hidden in 60px single-row Battle HUD) -->
+      <div class="arena-row-2" aria-hidden="true">
         <div class="arena-player-chip" id="arenaPlayerChip" title="شوالیه">
           <svg class="arena-helmet-icon" aria-hidden="true">
             <use href="#ic-helmet"></use>
@@ -7411,49 +7448,14 @@
           <span id="arenaPlayerName" class="arena-player-name">شوالیه رسمی</span>
           <span id="arenaModeBadge" class="chip chip--ready arena-mode-chip" style="display:none;">رسمی</span>
         </div>
-
-        <!-- 3 SVG Candles (Lives) with Amber Glow & Smoke Wisp -->
-        <div class="hud-candles" id="candlesHud" role="status" aria-label="۳ از ۳ جان باقی مانده" title="۳ از ۳ جان باقی مانده">
-          <div id="candle1" class="hud-candle" title="جان ۱">
-            <svg class="candle-svg" viewBox="0 0 18 24" fill="none" shape-rendering="crispEdges">
-              <path class="candle-flame" d="M8 2h2v2h1v3h-1v1H8V7H7V4h1z"/>
-              <rect class="candle-flame candle-flame-core" x="8" y="5" width="2" height="2"/>
-              <line class="candle-wick" x1="9" y1="8" x2="9" y2="11"/>
-              <rect class="candle-body" x="5" y="11" width="8" height="12"/>
-              <path class="candle-smoke" d="M9 8V5M8 4V1"/>
-            </svg>
-            <img id="candleImg1" class="hidden" alt="Candle 1">
-          </div>
-          <div id="candle2" class="hud-candle" title="جان ۲">
-            <svg class="candle-svg" viewBox="0 0 18 24" fill="none" shape-rendering="crispEdges">
-              <path class="candle-flame" d="M8 2h2v2h1v3h-1v1H8V7H7V4h1z"/>
-              <rect class="candle-flame candle-flame-core" x="8" y="5" width="2" height="2"/>
-              <line class="candle-wick" x1="9" y1="8" x2="9" y2="11"/>
-              <rect class="candle-body" x="5" y="11" width="8" height="12"/>
-              <path class="candle-smoke" d="M9 8V5M8 4V1"/>
-            </svg>
-            <img id="candleImg2" class="hidden" alt="Candle 2">
-          </div>
-          <div id="candle3" class="hud-candle" title="جان ۳">
-            <svg class="candle-svg" viewBox="0 0 18 24" fill="none" shape-rendering="crispEdges">
-              <path class="candle-flame" d="M8 2h2v2h1v3h-1v1H8V7H7V4h1z"/>
-              <rect class="candle-flame candle-flame-core" x="8" y="5" width="2" height="2"/>
-              <line class="candle-wick" x1="9" y1="8" x2="9" y2="11"/>
-              <rect class="candle-body" x="5" y="11" width="8" height="12"/>
-              <path class="candle-smoke" d="M9 8V5M8 4V1"/>
-            </svg>
-            <img id="candleImg3" class="hidden" alt="Candle 3">
-          </div>
-        </div>
-
         <div class="arena-counter-wrap">
           <span id="arenaCounter" class="arena-counter font-pixel" dir="ltr">0/10</span>
         </div>
       </div>
     </div>
 
-    <!-- 16:9 STAGE SCENE (Responsive 16:9, Max 270px) -->
-    <div class="stage-wrapper theme-amber" id="stageScene">
+    <!-- 16:9 STAGE SCENE inside Gold Frame (.gf) -->
+    <div class="stage-wrapper glass-card--active gf theme-amber" id="stageScene">
       <!-- 16:9 Pixel Background Layer -->
       <img src="assets/redesign/bg_w1.webp" class="stage-bg-layer" id="stageBgLayer" alt="Battle Scene">
       <!-- Ambient Canvas (Top 65% Atmospheric Layer) -->
@@ -7488,8 +7490,8 @@
       </div>
     </div>
 
-    <!-- Enemy HP Status Bar (Directly BELOW the battle scene - Constraint 2) -->
-    <div class="enemy-scene-hud enemy-hp-wrap" id="enemyHpWrap">
+    <!-- Enemy HP Status Card (Simple .p card, 14px 800 name, Press Start counter, 3-tone red segmented bar) -->
+    <div class="enemy-scene-hud enemy-hp-wrap glass-card" id="enemyHpWrap">
       <div class="enemy-hud-header enemy-hp-meta">
         <div class="enemy-hud-info enemy-hp-speaker-group">
           <svg class="enemy-skull-icon" aria-hidden="true">
@@ -7508,17 +7510,17 @@
       </div>
     </div>
 
-    <!-- RPG DIALOG WINDOW (Battle Direct Glass Card) -->
-    <div class="rpg-dialog glass-card" id="rpgDialog">
+    <!-- RPG DIALOG WINDOW (Battle Direct Card) -->
+    <div class="rpg-dialog" id="rpgDialog">
       <div class="rpg-dialog-inner">
         <!-- BATTLE QUIZ -->
         <div id="phaseQuiz">
-          <div class="rpg-question" role="heading" aria-level="2">
+          <div class="rpg-question glass-card glass-card--hero" role="heading" aria-level="2">
             <span id="comboBadge" class="combo-badge font-pixel hidden" dir="ltr">x3 COMBO</span>
             <div id="qzPrompt" class="qz-prompt-text">معنای صحیح واژه چیست؟</div>
           </div>
 
-          <!-- 4 RPG Options (2x2 Grid, min-height 48px) -->
+          <!-- 4 Full-Width Options (.btn-ghost, gold Press Start tile 1..4) -->
           <div class="rpg-options-list" id="qzOptions"></div>
         </div>
       </div>
@@ -7526,7 +7528,7 @@
 
     <!-- OVERLAY: PHASE DEFEAT (Candles Extinguished) -->
     <div id="phaseDefeat" class="arena-overlay-screen hidden">
-      <div class="arena-modal-card glass-card">
+      <div class="arena-modal-card glass-card glass-card--hero">
         <div class="arena-modal-icon-wrap" style="color:var(--bad);">
           <svg class="g-icon" aria-hidden="true"><use href="#ic-close"></use></svg>
         </div>
@@ -7543,7 +7545,7 @@
 
     <!-- OVERLAY: PHASE VICTORY -->
     <div id="phaseVictory" class="arena-overlay-screen hidden">
-      <div class="arena-modal-card glass-card">
+      <div class="arena-modal-card glass-card glass-card--hero">
         <div class="arena-modal-icon-wrap" style="color:var(--gold);">
           <svg class="g-icon" aria-hidden="true"><use href="#ic-star"></use></svg>
         </div>
@@ -13029,7 +13031,7 @@ function setupArenaEnemy(stage) {
   }
 
   if (stageScene) {
-    stageScene.className = "stage-wrapper";
+    stageScene.className = "stage-wrapper glass-card--active gf";
   }
 
   if (enemySprite) enemySprite.classList.remove("hidden");
@@ -13163,7 +13165,7 @@ function startQuizBattle(battle, playerRole = "auto") {
   if (playerNameEl) playerNameEl.textContent = user.name || "شوالیه";
 
   const stageScene = document.getElementById("stageScene");
-  if (stageScene) stageScene.className = "stage-wrapper";
+  if (stageScene) stageScene.className = "stage-wrapper glass-card--active gf";
 
   const stageTitleEl = document.getElementById("arenaStageTitle");
   if (stageTitleEl) {
@@ -13259,7 +13261,7 @@ function startBattleMode(stage, isRanked = false) {
 
   // Visual Theme & 4 World Atmospheric Backgrounds
   const stageScene = document.getElementById("stageScene");
-  stageScene.className = "stage-wrapper";
+  stageScene.className = "stage-wrapper glass-card--active gf";
   if (stage.theme === "cyan") {
     stageScene.classList.add("theme-cyan");
   } else if (stage.theme === "ok") {
@@ -13519,13 +13521,11 @@ function renderNextQuizQuestion() {
   options.forEach((optText, idx) => {
     const btn = document.createElement("button");
     btn.className = "rpg-option-btn";
+    btn.classList.add("btn-ghost");
     if (optText && optText.length > 50) btn.classList.add("is-long");
     btn.setAttribute("tabindex", "0");
     btn.dataset.correct = (optText === currentQuizItem.correct) ? "true" : "false";
     btn.innerHTML = `<span class="opt-box">${idx + 1}</span> <span class="opt-text">${optText}</span><span class="opt-status-icon"></span>`;
-    const faDigits = ["۱", "۲", "۳", "۴"];
-    const box = btn.querySelector(".opt-box");
-    if (box) box.textContent = faDigits[idx] || (idx + 1);
     btn.addEventListener("click", () => {
       if (btn.disabled) return;
       const allBtns = grid.querySelectorAll(".rpg-option-btn");
