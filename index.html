@@ -311,7 +311,7 @@
         inset 0 4px var(--world-light, #e2c081),
         inset 0 -4px var(--world-dark, #8f7247),
         0 8px #050403;
-      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.12s ease;
+      transition: transform 120ms steps(2, end), filter 120ms steps(2, end), box-shadow 120ms steps(2, end);
       user-select: none;
       text-decoration: none;
     }
@@ -321,7 +321,7 @@
     }
 
     .btn-primary:active {
-      transform: translateY(2px) scale(0.98);
+      transform: translateY(2px);
       box-shadow:
         0 -4px #050403,
         0 4px #050403,
@@ -353,7 +353,7 @@
         inset 0 -4px #0c0a08,
         0 8px #050403;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.12s ease;
+      transition: transform 120ms steps(2, end), filter 120ms steps(2, end), box-shadow 120ms steps(2, end);
       user-select: none;
       text-decoration: none;
     }
@@ -364,7 +364,7 @@
     }
 
     .btn-ghost:active {
-      transform: translateY(2px) scale(0.98);
+      transform: translateY(2px);
       box-shadow:
         0 -4px #050403,
         0 4px #050403,
@@ -554,6 +554,31 @@
         340px 330px #c9663a,
         120px 110px #8f7247;
     }
+    #pixelEmbers::before,
+    #pixelEmbers::after {
+      content: '';
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      pointer-events: none;
+    }
+    #pixelEmbers::before {
+      left: 64px;
+      top: 76px;
+      background: #f3c16f;
+      box-shadow: 210px 118px #e58b5a;
+      animation: emberBlink 360ms steps(4, end) infinite alternate;
+    }
+    #pixelEmbers::after {
+      left: 294px;
+      top: 210px;
+      background: #c9a25e;
+      animation: emberBlink 400ms steps(4, end) 180ms infinite alternate;
+    }
+    @keyframes emberBlink {
+      0% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
 
     .pixel-num, .font-pixel {
       font-family: 'Press Start 2P', 'Vazirmatn', monospace;
@@ -584,7 +609,7 @@
       box-sizing: border-box;
     }
 
-    /* View Transitions (180ms fade + translateY, disabled with prefers-reduced-motion) */
+    /* View Transitions (180ms 4-step fade + translateY, disabled with prefers-reduced-motion) */
     @keyframes viewFadeIn {
       from {
         opacity: 0;
@@ -594,6 +619,11 @@
         opacity: 1;
         transform: translateY(0);
       }
+    }
+
+    @keyframes tabPixelTap {
+      0% { transform: translateY(2px); }
+      100% { transform: scale(1.04) translateY(0); }
     }
 
     /* All top-level views locked inside 100dvh shell */
@@ -611,7 +641,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      animation: viewFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: viewFadeIn 180ms steps(4, end) forwards;
     }
 
     body.in-battle .container {
@@ -650,14 +680,36 @@
         animation: none !important;
         transform: none !important;
       }
+      #pixelEmbers::before,
+      #pixelEmbers::after {
+        animation: none !important;
+        opacity: 0.85 !important;
+      }
       .bottom-nav-item,
       .bottom-nav-item.active,
       .portal-tab,
       .portal-tab.active,
       .tower-card,
-      .tower-card:active {
+      .tower-card:active,
+      .btn-primary,
+      .btn-primary:active,
+      .btn-ghost,
+      .btn-ghost:active,
+      .pixel-btn,
+      .pixel-btn:active,
+      .rpg-option-btn,
+      .rpg-option-btn:active,
+      .badge-card,
+      .leaderboard-row,
+      .combat-spark-fx,
+      .combat-spark-fx.is-active {
+        animation: none !important;
         transition: none !important;
         transform: none !important;
+      }
+      .combat-spark-fx,
+      .combat-spark-fx.is-active {
+        display: none !important;
       }
     }
 
@@ -796,10 +848,10 @@
         inset 0 4px #3d3328,
         inset 0 -4px #0c0a08,
         0 8px #050403;
-      transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease, box-shadow 0.12s ease;
+      transition: transform 120ms steps(2, end), filter 120ms steps(2, end), box-shadow 120ms steps(2, end);
     }
     .pixel-btn:active {
-      transform: translateY(2px) scale(0.98);
+      transform: translateY(2px);
       box-shadow:
         0 -4px #050403,
         0 4px #050403,
@@ -2336,7 +2388,7 @@
       gap: 10px;
       cursor: pointer;
       text-align: right;
-      transition: transform 0.12s ease, background 0.15s ease, opacity 0.2s ease;
+      transition: transform 120ms steps(2, end), box-shadow 120ms steps(2, end), opacity 120ms steps(2, end);
       box-sizing: border-box;
       clip-path: none !important;
       touch-action: manipulation;
@@ -2357,7 +2409,7 @@
         4px 0 #050403,
         inset 0 4px #0c0a08,
         0 4px #050403;
-      transform: translateY(2px) scale(0.985);
+      transform: translateY(2px);
     }
 
     .rpg-option-btn:focus-visible {
@@ -2667,9 +2719,51 @@
       transform-origin: bottom center;
     }
 
-    /* Combat Sparks & Strike FX - Completely disabled per user request */
+    /* Pixel Combat Hit Burst: 3px orange-white squares bursting and fading in 250ms */
     .combat-spark-fx {
-      display: none !important;
+      position: absolute;
+      left: 26%;
+      bottom: 44%;
+      width: 3px;
+      height: 3px;
+      background: #ffffff;
+      pointer-events: none;
+      z-index: 25;
+      opacity: 0;
+    }
+    .combat-spark-fx.is-active {
+      animation: combatPixelSparks 250ms steps(4, end) forwards;
+    }
+    @keyframes combatPixelSparks {
+      0% {
+        opacity: 1;
+        box-shadow:
+          0 0 #ffffff,
+          5px -4px #f3c16f,
+          -5px -4px #e58b5a,
+          5px 5px #ffffff,
+          -4px 5px #d9703a;
+      }
+      50% {
+        opacity: 0.9;
+        box-shadow:
+          12px -12px #ffffff,
+          -12px -10px #f3c16f,
+          14px 10px #e58b5a,
+          -12px 12px #d9703a,
+          2px -16px #ffffff,
+          -16px 2px #f3c16f;
+      }
+      100% {
+        opacity: 0;
+        box-shadow:
+          20px -20px #e58b5a,
+          -20px -18px #d9703a,
+          22px 18px #f3c16f,
+          -20px 20px #e58b5a,
+          4px -26px #f3c16f,
+          -24px 4px #d9703a;
+      }
     }
 
     /* Study Mode & Bottom Nav Restorations */
@@ -2728,7 +2822,7 @@
       color: var(--world-ink, #120c06);
       cursor: pointer;
       position: relative;
-      transition: color 0.18s ease, filter 0.15s ease, transform 0.15s ease;
+      transition: transform 120ms steps(2, end), filter 100ms steps(2, end);
       clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% 100%, 0 100%);
       background:
         linear-gradient(#ffffff55, #ffffff55) 12px 6px/10px 4px no-repeat,
@@ -2743,6 +2837,9 @@
     .portal-tab:hover {
       filter: brightness(1.08);
     }
+    .portal-tab:active {
+      transform: translateY(2px);
+    }
     .portal-tab.w.off,
     .portal-tab:not(.active) {
       color: var(--world, #c9a25e);
@@ -2754,6 +2851,7 @@
         linear-gradient(#ffffff55, #ffffff55) 12px 6px/10px 4px no-repeat,
         linear-gradient(var(--world, #c9a25e) 0 62%, var(--world-dark, #8f7247) 62%);
       transform: scale(1.04);
+      animation: tabPixelTap 140ms steps(2, end) forwards;
       z-index: 2;
     }
     .portal-tab svg {
@@ -2987,12 +3085,12 @@
       flex-direction: column;
       justify-content: space-between;
       position: relative;
-      transition: transform 0.12s ease, opacity 0.2s ease;
+      transition: transform 120ms steps(2, end), opacity 120ms steps(2, end);
       text-decoration: none;
       box-sizing: border-box;
     }
     .tower-card:active {
-      transform: scale(0.98);
+      transform: translateY(2px);
     }
     .tower-card.stage-locked {
       opacity: 0.5;
@@ -3360,7 +3458,10 @@
       padding: 6px 0;
       margin: 6px 8px;
       border-radius: 0;
-      transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+      transition: transform 120ms steps(2, end);
+    }
+    .bottom-nav-item:active {
+      transform: translateY(2px);
     }
     .bottom-nav-item.active {
       color: #1a1409;
@@ -3370,6 +3471,7 @@
       padding: 6px 0;
       box-shadow: inset 0 4px #e2c081, inset 0 -4px #8f7247;
       transform: scale(1.04);
+      animation: tabPixelTap 140ms steps(2, end) forwards;
     }
     .nv .on {
       color: #1a1409;
@@ -11896,21 +11998,27 @@ function flyCardAndAdvance(dir) {
 // ==========================================
 // PERSONAL & PUBLIC PROFILE HANDLERS
 // ==========================================
-function animateCounter(el, start, end, duration = 480, formatter = v => v) {
+function animateCounter(el, start, end, duration = 400, formatter = v => v) {
   if (!el) return;
-  if (typeof window === "undefined" || typeof requestAnimationFrame !== "function" || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || duration <= 0) {
+  const clampedDuration = Math.min(Number(duration) || 400, 400);
+  if (typeof window === "undefined" || typeof requestAnimationFrame !== "function" || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || clampedDuration <= 0) {
     el.textContent = formatter(end);
     return;
   }
   const startTime = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
   const diff = end - start;
+  const stepsCount = 8;
+  let lastStep = -1;
 
   function step(now) {
     const elapsed = now - startTime;
-    const progress = Math.min(Math.max(elapsed / duration, 0), 1);
-    const easeOut = 1 - Math.pow(1 - progress, 3);
-    const current = Math.round(start + diff * easeOut);
-    el.textContent = formatter(current);
+    const progress = Math.min(Math.max(elapsed / clampedDuration, 0), 1);
+    const currentStep = progress >= 1 ? stepsCount : Math.floor(progress * stepsCount);
+    if (currentStep !== lastStep) {
+      lastStep = currentStep;
+      const current = Math.round(start + diff * (currentStep / stepsCount));
+      el.textContent = formatter(current);
+    }
     if (progress < 1) {
       requestAnimationFrame(step);
     } else {
@@ -11944,7 +12052,7 @@ function openPersonalProfile() {
   document.getElementById("profileMajorRank").textContent = majorIdx >= 0 ? `${majorIdx + 1}/${majorList.length}` : "-";
 
   const totalScore = getStudentTotalScore(user);
-  animateCounter(document.getElementById("profileTotalScore"), 0, totalScore, 480, v => `${v} XP`);
+  animateCounter(document.getElementById("profileTotalScore"), 0, totalScore, 400, v => `${v} XP`);
 
   const totalCorrect = (user.stats && user.stats.totalCorrect) || 0;
   const totalAnswered = (user.stats && user.stats.totalAnswered) || 0;
@@ -11952,14 +12060,14 @@ function openPersonalProfile() {
   if (accEl) {
     if (totalAnswered > 0) {
       const accVal = Math.round((totalCorrect / totalAnswered) * 100);
-      animateCounter(accEl, 0, accVal, 480, v => `${v}%`);
+      animateCounter(accEl, 0, accVal, 400, v => `${v}%`);
     } else {
       accEl.textContent = "-";
     }
   }
 
   const conquered = (user.completedStages || []).length;
-  animateCounter(document.getElementById("profileConquered"), 0, conquered, 480, v => `${v}/15`);
+  animateCounter(document.getElementById("profileConquered"), 0, conquered, 400, v => `${v}/15`);
   const progressPct = Math.min(100, Math.round((conquered / 15) * 100));
   const progBarEl = document.getElementById("profileProgressBar");
   if (progBarEl) progBarEl.style.width = `${progressPct}%`;
@@ -11981,7 +12089,7 @@ function openPersonalProfile() {
   const fastAnswersEl = document.getElementById("profileFastAnswers");
   if (fastAnswersEl) {
     if (fastAnswers > 0) {
-      animateCounter(fastAnswersEl, 0, fastAnswers, 480, v => `${v}`);
+      animateCounter(fastAnswersEl, 0, fastAnswers, 400, v => `${v}`);
     } else {
       fastAnswersEl.textContent = user.achievements?.includes("quick_draw") ? "۵+" : "-";
     }
@@ -11991,7 +12099,7 @@ function openPersonalProfile() {
   const comboEl = document.getElementById("profileMaxCombo");
   if (comboEl) {
     const comboVal = maxCombo >= 3 ? 3 : 1;
-    animateCounter(comboEl, 0, comboVal, 480, v => `x${v}`);
+    animateCounter(comboEl, 0, comboVal, 400, v => `x${v}`);
   }
 
   const rawDuelWins = user.duelWins ?? (user.stats && user.stats.duelWins);
@@ -11999,7 +12107,7 @@ function openPersonalProfile() {
   const duelWinsEl = document.getElementById("profileDuelWins");
   if (duelWinsEl) {
     duelWinsEl.textContent = toFaDigits(0);
-    animateCounter(duelWinsEl, 0, duelWins, 480, v => toFaDigits(v ?? 0));
+    animateCounter(duelWinsEl, 0, duelWins, 400, v => toFaDigits(v ?? 0));
   }
 
   const pTabStats = document.getElementById("tabProfileStats");
@@ -12627,7 +12735,18 @@ function setRoadObstacle(type, worldIndex) {
 }
 
 function triggerCombatFx() {
-  // Completely disabled per user request ("نباشه کلا")
+  if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+  const spark = document.getElementById("combatFxSpark");
+  if (!spark) return;
+  spark.classList.remove("is-active");
+  void spark.offsetWidth;
+  spark.classList.add("is-active");
+  clearTimeout(window._combatSparkTimer);
+  window._combatSparkTimer = setTimeout(() => {
+    spark.classList.remove("is-active");
+  }, 260);
 }
 
 

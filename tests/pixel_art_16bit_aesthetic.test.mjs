@@ -85,11 +85,11 @@ describe('16-Bit Pixel-Art Aesthetic & Persian Typography Suite', () => {
 
   describe('4. Arcade Tactile Feedback & Press States', () => {
     it('defines tactile active press shift on buttons without polygon clip-paths', () => {
-      assert.ok(htmlContent.includes('.btn-primary:active {') && htmlContent.includes('transform: translateY(2px) scale(0.98);'), 'btn-primary:active has arcade push');
-      assert.ok(htmlContent.includes('.btn-ghost:active {') && htmlContent.includes('transform: translateY(2px) scale(0.98);'), 'btn-ghost:active has arcade push');
-      assert.ok(htmlContent.includes('.pixel-btn:active {') && htmlContent.includes('transform: translateY(2px) scale(0.98);'), 'pixel-btn:active has arcade push');
-      assert.ok(htmlContent.includes('.rpg-option-btn:active') && htmlContent.includes('transform: translateY(2px) scale(0.985);'), 'rpg-option-btn:active has arcade push');
-      assert.ok(htmlContent.includes('.tower-card:active {\n      transform: scale(0.98);'), 'tower-card:active scales to 0.98');
+      assert.ok(htmlContent.includes('.btn-primary:active {') && htmlContent.includes('transform: translateY(2px);'), 'btn-primary:active has arcade push');
+      assert.ok(htmlContent.includes('.btn-ghost:active {') && htmlContent.includes('transform: translateY(2px);'), 'btn-ghost:active has arcade push');
+      assert.ok(htmlContent.includes('.pixel-btn:active {') && htmlContent.includes('transform: translateY(2px);'), 'pixel-btn:active has arcade push');
+      assert.ok(htmlContent.includes('.rpg-option-btn:active') && htmlContent.includes('transform: translateY(2px);'), 'rpg-option-btn:active has arcade push');
+      assert.ok(htmlContent.includes('.tower-card:active {\n      transform: translateY(2px);'), 'tower-card:active shifts down 2px');
     });
 
     it('strictly forbids blocky polygon clip-paths on buttons and dialogs', () => {
