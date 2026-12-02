@@ -4903,8 +4903,8 @@
       flex-direction: column;
       flex: 1;
       min-height: 0;
-      padding: 16px;
-      gap: 12px;
+      padding: 12px 12px 8px;
+      gap: 10px;
       box-sizing: border-box;
       max-width: 520px;
       width: calc(100% - 8px);
@@ -4915,50 +4915,36 @@
       justify-content: space-between;
       align-items: center;
       padding-bottom: 2px;
+      flex-shrink: 0;
     }
     .profile-title {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 16px;
       font-weight: 900;
-      color: var(--gold);
-      letter-spacing: -0.01em;
+      color: var(--gold-light, #e2c081);
+      text-shadow: 0 3px 0 #050403;
     }
 
-    /* Profile Capsule Tabs */
+    /* Profile Top Tabs: .btn-primary (Active) & .btn-ghost (Inactive) */
     .profile-tabs {
-      display: flex;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 9999px;
-      padding: 3px;
-      gap: 4px;
-    }
-    .profile-tabs button,
-    .profile-tabs .capsule-tab {
-      flex: 1;
-      padding: 7px 12px;
-      font-size: 0.82rem;
-      border-radius: 9999px;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      transition: all 0.2s ease;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       background: transparent;
-      color: var(--ink-muted);
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .profile-tabs button {
+      width: 100%;
+      margin: 0;
+      min-height: 44px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 900;
+      border-radius: 0;
       text-align: center;
-    }
-    .profile-tabs button.active,
-    .profile-tabs .capsule-tab.active,
-    .profile-tabs .btn-amber,
-    .profile-tabs .btn-amber.active {
-      background: var(--gold) !important;
-      color: #050403 !important;
-      font-weight: 800;
-      box-shadow: 0 2px 8px rgba(201, 162, 94, 0.35);
-    }
-    .profile-tabs button:not(.active):hover {
-      color: var(--ink);
     }
 
     /* Tab Viewport with Internal Scroll */
@@ -4970,23 +4956,26 @@
       scrollbar-color: var(--border-subtle) transparent;
       display: flex;
       flex-direction: column;
+      padding: 6px 6px 8px;
+      box-sizing: border-box;
     }
     .profile-tab-viewport::-webkit-scrollbar {
       width: 6px;
     }
     .profile-tab-viewport::-webkit-scrollbar-thumb {
       background: var(--border-subtle);
-      border-radius: 3px;
+      border-radius: 0;
     }
     .profile-tab-pane {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
-    /* Hero Card (Name, Major, Status, Ranks) */
+    /* Status Hero Card (.glass-card--hero + .glass-card--active gold frame) */
     .profile-hero-card {
-      padding: 12px 14px;
+      margin: 4px 4px 8px;
+      padding: 14px;
       border-radius: 0;
       display: flex;
       flex-direction: column;
@@ -4996,76 +4985,132 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-    .profile-hero-identity {
-      display: flex;
-      align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .profile-hero-name {
       font-weight: 900;
-      font-size: 1.05rem;
-      color: var(--gold);
-    }
-    .profile-hero-major {
-      font-size: 13px;
+      font-size: 21px;
+      line-height: 1.3;
       color: #f6eedb;
-      background: #1e1a14;
-      border: 2px solid var(--line-black);
-      box-shadow: inset 0 2px #3d3328, inset 0 -2px #0c0a08;
-      padding: 2px 8px;
-      border-radius: 0;
-      font-weight: 800;
+      text-shadow: 0 3px 0 #050403;
     }
     .profile-hero-xp {
-      font-size: 11px;
-      font-weight: 800;
-      color: #1a1409;
-      background: #c9a25e;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 16px;
+      line-height: 1;
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: #e2c081;
+      background: #1e1a14;
       border: 2px solid var(--line-black);
-      box-shadow: inset 0 3px #e2c081, inset 0 -3px #8f7247;
-      padding: 4px 8px;
+      box-shadow: inset 0 2px #3d3328, inset 0 -2px #0c0a08, 0 2px #050403;
+      padding: 7px 10px;
       border-radius: 0;
-      letter-spacing: 0.02em;
+      white-space: nowrap;
     }
-    .profile-hero-ranks {
+    .profile-hero-meta {
       display: flex;
       align-items: center;
-      justify-content: space-around;
-      padding-top: 8px;
-      border-top: 1px solid var(--border-subtle);
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    /* Verdigris 3-tone Major Chip (زنگاری سه‌تنی) */
+    .profile-hero-major {
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--w2-ink, #0f241e);
+      background: var(--w2, #7fae9f);
+      border: 2px solid var(--line-black);
+      box-shadow: inset 0 3px var(--w2-light, #9bc4b7), inset 0 -3px var(--w2-dark, #588a7a), 0 2px #050403;
+      padding: 4px 10px;
+      border-radius: 0;
+    }
+    .profile-hero-status {
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #9bc4b7;
+      background: #141d1a;
+      border: 2px solid var(--line-black);
+      box-shadow: inset 0 2px #263a33, inset 0 -2px #0b120f;
+      padding: 3px 9px;
+      border-radius: 0;
+    }
+    .profile-hero-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      --world-light: #f0d49a;
+      --world: #c9a25e;
+      --world-dark: #8f7247;
+    }
+    .profile-progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .profile-progress-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-muted, #a39682);
+    }
+    .profile-progress-pct {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      color: #e2c081;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .profile-hero-ranks {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 2px solid var(--border-subtle, #29231c);
     }
     .profile-hero-rank-item {
       display: flex;
-      align-items: baseline;
-      gap: 6px;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
     }
     .profile-hero-rank-item .rank-label {
-      font-size: 0.74rem;
-      color: var(--ink-muted);
-      font-weight: 600;
+      font-size: 13px;
+      color: var(--ink-muted, #a39682);
+      font-weight: 700;
     }
     .profile-hero-rank-item .rank-value {
-      font-size: 0.95rem;
-      font-weight: 900;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 13px;
+      font-weight: 400;
+      direction: ltr;
+      unicode-bidi: isolate;
     }
     .profile-hero-rank-item .val-major {
-      color: var(--w2);
+      color: var(--w2-light, #9bc4b7);
     }
     .profile-hero-rank-item .val-global {
-      color: var(--gold);
+      color: var(--gold-light, #e2c081);
     }
     .profile-hero-rank-divider {
-      width: 1px;
-      height: 20px;
-      background: var(--border-subtle);
+      width: 2px;
+      height: 28px;
+      background: var(--border-subtle, #29231c);
     }
 
     /* 2x2 Stats Grid with 4 World Colors (.stat-tile -> .w inside .wr) */
     .profile-stats-grid-2x2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
       filter: drop-shadow(0 4px 0 #050403);
     }
     .profile-stats-grid-2x2 .stat-tile {
@@ -5082,10 +5127,10 @@
       transform: translateY(-1px);
     }
     .profile-stats-grid-2x2 .stat-tile__value {
-      font-size: 1.55rem;
+      font-size: 26px;
       font-weight: 900;
       line-height: 1.1;
-      font-family: inherit;
+      font-family: 'Vazirmatn', -apple-system, sans-serif;
       color: var(--world-ink, #120c06);
     }
     .profile-stats-grid-2x2 .stat-tile__label {
@@ -5093,21 +5138,21 @@
       font-weight: 900;
       color: var(--world-ink, #120c06);
       margin-top: 6px;
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
-    /* 4 World Color Variants */
+    /* 4 Stat Tile Colors: Rose (Conquered), Verdigris (Accuracy), Gold (Fast), Burnt Orange (Duel Wins) */
     .stat-tile--w1 {
-      --world: var(--gold);
-      --world-dark: var(--gold-dark);
-      --world-ink: var(--gold-ink);
+      --world: var(--w1);
+      --world-dark: var(--w1-dark);
+      --world-ink: var(--w1-ink);
     }
     .stat-tile--w1 .stat-tile__value {
       color: var(--world-ink);
     }
 
     .stat-tile--w2 {
-      --world: var(--teal);
+      --world: var(--w2);
       --world-dark: var(--w2-dark);
       --world-ink: var(--w2-ink);
     }
@@ -5116,16 +5161,16 @@
     }
 
     .stat-tile--w3 {
-      --world: var(--rose);
-      --world-dark: var(--w1-dark);
-      --world-ink: var(--w1-ink);
+      --world: #c9a25e;
+      --world-dark: #8f7247;
+      --world-ink: #1a1409;
     }
     .stat-tile--w3 .stat-tile__value {
       color: var(--world-ink);
     }
 
     .stat-tile--w4 {
-      --world: var(--ember);
+      --world: var(--w4);
       --world-dark: var(--w4-dark);
       --world-ink: var(--w4-ink);
     }
@@ -5138,7 +5183,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 2px;
+      gap: 8px;
+      padding-bottom: 4px;
     }
     .badges-hall-title-wrap {
       display: flex;
@@ -5147,19 +5193,26 @@
     }
     .badges-hall-title {
       font-weight: 900;
-      font-size: 0.85rem;
-      color: var(--gold);
+      font-size: 14px;
+      color: var(--gold-light, #e2c081);
     }
     .badges-hall-hint {
-      font-size: 0.68rem;
+      font-size: 13px;
       color: var(--ink-muted);
     }
     .badges-hall-counter {
-      font-size: 0.75rem;
+      font-size: 13px;
+      font-weight: 800;
       color: var(--ink-muted);
+      background: #1e1a14;
+      border: 2px solid #050403;
+      padding: 4px 8px;
+      border-radius: 0;
+      flex-shrink: 0;
     }
     .badges-hall-counter strong {
-      font-size: 0.85rem;
+      font-size: 10px;
+      color: #e2c081;
     }
 
     /* 12 Medals Grid (3 Columns) */
@@ -5167,10 +5220,10 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      padding: 2px;
+      padding: 4px 2px;
     }
 
-    /* Badge Card */
+    /* Pixel Badge Card */
     .badge-card {
       position: relative;
       display: flex;
@@ -5178,76 +5231,113 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 10px 6px;
-      border-radius: 10px;
+      padding: 14px 6px 10px;
+      border-radius: 0;
       box-sizing: border-box;
-      transition: all 0.2s ease;
-      min-height: 94px;
+      transition: transform 0.14s ease, filter 0.14s ease;
+      min-height: 104px;
       user-select: none;
     }
     .badge-card.is-unlocked {
-      background: rgba(201, 162, 94, 0.08);
-      border: 1px solid var(--gold);
+      --badge-bg: #2c2317;
+      --badge-hi: rgba(255, 255, 255, 0.16);
+      --badge-icon: #e2c081;
+      background: var(--badge-bg);
+      border: 2px solid #050403;
+      box-shadow:
+        0 -2px #c9a25e,
+        0 2px #8f7247,
+        -2px 0 #8f7247,
+        2px 0 #c9a25e,
+        0 4px #050403,
+        inset 0 3px var(--badge-hi),
+        inset 0 -3px rgba(0, 0, 0, 0.45);
       cursor: pointer;
     }
+    .badge-card.is-unlocked.badge-tone-0 {
+      --badge-bg: #3b1e20;
+      --badge-icon: #e8a5a0;
+    }
+    .badge-card.is-unlocked.badge-tone-1 {
+      --badge-bg: #183029;
+      --badge-icon: #9bc4b7;
+    }
+    .badge-card.is-unlocked.badge-tone-2 {
+      --badge-bg: #332714;
+      --badge-icon: #e2c081;
+    }
+    .badge-card.is-unlocked.badge-tone-3 {
+      --badge-bg: #3b1e14;
+      --badge-icon: #df8258;
+    }
     .badge-card.is-unlocked:hover {
-      background: rgba(201, 162, 94, 0.15);
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(201, 162, 94, 0.2);
+      filter: brightness(1.08);
     }
     .badge-card.is-locked {
-      background: #181514;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #16130f;
+      border: 2px solid #050403;
+      box-shadow: inset 0 2px #26201a, inset 0 -2px #0c0a08, 0 4px #050403;
       cursor: default;
-      opacity: 0.72;
+      opacity: 0.78;
     }
     .badge-card.is-pinned {
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 0 10px rgba(201, 162, 94, 0.3), inset 0 0 8px rgba(201, 162, 94, 0.12);
+      box-shadow:
+        0 -3px #e2c081,
+        0 3px #c9a25e,
+        -3px 0 #c9a25e,
+        3px 0 #e2c081,
+        0 5px #050403,
+        inset 0 3px var(--badge-hi),
+        inset 0 -3px rgba(0, 0, 0, 0.45);
     }
+    /* Small Gold Pixel Square Top Indicator on Pinned Badges */
     .badge-pin-tag {
       position: absolute;
-      top: 4px;
-      left: 4px;
-      background: var(--gold);
-      color: #050403;
-      border-radius: 50%;
-      width: 15px;
-      height: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+      top: 5px;
+      left: 5px;
+      background: #e2c081;
+      border: 2px solid #050403;
+      border-radius: 0;
+      width: 10px;
+      height: 10px;
+      box-shadow: 0 2px #050403;
     }
     .badge-card-icon {
       display: flex;
       align-items: center;
       justify-content: center;
+      width: 34px;
+      height: 34px;
       margin-bottom: 6px;
-      color: var(--gold);
+      color: var(--badge-icon, #e2c081);
+      background: rgba(5, 4, 3, 0.35);
+      border: 2px solid #050403;
+      border-radius: 0;
     }
     .badge-card.is-locked .badge-card-icon {
-      color: #8c8075;
+      color: #6e6254;
+      background: #100e0c;
     }
     .badge-card-title {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--ink);
+      font-size: 13px;
+      font-weight: 900;
+      color: #f6eedb;
       margin-bottom: 2px;
-      line-height: 1.2;
+      line-height: 1.25;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 100%;
     }
     .badge-card.is-unlocked .badge-card-title {
-      color: var(--gold-light);
+      color: #f6eedb;
     }
     .badge-card.is-locked .badge-card-title {
-      color: #9c8e82;
+      color: #8c8075;
     }
     .badge-card-desc {
-      font-size: 0.62rem;
+      font-size: 13px;
       color: var(--ink-muted);
       line-height: 1.3;
       display: -webkit-box;
@@ -5262,49 +5352,53 @@
     /* Height 550 Compact Optimization for Profile */
     @media (max-height: 580px) {
       .profile-card {
-        padding: 10px 12px;
-        gap: 8px;
+        padding: 8px 10px 6px;
+        gap: 6px;
       }
-      .profile-tabs button,
-      .profile-tabs .capsule-tab {
-        padding: 5px 10px;
-        font-size: 0.78rem;
+      .profile-tabs button {
+        padding: 6px 8px;
+        min-height: 38px;
+        font-size: 13px;
       }
       .profile-hero-card {
-        padding: 8px 10px;
+        padding: 10px;
         gap: 6px;
       }
       .profile-hero-name {
-        font-size: 0.95rem;
+        font-size: 18px;
+      }
+      .profile-hero-xp {
+        font-size: 13px;
+        padding: 5px 8px;
       }
       .profile-hero-rank-item .rank-value {
-        font-size: 0.85rem;
+        font-size: 11px;
       }
       .profile-stats-grid-2x2 {
-        gap: 6px;
+        gap: 8px;
       }
       .profile-stats-grid-2x2 .stat-tile {
         padding: 8px 6px;
       }
       .profile-stats-grid-2x2 .stat-tile__value {
-        font-size: 1.25rem;
+        font-size: 20px;
       }
       .profile-stats-grid-2x2 .stat-tile__label {
-        font-size: 0.66rem;
+        font-size: 13px;
         margin-top: 3px;
       }
       .profile-achievements-grid-3col {
-        gap: 5px;
+        gap: 6px;
       }
       .badge-card {
-        padding: 6px 4px;
-        min-height: 80px;
+        padding: 8px 4px;
+        min-height: 86px;
       }
-      .badge-card-title {
-        font-size: 0.68rem;
+      .badge-card-title,
+      .badge-card-desc {
+        font-size: 13px;
       }
       .badge-card-desc {
-        font-size: 0.58rem;
         -webkit-line-clamp: 1;
       }
     }
@@ -7994,40 +8088,49 @@
         <button id="btnCloseProfile" type="button" class="btn-ghost btn-sm" aria-label="بازگشت"><svg class="g-icon" style="width:16px;height:16px;" aria-hidden="true"><use href="#ic-close"></use></svg></button>
       </div>
 
-      <!-- 2 Profile Capsule Tabs: آمار و رتبه vs تالار نشان‌ها -->
-      <div class="capsule-tabs profile-tabs" role="tablist">
-        <button id="tabProfileStats" type="button" class="capsule-tab active">آمار و رتبه</button>
-        <button id="tabProfileBadges" type="button" class="capsule-tab">تالار نشان‌ها</button>
+      <!-- 2 Pixel Tabs: آمار و رتبه (.btn-primary) vs تالار نشان‌ها (.btn-ghost) -->
+      <div class="profile-tabs" role="tablist">
+        <button id="tabProfileStats" type="button" class="btn-primary active">آمار و رتبه</button>
+        <button id="tabProfileBadges" type="button" class="btn-ghost">تالار نشان‌ها</button>
       </div>
 
       <!-- Tab Content Area with internal scroll if needed -->
       <div class="profile-tab-viewport">
         <!-- TAB 1: Core Stats & Identity -->
         <div id="profileTabContentStats" class="profile-tab-pane">
-          <!-- Above stats: Name, XP & Ranks in a .glass-card--hero -->
-          <div class="glass-card glass-card--hero profile-hero-card">
+          <!-- Status Card (.glass-card--hero + Gold Frame) -->
+          <div class="glass-card glass-card--hero glass-card--active profile-hero-card">
             <div class="profile-hero-top">
-              <div class="profile-hero-identity">
-                <span id="profileName" class="profile-hero-name">-</span>
-                <span id="profileMajorBadge" class="profile-hero-major">-</span>
-                <span id="profileTotalScore" class="profile-hero-xp font-pixel">0 XP</span>
+              <span id="profileName" class="profile-hero-name">-</span>
+              <span id="profileTotalScore" class="profile-hero-xp font-pixel" dir="ltr">0 XP</span>
+            </div>
+            <div class="profile-hero-meta">
+              <span id="profileMajorBadge" class="profile-hero-major">-</span>
+              <span id="profileStatusBadge" class="profile-hero-status">تأییدشده</span>
+            </div>
+            <div class="profile-hero-progress">
+              <div class="profile-progress-head">
+                <span class="profile-progress-label">پیشرفت قلعه</span>
+                <span id="profileProgressPct" class="profile-progress-pct font-pixel" dir="ltr">0%</span>
               </div>
-              <span id="profileStatusBadge" class="badge-status status-approved">تأییدشده</span>
+              <div class="progress">
+                <div id="profileProgressBar" class="progress__bar" style="width: 0%;"></div>
+              </div>
             </div>
             <div class="profile-hero-ranks">
               <div class="profile-hero-rank-item">
-                <span class="rank-label">رتبه در رشته:</span>
-                <strong id="profileMajorRank" class="rank-value val-major">-</strong>
+                <span class="rank-label">رتبه در رشته</span>
+                <strong id="profileMajorRank" class="rank-value val-major font-pixel" dir="ltr">-</strong>
               </div>
               <div class="profile-hero-rank-divider"></div>
               <div class="profile-hero-rank-item">
-                <span class="rank-label">رتبه در کل:</span>
-                <strong id="profileGlobalRank" class="rank-value val-global">-</strong>
+                <span class="rank-label">رتبه در کل</span>
+                <strong id="profileGlobalRank" class="rank-value val-global font-pixel" dir="ltr">-</strong>
               </div>
             </div>
           </div>
 
-          <!-- 4 .stat-tile in a 2x2 grid with 4 world colors: مراحل فتح‌شده، دقت، پاسخ سریع، ضریب کمبو -->
+          <!-- 4 .stat-tile in a 2x2 grid: مراحل فتح‌شده (رز)، میانگین دقت (زنگاری)، پاسخ‌های سریع (طلایی)، بردهای دوئل (نارنجی) -->
           <div class="profile-stats-grid-2x2">
             <div class="stat-tile stat-tile--w1">
               <div id="profileConquered" class="stat-tile__value">0/15</div>
@@ -8042,7 +8145,7 @@
               <div class="stat-tile__label">پاسخ‌های سریع</div>
             </div>
             <div class="stat-tile stat-tile--w4">
-              <div id="profileDuelWins" class="stat-tile__value font-pixel">۰</div>
+              <div id="profileDuelWins" class="stat-tile__value">۰</div>
               <div class="stat-tile__label">بردهای دوئل</div>
             </div>
           </div>
@@ -8059,7 +8162,7 @@
               <span class="badges-hall-hint">روی نشان‌های بازشده بزنید تا سنجاق شوند</span>
             </div>
             <div class="badges-hall-counter">
-              سنجاق: <strong id="pinnedCountText" class="val-gold">۰/۳</strong>
+              سنجاق: <strong id="pinnedCountText" class="font-pixel" dir="ltr">0/3</strong>
             </div>
           </div>
 
@@ -11749,8 +11852,8 @@ function openPersonalProfile() {
   const majorList = allApproved.filter(s => s.major === user.major);
   const majorIdx = majorList.findIndex(s => s.code === user.code);
 
-  document.getElementById("profileGlobalRank").textContent = globalIdx >= 0 ? `${globalIdx + 1} از ${allApproved.length}` : "-";
-  document.getElementById("profileMajorRank").textContent = majorIdx >= 0 ? `${majorIdx + 1} از ${majorList.length}` : "-";
+  document.getElementById("profileGlobalRank").textContent = globalIdx >= 0 ? `${globalIdx + 1}/${allApproved.length}` : "-";
+  document.getElementById("profileMajorRank").textContent = majorIdx >= 0 ? `${majorIdx + 1}/${majorList.length}` : "-";
 
   const totalScore = getStudentTotalScore(user);
   animateCounter(document.getElementById("profileTotalScore"), 0, totalScore, 480, v => `${v} XP`);
@@ -11769,6 +11872,11 @@ function openPersonalProfile() {
 
   const conquered = (user.completedStages || []).length;
   animateCounter(document.getElementById("profileConquered"), 0, conquered, 480, v => `${v}/15`);
+  const progressPct = Math.min(100, Math.round((conquered / 15) * 100));
+  const progBarEl = document.getElementById("profileProgressBar");
+  if (progBarEl) progBarEl.style.width = `${progressPct}%`;
+  const progPctEl = document.getElementById("profileProgressPct");
+  if (progPctEl) progPctEl.textContent = `${progressPct}%`;
 
   const bestSec = getStudentBestTime(user);
   if (bestSec && bestSec < 9999) {
@@ -11798,10 +11906,12 @@ function openPersonalProfile() {
     animateCounter(comboEl, 0, comboVal, 480, v => `x${v}`);
   }
 
-  const duelWins = Number(user.duelWins || (user.stats && user.stats.duelWins) || 0);
+  const rawDuelWins = user.duelWins ?? (user.stats && user.stats.duelWins);
+  const duelWins = Number.isFinite(Number(rawDuelWins)) ? Math.max(0, Number(rawDuelWins)) : 0;
   const duelWinsEl = document.getElementById("profileDuelWins");
   if (duelWinsEl) {
-    animateCounter(duelWinsEl, 0, duelWins, 480, v => toFaDigits(v));
+    duelWinsEl.textContent = toFaDigits(0);
+    animateCounter(duelWinsEl, 0, duelWins, 480, v => toFaDigits(v ?? 0));
   }
 
   const pTabStats = document.getElementById("tabProfileStats");
@@ -11809,8 +11919,8 @@ function openPersonalProfile() {
   const pContentStats = document.getElementById("profileTabContentStats");
   const pContentBadges = document.getElementById("profileTabContentBadges");
   if (pTabStats && pTabBadges && pContentStats && pContentBadges) {
-    pTabStats.className = "capsule-tab active";
-    pTabBadges.className = "capsule-tab";
+    pTabStats.className = "btn-primary active";
+    pTabBadges.className = "btn-ghost";
     pContentStats.classList.remove("hidden");
     pContentBadges.classList.add("hidden");
   }
@@ -11830,28 +11940,31 @@ function renderProfileAchievementsGrid(user) {
   const grid = document.getElementById("profileAchievementsGrid");
   if (!grid) return;
 
-  const lockSvg = `<svg class="badge-lock-icon" width="22" height="22" aria-hidden="true">
+  const lockSvg = `<svg class="g-icon badge-lock-icon" width="22" height="22" aria-hidden="true">
     <use href="#ic-lock"></use>
   </svg>`;
 
-  const pinTagSvg = `<div class="badge-pin-tag" title="سنجاق‌شده">
-    <svg width="9" height="9" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><use href="#ic-star"></use></svg>
-  </div>`;
+  const starSvg = `<svg class="g-icon" width="22" height="22" aria-hidden="true">
+    <use href="#ic-star"></use>
+  </svg>`;
 
-  grid.innerHTML = ACHIEVEMENTS_DEF.map(ach => {
+  const pinTagSquare = `<span class="badge-pin-tag" title="سنجاق‌شده" aria-label="سنجاق‌شده"></span>`;
+
+  grid.innerHTML = ACHIEVEMENTS_DEF.map((ach, idx) => {
     const isUnlocked = user.achievements.includes(ach.id);
     const isPinned = user.pinnedAchievements.includes(ach.id);
+    const toneClass = isUnlocked ? `badge-tone-${idx % 4}` : "";
     const titleHint = `${ach.title} — ${ach.desc}${isUnlocked ? (isPinned ? " (کلیک برای لغو سنجاق)" : " (کلیک برای سنجاق)") : " (قفل است)"}`;
 
     return `
-      <div class="badge-card ${isPinned ? "is-pinned" : ""} ${isUnlocked ? "is-unlocked" : "is-locked"}"
+      <div class="badge-card ${toneClass} ${isPinned ? "is-pinned" : ""} ${isUnlocked ? "is-unlocked" : "is-locked"}"
            onclick="togglePinAchievement('${ach.id}')"
            title="${titleHint}"
            role="button"
            tabindex="${isUnlocked ? 0 : -1}">
-        ${isPinned ? pinTagSvg : ""}
+        ${isPinned ? pinTagSquare : ""}
         <div class="badge-card-icon">
-          ${isUnlocked ? ach.icon : lockSvg}
+          ${isUnlocked ? starSvg : lockSvg}
         </div>
         <div class="badge-card-title">${ach.title}</div>
         <div class="badge-card-desc">${ach.desc}</div>
@@ -14770,14 +14883,14 @@ const pContentStats = document.getElementById("profileTabContentStats");
 const pContentBadges = document.getElementById("profileTabContentBadges");
 if (pTabStats && pTabBadges && pContentStats && pContentBadges) {
   pTabStats.addEventListener("click", () => {
-    pTabStats.className = "capsule-tab active";
-    pTabBadges.className = "capsule-tab";
+    pTabStats.className = "btn-primary active";
+    pTabBadges.className = "btn-ghost";
     pContentStats.classList.remove("hidden");
     pContentBadges.classList.add("hidden");
   });
   pTabBadges.addEventListener("click", () => {
-    pTabStats.className = "capsule-tab";
-    pTabBadges.className = "capsule-tab active";
+    pTabStats.className = "btn-ghost";
+    pTabBadges.className = "btn-primary active";
     pContentStats.classList.add("hidden");
     pContentBadges.classList.remove("hidden");
   });
