@@ -60,11 +60,12 @@ describe('16-Bit Pixel-Art Aesthetic & Persian Typography Suite', () => {
       assert.ok(htmlContent.includes('.qb-scorecard-grid {') && htmlContent.includes('border: 2px solid #050403;'), 'qb-scorecard-grid has 2px stepped border');
     });
 
-    it('styles flashcards with 2px outer border, gold inner frame, and 3D flip support', () => {
-      assert.ok(htmlContent.includes('.study-card-face {') && htmlContent.includes('border: 2px solid #050403;'), 'study-card-face has 2px stepped border');
-      assert.ok(htmlContent.includes('inset 0 0 0 1px var(--world, var(--gold))'), 'study-card-face has gold inner inset');
-      assert.ok(htmlContent.includes('border-radius: 18px;'), 'study-card-face preserves 18px radius');
-      assert.ok(htmlContent.includes('0 12px 30px rgba(0, 0, 0, 0.45);'), 'study-card-face preserves soft realistic shadow');
+    it('styles flashcards with 2px outer border, pixel .gf/.gs front frame, dark .surface back, and 3D flip support', () => {
+      assert.ok(htmlContent.includes('.study-card-face {') && htmlContent.includes('border: 2px solid #050403;') && htmlContent.includes('border-radius: 0;'), 'study-card-face has 2px stepped border and crisp 0px radius');
+      assert.ok(htmlContent.includes('.study-card-box > .study-card-front {') && htmlContent.includes('0 -4px #c9a25e,'), 'study-card-front uses gold pixel frame (.gf)');
+      assert.ok(htmlContent.includes('.study-card-back {') && htmlContent.includes('transform: rotateY(180deg) translateZ(1px);') && htmlContent.includes('background: var(--surface, #141210);'), 'study-card-back preserves translateZ(1px) and uses dark .surface background');
+      assert.ok(htmlContent.includes('font-size: 17px;') && htmlContent.includes('line-height: 1.9;') && htmlContent.includes('border-bottom: 2px dotted var(--border-gold, #8f7247);'), 'study meanings use >=17px font-size, 1.9 line-height, and dotted separator');
+      assert.ok(htmlContent.includes('width: 8px;\n      height: 8px;') && htmlContent.includes('#e2c081') && htmlContent.includes('#ic-key'), 'study progress uses 8px pixel squares and flip hint uses ic-key');
     });
   });
 

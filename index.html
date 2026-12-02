@@ -5322,7 +5322,7 @@
       box-sizing: border-box;
       justify-content: center;
       align-items: center;
-      padding: 12px;
+      padding: 8px 10px 6px;
       overflow: hidden;
     }
 
@@ -5334,111 +5334,147 @@
       width: 100%;
       max-width: 420px;
       margin: 0 auto;
-      gap: 10px;
+      gap: 6px;
       box-sizing: border-box;
-      overflow: hidden;
+      overflow: visible;
     }
 
-    /* 1. Sleek Top Bar (Single row, no nested borders) */
+    /* 1. Pixel HUD Top Bar (.p.gs card) */
     .study-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      width: 100%;
+      gap: 8px;
+      width: calc(100% - 8px);
+      min-height: 52px;
+      margin: 4px;
+      padding: 6px 10px;
       flex-shrink: 0;
-      padding: 2px 0 4px;
-      border: none;
+      box-sizing: border-box;
+      border-radius: 0;
+      border: 2px solid #050403;
+      background:
+        linear-gradient(#c9a25e, #c9a25e) 6px 6px/4px 4px no-repeat,
+        linear-gradient(#c9a25e, #c9a25e) calc(100% - 6px) 6px/4px 4px no-repeat,
+        linear-gradient(#8f7247, #8f7247) 6px calc(100% - 6px)/4px 4px no-repeat,
+        linear-gradient(#8f7247, #8f7247) calc(100% - 6px) calc(100% - 6px)/4px 4px no-repeat,
+        linear-gradient(#ffffff0a, #0000 45%), #16130f;
+      box-shadow:
+        0 -4px #050403,
+        0 4px #050403,
+        -4px 0 #050403,
+        4px 0 #050403,
+        inset 0 3px #2f261c,
+        inset 0 -3px #0c0a08,
+        inset 3px 0 #231c14,
+        inset -3px 0 #231c14,
+        0 6px #050403;
     }
     .study-back-btn {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 5px;
-      background: transparent;
-      border: none;
-      color: var(--text-muted, #8c836f);
-      font-size: 0.92rem;
-      font-weight: 700;
-      padding: 6px 8px;
-      border-radius: 8px;
+      justify-content: center;
+      gap: 6px;
+      background: #1e1a14;
+      border: 0;
+      color: #f6eedb;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 0;
       cursor: pointer;
-      min-height: 44px;
-      min-width: 44px;
-      transition: all 0.2s ease;
+      min-height: 36px;
+      box-shadow:
+        0 -2px #050403,
+        0 2px #050403,
+        -2px 0 #050403,
+        2px 0 #050403,
+        inset 0 2px #3d3328,
+        inset 0 -2px #0c0a08;
+      transition: transform 0.12s ease, background 0.15s ease;
+      flex-shrink: 0;
     }
     .study-back-btn:hover {
-      color: var(--text, #f1e8d4);
-      background: rgba(255, 255, 255, 0.05);
+      background: #28221a;
+      color: #f6eedb;
+    }
+    .study-back-btn:active {
+      transform: translateY(2px) scale(0.98);
     }
     .study-back-btn svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       fill: currentColor;
       stroke: none;
       shape-rendering: crispEdges;
     }
     .study-title {
-      font-size: 0.98rem;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 900;
       color: var(--text, #f1e8d4);
       text-align: center;
-      letter-spacing: -0.01em;
       flex: 1;
-      padding: 0 8px;
+      padding: 0 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .study-counter {
-      font-family: 'Vazirmatn', -apple-system, sans-serif;
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--gold, #c9a24d);
-      background: rgba(201, 162, 77, 0.08);
-      border: 1px solid var(--gold-dim, rgba(201, 162, 77, 0.22));
-      padding: 4px 10px;
-      border-radius: 8px;
-      letter-spacing: 0.03em;
-      min-width: 44px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      line-height: 1;
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: #e2c081;
+      background: #1e1a14;
+      border: 2px solid #050403;
+      padding: 7px 8px;
+      border-radius: 0;
+      box-shadow: inset 0 2px #3d3328, inset 0 -2px #0c0a08, 0 2px #050403;
+      min-width: 54px;
       text-align: center;
+      flex-shrink: 0;
     }
 
-    /* 2. Segmented Progress Bar (Directly below top bar) */
+    /* 2. Pixel Square Progress Dots (8px squares, 4px gap) */
     .study-progress-dots,
     .study-progress-segs {
       display: flex;
       flex-direction: row;
       direction: ltr; /* Progress fills from left to right, matching card navigation */
       align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
       gap: 4px;
       width: 100%;
       flex-shrink: 0;
-      padding: 2px 0 6px;
+      padding: 4px 0 2px;
       box-sizing: border-box;
     }
     .study-dot,
     .study-progress-seg.study-dot {
-      flex: 1;
-      height: 4px;
-      border-radius: 2px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid transparent;
-      transition: all 0.22s ease;
+      flex: 0 0 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 0;
+      background: #26201a;
+      border: 1px solid #050403;
+      box-sizing: border-box;
+      transition: background 0.18s ease, transform 0.15s ease;
       cursor: pointer;
     }
     .study-dot.seen,
     .study-progress-seg.study-dot.seen {
       background: var(--world, var(--gold));
-      box-shadow: 0 0 6px var(--world-glow, rgba(201, 162, 77, 0.35));
+      border-color: #050403;
     }
     .study-dot.current,
     .study-progress-seg.study-dot.current {
-      box-shadow: 0 0 0 1px var(--gold, #c9a24d), 0 0 8px var(--gold, #c9a24d);
-      height: 5px;
-    }
-    .study-dot.current:not(.seen),
-    .study-progress-seg.study-dot.current:not(.seen) {
-      background: rgba(201, 162, 77, 0.35);
-      border-color: var(--gold, #c9a24d);
+      background: #e2c081;
+      border: 1px solid #050403;
+      box-shadow: 0 0 0 2px #050403;
+      transform: scale(1.15);
     }
 
     /* Visually Hidden Helper (Screen Readers & Accessibility) */
@@ -5480,6 +5516,8 @@
       flex: 1;
       width: 100%;
       height: 100%;
+      padding: 10px 10px 14px;
+      box-sizing: border-box;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -5488,15 +5526,14 @@
       position: relative;
     }
 
-    /* Active Top 3D Card & Deck Stack Cards */
+    /* Active Top 3D Card & Deck Stack Cards (Dominant ~55dvh Height) */
     .study-card-box,
     .study-card-deck-stack {
       aspect-ratio: var(--study-card-aspect);
-      height: min(100%, calc(var(--study-card-max-w) * 7 / 5));
-      width: calc(min(100%, calc(var(--study-card-max-w) * 7 / 5)) * 5 / 7);
-      max-width: var(--study-card-max-w);
+      width: min(88vw, 356px);
+      height: min(100%, 55dvh);
       max-height: 100%;
-      border-radius: 18px;
+      border-radius: 0;
       box-sizing: border-box;
     }
 
@@ -5513,7 +5550,6 @@
     .study-card-box.is-dragging,
     .study-card-deck-stack.is-dragging {
       will-change: transform, opacity;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
     .study-card-box:active {
       cursor: grabbing;
@@ -5526,7 +5562,7 @@
       margin: auto;
       pointer-events: none;
       user-select: none;
-      border-radius: 18px;
+      border-radius: 0;
       overflow: hidden;
       contain: paint;
       transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.25s ease;
@@ -5561,7 +5597,7 @@
       content: '';
       position: absolute;
       inset: 8px;
-      border-radius: 12px;
+      border-radius: 0;
       border: 1px solid var(--gold-dim, rgba(201, 162, 77, 0.25));
       pointer-events: none;
       z-index: 2;
@@ -5595,7 +5631,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      border-radius: 18px;
+      border-radius: 0;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       transform-style: preserve-3d;
@@ -5605,9 +5641,18 @@
       box-sizing: border-box;
       user-select: none;
       overflow: hidden;
-      background: var(--surface, #181410);
+      background: var(--surface, #141210);
       border: 2px solid #050403;
-      box-shadow: inset 0 0 0 1px var(--world, var(--gold)), inset 1px 1px 0 rgba(255, 255, 255, 0.12), inset -1px -1px 0 rgba(0, 0, 0, 0.5), 0 4px 0 #050403, 0 12px 30px rgba(0, 0, 0, 0.45);
+      box-shadow:
+        0 -4px #050403,
+        0 4px #050403,
+        -4px 0 #050403,
+        4px 0 #050403,
+        inset 0 4px #2f261c,
+        inset 0 -4px #0c0a08,
+        inset 4px 0 #231c14,
+        inset -4px 0 #231c14,
+        0 8px #050403;
       direction: rtl;
       touch-action: none;
     }
@@ -5622,52 +5667,73 @@
       visibility: hidden;
     }
 
-    /* Front Face */
+    /* Front Face (.gf + .gs Pixel Frame with Gold Corner Studs) */
     .study-card-front {
       transform: rotateY(0deg) translateZ(1px);
       align-items: center;
       justify-content: center;
-      padding: 16px 14px;
+      padding: 18px 16px;
+      background:
+        linear-gradient(#c9a25e, #c9a25e) 8px 8px/6px 6px no-repeat,
+        linear-gradient(#c9a25e, #c9a25e) calc(100% - 8px) 8px/6px 6px no-repeat,
+        linear-gradient(#8f7247, #8f7247) 8px calc(100% - 8px)/6px 6px no-repeat,
+        linear-gradient(#8f7247, #8f7247) calc(100% - 8px) calc(100% - 8px)/6px 6px no-repeat,
+        linear-gradient(#ffffff0a, #0000 45%), #16130f;
+    }
+    .study-card-box > .study-card-front {
+      box-shadow:
+        0 -4px #c9a25e,
+        0 4px #8f7247,
+        -4px 0 #8f7247,
+        4px 0 #c9a25e,
+        0 -8px #050403,
+        8px 0 #050403,
+        -8px 0 #050403,
+        0 12px #050403,
+        inset 0 4px #2f261c,
+        inset 0 -4px #0c0a08;
     }
 
     .study-card-pat {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      border-radius: inherit;
-      opacity: 0.05;
-      background-image: radial-gradient(circle at 50% 0%, var(--world) 0%, transparent 65%),
-        repeating-linear-gradient(45deg, rgba(201,162,77,0.35) 0, rgba(201,162,77,0.35) 1px, transparent 0, transparent 18px);
+      border-radius: 0;
+      opacity: 0.04;
+      background-image:
+        repeating-linear-gradient(0deg, #fff 0px, #fff 1px, transparent 1px, transparent 2px),
+        repeating-linear-gradient(90deg, #fff 0px, #fff 1px, transparent 1px, transparent 2px);
+      background-size: 2px 2px;
       transform: translateZ(0);
     }
 
-    /* Lesson Tag chip positioned at top inside inner frame */
+    /* Lesson Tag chip positioned at top corner inside frame */
     .study-card-tag {
       position: absolute;
       top: 14px;
-      right: 14px;
-      font-size: 0.74rem;
+      right: 18px;
+      font-size: 13px;
       font-weight: 800;
-      color: var(--world);
-      background: rgba(24, 20, 16, 0.9);
-      border: 1px solid var(--world);
+      color: var(--world, #c9a25e);
+      background: #1e1a14;
+      border: 2px solid #050403;
       padding: 3px 10px;
-      border-radius: 9999px;
-      letter-spacing: 0.02em;
+      border-radius: 0;
+      box-shadow: inset 0 2px #3d3328, inset 0 -2px #0c0a08, 0 2px #050403;
       z-index: 3;
     }
 
-    /* Centered Cream Word with Fluid Clamp */
+    /* Centered Cream Word (36px target headline) */
     .study-card-word {
       font-family: 'Vazirmatn', -apple-system, sans-serif;
       font-weight: 900;
-      font-size: clamp(1.85rem, 6.5vw + 0.4rem, 2.55rem);
+      font-size: clamp(32px, 9.23vw, 36px);
       color: var(--text, #f1e8d4);
       text-align: center;
-      line-height: 1.25;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+      line-height: 1.3;
+      text-shadow: 0 3px 0 #050403;
       word-break: break-word;
-      padding: 0 16px;
+      padding: 0 18px;
       margin: auto 0;
       z-index: 3;
       direction: rtl;
@@ -5677,7 +5743,7 @@
     /* Flip hint at bottom inside frame */
     .study-flip-hint {
       position: absolute;
-      bottom: 14px;
+      bottom: 16px;
       left: 0;
       right: 0;
       margin: 0 auto;
@@ -5685,34 +5751,31 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      color: var(--text-muted, #8c836f);
-      font-size: 0.80rem;
-      font-weight: 600;
-      opacity: 0.80;
+      color: var(--ink-muted, #a39682);
+      font-size: 13px;
+      font-weight: 700;
       transition: opacity 0.2s ease;
       z-index: 3;
     }
+    .study-key-icon,
     .study-rotate-icon {
       width: 15px;
       height: 15px;
-      color: var(--world, var(--gold));
+      color: var(--gold, #c9a25e);
       fill: currentColor;
       stroke: none;
       shape-rendering: crispEdges;
-      animation: rotateNudge 3s infinite ease-in-out;
-    }
-    @keyframes rotateNudge {
-      0%, 80%, 100% { transform: rotate(0deg); }
-      90% { transform: rotate(-25deg); }
+      flex-shrink: 0;
     }
 
-    /* Back Face (High-Contrast Meanings & Note) */
+    /* Back Face (Dark .surface Background + Scrollable Meanings) */
     .study-card-back {
       transform: rotateY(180deg) translateZ(1px);
       justify-content: flex-start;
       align-items: stretch;
-      padding: 14px 14px 12px;
+      padding: 16px 16px 14px;
       overflow: hidden;
+      background: var(--surface, #141210);
     }
 
     .study-card-back-header {
@@ -5721,34 +5784,35 @@
       justify-content: space-between;
       width: 100%;
       flex-shrink: 0;
-      padding: 0 4px 6px;
+      padding: 0 2px 8px;
       z-index: 3;
+      gap: 8px;
     }
     .study-card-back-word {
       font-family: 'Vazirmatn', -apple-system, sans-serif;
-      font-weight: 800;
-      font-size: 1.15rem;
+      font-weight: 900;
+      font-size: 18px;
       color: var(--text, #f1e8d4);
-      line-height: 1.3;
+      line-height: 1.35;
       direction: rtl;
       unicode-bidi: isolate;
     }
     .study-card-back .study-card-tag {
       position: static;
-      font-size: 0.70rem;
+      font-size: 13px;
       padding: 2px 8px;
     }
 
     .study-card-divider {
       width: 100%;
-      height: 1px;
-      background: var(--gold-dim, rgba(201, 162, 77, 0.2));
+      height: 2px;
+      background: var(--border-gold, #8f7247);
       margin: 0 0 8px;
       flex-shrink: 0;
       z-index: 3;
     }
 
-    /* Scrollable Meanings list with hidden scrollbar and bottom edge fade */
+    /* Scrollable Meanings list with hidden scrollbar and dotted dividers */
     .study-meanings-list {
       width: 100%;
       flex: 1;
@@ -5756,8 +5820,8 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding: 0 4px 6px;
+      gap: 8px;
+      padding: 4px 4px 16px;
       scrollbar-width: none;
       -ms-overflow-style: none;
       position: relative;
@@ -5776,40 +5840,40 @@
     .study-meaning-item {
       display: flex;
       align-items: flex-start;
-      gap: 6px;
+      gap: 8px;
       font-family: 'Vazirmatn', -apple-system, sans-serif;
-      font-size: 0.88rem;
-      line-height: 1.55;
+      font-size: 17px;
+      line-height: 1.9;
       color: var(--text, #f1e8d4);
       text-align: right;
-      padding-bottom: 4px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 8px;
+      border-bottom: 2px dotted var(--border-gold, #8f7247);
     }
     .study-meaning-item:last-child {
       border-bottom: none;
     }
     .study-meaning-num {
-      color: var(--world);
+      color: var(--world, #c9a25e);
       font-weight: 800;
-      font-size: 0.85rem;
-      min-width: 16px;
-      line-height: 1.55;
+      font-size: 15px;
+      min-width: 18px;
+      line-height: 1.9;
       flex-shrink: 0;
     }
     .study-meaning-val {
       flex: 1;
     }
 
-    /* Single meaning card back (when no literary hint exists): vertically centered with fluid clamp typography */
+    /* Single meaning card back (when no literary hint exists): vertically centered */
     .study-card-back.is-single-meaning .study-meanings-list {
       justify-content: center;
       -webkit-mask-image: none;
       mask-image: none;
     }
     .study-card-back.is-single-meaning .study-meaning-item {
-      font-size: clamp(1.05rem, 2.5dvh, 1.25rem);
-      line-height: 1.7;
-      padding: 10px 4px;
+      font-size: 18px;
+      line-height: 1.9;
+      padding: 10px 6px;
       border-bottom: none;
       align-items: center;
       justify-content: center;
@@ -5825,16 +5889,16 @@
     /* Bottom Hint Block (Literary Note) */
     .study-hint-block {
       width: 100%;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--gold-dim, rgba(201, 162, 77, 0.22));
-      border-radius: 10px;
-      padding: 6px 10px;
+      background: #1a1612;
+      border: 1px solid var(--border-gold, #8f7247);
+      border-radius: 0;
+      padding: 8px 10px;
       margin-top: 6px;
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      max-height: 80px;
+      gap: 4px;
+      max-height: 92px;
       overflow-y: auto;
       scrollbar-width: none;
       -ms-overflow-style: none;
@@ -5846,23 +5910,23 @@
     .study-hint-header {
       display: flex;
       align-items: center;
-      gap: 5px;
-      font-size: 0.72rem;
+      gap: 6px;
+      font-size: 13px;
       font-weight: 800;
-      color: var(--gold, #c9a24d);
+      color: var(--gold, #c9a25e);
     }
     .study-hint-icon {
-      width: 13px;
-      height: 13px;
-      color: var(--gold, #c9a24d);
+      width: 14px;
+      height: 14px;
+      color: var(--gold, #c9a25e);
       fill: currentColor;
       stroke: none;
       shape-rendering: crispEdges;
     }
     .study-hint-text {
-      font-size: 0.78rem;
-      color: var(--text-muted, #8c836f);
-      line-height: 1.5;
+      font-size: 13px;
+      color: var(--ink-muted, #a39682);
+      line-height: 1.6;
       text-align: right;
     }
 
@@ -5874,60 +5938,32 @@
       animation-play-state: paused !important;
     }
 
-    /* 4. Bottom Action CTA */
+    /* 4. Bottom Action CTA (.btn-primary when ready, .btn-ghost when locked) */
     .study-bottom-action {
       width: 100%;
       flex-shrink: 0;
-      padding-top: 6px;
-      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      padding-top: 4px;
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
     }
     #btnStudyEnterBattle {
-      width: 100%;
-      padding: 13px 18px;
-      font-size: 0.98rem;
-      font-weight: 800;
-      border-radius: 14px;
+      width: calc(100% - 8px);
+      margin: var(--px, 4px);
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 900;
+      border-radius: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       gap: 8px;
       min-height: 48px;
-      transition: all 0.25s ease;
-      border: none;
+      cursor: pointer;
     }
     #btnStudyEnterBattle.is-locked {
-      background: #231f1a;
-      color: var(--text-muted, #8c836f);
-      border: 1px solid var(--gold-dim, rgba(201, 162, 77, 0.3));
+      color: #d3c6ac;
+      opacity: 1;
       cursor: pointer;
-      box-shadow: none;
-    }
-    #btnStudyEnterBattle.is-locked:hover {
-      background: #2a251e;
-      color: var(--text, #f1e8d4);
-      border-color: rgba(201, 162, 77, 0.5);
-    }
-    #btnStudyEnterBattle:not(.is-locked) {
-      background: var(--world, var(--gold));
-      color: #0d0b0a;
-      font-weight: 900;
-      border: 1px solid var(--world, var(--gold));
-      box-shadow: 0 0 16px var(--world-glow, rgba(201, 162, 77, 0.45));
-      animation: readyPulse 2s infinite ease-in-out;
-      cursor: pointer;
-    }
-    #btnStudyEnterBattle:not(.is-locked):hover {
-      transform: translateY(-1px);
-      box-shadow: 0 0 22px var(--world-glow, rgba(201, 162, 77, 0.65));
-    }
-    @keyframes readyPulse {
-      0%, 100% {
-        box-shadow: 0 0 14px var(--world-glow, rgba(201, 162, 77, 0.4));
-      }
-      50% {
-        box-shadow: 0 0 24px var(--world-glow, rgba(201, 162, 77, 0.75));
-      }
     }
 
     /* 5. Bottom Sheet: Locked Notice Modal */
@@ -6075,31 +6111,34 @@
     /* Height 550 Compact Optimization for Study View */
     @media (max-height: 580px) {
       #viewStudy {
-        padding: 6px 8px;
+        padding: 4px 8px;
       }
       .study-card-container {
-        gap: 6px;
+        gap: 4px;
+      }
+      .study-header {
+        min-height: 46px;
+        padding: 4px 8px;
       }
       .study-card-scene {
-        height: min(56vh, 320px);
-        min-height: 220px;
+        padding: 6px 8px 10px;
       }
       .study-card-word {
-        font-size: 1.9rem;
+        font-size: clamp(28px, 7.5vw, 34px);
       }
       .study-meaning-item {
-        font-size: 0.92rem;
-        line-height: 1.6;
+        font-size: 17px;
+        line-height: 1.9;
       }
       .study-hint-block {
         padding: 6px 10px;
       }
       .study-hint-text {
-        font-size: 0.8rem;
+        font-size: 13px;
       }
       #btnStudyEnterBattle {
-        padding: 10px 14px;
-        font-size: 0.9rem;
+        padding: 9px 14px;
+        font-size: 13px;
         min-height: 42px;
       }
     }
@@ -7190,14 +7229,14 @@
   <!-- VIEW 3: DEDICATED FLASHCARD STUDY MODE (یادگیری) -->
   <div id="viewStudy" class="hidden">
     <div class="study-card-container" id="studyWindow">
-      <!-- 1. Sleek Top Bar: Back (Right), Title (Center), Counter (Left) -->
+      <!-- 1. Pixel Top Bar: Back (Right), Title (Center), Counter (Left) -->
       <div class="study-header">
         <button id="btnStudyBack" type="button" class="study-back-btn" aria-label="بازگشت به نقشه" title="بازگشت به نقشه">
           <svg class="g-icon" aria-hidden="true"><use href="#ic-back"></use></svg>
           <span>بازگشت</span>
         </button>
         <div id="studyStageTitle" class="study-title"></div>
-        <span id="studyCounter" class="study-counter" aria-live="polite" aria-atomic="true">۱/۱۰</span>
+        <span id="studyCounter" class="study-counter font-pixel" dir="ltr" aria-live="polite" aria-atomic="true">0/0</span>
       </div>
 
       <!-- 2. Segmented Progress Bar (Directly below Top Bar) -->
@@ -7211,16 +7250,16 @@
         <div class="study-card-scene" id="studyCardScene">
           <!-- Decorative Deck Stack (Next 1-2 cards behind active card - TASK 3) -->
           <div id="studyDeckBack2" class="study-card-deck-stack study-card-deck-2" aria-hidden="true">
-            <div class="study-card-face study-card-front">
+            <div class="study-card-face study-card-front gs">
               <div class="study-card-pat"></div>
               <span id="studyDeckBack2Tag" class="study-card-tag">واژه</span>
               <div id="studyDeckBack2Word" class="study-card-word">واژه</div>
               <div class="study-flip-hint">
-                <svg class="g-icon study-rotate-icon" aria-hidden="true"><use href="#ic-refresh"></use></svg>
-                <span>بزن تا معنی رو ببینی</span>
+                <svg class="g-icon study-key-icon" aria-hidden="true"><use href="#ic-key"></use></svg>
+                <span>بزن تا معنی را ببینی</span>
               </div>
             </div>
-            <div class="study-card-face study-card-back">
+            <div class="study-card-face study-card-back surface">
               <div class="study-card-pat"></div>
               <div class="study-card-back-header">
                 <div class="study-card-back-word">واژه</div>
@@ -7238,16 +7277,16 @@
             </div>
           </div>
           <div id="studyDeckBack1" class="study-card-deck-stack study-card-deck-1" aria-hidden="true">
-            <div class="study-card-face study-card-front">
+            <div class="study-card-face study-card-front gs">
               <div class="study-card-pat"></div>
               <span id="studyDeckBack1Tag" class="study-card-tag">واژه</span>
               <div id="studyDeckBack1Word" class="study-card-word">واژه</div>
               <div class="study-flip-hint">
-                <svg class="g-icon study-rotate-icon" aria-hidden="true"><use href="#ic-refresh"></use></svg>
-                <span>بزن تا معنی رو ببینی</span>
+                <svg class="g-icon study-key-icon" aria-hidden="true"><use href="#ic-key"></use></svg>
+                <span>بزن تا معنی را ببینی</span>
               </div>
             </div>
-            <div class="study-card-face study-card-back">
+            <div class="study-card-face study-card-back surface">
               <div class="study-card-pat"></div>
               <div class="study-card-back-header">
                 <div class="study-card-back-word">واژه</div>
@@ -7267,18 +7306,18 @@
 
           <div class="study-card-box" id="studyCard" role="button" tabindex="0" aria-label="کارت واژه. برای دیدن یا بازگشت معنا، کلید اینتر یا فاصله را بزنید" aria-pressed="false">
             <!-- Front Face -->
-            <div id="studyCardFront" class="study-card-face study-card-front">
+            <div id="studyCardFront" class="study-card-face study-card-front gf gs">
               <div class="study-card-pat"></div>
               <span id="studyCardTag" class="study-card-tag">واژه</span>
               <div id="studyCardWord" class="study-card-word">واژه</div>
               <div id="studyFlipHint" class="study-flip-hint">
-                <svg class="g-icon study-rotate-icon" aria-hidden="true"><use href="#ic-refresh"></use></svg>
-                <span>بزن تا معنی رو ببینی</span>
+                <svg class="g-icon study-key-icon" aria-hidden="true"><use href="#ic-key"></use></svg>
+                <span>بزن تا معنی را ببینی</span>
               </div>
             </div>
 
             <!-- Back Face (Revealed on 3D Flip) -->
-            <div id="studyCardBack" class="study-card-face study-card-back">
+            <div id="studyCardBack" class="study-card-face study-card-back surface">
               <div class="study-card-pat"></div>
               <div class="study-card-back-header">
                 <div id="studyCardBackWord" class="study-card-back-word">واژه</div>
@@ -7368,10 +7407,11 @@
         <button id="btnStudyNext" type="button" class="sr-only" aria-label="کارت بعدی" title="کارت بعدی">کارت بعدی</button>
       </div>
 
-      <!-- 4. Bottom CTA: Full-width .btn-primary (Locked or Ready) -->
+      <!-- 4. Bottom CTA: Full-width .btn-primary (Ready) or .btn-ghost (Locked) -->
       <div class="study-bottom-action">
-        <button id="btnStudyEnterBattle" type="button" class="btn-primary is-locked" aria-label="مرور باقیمانده برای ورود به نبرد">
-          مرور باقیمانده
+        <button id="btnStudyEnterBattle" type="button" class="btn-ghost btn-full is-locked" aria-label="مرور باقیمانده برای ورود به نبرد">
+          <svg class="g-icon" style="width:16px;height:16px;margin-left:6px;" aria-hidden="true"><use href="#ic-lock"></use></svg>
+          <span>مرور باقیمانده</span>
         </button>
       </div>
     </div>
@@ -10821,22 +10861,23 @@ function updateStudyBattleButton() {
   const total = studyDeck ? studyDeck.length : 0;
   const seenCount = seenIds ? seenIds.size : 0;
   const canBattle = total === 0 || (total > 0 && seenCount === total);
+  const remaining = Math.max(0, total - seenCount);
 
   if (canBattle) {
-    btn.className = "btn-primary"; // btn.className = "pixel-btn btn-amber";
+    btn.className = "btn-primary btn-full"; // btn.className = "pixel-btn btn-amber";
     btn.innerHTML = `<span>ورود به نبرد</span>`;
     btn.disabled = false;
     btn.dataset.locked = "false";
     btn.setAttribute("aria-label", "ورود به نبرد");
   } else {
-    btn.className = "btn-primary is-locked"; // btn.className = "pixel-btn btn-slate";
+    btn.className = "btn-ghost btn-full is-locked"; // btn.className = "pixel-btn btn-slate";
     btn.innerHTML = `
       <svg class="g-icon" style="width:16px;height:16px;margin-left:6px;" aria-hidden="true"><use href="#ic-lock"></use></svg>
-      <span>${toFaDigits(seenCount)} از ${toFaDigits(total)} کارت دیده شد</span>
+      <span>مرور باقیمانده: ${toFaDigits(remaining)} واژه</span>
     `;
     btn.disabled = false;
     btn.dataset.locked = "true";
-    btn.setAttribute("aria-label", `نبرد قفل است: ${toFaDigits(seenCount)} از ${toFaDigits(total)} کارت دیده شد. برای راهنمایی لمس کنید.`);
+    btn.setAttribute("aria-label", `نبرد قفل است: مرور باقیمانده ${toFaDigits(remaining)} واژه. برای راهنمایی لمس کنید.`);
   }
 }
 
@@ -11003,7 +11044,7 @@ function renderStudyCard() {
     if (btnPrev) { btnPrev.disabled = true; btnPrev.classList.add("is-disabled"); }
     if (btnNext) { btnNext.disabled = true; btnNext.classList.add("is-disabled"); }
     const counter = document.getElementById("studyCounter");
-    if (counter) counter.textContent = "۰/۰";
+    if (counter) counter.textContent = "0/0";
     const stageTitle = document.getElementById("studyStageTitle");
     if (stageTitle && studyStage) stageTitle.textContent = (studyStage.title || "").split(":")[0];
     renderStudyProgressDots();
@@ -11054,7 +11095,7 @@ function renderStudyCard() {
   if (studyStage && studyStage.title) {
     document.getElementById("studyStageTitle").textContent = studyStage.title.split(":")[0];
   }
-  document.getElementById("studyCounter").textContent = `${toFaDigits(studyIndex + 1)}/${toFaDigits(studyDeck.length)}`;
+  document.getElementById("studyCounter").textContent = `${studyIndex + 1}/${studyDeck.length}`;
 
   const tagText = item.tag || (studyStage && studyStage.world === 2 ? "کنایه" : (studyStage && studyStage.world === 3 ? "تاریخ ادبیات" : "واژه"));
   const tagFront = (cardBox && cardBox.querySelector(".study-card-front .study-card-tag")) || document.getElementById("studyCardTag");

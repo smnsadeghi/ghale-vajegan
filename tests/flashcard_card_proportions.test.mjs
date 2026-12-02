@@ -16,17 +16,16 @@ describe('Flashcard Playing-Card Proportions & Deck Stack Suite', () => {
     assert.ok(html.includes('clip: rect(0, 0, 0, 0) !important;'), '.sr-only must clip content visually');
   });
 
-  it('2. Card defines playing-card aspect-ratio 5:7 and max width min(78vw, 320px)', () => {
+  it('2. Card defines playing-card aspect-ratio 5:7, ~55dvh dominant height, and 16-bit crisp corners', () => {
     assert.ok(html.includes('--study-card-max-w: min(78vw, 320px);'), 'Must define card max width as min(78vw, 320px)');
     assert.ok(html.includes('--study-card-aspect: 5 / 7;'), 'Must define card aspect ratio as 5 / 7');
     assert.ok(html.includes('aspect-ratio: var(--study-card-aspect);') || html.includes('aspect-ratio: 5 / 7;'), 'Must apply aspect-ratio 5 / 7');
-    assert.ok(html.includes('border-radius: 18px;'), 'Must have 18px rounded corners');
-    assert.ok(html.includes('0 12px 30px rgba(0, 0, 0, 0.45)'), 'Must have soft realistic shadow');
+    assert.ok(html.includes('height: min(100%, 55dvh);'), 'Must target ~55dvh dominant height');
+    assert.ok(html.includes('.study-card-box,') && html.includes('border-radius: 0;'), 'Must use 0px pixel-art corners on flashcard');
   });
 
   it('3. Renders ornate thin inner border inset by 8px in gold-dim', () => {
     assert.ok(html.includes('inset: 8px;'), 'Must inset inner border by 8px');
-    assert.ok(html.includes('border-radius: 12px;'), 'Inner border must have slightly smaller 12px radius');
     assert.ok(html.includes('border: 1px solid var(--gold-dim, rgba(201, 162, 77, 0.25));'), 'Must use gold-dim for inner frame');
   });
 
