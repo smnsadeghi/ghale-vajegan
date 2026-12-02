@@ -155,7 +155,8 @@ describe('16-Bit Pixel-Art Aesthetic & Persian Typography Suite', () => {
       assert.equal(rootSvg, assetSvg, 'root icon.svg and assets/icon.svg must be strictly identical');
       assert.ok(rootSvg.includes('shape-rendering="crispEdges"'), 'icon.svg must specify shape-rendering="crispEdges"');
       assert.ok(rootSvg.includes('fill="#d98a85"') && rootSvg.includes('fill="#7fae9f"'), 'icon.svg preserves rose and verdigris stained glass');
-      assert.ok(rootSvg.includes('viewBox="0 0 512 512"'), 'icon.svg maintains standard 512 coordinate box (32x32 grid)');
+      assert.ok(rootSvg.includes('viewBox="0 0 32 32"'), 'icon.svg uses 32x32 pixel grid viewBox');
+      assert.ok(rootSvg.includes('width="1" height="1"'), 'icon.svg renders 1x1 pixel rects');
     });
 
     it('provides a complete Mild Pixel design guide in styleguide.html', () => {

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پیش‌نمایش آیکون پیکسلی — شوالیه واژه‌ها</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 20px 48px;
+      background: #0e0c0b;
+      color: #f6eedb;
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #e2c081;
+      text-shadow: 0 3px 0 #050403;
+    }
+    p.sub {
+      margin: 0 0 24px;
+      font-size: 13px;
+      color: #a39682;
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: flex-end;
+    }
+    .card {
+      background: #16130f;
+      border: 2px solid #050403;
+      box-shadow: inset 0 2px #2f261c, inset 0 -2px #0c0a08, 0 6px #050403;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .card img {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      border: 2px solid #050403;
+      background: #0e0c0b;
+    }
+    .label {
+      font-size: 13px;
+      font-weight: 800;
+      color: #e2c081;
+    }
+    .dim {
+      font-family: monospace;
+      font-size: 12px;
+      color: #a39682;
+      direction: ltr;
+    }
+    .mask-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .mask-ring {
+      position: absolute;
+      inset: 10%;
+      border: 2px dashed rgba(201, 162, 94, 0.75);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>پیش‌نمایش آیکون پیکسلی PWA (۳۲×۳۲)</h1>
+  <p class="sub">نسخه‌های PNG با بزرگ‌نمایی nearest-neighbor و منبع SVG در ۴ اندازه</p>
+
+  <div class="grid">
+    <div class="card">
+      <img src="../favicon-32.png" width="32" height="32" alt="favicon-32.png (32x32)" />
+      <span class="label">Favicon</span>
+      <span class="dim">32x32 PNG</span>
+    </div>
+
+    <div class="card">
+      <img src="../apple-touch-icon.png" width="180" height="180" alt="apple-touch-icon.png (180x180)" />
+      <span class="label">Apple Touch Icon</span>
+      <span class="dim">180x180 PNG</span>
+    </div>
+
+    <div class="card">
+      <img src="../icon-192.png" width="192" height="192" alt="icon-192.png (192x192)" />
+      <span class="label">PWA Standard</span>
+      <span class="dim">192x192 PNG</span>
+    </div>
+
+    <div class="card">
+      <div class="mask-wrap">
+        <img src="../icon-maskable-512.png" width="256" height="256" alt="icon-maskable-512.png (512x512, 80% safe zone)" />
+        <div class="mask-ring" title="80% maskable safe area"></div>
+      </div>
+      <span class="label">Maskable (ناحیه امن ۸۰٪)</span>
+      <span class="dim">512x512 PNG (2x preview)</span>
+    </div>
+
+    <div class="card">
+      <img src="../icon.svg" width="192" height="192" alt="icon.svg (32x32 crispEdges)" />
+      <span class="label">منبع برداری SVG</span>
+      <span class="dim">icon.svg (32x32)</span>
+    </div>
+  </div>
+</body>
+</html>
