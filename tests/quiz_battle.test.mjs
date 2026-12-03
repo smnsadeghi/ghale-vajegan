@@ -366,7 +366,7 @@ describe('Two-Player Quiz Battle («بتل کوییز ۲ نفره») - Comprehen
       assert.ok(!html.includes('⚔️ ایجاد دوئل شوالیه‌ها'), 'Create duel modal must not have emoji ⚔️');
       assert.ok(!html.includes('🔑 ورود با کد نبرد'), 'Join duel modal must not have emoji 🔑');
       assert.ok(!html.includes('id="qbGradeSelect"'), 'Create duel modal must NOT contain redundant grade select dropdown');
-      assert.ok(html.includes('progressRatio.textContent = "دوستت را به چالش بکش";'), 'World 4 header subtitle must not repeat duel name');
+      assert.ok(html.includes('<p class="qb-hub-subtitle">دوستت را به چالش بکش</p>'), 'Duel hub header subtitle must appear inside #viewDuel hub');
     });
   });
 });

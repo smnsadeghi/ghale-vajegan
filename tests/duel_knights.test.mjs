@@ -289,6 +289,21 @@ describe('Two-Player Duel Knight Resolution, Persistence & Face-to-Face Renderin
     assert.ok(html.includes('qb-fighter-knight-chip'), 'Scorecard modal must display duel fighter knight chips');
     assert.ok(html.includes('generateLoginCaptcha'), 'Login CAPTCHA must remain intact');
     assert.ok(html.includes('register_student'), 'Registration approval flow must remain intact');
-    assert.ok(sw.includes("'shovalie-vajeha-v6.0.8'"), 'sw.js CACHE_NAME should be bumped to v6.0.8');
+    assert.ok(sw.includes("'shovalie-vajeha-v6.0.9'"), 'sw.js CACHE_NAME should be bumped to v6.0.9');
+  });
+
+  it('5. Dedicated #viewDuel and #btnNavDuel host the duel hub while World 4 renders دژ جهنمی on the map', () => {
+    const html = fs.readFileSync(path.join(PROJECT_DIR, 'index.html'), 'utf8');
+
+    const renderDuelViewSrc = extractFunctionSource(html, 'renderDuelView');
+    assert.ok(renderDuelViewSrc.includes('pendingBattlesCount'), 'renderDuelView references pendingBattlesCount');
+    assert.ok(/const\s+pendingBattlesCount\s*=/.test(renderDuelViewSrc), 'renderDuelView must declare pendingBattlesCount before using it');
+    assert.ok(html.includes('id="btnNavDuel"'), 'Bottom navigation must include 4th Duel button');
+    assert.ok(html.includes('id="viewDuel"'), 'App must include dedicated #viewDuel container');
+    assert.ok(html.includes('data-world="4" onclick="switchWorld(4)" aria-label="دژ جهنمی"'), 'Map tab 4 must return to دژ جهنمی');
+
+    const handleQuizBattleAnswerSrc = extractFunctionSource(html, 'handleQuizBattleAnswer');
+    assert.ok(handleQuizBattleAnswerSrc.includes('quizQueue.shift()'), 'handleQuizBattleAnswer must advance quizQueue via shift()');
+    assert.ok(html.includes('hadSwController'), 'SW controllerchange must guard initial install and active battles against unexpected reload');
   });
 });

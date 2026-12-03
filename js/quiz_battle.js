@@ -86,24 +86,39 @@
   function extractCurriculumCards(grade, bank) {
     const targetBank = bank || (typeof window !== "undefined" && window.CURRICULUM_BANK) || (typeof globalThis !== "undefined" && globalThis.CURRICULUM_BANK) || null;
     const cards = [];
+    const gBank = targetBank && targetBank[String(grade)];
 
-    if (targetBank && targetBank[String(grade)] && targetBank[String(grade)].worlds) {
-      const worlds = targetBank[String(grade)].worlds;
-      Object.keys(worlds).forEach(wKey => {
-        const w = worlds[wKey];
-        if (Array.isArray(w.cards)) {
-          w.cards.forEach(c => {
-            if (c.word && (c.correct || (Array.isArray(c.meanings) && c.meanings[0]))) {
-              cards.push({
-                word: c.word,
-                correct: c.correct || c.meanings[0],
-                tag: c.tag || (Number(wKey) === 2 ? "کنایه" : Number(wKey) === 3 ? "تاریخ ادبیات" : "واژه"),
-                distractors: Array.isArray(c.meanings) && c.meanings.length > 1 ? c.meanings.slice(1) : []
-              });
-            }
+    if (gBank) {
+      const pushCard = (c, defaultTag) => {
+        if (c && c.word && (c.correct || (Array.isArray(c.meanings) && c.meanings[0]))) {
+          cards.push({
+            word: c.word,
+            correct: c.correct || c.meanings[0],
+            tag: c.tag || defaultTag,
+            distractors: Array.isArray(c.meanings) && c.meanings.length > 1 ? c.meanings.slice(1) : []
           });
         }
+      };
+
+      [
+        ["world1_vocab", "واژه"],
+        ["world2_kenayeh_iham", "کنایه"],
+        ["world3_history", "تاریخ ادبیات"]
+      ].forEach(([key, tag]) => {
+        if (Array.isArray(gBank[key])) {
+          gBank[key].forEach(c => pushCard(c, tag));
+        }
       });
+
+      if (cards.length === 0 && gBank.worlds) {
+        Object.keys(gBank.worlds).forEach(wKey => {
+          const w = gBank.worlds[wKey];
+          if (Array.isArray(w.cards)) {
+            const tag = Number(wKey) === 2 ? "کنایه" : Number(wKey) === 3 ? "تاریخ ادبیات" : "واژه";
+            w.cards.forEach(c => pushCard(c, tag));
+          }
+        });
+      }
     }
 
     if (cards.length >= 8) {
@@ -643,13 +658,18 @@
     return list.find(b => b.id === id) || null;
   }
 
-  function getBattleByCode(code) {
-    if (!code) return null;
-    const cleanCode = String(code)
+  function normalizeDuelCode(code) {
+    if (!code) return "";
+    return String(code)
       .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
       .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
       .trim()
       .toUpperCase();
+  }
+
+  function getBattleByCode(code) {
+    const cleanCode = normalizeDuelCode(code);
+    if (!cleanCode) return null;
     const list = loadBattles();
     return (
       list.find(b => {
@@ -658,6 +678,192 @@
         return bCode === cleanCode || bCode.replace(/^B/, "") === cleanCode.replace(/^B/, "");
       }) || null
     );
+  }
+
+  function mergePlayerSlot(localSlot, remoteSlot) {
+    if (!localSlot && !remoteSlot) return { code: null, name: "حریف", completed: false, score: 0, correctCount: 0, timeSpentSec: 0, answers: [] };
+    if (!localSlot) return Object.assign({}, remoteSlot);
+    if (!remoteSlot) return Object.assign({}, localSlot);
+    const localDone = Boolean(localSlot.completed);
+    const remoteDone = Boolean(remoteSlot.completed);
+    if (remoteDone && !localDone) return Object.assign({}, localSlot, remoteSlot);
+    if (localDone && !remoteDone) return Object.assign({}, remoteSlot, localSlot);
+    return Object.assign({}, remoteSlot, localSlot, {
+      code: remoteSlot.code || localSlot.code || null,
+      name: (remoteSlot.name && remoteSlot.name !== "در انتظار حریف") ? remoteSlot.name : (localSlot.name || remoteSlot.name),
+      knightId: remoteSlot.knightId || localSlot.knightId || DEFAULT_KNIGHT_ID
+    });
+  }
+
+  function mergeBattleRecord(localBattle, remoteBattle) {
+    if (!localBattle) return remoteBattle || null;
+    if (!remoteBattle) return localBattle || null;
+    const merged = Object.assign({}, localBattle, remoteBattle, {
+      player1: mergePlayerSlot(localBattle.player1, remoteBattle.player1),
+      player2: mergePlayerSlot(localBattle.player2, remoteBattle.player2),
+      xpAwarded: Boolean(localBattle.xpAwarded || remoteBattle.xpAwarded)
+    });
+    if (typeof evaluateBattle === "function") {
+      evaluateBattle(merged);
+    }
+    return merged;
+  }
+
+  function isCloudConfigured(appState) {
+    return Boolean(appState && appState.sbUrl && appState.sbKey);
+  }
+
+  async function callBattleRpc(appState, fnName, params = {}) {
+    if (!isCloudConfigured(appState)) {
+      throw new Error("offline_or_unconfigured");
+    }
+    const fetchFn = (appState && typeof appState.fetchImpl === "function")
+      ? appState.fetchImpl
+      : (typeof fetch === "function" ? fetch : null);
+    if (!fetchFn) {
+      throw new Error("fetch_unavailable");
+    }
+    const baseUrl = String(appState.sbUrl).replace(/\/$/, "");
+    const res = await fetchFn(`${baseUrl}/rest/v1/rpc/${fnName}`, {
+      method: "POST",
+      headers: {
+        apikey: appState.sbKey,
+        Authorization: `Bearer ${appState.sbKey}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(params || {})
+    });
+    if (!res.ok) {
+      let msg = `Cloud RPC error (${res.status})`;
+      try {
+        const errJson = await res.json();
+        msg = (errJson && (errJson.message || errJson.error || errJson.details)) || msg;
+      } catch (_) {}
+      throw new Error(msg);
+    }
+    if (res.status === 204) return null;
+    return await res.json();
+  }
+
+  async function resolveBattleByCode(code, appState) {
+    const cleanCode = normalizeDuelCode(code);
+    if (!cleanCode) return { battle: null, source: "none" };
+    const localMatch = getBattleByCode(cleanCode);
+
+    if (!isCloudConfigured(appState)) {
+      return { battle: localMatch, source: localMatch ? "local" : "none", offline: true };
+    }
+
+    try {
+      const cloudBattle = await callBattleRpc(appState, "qb_get_battle_by_code", { p_code: cleanCode });
+      if (cloudBattle && cloudBattle.id) {
+        const merged = mergeBattleRecord(localMatch, cloudBattle);
+        saveBattle(merged);
+        return { battle: merged, source: localMatch ? "merged" : "cloud" };
+      }
+      return { battle: localMatch, source: localMatch ? "local" : "none" };
+    } catch (e) {
+      return { battle: localMatch, source: localMatch ? "local" : "none", error: e };
+    }
+  }
+
+  async function createBattleInCloud(battle, appState) {
+    if (!battle || !battle.id || !isCloudConfigured(appState)) {
+      return { success: false, battle, reason: "offline_or_unconfigured" };
+    }
+    try {
+      const cloudBattle = await callBattleRpc(appState, "qb_create_battle", { p_battle: battle });
+      if (cloudBattle && cloudBattle.id) {
+        const merged = mergeBattleRecord(battle, cloudBattle);
+        saveBattle(merged);
+        return { success: true, battle: merged };
+      }
+      return { success: false, battle };
+    } catch (e) {
+      console.warn("QuizBattle createBattleInCloud offline:", e);
+      return { success: false, battle, error: e };
+    }
+  }
+
+  async function joinBattleInCloud(code, player2Obj, appState) {
+    if (!code || !player2Obj || !player2Obj.code || !isCloudConfigured(appState)) {
+      return { success: false, battle: getBattleByCode(code), reason: "offline_or_unconfigured" };
+    }
+    const cleanCode = normalizeDuelCode(code);
+    const localMatch = getBattleByCode(cleanCode);
+    try {
+      const cloudBattle = await callBattleRpc(appState, "qb_join_battle", {
+        p_code: cleanCode,
+        p_player2: player2Obj
+      });
+      if (cloudBattle && cloudBattle.id) {
+        const merged = mergeBattleRecord(localMatch, cloudBattle);
+        saveBattle(merged);
+        return { success: true, battle: merged };
+      }
+      return { success: false, battle: localMatch };
+    } catch (e) {
+      return { success: false, battle: localMatch, error: e, message: e && e.message };
+    }
+  }
+
+  async function submitBattleResultToCloud(battle, playerCode, appState) {
+    if (!battle || !battle.id || !isCloudConfigured(appState)) {
+      return { success: false, battle, reason: "offline_or_unconfigured" };
+    }
+    const pCodeStr = String(playerCode || "");
+    const playerKey = String(battle.player1 && battle.player1.code) === pCodeStr ? "player1" : "player2";
+    const playerState = battle[playerKey];
+    if (!playerState) {
+      return { success: false, battle };
+    }
+
+    try {
+      let cloudBattle = null;
+      try {
+        cloudBattle = await callBattleRpc(appState, "qb_submit_battle_result", {
+          p_battle_id: battle.id,
+          p_player_code: pCodeStr,
+          p_player_state: playerState,
+          p_xp_awarded: Boolean(battle.xpAwarded)
+        });
+      } catch (innerErr) {
+        // Ensure battle exists on server if created offline before submitting
+        await callBattleRpc(appState, "qb_create_battle", { p_battle: battle });
+        cloudBattle = await callBattleRpc(appState, "qb_submit_battle_result", {
+          p_battle_id: battle.id,
+          p_player_code: pCodeStr,
+          p_player_state: playerState,
+          p_xp_awarded: Boolean(battle.xpAwarded)
+        });
+      }
+
+      if (cloudBattle && cloudBattle.id) {
+        const merged = mergeBattleRecord(battle, cloudBattle);
+        saveBattle(merged);
+        return { success: true, battle: merged };
+      }
+      return { success: false, battle };
+    } catch (e) {
+      console.warn("QuizBattle submitBattleResultToCloud offline:", e);
+      return { success: false, battle, error: e };
+    }
+  }
+
+  async function deleteBattleInCloud(battleId, userCode, appState) {
+    if (!battleId || !userCode || !isCloudConfigured(appState)) {
+      return { success: false, reason: "offline_or_unconfigured" };
+    }
+    try {
+      const res = await callBattleRpc(appState, "qb_delete_battle", {
+        p_battle_id: String(battleId),
+        p_student_code: String(userCode)
+      });
+      return { success: Boolean(res) };
+    } catch (e) {
+      console.warn("QuizBattle deleteBattleInCloud offline:", e);
+      return { success: false, error: e };
+    }
   }
 
   function getUserBattles(studentCode) {
@@ -700,30 +906,63 @@
   }
 
   /**
-   * Safe Supabase Sync
-   * Syncs active and completed battles through Supabase REST or graceful fallback
+   * Dedicated Cross-Device Quiz Battle Cloud Sync via quiz_battles Supabase RPCs
    */
   async function syncBattlesWithCloud(appState) {
-    if (!appState || !appState.sbUrl || !appState.sbKey) {
+    if (!isCloudConfigured(appState)) {
       return { success: false, reason: "offline_or_unconfigured" };
     }
     try {
-      const localBattles = loadBattles();
-      // Sync through gv_state or gv_students stats
-      const userCode = appState.currentUserCode;
-      if (userCode && appState.students && appState.students[userCode]) {
-        const student = appState.students[userCode];
-        student.stats = student.stats || {};
-        student.stats.quizBattles = localBattles.filter(b =>
-          String(b.player1.code) === String(userCode) ||
-          String(b.player2.code) === String(userCode)
-        ).slice(0, 15);
+      const userCode = appState.currentUserCode ? String(appState.currentUserCode) : "";
+      if (!userCode) {
+        return { success: true, battles: loadBattles() };
+      }
 
-        if (typeof window !== "undefined" && typeof window.syncStudentToCloud === "function") {
-          await window.syncStudentToCloud(student);
+      const remoteList = await callBattleRpc(appState, "qb_get_user_battles", {
+        p_student_code: userCode
+      });
+      const remoteArr = Array.isArray(remoteList) ? remoteList : [];
+      const remoteById = new Map();
+      remoteArr.forEach(rb => {
+        if (rb && rb.id) remoteById.set(rb.id, rb);
+      });
+
+      const localBattles = loadBattles();
+      const userLocal = localBattles.filter(b =>
+        b && (
+          String(b.player1 && b.player1.code) === userCode ||
+          (b.player2 && b.player2.code && String(b.player2.code) === userCode)
+        )
+      );
+
+      // Push locally created / completed battles that aren't reflected remotely yet
+      for (const lb of userLocal) {
+        const rb = remoteById.get(lb.id);
+        if (!rb) {
+          const created = await createBattleInCloud(lb, appState);
+          if (created && created.battle && created.battle.id) {
+            remoteById.set(created.battle.id, created.battle);
+          }
+        } else {
+          const isP1 = lb.player1 && String(lb.player1.code) === userCode;
+          const localSlot = isP1 ? lb.player1 : lb.player2;
+          const remoteSlot = isP1 ? rb.player1 : rb.player2;
+          if ((localSlot && localSlot.completed && !(remoteSlot && remoteSlot.completed)) || (lb.xpAwarded && !rb.xpAwarded)) {
+            const subRes = await submitBattleResultToCloud(lb, userCode, appState);
+            if (subRes && subRes.battle && subRes.battle.id) {
+              remoteById.set(subRes.battle.id, subRes.battle);
+            }
+          }
         }
       }
-      return { success: true };
+
+      // Merge remote updates into local cache cleanly
+      remoteById.forEach(rb => {
+        const localExisting = getBattleById(rb.id);
+        saveBattle(mergeBattleRecord(localExisting, rb));
+      });
+
+      return { success: true, battles: getUserBattles(userCode) };
     } catch (e) {
       console.warn("QuizBattle syncBattlesWithCloud offline:", e);
       return { success: false, error: e };
@@ -750,7 +989,14 @@
     saveBattles,
     saveBattle,
     getBattleById,
+    normalizeDuelCode,
     getBattleByCode,
+    resolveBattleByCode,
+    createBattleInCloud,
+    joinBattleInCloud,
+    submitBattleResultToCloud,
+    deleteBattleInCloud,
+    mergeBattleRecord,
     getUserBattles,
     deleteBattle,
     syncBattlesWithCloud

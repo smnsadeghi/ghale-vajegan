@@ -281,40 +281,6 @@
   }
 
   /**
-   * Setup Autoplay unlock listeners and visibility handlers
-   */
-  if (typeof window !== 'undefined') {
-    const unlockAudio = () => {
-      try {
-        if (!audioCtx) {
-          initAudio();
-        } else if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
-      } catch (e) {}
-    };
-
-    window.addEventListener('pointerdown', unlockAudio, { capture: true, once: false });
-    window.addEventListener('keydown', unlockAudio, { capture: true, once: false });
-
-    // Handle tab visibility change
-    document.addEventListener('visibilitychange', () => {
-      try {
-        if (!audioCtx) return;
-        if (document.hidden) {
-          if (audioCtx.state === 'running') {
-            audioCtx.suspend().catch(() => {});
-          }
-        } else {
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume().catch(() => {});
-          }
-        }
-      } catch (e) {}
-    });
-  }
-
-  /**
    * Synthesize a single note or voice on an instrument
    */
   function scheduleVoice(instrument, freq, time, duration, velocity, destination, reverbSendNode) {

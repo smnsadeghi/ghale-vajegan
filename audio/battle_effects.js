@@ -115,6 +115,7 @@
   // Kill Moment Timers
   let killFlashStartTime = 0;
   let killShakeStartTime = 0;
+  let killMomentTimer = null;
 
   // Wrong Answer Pulse Timer
   let wrongPulseStartTime = 0;
@@ -441,6 +442,10 @@
       cancelAnimationFrame(rafId);
       rafId = null;
     }
+    if (killMomentTimer) {
+      clearTimeout(killMomentTimer);
+      killMomentTimer = null;
+    }
 
     if (unsubscribeIntensity) {
       unsubscribeIntensity();
@@ -494,7 +499,9 @@
     }
 
     // 150ms hit-stop before proceeding to death animation
-    setTimeout(() => {
+    if (killMomentTimer) clearTimeout(killMomentTimer);
+    killMomentTimer = setTimeout(() => {
+      killMomentTimer = null;
       if (typeof onProceed === 'function') {
         try { onProceed(); } catch (e) { console.error(e); }
       }

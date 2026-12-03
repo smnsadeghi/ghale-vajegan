@@ -7,20 +7,18 @@ describe('Flashcard Playing-Card Proportions & Deck Stack Suite', () => {
   const htmlPath = path.resolve('index.html');
   const html = fs.readFileSync(htmlPath, 'utf8');
 
-  it('1. Removes arrow buttons from visual UI and retains sr-only accessible buttons', () => {
-    // Buttons must have sr-only class
-    assert.ok(html.includes('id="btnStudyPrev" type="button" class="sr-only" aria-label="کارت قبلی"'), 'Previous button must be sr-only with accessible label');
-    assert.ok(html.includes('id="btnStudyNext" type="button" class="sr-only" aria-label="کارت بعدی"'), 'Next button must be sr-only with accessible label');
-    // sr-only CSS utility must be defined
-    assert.ok(html.includes('.sr-only {'), 'Must define .sr-only utility class');
-    assert.ok(html.includes('clip: rect(0, 0, 0, 0) !important;'), '.sr-only must clip content visually');
+  it('1. Renders visible Prev/Next buttons below flashcard and outside 3D card flip container', () => {
+    assert.ok(html.includes('id="btnStudyPrev" type="button" class="btn-ghost study-nav-btn" aria-label="کارت قبلی"'), 'Previous button must be visible below card');
+    assert.ok(html.includes('id="btnStudyNext" type="button" class="btn-ghost study-nav-btn" aria-label="کارت بعدی"'), 'Next button must be visible below card');
+    assert.ok(html.includes('<div class="study-nav-row">'), 'Navigation buttons must live in .study-nav-row outside #studyCard');
+    assert.ok(html.includes('direction: rtl;') && !html.includes('.study-progress-segs {\n      display: flex;\n      flex-direction: row;\n      direction: ltr;'), '#studyProgressDots must be RTL (right-to-left)');
   });
 
-  it('2. Card defines playing-card aspect-ratio 5:7, ~55dvh dominant height, and 16-bit crisp corners', () => {
+  it('2. Card defines playing-card aspect-ratio 5:7, ~49dvh height fitting nav buttons, and 16-bit crisp corners', () => {
     assert.ok(html.includes('--study-card-max-w: min(78vw, 320px);'), 'Must define card max width as min(78vw, 320px)');
     assert.ok(html.includes('--study-card-aspect: 5 / 7;'), 'Must define card aspect ratio as 5 / 7');
     assert.ok(html.includes('aspect-ratio: var(--study-card-aspect);') || html.includes('aspect-ratio: 5 / 7;'), 'Must apply aspect-ratio 5 / 7');
-    assert.ok(html.includes('height: min(100%, 55dvh);'), 'Must target ~55dvh dominant height');
+    assert.ok(html.includes('height: min(100%, 49dvh);'), 'Must fit card cleanly above visible Prev/Next row');
     assert.ok(html.includes('.study-card-box,') && html.includes('border-radius: 0;'), 'Must use 0px pixel-art corners on flashcard');
   });
 

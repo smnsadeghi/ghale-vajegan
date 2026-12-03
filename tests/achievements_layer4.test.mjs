@@ -42,6 +42,7 @@ function makeFakeElement(id) {
     src: '',
     alt: '',
     title: '',
+    disabled: false,
     scrollTop: 0,
     style: {
       filter: '',
@@ -186,9 +187,10 @@ describe('Layer 4: Profile UI, Knight Selection, Persistence & Battle Rendering'
       'tabProfileStats', 'tabProfileKnights', 'tabProfileBadges',
       'profileTabContentStats', 'profileTabContentKnights', 'profileTabContentBadges',
       'profileHeroKnightCard', 'profileHeroKnightImg', 'profileHeroKnightName', 'profileHeroKnightTitle',
-      'profileActiveKnightBanner', 'profileBannerKnightImg', 'profileBannerKnightName',
-      'profileBannerKnightTitle', 'profileBannerKnightCount', 'profileKnightFeedback',
-      'standardKnightsCount', 'rewardKnightsCount',
+      'profileKnightPreviewCard', 'profilePreviewLockCorner', 'profilePreviewKnightImg',
+      'profilePreviewKnightName', 'profilePreviewKnightLockReason',
+      'btnSelectPreviewKnight', 'profileKnightFeedback',
+      'standardKnightsTitle', 'rewardKnightsTitle',
       'profileStandardKnightsGrid', 'profileRewardKnightsGrid',
       'profileCatalogSummaryCounter', 'profileSectionsCatalog',
       'knightActor', 'knightSprite', 'knightSpriteImg',
@@ -252,12 +254,15 @@ describe('Layer 4: Profile UI, Knight Selection, Persistence & Battle Rendering'
       'switchProfileTab',
       'buildKnightCardHtml',
       'renderProfileHeroKnight',
+      'renderKnightPreviewCard',
       'renderProfileKnightsTab',
+      'previewProfileKnight',
+      'confirmPreviewKnightSelection',
       'renderProfileSectionsCatalog',
       'selectProfileKnight',
       'applySelectedKnightToArena'
     ];
-    const code = fns.map(fn => extractFunctionSource(html, fn)).join('\n\n');
+    const code = 'let profilePreviewKnightId = null;\n\n' + fns.map(fn => extractFunctionSource(html, fn)).join('\n\n');
     vm.runInNewContext(code, sandbox);
 
     const user = sandbox.appState.students['09166666666'];
@@ -266,24 +271,74 @@ describe('Layer 4: Profile UI, Knight Selection, Persistence & Battle Rendering'
     sandbox.renderProfileKnightsTab(user);
     sandbox.renderProfileSectionsCatalog(user);
 
+    // Initial preview shows active knight (knight_squire) with disabled "انتخاب‌شده" + check icon CTA
+    assert.equal(domMap.get('profilePreviewKnightName').textContent, 'نگهبان پایه');
+    assert.equal(domMap.get('btnSelectPreviewKnight').disabled, true);
+    assert.ok(domMap.get('btnSelectPreviewKnight').innerHTML.includes('انتخاب‌شده'));
+    assert.ok(domMap.get('btnSelectPreviewKnight').innerHTML.includes('#ic-check'));
+
     // Verify all 13 knights (6 standard + 7 reward) and 7 sections / 21 milestones rendered into HTML
-    assert.equal((domMap.get('profileStandardKnightsGrid').innerHTML.match(/data-knight-id="/g) || []).length, 6);
-    assert.equal((domMap.get('profileRewardKnightsGrid').innerHTML.match(/data-knight-id="/g) || []).length, 7);
+    const stdGridHtml = domMap.get('profileStandardKnightsGrid').innerHTML;
+    const rewGridHtml = domMap.get('profileRewardKnightsGrid').innerHTML;
+    assert.equal((stdGridHtml.match(/data-knight-id="/g) || []).length, 6);
+    assert.equal((rewGridHtml.match(/data-knight-id="/g) || []).length, 7);
     assert.equal((domMap.get('profileSectionsCatalog').innerHTML.match(/data-section-id="/g) || []).length, 7);
     assert.equal((domMap.get('profileSectionsCatalog').innerHTML.match(/data-achievement-id="/g) || []).length, 21);
 
-    // Selecting locked knight_chevalier is blocked cleanly
+    // Verify inline group counts (no separate count chips) & minimal card markup (portrait + 1-line name + selected check corner only)
+    assert.equal(domMap.get('standardKnightsTitle').textContent, 'شوالیه‌های پایه (6)');
+    assert.equal(domMap.get('rewardKnightsTitle').textContent, 'شوالیه‌های پاداش بخش‌ها (1 از 7)');
+    assert.ok(!stdGridHtml.includes('knight-card-badge'), 'Roster card must not render badge pill');
+    assert.ok(!stdGridHtml.includes('knight-card-title'), 'Roster card must not render subtitle/title');
+    assert.ok(!stdGridHtml.includes('knight-card-req'), 'Roster card must not render status bar');
+    assert.equal((stdGridHtml.match(/knight-card-selected-check/g) || []).length, 1, 'Only active selected knight gets corner checkmark');
+    assert.ok(stdGridHtml.includes('knight-roster-portrait-img'), 'Roster card must use compact portrait img');
+    assert.ok(html.includes('grid-template-columns: repeat(3, minmax(0, 1fr))'), 'Knights grid must use 3 columns');
+    assert.ok(!html.includes('class="knights-group-count"'), 'Separate count chips must be removed from knights group headers');
+
+    // Clicking another unlocked knight ONLY updates the preview (user.knightId stays knight_squire until CTA is pressed)
+    sandbox.previewProfileKnight('knight_scribe');
+    assert.equal(user.knightId, 'knight_squire');
+    assert.equal(syncCalls.length, 0);
+    assert.equal(domMap.get('profilePreviewKnightName').textContent, 'کتیبه‌دار');
+    assert.equal(domMap.get('profilePreviewKnightImg').src, 'assets/knights/portraits/portrait_02_book.png');
+    assert.equal(domMap.get('btnSelectPreviewKnight').disabled, false);
+    assert.equal(domMap.get('btnSelectPreviewKnight').textContent, 'انتخاب برای نبرد');
+
+    // Verify locked reward cards include corner lock + progress bar (0/3) with no centered portrait lock overlay
+    assert.ok(rewGridHtml.includes('knight-card-lock-corner'), 'Locked card must render corner lock icon');
+    assert.ok(!rewGridHtml.includes('knight-portrait-lock'), 'Locked card must NOT place lock icon over portrait face');
+    assert.ok(rewGridHtml.includes('knight-card-progress-row'), 'Locked card must render slim progress bar');
+    assert.ok(rewGridHtml.includes('0/3'), 'Zero-progress locked knight shows 0/3 beside empty bar');
+
+    // Previewing a locked knight updates top preview with dark locked state, 1-line lockReason, and disabled "قفل" CTA
+    sandbox.previewProfileKnight('knight_chevalier');
+    assert.equal(user.knightId, 'knight_squire');
+    assert.equal(domMap.get('profilePreviewKnightName').textContent, 'شهسوار');
+    assert.ok(domMap.get('profileKnightPreviewCard').classList.contains('is-locked'));
+    assert.ok(!domMap.get('profilePreviewLockCorner').classList.contains('hidden'));
+    assert.ok(!domMap.get('profilePreviewKnightLockReason').classList.contains('hidden'));
+    assert.ok(domMap.get('profilePreviewKnightLockReason').textContent.includes('دوئل و رقابت'));
+    assert.equal(domMap.get('btnSelectPreviewKnight').disabled, true);
+    assert.equal(domMap.get('btnSelectPreviewKnight').textContent, 'قفل');
+    assert.ok(domMap.get('btnSelectPreviewKnight').classList.contains('is-locked'));
+
+    // Selecting locked knight_chevalier directly is also blocked cleanly
     const blockedOk = sandbox.selectProfileKnight('knight_chevalier');
     assert.equal(blockedOk, false);
     assert.equal(user.knightId, 'knight_squire');
     assert.ok(domMap.get('profileKnightFeedback').classList.contains('is-locked'));
     assert.equal(syncCalls.length, 0);
 
-    // Selecting unlocked reward knight_scribe persists & updates arena!
-    const scribeOk = sandbox.selectProfileKnight('knight_scribe');
+    // Previewing unlocked knight_scribe and confirming via CTA persists, syncs & updates arena!
+    sandbox.previewProfileKnight('knight_scribe');
+    const scribeOk = sandbox.confirmPreviewKnightSelection();
     assert.equal(scribeOk, true);
     assert.equal(user.knightId, 'knight_scribe');
     assert.equal(user.stats.knightId, 'knight_scribe');
+    assert.equal(domMap.get('btnSelectPreviewKnight').disabled, true);
+    assert.ok(domMap.get('btnSelectPreviewKnight').innerHTML.includes('انتخاب‌شده'));
+    assert.ok(domMap.get('btnSelectPreviewKnight').innerHTML.includes('#ic-check'));
     assert.ok(saveLocalCount >= 1);
     assert.equal(syncCalls.length, 1);
     assert.equal(syncCalls[0].knightId, 'knight_scribe');

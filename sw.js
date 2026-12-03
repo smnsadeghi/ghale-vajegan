@@ -28,7 +28,13 @@
 // const CACHE_NAME = 'shovalie-vajeha-v6.0.5';
 // const CACHE_NAME = 'shovalie-vajeha-v6.0.6';
 // const CACHE_NAME = 'shovalie-vajeha-v6.0.7';
-const CACHE_NAME = 'shovalie-vajeha-v6.0.8';
+// const CACHE_NAME = 'shovalie-vajeha-v6.0.8';
+// const CACHE_NAME = 'shovalie-vajeha-v6.0.9';
+// const CACHE_NAME = 'shovalie-vajeha-v6.0.10';
+// const CACHE_NAME = 'shovalie-vajeha-v6.0.11';
+// const CACHE_NAME = 'shovalie-vajeha-v6.0.12';
+// const CACHE_NAME = 'shovalie-vajeha-v6.0.13';
+const CACHE_NAME = 'shovalie-vajeha-v6.0.14';
 const ASSETS = [
   './',
   './index.html',

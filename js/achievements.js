@@ -464,7 +464,7 @@
 
     return {
       duelBattlesCompleted: Math.max(0, toNum(merged.duelBattlesCompleted)),
-      duelWins: Math.max(0, toNum(merged.duelWins !== undefined ? merged.duelWins : safeState.duelWins)),
+      duelWins: Math.max(0, toNum(safeState.duelWins), toNum(merged.duelWins)),
       duelBestAccuracyPct: Math.max(0, toNum(merged.duelBestAccuracyPct !== undefined ? merged.duelBestAccuracyPct : merged.duelAccuracyPct)),
       duelBestWinStreak: Math.max(0, toNum(merged.duelBestWinStreak !== undefined ? merged.duelBestWinStreak : merged.duelWinStreak)),
       currentDuelWinStreak: Math.max(0, toNum(merged.currentDuelWinStreak)),
@@ -961,12 +961,71 @@
       ...(Array.isArray(remoteStudent.completedStages) ? remoteStudent.completedStages : [])
     ]);
 
-    const mergedStagePerformance = Object.assign(
-      {},
-      (localStudent.stagePerformance && typeof localStudent.stagePerformance === "object") ? localStudent.stagePerformance : {},
-      (localStats.stagePerformance && typeof localStats.stagePerformance === "object") ? localStats.stagePerformance : {},
-      (remoteStudent.stagePerformance && typeof remoteStudent.stagePerformance === "object") ? remoteStudent.stagePerformance : {},
-      (remoteStats.stagePerformance && typeof remoteStats.stagePerformance === "object") ? remoteStats.stagePerformance : {}
+    const mergeStagePerfMaps = (...maps) => {
+      const merged = {};
+      maps.forEach(src => {
+        if (!src || typeof src !== "object") return;
+        Object.keys(src).forEach(stageKey => {
+          const entry = src[stageKey];
+          if (!entry || typeof entry !== "object") return;
+          const prev = merged[stageKey];
+          if (!prev) {
+            merged[stageKey] = Object.assign({}, entry);
+            return;
+          }
+          const prevTime = (typeof prev.bestTimeSec === "number" && prev.bestTimeSec > 0 && prev.bestTimeSec < 9999) ? prev.bestTimeSec : 9999;
+          const curTime = (typeof entry.bestTimeSec === "number" && entry.bestTimeSec > 0 && entry.bestTimeSec < 9999) ? entry.bestTimeSec : 9999;
+          const prevAt = prev.completedAt ? Date.parse(prev.completedAt) || 0 : 0;
+          const curAt = entry.completedAt ? Date.parse(entry.completedAt) || 0 : 0;
+          const latest = curAt >= prevAt ? entry : prev;
+          merged[stageKey] = Object.assign({}, prev, entry, {
+            attempts: Math.max(toNum(prev.attempts), toNum(entry.attempts)),
+            losses: Math.max(toNum(prev.losses), toNum(entry.losses)),
+            flawless: Boolean(prev.flawless || entry.flawless),
+            bestStageScore: Math.max(toNum(prev.bestStageScore), toNum(entry.bestStageScore)),
+            bestTimeSec: Math.min(prevTime, curTime),
+            score: Math.max(toNum(prev.score), toNum(entry.score), toNum(latest.score)),
+            accuracy: latest.accuracy !== undefined ? latest.accuracy : prev.accuracy,
+            timeSec: latest.timeSec !== undefined ? latest.timeSec : prev.timeSec,
+            completedAt: latest.completedAt || prev.completedAt || entry.completedAt
+          });
+        });
+      });
+      return merged;
+    };
+
+    const mergedStagePerformance = mergeStagePerfMaps(
+      localStudent.stagePerformance,
+      localStats.stagePerformance,
+      remoteStudent.stagePerformance,
+      remoteStats.stagePerformance
+    );
+
+    const mergeMapObjects = (a, b, mergeEntry) => {
+      const out = {};
+      [a, b].forEach(obj => {
+        if (!obj || typeof obj !== "object") return;
+        Object.keys(obj).forEach(k => {
+          out[k] = out[k] !== undefined ? mergeEntry(out[k], obj[k]) : obj[k];
+        });
+      });
+      return out;
+    };
+
+    const mergedRankedAttempts = mergeMapObjects(
+      localStudent.rankedAttempts,
+      remoteStudent.rankedAttempts,
+      (prev, cur) => {
+        if (!prev || typeof prev !== "object") return cur;
+        if (!cur || typeof cur !== "object") return prev;
+        return toNum(cur.score) > toNum(prev.score) ? cur : prev;
+      }
+    );
+
+    const mergedMistakes = mergeMapObjects(
+      localStudent.mistakes,
+      remoteStudent.mistakes,
+      (prev, cur) => Math.max(toNum(prev), toNum(cur))
     );
 
     const prelimEval = evaluateAchievementsAndKnights(
@@ -1008,6 +1067,8 @@
       achievements: mergedLegacyAch,
       seenCards: mergedSeenCards,
       stagePerformance: mergedStagePerformance,
+      rankedAttempts: mergedRankedAttempts,
+      mistakes: mergedMistakes,
       totalLosses: mergedStats.totalLosses,
       totalAttempts: mergedStats.totalAttempts,
       flawlessClears: mergedStats.flawlessClears,
