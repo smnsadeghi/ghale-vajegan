@@ -257,6 +257,119 @@
     };
   }
 
+  const DEFAULT_KNIGHT_ID = "knight_squire";
+
+  function getAchievementsCatalogRef() {
+    if (typeof AchievementsCatalog !== "undefined" && AchievementsCatalog) return AchievementsCatalog;
+    if (typeof globalThis !== "undefined" && globalThis.AchievementsCatalog) return globalThis.AchievementsCatalog;
+    if (typeof window !== "undefined" && window.AchievementsCatalog) return window.AchievementsCatalog;
+    if (typeof require === "function") {
+      try {
+        return require("./achievements.js");
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  function resolveKnightForParticipant(recordOrId, catalogOverride = null) {
+    const cat = catalogOverride || getAchievementsCatalogRef();
+    let candidate = "";
+    let unlocked = [];
+
+    if (typeof recordOrId === "string") {
+      candidate = recordOrId.trim();
+    } else if (recordOrId && typeof recordOrId === "object") {
+      candidate = String(
+        recordOrId.knightId ||
+        (recordOrId.stats && recordOrId.stats.knightId) ||
+        ""
+      ).trim();
+      unlocked = Array.isArray(recordOrId.unlockedAchievements)
+        ? recordOrId.unlockedAchievements
+        : (recordOrId.stats && Array.isArray(recordOrId.stats.unlockedAchievements)
+          ? recordOrId.stats.unlockedAchievements
+          : []);
+    }
+
+    if (!candidate) return DEFAULT_KNIGHT_ID;
+
+    if (cat) {
+      if (recordOrId && typeof recordOrId === "object" && (Array.isArray(recordOrId.unlockedAchievements) || (recordOrId.stats && recordOrId.stats.achievementProgress))) {
+        return cat.resolveValidKnightId(candidate, unlocked);
+      }
+      if (typeof cat.getKnightById === "function") {
+        return cat.getKnightById(candidate) ? candidate : DEFAULT_KNIGHT_ID;
+      }
+    }
+
+    return candidate;
+  }
+
+  function resolveDuelKnights(battle, currentStudent = null, studentsMap = null, catalogOverride = null) {
+    const cat = catalogOverride || getAchievementsCatalogRef();
+    const fallbackAppearance = {
+      id: DEFAULT_KNIGHT_ID,
+      displayName: "نگهبان پایه",
+      title: "شوالیه تازه‌کار",
+      accentColor: "#e2c081",
+      crestIcon: "ic-helmet",
+      spriteUrl: "assets/redesign/sprites/knight_x2.webp",
+      previewUrl: "assets/knights/portraits/portrait_13_dark_hooded.png",
+      fallbackSpriteUrl: "assets/sprites/spr_knight_idle.png",
+      fallbackPortraitUrl: "assets/redesign/sprites/frames/knight_r1_c1.png",
+      spriteMeta: { cell_w: 140, cell_h: 126, floor_y: 124, cols: 4, rows: 4 },
+      spriteFilter: "none"
+    };
+
+    const currentCode = currentStudent && currentStudent.code !== undefined && currentStudent.code !== null
+      ? String(currentStudent.code)
+      : "";
+    const p1 = (battle && battle.player1) || { code: "", name: "بازیکن ۱" };
+    const p2 = (battle && battle.player2) || { code: null, name: "حریف" };
+    const isP1 = currentCode ? String(p1.code) === currentCode : true;
+    const isP2 = currentCode ? (p2.code !== null && p2.code !== undefined && String(p2.code) === currentCode) : false;
+
+    const meSlot = (isP2 && !isP1) ? p2 : p1;
+    const oppSlot = (isP2 && !isP1) ? p1 : p2;
+
+    const myProfile = currentStudent || (studentsMap && meSlot.code ? studentsMap[String(meSlot.code)] : null);
+    const oppProfile = (studentsMap && oppSlot.code) ? studentsMap[String(oppSlot.code)] : null;
+
+    let playerKnightId = DEFAULT_KNIGHT_ID;
+    if (myProfile) {
+      playerKnightId = resolveKnightForParticipant(myProfile, cat);
+    }
+    if ((!myProfile || (!myProfile.knightId && !(myProfile.stats && myProfile.stats.knightId))) && meSlot.knightId) {
+      playerKnightId = resolveKnightForParticipant(meSlot.knightId, cat);
+    }
+
+    let opponentKnightId = DEFAULT_KNIGHT_ID;
+    if (oppProfile && (oppProfile.knightId || (oppProfile.stats && oppProfile.stats.knightId))) {
+      opponentKnightId = resolveKnightForParticipant(oppProfile, cat);
+    } else if (oppSlot && oppSlot.knightId) {
+      opponentKnightId = resolveKnightForParticipant(oppSlot.knightId, cat);
+    } else if (battle && battle.opponentKnightId) {
+      opponentKnightId = resolveKnightForParticipant(battle.opponentKnightId, cat);
+    }
+
+    const playerAppearance = (cat && typeof cat.getKnightAppearance === "function")
+      ? cat.getKnightAppearance(playerKnightId)
+      : fallbackAppearance;
+    const opponentAppearance = (cat && typeof cat.getKnightAppearance === "function")
+      ? cat.getKnightAppearance(opponentKnightId)
+      : fallbackAppearance;
+
+    return {
+      isP1: !isP2 || isP1,
+      playerKnightId: playerAppearance.id || DEFAULT_KNIGHT_ID,
+      opponentKnightId: opponentAppearance.id || DEFAULT_KNIGHT_ID,
+      playerAppearance,
+      opponentAppearance,
+      playerName: (myProfile && myProfile.name) || meSlot.name || "شوالیه",
+      opponentName: (oppProfile && oppProfile.name) || oppSlot.name || "حریف"
+    };
+  }
+
   /**
    * Creates a new Two-Player Quiz Battle
    */
@@ -271,6 +384,8 @@
 
     const oppName = opponent ? opponent.name || "حریف" : isBot ? "هماورد هوشمند (ربات)" : "در انتظار حریف";
     const oppCode = opponent ? opponent.code : isBot ? "bot_ai_opponent" : null;
+    const creatorKnightId = resolveKnightForParticipant(creator);
+    const opponentKnightId = opponent ? resolveKnightForParticipant(opponent) : DEFAULT_KNIGHT_ID;
 
     const battle = {
       id: "battle_" + Date.now() + "_" + Math.floor(Math.random() * 10000),
@@ -286,6 +401,7 @@
       player1: {
         code: String(creator.code),
         name: creator.name || "بازیکن ۱",
+        knightId: creatorKnightId,
         score: 0,
         correctCount: 0,
         totalQuestions: count,
@@ -297,6 +413,7 @@
       player2: {
         code: oppCode,
         name: oppName,
+        knightId: opponentKnightId,
         score: 0,
         correctCount: 0,
         totalQuestions: count,
@@ -354,7 +471,7 @@
   /**
    * Submits a player's quiz results to the battle
    */
-  function submitPlayerResult(battle, playerCode, { answers = [], timeSpentSec = 0, playerName = null }) {
+  function submitPlayerResult(battle, playerCode, { answers = [], timeSpentSec = 0, playerName = null, knightId = null }) {
     if (!battle) throw new Error("نبرد نامعتبر است.");
     const pCodeStr = String(playerCode);
 
@@ -373,6 +490,11 @@
     player.code = pCodeStr;
     if (playerName && (!player.name || player.name === "در انتظار حریف")) {
       player.name = playerName;
+    }
+    if (knightId) {
+      player.knightId = resolveKnightForParticipant(knightId);
+    } else if (!player.knightId) {
+      player.knightId = DEFAULT_KNIGHT_ID;
     }
 
     let totalScore = 0;
@@ -610,6 +732,7 @@
 
   return {
     STORAGE_KEY,
+    DEFAULT_KNIGHT_ID,
     FALLBACK_BANK,
     createPrng,
     shuffleWithPrng,
@@ -618,6 +741,8 @@
     generateBattleQuestions,
     calculateAnswerScore,
     evaluateBattle,
+    resolveKnightForParticipant,
+    resolveDuelKnights,
     createBattle,
     submitPlayerResult,
     getBattleUserSummary,

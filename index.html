@@ -20,7 +20,7 @@
   <title>شوالیه واژه‌ها</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Vazirmatn:wght@500;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Vazirmatn:wght@500;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --px: 4px;
@@ -5067,8 +5067,8 @@
     /* Profile Top Tabs: .btn-primary (Active) & .btn-ghost (Inactive) */
     .profile-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
       background: transparent;
       border: none;
       border-radius: 0;
@@ -5486,6 +5486,461 @@
     }
     .badge-card.is-locked .badge-card-desc {
       color: #6d6259;
+    }
+
+    /* ===================================================
+       Layer 4: Knight Roster & 7-Section Achievements Catalog (Mild Pixel)
+       =================================================== */
+    .profile-hero-knight-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      background: #14110e;
+      border: 2px solid var(--line-black, #050403);
+      box-shadow: inset 0 2px #2b231a, inset 0 -2px #090705;
+      border-radius: 0;
+    }
+    .profile-knight-portrait {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1d1812;
+      border: 2px solid var(--line-black, #050403);
+      box-shadow: inset 0 2px rgba(255, 255, 255, 0.08), inset 0 -2px #0a0806;
+      overflow: hidden;
+    }
+    .profile-knight-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      image-rendering: pixelated;
+      display: block;
+    }
+    .profile-knight-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: right;
+    }
+    .profile-knight-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted, #a39682);
+    }
+    .profile-knight-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .profile-knight-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--knight-accent, #e2c081);
+    }
+    .profile-knight-subtitle {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink, #e8dcc8);
+    }
+    .profile-knight-switch-btn {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .knight-active-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #1b1712;
+      border: 2px solid var(--line-black, #050403);
+      box-shadow:
+        0 -2px #c9a25e,
+        0 2px #8f7247,
+        -2px 0 #8f7247,
+        2px 0 #c9a25e,
+        inset 0 2px rgba(255, 255, 255, 0.08);
+      border-radius: 0;
+    }
+    .knight-active-banner .profile-knight-portrait {
+      width: 56px;
+      height: 56px;
+    }
+    .knight-active-banner .profile-knight-portrait-img {
+      width: 100%;
+      height: 100%;
+    }
+    .knight-feedback-banner {
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.5;
+      border: 2px solid var(--line-black, #050403);
+      background: #1e1a14;
+      color: #f6eedb;
+      box-shadow: inset 0 2px rgba(255, 255, 255, 0.06);
+      border-radius: 0;
+    }
+    .knight-feedback-banner.is-ok {
+      border-right: 4px solid var(--teal, #6fb8a8);
+      color: #cfece4;
+      background: #14221d;
+    }
+    .knight-feedback-banner.is-locked {
+      border-right: 4px solid var(--rose, #c9777f);
+      color: #f3c4c9;
+      background: #271517;
+    }
+
+    .knights-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 2px 0;
+    }
+    .knights-group-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--gold-light, #dfba78);
+      text-shadow: 0 2px 0 #050403;
+    }
+    .knights-group-count {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-muted, #a39682);
+      background: #1e1a14;
+      border: 2px solid #050403;
+      padding: 2px 8px;
+    }
+
+    .profile-knights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .knight-roster-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      padding: 10px 8px 9px;
+      background: #1a1612;
+      border: 2px solid var(--line-black, #050403);
+      box-shadow: inset 0 2px #2d251d, inset 0 -2px #0a0806, 0 3px #050403;
+      border-radius: 0;
+      color: var(--ink, #e8dcc8);
+      font-family: 'Vazirmatn', sans-serif;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .knight-roster-card.is-unlocked:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+    .knight-roster-card.is-selected {
+      background: #272015;
+      box-shadow:
+        0 -2px #e2c081,
+        0 2px #8f7247,
+        -2px 0 #8f7247,
+        2px 0 #e2c081,
+        0 4px #050403,
+        inset 0 2px rgba(255, 255, 255, 0.14);
+    }
+    .knight-roster-card.is-locked {
+      background: #12100e;
+      opacity: 0.78;
+      cursor: not-allowed;
+    }
+    .knight-card-crest-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .knight-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border: 1px solid #050403;
+      background: #262018;
+      color: var(--knight-accent, #e2c081);
+    }
+    .knight-roster-card.is-selected .knight-card-badge {
+      background: #c9a25e;
+      color: #0e0c0b;
+    }
+    .knight-roster-card.is-locked .knight-card-badge {
+      background: #1a1614;
+      color: #8c8075;
+    }
+    .knight-card-name {
+      font-size: 14px;
+      font-weight: 900;
+      color: #f6eedb;
+      line-height: 1.25;
+    }
+    .knight-roster-card.is-locked .knight-card-name {
+      color: #9b9084;
+    }
+    .knight-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--knight-accent, #a39682);
+      line-height: 1.3;
+    }
+    .knight-roster-card.is-locked .knight-card-title {
+      color: #7b7065;
+    }
+    .knight-card-req {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted, #a39682);
+      line-height: 1.35;
+      background: rgba(5, 4, 3, 0.4);
+      padding: 3px 6px;
+      width: 100%;
+      box-sizing: border-box;
+      border-top: 1px solid #26201a;
+    }
+    .knight-roster-card.is-locked .profile-knight-portrait-img {
+      filter: grayscale(1) brightness(0.55) !important;
+    }
+    .knight-portrait-lock {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 4, 3, 0.45);
+      color: #e2c081;
+    }
+
+    /* 7-Section Achievements Catalog */
+    .ach-catalog-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ach-section-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      background: #181410;
+      border: 2px solid var(--line-black, #050403);
+      box-shadow: inset 0 2px #29221b, inset 0 -2px #090705, 0 3px #050403;
+      border-radius: 0;
+    }
+    .ach-section-card.is-complete {
+      background: #201a12;
+      box-shadow:
+        0 -2px #c9a25e,
+        0 2px #8f7247,
+        -2px 0 #8f7247,
+        2px 0 #c9a25e,
+        0 3px #050403,
+        inset 0 2px rgba(255, 255, 255, 0.08);
+    }
+    .ach-section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #28211a;
+    }
+    .ach-section-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .ach-section-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #f6eedb;
+      line-height: 1.3;
+    }
+    .ach-section-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted, #a39682);
+    }
+    .ach-reward-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 2px solid #050403;
+      background: #14110e;
+      color: #9b9084;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .ach-reward-pill.is-unlocked {
+      background: #2b2113;
+      color: #f3c16f;
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.16);
+    }
+    .ach-milestone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ach-milestone-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 7px 8px;
+      background: #120f0c;
+      border: 1px solid #2a231c;
+    }
+    .ach-milestone-row.is-unlocked {
+      background: #19241f;
+      border-color: #3b6355;
+    }
+    .ach-milestone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .ach-milestone-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .ach-milestone-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #f6eedb;
+    }
+    .ach-milestone-row.is-unlocked .ach-milestone-title {
+      color: #9bc4b7;
+    }
+    .ach-milestone-count {
+      font-size: 12px;
+      font-weight: 800;
+      color: #e2c081;
+      white-space: nowrap;
+    }
+    .ach-milestone-desc {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted, #a39682);
+      line-height: 1.4;
+    }
+    .ach-progress-track {
+      width: 100%;
+      height: 6px;
+      background: #090807;
+      border: 1px solid #050403;
+      overflow: hidden;
+    }
+    .ach-progress-fill {
+      height: 100%;
+      background: var(--gold, #c9a24d);
+      transition: width 0.25s ease;
+    }
+    .ach-milestone-row.is-unlocked .ach-progress-fill {
+      background: var(--w2, #7fae9f);
+    }
+    .ach-legacy-badges-divider {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 2px solid #29231c;
+    }
+
+    /* Arena Active Knight Crest Pill (inside #stageScene, zero layout overflow) */
+    .arena-knight-tag {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: calc(50% - 14px);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 3px 8px;
+      background: rgba(14, 12, 11, 0.9);
+      border: 2px solid var(--line-black, #050403);
+      box-shadow: 0 2px #050403, inset 0 1px rgba(255, 255, 255, 0.12);
+      color: var(--knight-accent, #e2c081);
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      pointer-events: none;
+      line-height: 1.25;
+    }
+    .arena-knight-tag span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .arena-opponent-tag {
+      left: 10px;
+      right: auto;
+    }
+    .qb-fighter-knight-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin: 4px auto 2px;
+      padding: 2px 7px;
+      background: #17130f;
+      border: 1px solid #3d3328;
+      color: var(--knight-accent, #e2c081);
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .qb-fighter-knight-img {
+      width: 18px;
+      height: 18px;
+      object-fit: cover;
+      object-position: center bottom;
+      image-rendering: pixelated;
+      border: 1px solid #050403;
+      background: #0e0c0b;
+    }
+    .pub-knight-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+      padding: 3px 8px;
+      background: #1a1612;
+      border: 1px solid #3d3328;
+      color: var(--gold-light, #dfba78);
+      font-size: 12px;
+      font-weight: 800;
     }
 
     /* Height 550 Compact Optimization for Profile */
@@ -7720,9 +8175,21 @@
         <img id="obstacleSpriteImg" class="hidden" src="assets/redesign/sprites/enemy_w1_x2.webp" alt="Enemy">
       </div>
 
+      <!-- Opponent Knight Crest Tag (visible in 2-player duels) -->
+      <div id="arenaOpponentTag" class="arena-knight-tag arena-opponent-tag hidden" aria-label="شوالیه حریف">
+        <svg class="g-icon ic-12" aria-hidden="true"><use id="arenaOpponentTagIcon" href="#ic-swords"></use></svg>
+        <span id="arenaOpponentTagName">حریف</span>
+      </div>
+
+      <!-- Active Knight Crest Tag (in-scene indicator for selected knight) -->
+      <div id="arenaKnightTag" class="arena-knight-tag hidden" aria-label="شوالیه فعال">
+        <svg class="g-icon ic-12" aria-hidden="true"><use id="arenaKnightTagIcon" href="#ic-helmet"></use></svg>
+        <span id="arenaKnightTagName">نگهبان پایه</span>
+      </div>
+
       <!-- 1v1 Knight Hero Actor (Right Side, Ground Anchored at 28%) -->
-      <div id="knightActor" class="knight-actor">
-        <div id="knightSprite" class="sprite knight-sprite"></div>
+      <div id="knightActor" class="knight-actor" data-knight-id="knight_squire">
+        <div id="knightSprite" class="sprite knight-sprite" data-knight-id="knight_squire"></div>
         <img id="knightSpriteImg" class="hidden" src="assets/redesign/sprites/knight_x2.webp" alt="Knight Hero">
       </div>
 
@@ -8155,6 +8622,10 @@
         <div class="pub-card-title-group">
           <h4 id="pubProfileName" class="pub-card-name">-</h4>
           <span id="pubProfileMajor" class="pub-card-major">-</span>
+          <span id="pubProfileKnightBadge" class="pub-knight-chip">
+            <svg class="g-icon ic-12" aria-hidden="true"><use id="pubProfileKnightIcon" href="#ic-helmet"></use></svg>
+            <span id="pubProfileKnightName">نگهبان پایه</span>
+          </span>
         </div>
         <button id="btnClosePublicProfile" type="button" class="btn-ghost btn-sm" aria-label="بستن"><svg class="g-icon ic-16" aria-hidden="true"><use href="#ic-close"></use></svg></button>
       </div>
@@ -8198,10 +8669,11 @@
         <button id="btnCloseProfile" type="button" class="btn-ghost btn-sm" aria-label="بازگشت"><svg class="g-icon ic-16" aria-hidden="true"><use href="#ic-close"></use></svg></button>
       </div>
 
-      <!-- 2 Pixel Tabs: آمار و رتبه (.btn-primary) vs تالار نشان‌ها (.btn-ghost) -->
+      <!-- 3 Pixel Tabs: آمار و رتبه | شوالیه‌ها | دستاوردها -->
       <div class="profile-tabs" role="tablist">
         <button id="tabProfileStats" type="button" class="btn-primary active">آمار و رتبه</button>
-        <button id="tabProfileBadges" type="button" class="btn-ghost">تالار نشان‌ها</button>
+        <button id="tabProfileKnights" type="button" class="btn-ghost">شوالیه‌ها</button>
+        <button id="tabProfileBadges" type="button" class="btn-ghost">دستاوردها</button>
       </div>
 
       <!-- Tab Content Area with internal scroll if needed -->
@@ -8217,6 +8689,19 @@
             <div class="profile-hero-meta">
               <span id="profileMajorBadge" class="profile-hero-major">-</span>
               <span id="profileStatusBadge" class="profile-hero-status">تأییدشده</span>
+            </div>
+            <div id="profileHeroKnightCard" class="profile-hero-knight-strip">
+              <div class="profile-knight-portrait">
+                <img id="profileHeroKnightImg" class="profile-knight-portrait-img" src="assets/knights/portraits/portrait_13_dark_hooded.png" alt="شوالیه فعال">
+              </div>
+              <div class="profile-knight-meta">
+                <span class="profile-knight-label">شوالیه فعال در نبرد</span>
+                <div class="profile-knight-name-row">
+                  <span id="profileHeroKnightName" class="profile-knight-name">نگهبان پایه</span>
+                  <span id="profileHeroKnightTitle" class="profile-knight-subtitle">شوالیه تازه‌کار</span>
+                </div>
+              </div>
+              <button id="btnQuickSwitchKnight" type="button" class="btn-ghost profile-knight-switch-btn">انتخاب</button>
             </div>
             <div class="profile-hero-progress">
               <div class="profile-progress-head">
@@ -8264,20 +8749,65 @@
           <span id="profileMaxCombo" class="hidden"></span>
         </div>
 
-        <!-- TAB 2: 12 Achievements Showcase (Hall of Badges) -->
-        <div id="profileTabContentBadges" class="profile-tab-pane hidden">
-          <div class="badges-hall-header">
-            <div class="badges-hall-title-wrap">
-              <span class="badges-hall-title">تالار نشان‌های افتخار</span>
-              <span class="badges-hall-hint">روی نشان‌های بازشده بزنید تا سنجاق شوند</span>
+        <!-- TAB 2: Knight Selection Roster (6 Standard + 7 Section Reward Knights) -->
+        <div id="profileTabContentKnights" class="profile-tab-pane hidden">
+          <div id="profileActiveKnightBanner" class="knight-active-banner">
+            <div class="profile-knight-portrait">
+              <img id="profileBannerKnightImg" class="profile-knight-portrait-img" src="assets/knights/portraits/portrait_13_dark_hooded.png" alt="شوالیه انتخاب‌شده">
             </div>
-            <div class="badges-hall-counter">
-              سنجاق: <strong id="pinnedCountText" class="font-pixel" dir="ltr">0/3</strong>
+            <div class="profile-knight-meta">
+              <span class="profile-knight-label">شوالیه انتخاب‌شده برای میدان نبرد</span>
+              <div class="profile-knight-name-row">
+                <span id="profileBannerKnightName" class="profile-knight-name">نگهبان پایه</span>
+                <span id="profileBannerKnightTitle" class="profile-knight-subtitle">شوالیه تازه‌کار</span>
+              </div>
+              <span id="profileBannerKnightCount" class="profile-knight-label">۶ از ۱۳ شوالیه آزاد شده</span>
             </div>
           </div>
 
-          <!-- 3 Columns 12 Medals Grid -->
-          <div id="profileAchievementsGrid" class="profile-achievements-grid-3col">
+          <div id="profileKnightFeedback" class="knight-feedback-banner hidden" role="status" aria-live="polite"></div>
+
+          <div class="knights-group-header">
+            <span class="knights-group-title">شوالیه‌های پایه</span>
+            <span id="standardKnightsCount" class="knights-group-count">۶ شوالیه</span>
+          </div>
+          <div id="profileStandardKnightsGrid" class="profile-knights-grid"></div>
+
+          <div class="knights-group-header">
+            <span class="knights-group-title">شوالیه‌های پاداش بخش‌ها</span>
+            <span id="rewardKnightsCount" class="knights-group-count">۰ از ۷ آزاد</span>
+          </div>
+          <div id="profileRewardKnightsGrid" class="profile-knights-grid"></div>
+        </div>
+
+        <!-- TAB 3: 7-Section Achievement Catalog (21 Milestones) & Showcase -->
+        <div id="profileTabContentBadges" class="profile-tab-pane hidden">
+          <div class="badges-hall-header">
+            <div class="badges-hall-title-wrap">
+              <span class="badges-hall-title">دستاوردهای ۷ گانه و شوالیه‌های پاداش</span>
+              <span class="badges-hall-hint">با تکمیل هر ۳ نشان یک بخش، شوالیه پاداش آن آزاد می‌شود</span>
+            </div>
+            <div class="badges-hall-counter">
+              پیشرفت: <strong id="profileCatalogSummaryCounter" class="font-pixel" dir="ltr">0/21</strong>
+            </div>
+          </div>
+
+          <div id="profileSectionsCatalog" class="ach-catalog-sections"></div>
+
+          <div class="ach-legacy-badges-divider">
+            <div class="badges-hall-header">
+              <div class="badges-hall-title-wrap">
+                <span class="badges-hall-title">نشان‌های منتخب پروفایل عمومی</span>
+                <span class="badges-hall-hint">روی نشان‌های بازشده بزنید تا سنجاق شوند</span>
+              </div>
+              <div class="badges-hall-counter">
+                سنجاق: <strong id="pinnedCountText" class="font-pixel" dir="ltr">0/3</strong>
+              </div>
+            </div>
+
+            <!-- Legacy Pinned Medals Grid -->
+            <div id="profileAchievementsGrid" class="profile-achievements-grid-3col">
+            </div>
           </div>
         </div>
       </div>
@@ -8330,6 +8860,7 @@
 <script src="./audio/engine.js"></script>
 <script src="./audio/battle_effects.js"></script>
 <script src="data/curriculum_bank.js"></script>
+<script src="./js/achievements.js"></script>
 <script src="./js/quiz_battle.js"></script>
 
 <script>
@@ -8790,6 +9321,53 @@ if (typeof window !== "undefined") {
   window.appState = appState;
 }
 
+function reconcileStudentInPlace(user, options = { hydrateFromStorage: true }) {
+  if (!user || typeof user !== "object" || !user.code) return user;
+  if (typeof AchievementsCatalog === "undefined") {
+    user.stats = (user.stats && typeof user.stats === "object") ? user.stats : {};
+    if (!Array.isArray(user.unlockedAchievements)) user.unlockedAchievements = [];
+    if (!Array.isArray(user.unlockedKnights)) {
+      user.unlockedKnights = ["knight_squire", "knight_warden", "knight_lancer", "knight_paladin", "knight_ranger", "knight_sage"];
+    }
+    if (!user.knightId) user.knightId = "knight_squire";
+    return user;
+  }
+
+  let base = user;
+  if (options && options.hydrateFromStorage !== false && typeof AchievementsCatalog.loadAccountCatalogFromStorage === "function") {
+    const stored = AchievementsCatalog.loadAccountCatalogFromStorage(user.code);
+    if (stored && String(stored.code) === String(user.code)) {
+      base = AchievementsCatalog.mergeStudentCatalogData(stored, user);
+    }
+  }
+  const reconciled = AchievementsCatalog.reconcileStudentCatalogState(base);
+  user.unlockedAchievements = reconciled.unlockedAchievements;
+  user.unlockedKnights = reconciled.unlockedKnights;
+  user.knightId = reconciled.knightId;
+  user.stats = Object.assign({}, user.stats || {}, reconciled.stats || {});
+  if (reconciled.seenCards && Object.keys(reconciled.seenCards).length > 0) {
+    user.seenCards = reconciled.seenCards;
+  }
+  return user;
+}
+window.reconcileStudentInPlace = reconcileStudentInPlace;
+
+function mergeStudentRecords(localStudent, remoteStudent) {
+  if (typeof AchievementsCatalog !== "undefined" && typeof AchievementsCatalog.mergeStudentCatalogData === "function") {
+    return AchievementsCatalog.mergeStudentCatalogData(localStudent, remoteStudent);
+  }
+  return remoteStudent || localStudent || null;
+}
+window.mergeStudentRecords = mergeStudentRecords;
+
+Object.keys(appState.students || {}).forEach(code => {
+  const st = appState.students[code];
+  if (st && typeof st === "object") {
+    if (!st.code) st.code = code;
+    reconcileStudentInPlace(st, { hydrateFromStorage: true });
+  }
+});
+
 let currentStage = null;
 let studyStage = null;
 let activeGameMode = "worlds"; // "worlds" | "quiz_battle"
@@ -8800,6 +9378,15 @@ function saveLocal() {
   const serializedStages = JSON.stringify(stages);
   localStorage.setItem(`gv_stages_g${grade}_v4`, serializedStages);
   localStorage.setItem("gv_stages_v351", serializedStages);
+  if (typeof AchievementsCatalog !== "undefined") {
+    Object.keys(appState.students || {}).forEach(code => {
+      const st = appState.students[code];
+      if (st && st.code) {
+        reconcileStudentInPlace(st, { hydrateFromStorage: false });
+        AchievementsCatalog.saveAccountCatalogToStorage(st);
+      }
+    });
+  }
   localStorage.setItem("gv_students", JSON.stringify(appState.students));
   localStorage.setItem("gv_classLock", appState.classLock);
 }
@@ -8868,7 +9455,7 @@ function mapStudentRow(row) {
   if (!row) return null;
   const stats = (row.stats && typeof row.stats === "object") ? row.stats : {};
   const grade = row.grade || stats.grade || "10";
-  return {
+  const mapped = {
     code: String(row.code),
     name: row.name || "",
     grade: grade,
@@ -8885,12 +9472,20 @@ function mapStudentRow(row) {
     rankedAttempts: (row.ranked_attempts && typeof row.ranked_attempts === "object") ? row.ranked_attempts : {},
     achievements: Array.isArray(row.achievements) ? row.achievements : [],
     pinnedAchievements: Array.isArray(row.pinned_achievements) ? row.pinned_achievements : [],
+    unlockedAchievements: Array.isArray(stats.unlockedAchievements) ? stats.unlockedAchievements : [],
+    unlockedKnights: Array.isArray(stats.unlockedKnights) ? stats.unlockedKnights : undefined,
+    knightId: stats.knightId || row.knight_id || "knight_squire",
     stagePerformance: (stats.stagePerformance && typeof stats.stagePerformance === "object") ? stats.stagePerformance : {},
     totalLosses: Number(stats.totalLosses) || 0,
     totalAttempts: Number(stats.totalAttempts) || 0,
     flawlessClears: Number(stats.flawlessClears) || 0,
+    seenCards: (stats.seenCards && typeof stats.seenCards === "object") ? stats.seenCards : undefined,
     stats: { ...stats, grade }
   };
+  if (typeof AchievementsCatalog !== "undefined" && typeof AchievementsCatalog.reconcileStudentCatalogState === "function") {
+    return AchievementsCatalog.reconcileStudentCatalogState(mapped);
+  }
+  return mapped;
 }
 
 // Global Teacher Config Sync (gv_state: id=global)
@@ -9171,15 +9766,21 @@ async function fetchStudentRecord(code) {
     }
 
     if (row) {
-      const s = mapStudentRow(row);
-      appState.students[s.code] = s;
+      const mapped = mapStudentRow(row);
+      const localExisting = appState.students[mapped.code]
+        || (typeof AchievementsCatalog !== "undefined" ? AchievementsCatalog.loadAccountCatalogFromStorage(mapped.code) : null);
+      const merged = mergeStudentRecords(localExisting, mapped);
+      appState.students[merged.code] = merged;
       saveLocal();
-      return s;
+      return merged;
     } else if (verifiedFromCloud) {
       // Cloud verified: student does not exist in database (e.g. deleted by teacher)
       if (appState.students[code]) {
         delete appState.students[code];
         saveLocal();
+      }
+      if (typeof AchievementsCatalog !== "undefined" && typeof AchievementsCatalog.clearAccountCatalogFromStorage === "function") {
+        AchievementsCatalog.clearAccountCatalogFromStorage(code);
       }
       if (appState.currentUserCode === code) {
         appState.currentUserCode = null;
@@ -9195,12 +9796,20 @@ async function fetchStudentRecord(code) {
 
 async function syncStudentToCloud(student) {
   if (!appState.sbUrl || !appState.sbKey || !student || !student.code) return;
+  reconcileStudentInPlace(student, { hydrateFromStorage: true });
   const grade = student.grade || (student.stats && student.stats.grade) || "10";
   const stats = (student.stats && typeof student.stats === "object") ? { ...student.stats, grade } : { grade };
   stats.stagePerformance = student.stagePerformance || stats.stagePerformance || {};
   stats.totalLosses = (typeof student.totalLosses === "number") ? student.totalLosses : (stats.totalLosses || 0);
   stats.totalAttempts = (typeof student.totalAttempts === "number") ? student.totalAttempts : (stats.totalAttempts || 0);
   stats.flawlessClears = (typeof student.flawlessClears === "number") ? student.flawlessClears : (stats.flawlessClears || 0);
+  stats.unlockedAchievements = Array.isArray(student.unlockedAchievements) ? student.unlockedAchievements : (stats.unlockedAchievements || []);
+  stats.unlockedKnights = Array.isArray(student.unlockedKnights) ? student.unlockedKnights : (stats.unlockedKnights || []);
+  stats.knightId = student.knightId || stats.knightId || "knight_squire";
+  stats.achievementProgress = (student.stats && student.stats.achievementProgress) || stats.achievementProgress || {};
+  if (student.seenCards && typeof student.seenCards === "object") {
+    stats.seenCards = student.seenCards;
+  }
   const payload = {
     code: String(student.code),
     name: student.name || "",
@@ -9278,8 +9887,14 @@ async function fetchAllStudentsFromCloud() {
         const s = mapStudentRow(row);
         if (s) cloudStudents[s.code] = s;
       });
-      // Merge: Keep local students while updating with cloud data
-      appState.students = { ...appState.students, ...cloudStudents };
+      // Merge per account without overwriting higher valid local milestones or progress
+      const nextStudents = { ...appState.students };
+      Object.keys(cloudStudents).forEach(code => {
+        const localExisting = nextStudents[code]
+          || (typeof AchievementsCatalog !== "undefined" ? AchievementsCatalog.loadAccountCatalogFromStorage(code) : null);
+        nextStudents[code] = mergeStudentRecords(localExisting, cloudStudents[code]);
+      });
+      appState.students = nextStudents;
       saveLocal();
       window._lastCloudSyncError = null;
       return { success: true, count: cloudRows.length };
@@ -9663,6 +10278,7 @@ document.getElementById("authForm").addEventListener("submit", async (e) => {
         }
       }
 
+      reconcileStudentInPlace(user, { hydrateFromStorage: false });
       appState.students[code] = user;
       saveLocal();
 
@@ -9702,6 +10318,7 @@ document.getElementById("authForm").addEventListener("submit", async (e) => {
       failedLoginAttempts = 0;
       loginCooldownUntil = 0;
 
+      reconcileStudentInPlace(user, { hydrateFromStorage: true });
       appState.students[code] = user;
       saveLocal();
       await syncStudentToCloud(user);
@@ -9895,6 +10512,7 @@ function enterAsGuest() {
     mistakes: {},
     stats: { studiedStageIds: allStageIds, grade: selectedGrade }
   };
+  reconcileStudentInPlace(appState.students[guestCode], { hydrateFromStorage: true });
   appState.currentUserCode = guestCode;
   saveLocal();
   updateUserGradePill();
@@ -10015,6 +10633,8 @@ function enterDashboard() {
     return;
   }
 
+  reconcileStudentInPlace(user, { hydrateFromStorage: true });
+
   // Account Status Routing
   if (user.accountStatus === "pending") {
     renderPendingView(user);
@@ -10033,6 +10653,9 @@ function enterDashboard() {
   }
 
   // Approved Student
+  if (typeof updateStudentCatalogProgress === "function") {
+    updateStudentCatalogProgress(user, (u, cat) => cat.trackActiveDay(u));
+  }
   document.getElementById("topBar").classList.remove("hidden");
   document.getElementById("userGreeting").textContent = user.name;
   document.getElementById("userXP").textContent = user.xp;
@@ -10194,20 +10817,30 @@ function confirmCreateBattle() {
 
   let opponent = null;
   let isBot = (type === "bot");
+  const resolveUserKnight = (st) => {
+    if (typeof AchievementsCatalog !== "undefined" && st) {
+      return AchievementsCatalog.resolveValidKnightId(
+        st.knightId || (st.stats && st.stats.knightId),
+        st.unlockedAchievements || (st.stats && st.stats.unlockedAchievements) || []
+      );
+    }
+    return (st && (st.knightId || (st.stats && st.stats.knightId))) || "knight_squire";
+  };
 
   if (type === "student") {
     const oppCode = document.getElementById("qbTargetStudentSelect")?.value;
     if (oppCode && appState.students[oppCode]) {
       opponent = {
         code: oppCode,
-        name: appState.students[oppCode].name || oppCode
+        name: appState.students[oppCode].name || oppCode,
+        knightId: resolveUserKnight(appState.students[oppCode])
       };
     }
   }
 
   const bank = (typeof window !== "undefined" && window.CURRICULUM_BANK) || null;
   const battle = qb.createBattle({
-    creator: { code: user.code, name: user.name },
+    creator: { code: user.code, name: user.name, knightId: resolveUserKnight(user) },
     opponent,
     grade,
     count,
@@ -10394,6 +11027,14 @@ function confirmJoinBattle() {
   // Assign user as player2
   battle.player2.code = user.code;
   battle.player2.name = user.name || "حریف";
+  if (typeof AchievementsCatalog !== "undefined") {
+    battle.player2.knightId = AchievementsCatalog.resolveValidKnightId(
+      user.knightId || (user.stats && user.stats.knightId),
+      user.unlockedAchievements || (user.stats && user.stats.unlockedAchievements) || []
+    );
+  } else {
+    battle.player2.knightId = user.knightId || (user.stats && user.stats.knightId) || "knight_squire";
+  }
   qb.saveBattle(battle);
   qb.syncBattlesWithCloud(appState);
 
@@ -10443,6 +11084,22 @@ function openBattleDetailModal(battleId) {
   const p1 = battle.player1;
   const p2 = battle.player2;
 
+  const resolveScorecardKnight = (slot) => {
+    const profile = (slot && slot.code && appState.students) ? appState.students[String(slot.code)] : null;
+    if (typeof AchievementsCatalog !== "undefined") {
+      const kId = (profile && (profile.knightId || (profile.stats && profile.stats.knightId)))
+        ? AchievementsCatalog.resolveValidKnightId(
+            profile.knightId || (profile.stats && profile.stats.knightId),
+            profile.unlockedAchievements || (profile.stats && profile.stats.unlockedAchievements) || []
+          )
+        : ((slot && slot.knightId) || "knight_squire");
+      return AchievementsCatalog.getKnightAppearance(kId);
+    }
+    return { id: "knight_squire", displayName: "نگهبان پایه", accentColor: "#e2c081", previewUrl: "assets/knights/portraits/portrait_13_dark_hooded.png" };
+  };
+  const p1Knight = resolveScorecardKnight(p1);
+  const p2Knight = resolveScorecardKnight(p2);
+
   let resultTitle = summary.statusText;
   let bannerColor = "var(--text)";
   if (summary.result === "win") bannerColor = "#34d399";
@@ -10475,6 +11132,10 @@ function openBattleDetailModal(battleId) {
     <div class="qb-scorecard-grid">
       <div class="qb-scorecard-side ${battle.winner === 'player1' ? 'is-winner' : ''}">
         <div style="font-size:0.85rem; font-weight:700; color:var(--text);">${p1.name || "بازیکن ۱"}</div>
+        <div class="qb-fighter-knight-chip" style="--knight-accent:${p1Knight.accentColor || '#e2c081'};">
+          <img class="qb-fighter-knight-img" src="${p1Knight.previewUrl}" alt="${p1Knight.displayName}">
+          <span>${p1Knight.displayName}</span>
+        </div>
         <div class="qb-scorecard-val font-pixel">${p1.completed ? toFaDigits(p1.score) : "-"}</div>
         <div class="qb-scorecard-label">پاسخ درست: ${p1.completed ? toFaDigits(p1.correctCount) + ' از ' + toFaDigits(p1.totalQuestions) : "-"}</div>
         <div class="qb-scorecard-label">زمان: ${p1.completed ? toFaDigits(p1.timeSpentSec) + ' ثانیه' : "-"}</div>
@@ -10485,6 +11146,10 @@ function openBattleDetailModal(battleId) {
 
       <div class="qb-scorecard-side ${battle.winner === 'player2' ? 'is-winner' : ''}">
         <div style="font-size:0.85rem; font-weight:700; color:var(--text);">${p2.name || "بازیکن ۲"}</div>
+        <div class="qb-fighter-knight-chip" style="--knight-accent:${p2Knight.accentColor || '#e2c081'};">
+          <img class="qb-fighter-knight-img" src="${p2Knight.previewUrl}" alt="${p2Knight.displayName}">
+          <span>${p2Knight.displayName}</span>
+        </div>
         <div class="qb-scorecard-val font-pixel">${p2.completed ? toFaDigits(p2.score) : "-"}</div>
         <div class="qb-scorecard-label">پاسخ درست: ${p2.completed ? toFaDigits(p2.correctCount) + ' از ' + toFaDigits(p2.totalQuestions) : "-"}</div>
         <div class="qb-scorecard-label">زمان: ${p2.completed ? toFaDigits(p2.timeSpentSec) + ' ثانیه' : "-"}</div>
@@ -10522,6 +11187,11 @@ function renderQuizBattleHub(container, user) {
   const qb = (typeof QuizBattle !== "undefined") ? QuizBattle : null;
   const currentUserCode = (user && user.code) ? user.code : (appState.currentUserCode || "guest");
   const allBattles = qb ? qb.getUserBattles(currentUserCode) : [];
+  if (typeof syncDuelAchievementsForBattle === "function") {
+    allBattles.forEach(b => {
+      if (b && b.status === "completed") syncDuelAchievementsForBattle(b);
+    });
+  }
 
   let filteredBattles = allBattles;
   if (currentQuizBattleTab === "pending") {
@@ -11302,6 +11972,14 @@ function markCardAsSeen(idx = studyIndex) {
   const cardId = getCardId(currentCard, studyStage.id);
   if (!seenIds.has(cardId)) {
     seenIds.add(cardId);
+    const liveUser = appState.students[appState.currentUserCode];
+    if (liveUser && typeof updateStudentCatalogProgress === "function") {
+      const seenMap = { ...(liveUser.seenCards || {}), [getStageKey(studyStage)]: Array.from(seenIds) };
+      updateStudentCatalogProgress(liveUser, (u, cat) => {
+        const afterDay = cat.trackActiveDay(u).nextState;
+        return cat.trackFlashcardSeen(afterDay, seenMap);
+      });
+    }
     const deferTask = typeof requestIdleCallback === "function" ? requestIdleCallback : (cb => setTimeout(cb, 60));
     deferTask(() => {
       persistSeenIds();
@@ -12103,6 +12781,7 @@ function animateCounter(el, start, end, duration = 400, formatter = v => v) {
 function openPersonalProfile() {
   const user = appState.students[appState.currentUserCode];
   if (!user) return;
+  reconcileStudentInPlace(user, { hydrateFromStorage: true });
 
   document.getElementById("profileName").textContent = user.name || "-";
   document.getElementById("profileMajorBadge").textContent = user.major || "-";
@@ -12182,21 +12861,278 @@ function openPersonalProfile() {
     animateCounter(duelWinsEl, 0, duelWins, 400, v => toFaDigits(v ?? 0));
   }
 
-  const pTabStats = document.getElementById("tabProfileStats");
-  const pTabBadges = document.getElementById("tabProfileBadges");
-  const pContentStats = document.getElementById("profileTabContentStats");
-  const pContentBadges = document.getElementById("profileTabContentBadges");
-  if (pTabStats && pTabBadges && pContentStats && pContentBadges) {
-    pTabStats.className = "btn-primary active";
-    pTabBadges.className = "btn-ghost";
-    pContentStats.classList.remove("hidden");
-    pContentBadges.classList.add("hidden");
+  const fbEl = document.getElementById("profileKnightFeedback");
+  if (fbEl) {
+    fbEl.textContent = "";
+    fbEl.className = "knight-feedback-banner hidden";
   }
 
+  switchProfileTab("stats");
+  renderProfileHeroKnight(user);
+  renderProfileKnightsTab(user);
+  renderProfileSectionsCatalog(user);
   renderProfileAchievementsGrid(user);
   showView("viewProfile");
 }
 window.openPersonalProfile = openPersonalProfile;
+
+function switchProfileTab(tabKey = "stats") {
+  const tabs = [
+    { key: "stats", btnId: "tabProfileStats", paneId: "profileTabContentStats" },
+    { key: "knights", btnId: "tabProfileKnights", paneId: "profileTabContentKnights" },
+    { key: "badges", btnId: "tabProfileBadges", paneId: "profileTabContentBadges" }
+  ];
+  tabs.forEach(({ key, btnId, paneId }) => {
+    const btn = document.getElementById(btnId);
+    const pane = document.getElementById(paneId);
+    const active = key === tabKey;
+    if (btn) btn.className = active ? "btn-primary active" : "btn-ghost";
+    if (pane) pane.classList.toggle("hidden", !active);
+  });
+  const viewport = document.querySelector("#viewProfile .profile-tab-viewport");
+  if (viewport) viewport.scrollTop = 0;
+}
+window.switchProfileTab = switchProfileTab;
+
+function buildKnightCardHtml(knight) {
+  const app = knight.appearance || {};
+  const isLocked = !knight.unlocked;
+  const isSelected = Boolean(knight.selected && !isLocked);
+  const stateClass = isLocked ? "is-locked" : (isSelected ? "is-unlocked is-selected" : "is-unlocked");
+  const filterStyle = (!isLocked && app.spriteFilter && app.spriteFilter !== "none")
+    ? `filter:${app.spriteFilter};`
+    : "";
+  const previewSrc = app.previewUrl || "assets/knights/portraits/portrait_13_dark_hooded.png";
+  const fallbackSrc = app.fallbackPortraitUrl || app.fallbackSpriteUrl || "assets/redesign/sprites/frames/knight_r1_c1.png";
+  const badgeText = isLocked
+    ? "قفل"
+    : (isSelected ? "فعال" : (knight.unlockType === "standard" ? "پایه" : "آزاد"));
+  const badgeIcon = isLocked ? "#ic-lock" : (isSelected ? "#ic-check" : `#${app.crestIcon || "ic-helmet"}`);
+  const reqText = isLocked
+    ? (knight.lockReason || "نیازمند تکمیل بخش")
+    : (knight.sectionTitle ? `پاداش «${knight.sectionTitle}»` : "آماده برای نبرد");
+
+  return `
+    <button type="button"
+      class="knight-roster-card ${stateClass}"
+      data-knight-id="${knight.id}"
+      data-unlocked="${isLocked ? "false" : "true"}"
+      data-selected="${isSelected ? "true" : "false"}"
+      style="--knight-accent:${app.accentColor || "#e2c081"};"
+      onclick="selectProfileKnight('${knight.id}')"
+      aria-pressed="${isSelected ? "true" : "false"}"
+      title="${knight.displayName} — ${reqText}">
+      <div class="knight-card-crest-row">
+        <span class="knight-card-badge">
+          <svg class="g-icon ic-12" aria-hidden="true"><use href="${badgeIcon}"></use></svg>
+          <span>${badgeText}</span>
+        </span>
+      </div>
+      <div class="profile-knight-portrait">
+        <img class="profile-knight-portrait-img"
+             src="${previewSrc}"
+             onerror="this.onerror=null;this.src='${fallbackSrc}'"
+             style="${filterStyle}"
+             alt="${knight.displayName}">
+        ${isLocked ? '<span class="knight-portrait-lock" aria-hidden="true"><svg class="g-icon ic-16"><use href="#ic-lock"></use></svg></span>' : ""}
+      </div>
+      <div class="knight-card-name">${knight.displayName}</div>
+      <div class="knight-card-title">${knight.title}</div>
+      <div class="knight-card-req">${reqText}</div>
+    </button>
+  `;
+}
+
+function renderProfileHeroKnight(user) {
+  if (!user || typeof AchievementsCatalog === "undefined") return;
+  const summary = AchievementsCatalog.getProfileCatalogSummary(user);
+  const active = summary.activeKnight || {};
+  const app = active.appearance || AchievementsCatalog.getKnightAppearance(summary.activeKnightId);
+
+  const heroStrip = document.getElementById("profileHeroKnightCard");
+  if (heroStrip) heroStrip.style.setProperty("--knight-accent", app.accentColor || "#e2c081");
+
+  const imgEl = document.getElementById("profileHeroKnightImg");
+  if (imgEl) {
+    imgEl.src = app.previewUrl || "assets/knights/portraits/portrait_13_dark_hooded.png";
+    imgEl.onerror = function() { this.onerror = null; this.src = app.fallbackPortraitUrl || app.fallbackSpriteUrl || "assets/redesign/sprites/frames/knight_r1_c1.png"; };
+    imgEl.style.filter = (app.spriteFilter && app.spriteFilter !== "none") ? app.spriteFilter : "";
+    imgEl.alt = app.displayName || "شوالیه فعال";
+  }
+
+  const nameEl = document.getElementById("profileHeroKnightName");
+  if (nameEl) nameEl.textContent = app.displayName || "نگهبان پایه";
+
+  const titleEl = document.getElementById("profileHeroKnightTitle");
+  if (titleEl) titleEl.textContent = app.title || "";
+}
+window.renderProfileHeroKnight = renderProfileHeroKnight;
+
+function renderProfileKnightsTab(user) {
+  if (!user || typeof AchievementsCatalog === "undefined") return;
+  const summary = AchievementsCatalog.getProfileCatalogSummary(user);
+  const active = summary.activeKnight || {};
+  const app = active.appearance || AchievementsCatalog.getKnightAppearance(summary.activeKnightId);
+
+  const bannerEl = document.getElementById("profileActiveKnightBanner");
+  if (bannerEl) bannerEl.style.setProperty("--knight-accent", app.accentColor || "#e2c081");
+
+  const bannerImg = document.getElementById("profileBannerKnightImg");
+  if (bannerImg) {
+    bannerImg.src = app.previewUrl || "assets/knights/portraits/portrait_13_dark_hooded.png";
+    bannerImg.onerror = function() { this.onerror = null; this.src = app.fallbackPortraitUrl || app.fallbackSpriteUrl || "assets/redesign/sprites/frames/knight_r1_c1.png"; };
+    bannerImg.style.filter = (app.spriteFilter && app.spriteFilter !== "none") ? app.spriteFilter : "";
+    bannerImg.alt = app.displayName || "شوالیه انتخاب‌شده";
+  }
+
+  const bannerName = document.getElementById("profileBannerKnightName");
+  if (bannerName) bannerName.textContent = app.displayName || "نگهبان پایه";
+
+  const bannerTitle = document.getElementById("profileBannerKnightTitle");
+  if (bannerTitle) bannerTitle.textContent = app.title || "";
+
+  const bannerCount = document.getElementById("profileBannerKnightCount");
+  if (bannerCount) {
+    bannerCount.textContent = `${toFaDigits(summary.totalUnlockedKnights)} از ${toFaDigits(summary.totalKnights)} شوالیه آزاد شده`;
+  }
+
+  const stdCount = document.getElementById("standardKnightsCount");
+  if (stdCount) stdCount.textContent = `${toFaDigits(summary.standardKnights.length)} شوالیه`;
+
+  const rewCount = document.getElementById("rewardKnightsCount");
+  if (rewCount) {
+    const unlockedRewards = summary.rewardKnights.filter(k => k.unlocked).length;
+    rewCount.textContent = `${toFaDigits(unlockedRewards)} از ${toFaDigits(summary.rewardKnights.length)} آزاد`;
+  }
+
+  const stdGrid = document.getElementById("profileStandardKnightsGrid");
+  if (stdGrid) stdGrid.innerHTML = summary.standardKnights.map(buildKnightCardHtml).join("");
+
+  const rewGrid = document.getElementById("profileRewardKnightsGrid");
+  if (rewGrid) rewGrid.innerHTML = summary.rewardKnights.map(buildKnightCardHtml).join("");
+}
+window.renderProfileKnightsTab = renderProfileKnightsTab;
+
+function renderProfileSectionsCatalog(user) {
+  if (!user || typeof AchievementsCatalog === "undefined") return;
+  const summary = AchievementsCatalog.getProfileCatalogSummary(user);
+
+  const counterEl = document.getElementById("profileCatalogSummaryCounter");
+  if (counterEl) {
+    counterEl.textContent = `${summary.totalUnlockedAchievements}/${summary.totalAchievements}`;
+  }
+
+  const container = document.getElementById("profileSectionsCatalog");
+  if (!container) return;
+
+  container.innerHTML = summary.sections.map((sec) => {
+    const rk = sec.rewardKnight || {};
+    const rkApp = rk.appearance || {};
+    const rewardStateText = rk.unlocked
+      ? (rk.selected ? `${rk.displayName} (فعال)` : `پاداش: ${rk.displayName} (آزاد)`)
+      : `پاداش: ${rk.displayName} (قفل • ${toFaDigits(sec.completedCount)}/${toFaDigits(sec.total)})`;
+    const rewardIcon = rk.unlocked ? "#ic-unlock" : "#ic-lock";
+
+    const milestonesHtml = sec.milestones.map((m) => {
+      const progressText = m.id === "speed_thunderbolt"
+        ? (m.unlocked ? "تکمیل شد" : "۰ از ۱")
+        : `${toFaDigits(m.currentValue)}${m.unitSuffix} / ${toFaDigits(m.targetValue)}${m.unitSuffix}`;
+
+      return `
+        <div class="ach-milestone-row ${m.unlocked ? "is-unlocked" : "is-locked"}" data-achievement-id="${m.id}">
+          <div class="ach-milestone-top">
+            <div class="ach-milestone-name-wrap">
+              <svg class="g-icon ic-12" aria-hidden="true"><use href="${m.unlocked ? "#ic-check" : "#ic-star"}"></use></svg>
+              <span class="ach-milestone-title">${m.displayTitle || m.title}</span>
+            </div>
+            <span class="ach-milestone-count">${progressText}</span>
+          </div>
+          <div class="ach-milestone-desc">${m.description}</div>
+          <div class="ach-progress-track">
+            <div class="ach-progress-fill" style="width:${m.progressPct}%;"></div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div class="ach-section-card ${sec.knightUnlocked ? "is-complete" : ""}" data-section-id="${sec.id}">
+        <div class="ach-section-head">
+          <div class="ach-section-title-group">
+            <span class="ach-section-title">${sec.title} (${toFaDigits(sec.completedCount)}/${toFaDigits(sec.total)})</span>
+            <span class="ach-section-sub">${sec.subtitle}</span>
+          </div>
+          <button type="button"
+            class="ach-reward-pill ${rk.unlocked ? "is-unlocked" : "is-locked"}"
+            style="--knight-accent:${rkApp.accentColor || "#e2c081"};"
+            onclick="switchProfileTab('knights'); ${rk.unlocked ? `selectProfileKnight('${rk.id}')` : `showLockedSectionKnightHint('${rk.id}')`}"
+            title="${rewardStateText}">
+            <svg class="g-icon ic-12" aria-hidden="true"><use href="${rewardIcon}"></use></svg>
+            <span>${rewardStateText}</span>
+          </button>
+        </div>
+        <div class="ach-milestone-list">${milestonesHtml}</div>
+      </div>
+    `;
+  }).join("");
+}
+window.renderProfileSectionsCatalog = renderProfileSectionsCatalog;
+
+function showLockedSectionKnightHint(knightId) {
+  const user = appState.students[appState.currentUserCode];
+  if (!user || typeof AchievementsCatalog === "undefined") return;
+  const res = AchievementsCatalog.selectStudentKnight(user, knightId);
+  const fb = document.getElementById("profileKnightFeedback");
+  if (fb && res && res.message) {
+    fb.textContent = res.message;
+    fb.className = "knight-feedback-banner is-locked";
+  }
+}
+window.showLockedSectionKnightHint = showLockedSectionKnightHint;
+
+function selectProfileKnight(knightId) {
+  const user = appState.students[appState.currentUserCode];
+  if (!user || typeof AchievementsCatalog === "undefined") return false;
+
+  reconcileStudentInPlace(user, { hydrateFromStorage: true });
+  const result = AchievementsCatalog.selectStudentKnight(user, knightId);
+  const fb = document.getElementById("profileKnightFeedback");
+
+  if (!result || !result.ok) {
+    if (typeof playWrongSound === "function") playWrongSound();
+    if (fb) {
+      fb.textContent = (result && result.message) || "امکان انتخاب این شوالیه وجود ندارد.";
+      fb.className = "knight-feedback-banner is-locked";
+    }
+    return false;
+  }
+
+  user.knightId = result.knightId;
+  user.stats = Object.assign({}, user.stats || {}, result.nextState.stats || {}, {
+    knightId: result.knightId
+  });
+
+  flushSaveLocal();
+  saveLocal();
+  flushCloudSync();
+  syncStudentToCloud(user);
+
+  if (typeof applySelectedKnightToArena === "function") {
+    applySelectedKnightToArena(user);
+  }
+  renderProfileHeroKnight(user);
+  renderProfileKnightsTab(user);
+  renderProfileSectionsCatalog(user);
+
+  if (fb) {
+    const app = result.appearance || AchievementsCatalog.getKnightAppearance(result.knightId);
+    fb.textContent = `شوالیه «${app.displayName}» انتخاب و ذخیره شد.`;
+    fb.className = "knight-feedback-banner is-ok";
+  }
+  if (typeof playSelectSound === "function") playSelectSound();
+  return true;
+}
+window.selectProfileKnight = selectProfileKnight;
 
 function renderProfileAchievementsGrid(user) {
   if (!user.achievements) user.achievements = [];
@@ -12277,6 +13213,20 @@ function openPublicProfile(code) {
 
   document.getElementById("pubProfileName").textContent = student.name || "بی‌نام";
   document.getElementById("pubProfileMajor").textContent = student.major || "-";
+
+  const pubKnightNameEl = document.getElementById("pubProfileKnightName");
+  const pubKnightIconEl = document.getElementById("pubProfileKnightIcon");
+  const pubKnightBadgeEl = document.getElementById("pubProfileKnightBadge");
+  if (typeof AchievementsCatalog !== "undefined" && pubKnightNameEl) {
+    const validId = AchievementsCatalog.resolveValidKnightId(
+      student.knightId || (student.stats && student.stats.knightId),
+      student.unlockedAchievements || (student.stats && student.stats.unlockedAchievements) || []
+    );
+    const kApp = AchievementsCatalog.getKnightAppearance(validId);
+    pubKnightNameEl.textContent = kApp.displayName || "نگهبان پایه";
+    if (pubKnightIconEl) pubKnightIconEl.setAttribute("href", `#${kApp.crestIcon || "ic-helmet"}`);
+    if (pubKnightBadgeEl) pubKnightBadgeEl.style.color = kApp.accentColor || "#dfba78";
+  }
 
   const score = getStudentTotalScore(student);
   document.getElementById("pubProfileScore").textContent = `${score} XP`;
@@ -12731,10 +13681,223 @@ function sampleHellDeck(userMistakes) {
 // ==========================================
 // BATTLE ARENA & CHARACTER STATE CONTROLLER (v3.6-visual)
 // ==========================================
+function applySelectedKnightToArena(userOverride, explicitKnightId = null, fighterLabel = null) {
+  const user = userOverride || (typeof appState !== "undefined" && appState.students && appState.students[appState.currentUserCode]) || null;
+  let validId = "knight_squire";
+  let appearance = {
+    id: "knight_squire",
+    displayName: "نگهبان پایه",
+    title: "شوالیه تازه‌کار",
+    accentColor: "#e2c081",
+    crestIcon: "ic-helmet",
+    spriteUrl: "assets/redesign/sprites/knight_x2.webp",
+    previewUrl: "assets/knights/portraits/portrait_13_dark_hooded.png",
+    fallbackSpriteUrl: "assets/sprites/spr_knight_idle.png",
+    fallbackPortraitUrl: "assets/redesign/sprites/frames/knight_r1_c1.png",
+    spriteMeta: { cell_w: 140, cell_h: 126, floor_y: 124, cols: 4, rows: 4 },
+    spriteFilter: "none"
+  };
+
+  if (typeof AchievementsCatalog !== "undefined") {
+    const duelStage = (typeof currentStage !== "undefined" && currentStage && currentStage.isQuizBattle) ? currentStage : null;
+    const unlocked = (user && (user.unlockedAchievements || (user.stats && user.stats.unlockedAchievements))) || [];
+    const candidate = explicitKnightId || (duelStage && duelStage.playerKnightId) || (user && (user.knightId || (user.stats && user.stats.knightId)));
+    validId = user
+      ? AchievementsCatalog.resolveValidKnightId(candidate, unlocked)
+      : (AchievementsCatalog.getKnightById(String(candidate || "").trim()) ? String(candidate).trim() : "knight_squire");
+    appearance = AchievementsCatalog.getKnightAppearance(validId);
+  }
+  const activeFighterLabel = fighterLabel || ((typeof currentStage !== "undefined" && currentStage && currentStage.isQuizBattle) ? currentStage.playerName : null);
+
+  const kActor = document.getElementById("knightActor");
+  const kSprite = document.getElementById("knightSprite");
+  const kImg = document.getElementById("knightSpriteImg");
+  const tag = document.getElementById("arenaKnightTag");
+  const tagName = document.getElementById("arenaKnightTagName");
+  const tagIcon = document.getElementById("arenaKnightTagIcon");
+  const playerChip = document.getElementById("arenaPlayerChip");
+
+  const tintFilter = (appearance.spriteFilter && appearance.spriteFilter !== "none")
+    ? appearance.spriteFilter
+    : "";
+  const spriteUrl = appearance.spriteUrl || "assets/redesign/sprites/knight_x2.webp";
+  const fallbackSheetUrl = appearance.fallbackSpriteUrl || "assets/redesign/sprites/knight_x2.webp";
+  const defaultMeta = (typeof DEFAULT_SPRITE_METAS !== "undefined" && DEFAULT_SPRITE_METAS.knight)
+    ? DEFAULT_SPRITE_METAS.knight
+    : { cell_w: 140, cell_h: 126, floor_y: 124, cols: 4, rows: 4 };
+  const kMeta = appearance.spriteMeta || ((typeof SPRITE_METAS !== "undefined" && SPRITE_METAS.knight) ? SPRITE_METAS.knight : defaultMeta);
+
+  if (kActor) {
+    kActor.setAttribute("data-knight-id", appearance.id);
+    kActor.style.setProperty("--knight-accent", appearance.accentColor || "#e2c081");
+  }
+  if (kSprite) {
+    kSprite.setAttribute("data-knight-id", appearance.id);
+    kSprite.style.filter = tintFilter
+      ? `${tintFilter} drop-shadow(0 2px 0 rgba(0, 0, 0, 0.75))`
+      : "drop-shadow(0 2px 0 rgba(0, 0, 0, 0.75))";
+    if (kActor && typeof applySpriteMetaToActor === "function") {
+      applySpriteMetaToActor(kActor, kSprite, kMeta, spriteUrl, true, false);
+    } else {
+      const cw = kMeta.cell_w || 126;
+      const ch = kMeta.cell_h || 126;
+      kSprite.style.width = `${cw}px`;
+      kSprite.style.height = `${ch}px`;
+      kSprite.style.backgroundImage = `url('${spriteUrl}')`;
+      kSprite.style.backgroundSize = `${cw * 4}px ${ch * 4}px`;
+      kSprite.style.setProperty("--cell-w", `${cw}px`);
+      kSprite.style.setProperty("--cell-h", `${ch}px`);
+    }
+    if (typeof Image !== "undefined" && spriteUrl !== fallbackSheetUrl) {
+      try {
+        const probe = new Image();
+        probe.onerror = function() {
+          if (kSprite.getAttribute("data-knight-id") === appearance.id) {
+            if (kActor && typeof applySpriteMetaToActor === "function") {
+              applySpriteMetaToActor(kActor, kSprite, defaultMeta, fallbackSheetUrl, true, false);
+            } else {
+              kSprite.style.backgroundImage = `url('${fallbackSheetUrl}')`;
+            }
+          }
+        };
+        probe.src = spriteUrl;
+      } catch (_) {}
+    }
+  }
+  if (kImg) {
+    kImg.setAttribute("data-knight-id", appearance.id);
+    kImg.alt = appearance.displayName || "شوالیه نبرد";
+    kImg.style.filter = tintFilter;
+    kImg.src = appearance.previewUrl || appearance.fallbackPortraitUrl || "assets/redesign/sprites/frames/knight_r1_c1.png";
+    kImg.onerror = function() {
+      this.onerror = null;
+      this.src = "assets/sprites/spr_knight_idle.png";
+    };
+  }
+  if (tag) {
+    tag.classList.remove("hidden");
+    tag.setAttribute("data-knight-id", appearance.id);
+    tag.style.setProperty("--knight-accent", appearance.accentColor || "#e2c081");
+  }
+  if (tagName) {
+    const baseName = appearance.displayName || "نگهبان پایه";
+    tagName.textContent = activeFighterLabel ? `${activeFighterLabel} • ${baseName}` : baseName;
+  }
+  if (tagIcon) {
+    tagIcon.setAttribute("href", `#${appearance.crestIcon || "ic-helmet"}`);
+  }
+  if (playerChip) {
+    playerChip.title = `${(user && user.name) || activeFighterLabel || "شوالیه"} • ${appearance.displayName}`;
+  }
+  return appearance;
+}
+window.applySelectedKnightToArena = applySelectedKnightToArena;
+
+function applyDuelOpponentKnightToArena(opponentKnightId, opponentName = "حریف") {
+  let appearance = {
+    id: "knight_squire",
+    displayName: "نگهبان پایه",
+    title: "شوالیه تازه‌کار",
+    accentColor: "#e2c081",
+    crestIcon: "ic-helmet",
+    spriteUrl: "assets/redesign/sprites/knight_x2.webp",
+    previewUrl: "assets/knights/portraits/portrait_13_dark_hooded.png",
+    fallbackSpriteUrl: "assets/redesign/sprites/knight_x2.webp",
+    fallbackPortraitUrl: "assets/redesign/sprites/frames/knight_r1_c1.png",
+    spriteMeta: { cell_w: 140, cell_h: 126, floor_y: 124, cols: 4, rows: 4 },
+    spriteFilter: "none"
+  };
+
+  if (typeof AchievementsCatalog !== "undefined") {
+    const cleanCandidate = String(opponentKnightId || "").trim();
+    const resolvedId = (cleanCandidate && AchievementsCatalog.getKnightById(cleanCandidate))
+      ? cleanCandidate
+      : "knight_squire";
+    appearance = AchievementsCatalog.getKnightAppearance(resolvedId);
+  }
+
+  const enemyActor = document.getElementById("roadObstacle");
+  const enemySprite = document.getElementById("enemySprite");
+  const enemyImg = document.getElementById("obstacleSpriteImg");
+  const oppTag = document.getElementById("arenaOpponentTag");
+  const oppTagName = document.getElementById("arenaOpponentTagName");
+  const oppTagIcon = document.getElementById("arenaOpponentTagIcon");
+
+  const spriteUrl = appearance.spriteUrl || "assets/redesign/sprites/knight_x2.webp";
+  const fallbackSheetUrl = "assets/redesign/sprites/knight_x2.webp";
+  const defaultMeta = { cell_w: 140, cell_h: 126, floor_y: 124, cols: 4, rows: 4 };
+  const oppMeta = appearance.spriteMeta || { cell_w: 126, cell_h: 126, floor_y: 124, cols: 4, rows: 4 };
+
+  if (enemyActor) {
+    enemyActor.className = "road-obstacle arena-enemy is-duel-knight";
+    enemyActor.style.display = "flex";
+    enemyActor.setAttribute("data-knight-id", appearance.id);
+    enemyActor.style.setProperty("--knight-accent", appearance.accentColor || "#e2c081");
+  }
+  if (enemySprite) {
+    enemySprite.classList.remove("hidden");
+    enemySprite.setAttribute("data-knight-id", appearance.id);
+    enemySprite.style.filter = "drop-shadow(0 2px 0 rgba(0, 0, 0, 0.75))";
+    if (enemyActor && typeof applySpriteMetaToActor === "function") {
+      // Opponent knight stands on the left, facing right (scale(1, 1)) directly toward player knight.
+      applySpriteMetaToActor(enemyActor, enemySprite, oppMeta, spriteUrl, false, false, 1);
+    } else {
+      const cw = oppMeta.cell_w || 126;
+      const ch = oppMeta.cell_h || 126;
+      enemySprite.style.width = `${cw}px`;
+      enemySprite.style.height = `${ch}px`;
+      enemySprite.style.backgroundImage = `url('${spriteUrl}')`;
+      enemySprite.style.backgroundSize = `${cw * 4}px ${ch * 4}px`;
+      enemySprite.style.setProperty("--cell-w", `${cw}px`);
+      enemySprite.style.setProperty("--cell-h", `${ch}px`);
+      enemySprite.style.transform = "scale(1, 1)";
+    }
+    if (typeof Image !== "undefined" && spriteUrl !== fallbackSheetUrl) {
+      try {
+        const probe = new Image();
+        probe.onerror = function() {
+          if (enemySprite.getAttribute("data-knight-id") === appearance.id) {
+            if (enemyActor && typeof applySpriteMetaToActor === "function") {
+              applySpriteMetaToActor(enemyActor, enemySprite, defaultMeta, fallbackSheetUrl, false, false, 1);
+            } else {
+              enemySprite.style.backgroundImage = `url('${fallbackSheetUrl}')`;
+            }
+          }
+        };
+        probe.src = spriteUrl;
+      } catch (_) {}
+    }
+  }
+  if (enemyImg) {
+    enemyImg.setAttribute("data-knight-id", appearance.id);
+    enemyImg.alt = appearance.displayName || "شوالیه حریف";
+    enemyImg.src = appearance.previewUrl || appearance.fallbackPortraitUrl || "assets/redesign/sprites/frames/knight_r1_c1.png";
+    enemyImg.onerror = function() {
+      this.onerror = null;
+      this.src = "assets/sprites/spr_knight_idle.png";
+    };
+  }
+  if (oppTag) {
+    oppTag.classList.remove("hidden");
+    oppTag.setAttribute("data-knight-id", appearance.id);
+    oppTag.style.setProperty("--knight-accent", appearance.accentColor || "#e2c081");
+  }
+  if (oppTagName) {
+    const cleanOppName = String(opponentName || "حریف").trim();
+    oppTagName.textContent = `${cleanOppName} • ${appearance.displayName}`;
+  }
+  if (oppTagIcon) {
+    oppTagIcon.setAttribute("href", `#${appearance.crestIcon || "ic-swords"}`);
+  }
+  return appearance;
+}
+window.applyDuelOpponentKnightToArena = applyDuelOpponentKnightToArena;
+
 function setKnightState(state) {
   const kImg = document.getElementById("knightSpriteImg");
   const kActor = document.getElementById("knightActor");
   if (!kImg || !kActor) return;
+  applySelectedKnightToArena();
   kActor.classList.remove("knight-walk-bob", "knight-damage-fx");
   kImg.classList.remove("knight-idle-breathe", "knight-attack-lunge");
 
@@ -12984,6 +14147,80 @@ function showAchievementToast(title) {
     toast.classList.add("hidden");
   }, 3500);
 }
+
+function updateStudentCatalogProgress(user, updaterFn) {
+  if (!user || typeof AchievementsCatalog === "undefined" || typeof updaterFn !== "function") {
+    return null;
+  }
+  const result = updaterFn(user, AchievementsCatalog);
+  if (!result || !result.nextState) return null;
+
+  user.unlockedAchievements = result.unlockedAchievements;
+  user.unlockedKnights = result.unlockedKnights;
+  if (typeof AchievementsCatalog.resolveValidKnightId === "function") {
+    user.knightId = AchievementsCatalog.resolveValidKnightId(user.knightId || (user.stats && user.stats.knightId), result.unlockedAchievements);
+  }
+  user.stats = Object.assign({}, user.stats || {}, result.nextState.stats || {}, {
+    knightId: user.knightId || "knight_squire"
+  });
+  if (user.code && typeof AchievementsCatalog.saveAccountCatalogToStorage === "function") {
+    AchievementsCatalog.saveAccountCatalogToStorage(user);
+  }
+
+  const hasNewUnlock =
+    (result.newlyUnlockedAchievements && result.newlyUnlockedAchievements.length > 0) ||
+    (result.newlyUnlockedKnights && result.newlyUnlockedKnights.length > 0);
+
+  if (hasNewUnlock) {
+    scheduleSaveLocal(450);
+    scheduleCloudSync(user, 1500);
+    if (typeof showAchievementToast === "function") {
+      (result.newlyUnlockedAchievements || []).forEach(id => {
+        const def = AchievementsCatalog.getAchievementById(id);
+        if (def) showAchievementToast(def.title);
+      });
+      (result.newlyUnlockedKnights || []).forEach(knightId => {
+        const kDef = AchievementsCatalog.getKnightById(knightId);
+        if (kDef) showAchievementToast(`شوالیه جدید: ${kDef.name}`);
+      });
+    }
+  }
+  return result;
+}
+window.updateStudentCatalogProgress = updateStudentCatalogProgress;
+
+function syncDuelAchievementsForBattle(battle) {
+  if (!battle || battle.status !== "completed" || typeof AchievementsCatalog === "undefined") return;
+  const participants = [
+    { key: "player1", player: battle.player1 },
+    { key: "player2", player: battle.player2 }
+  ];
+  const totalQ = Math.max(1, (battle.questions && battle.questions.length) || 10);
+
+  participants.forEach(({ key, player }) => {
+    if (!player || !player.completed || !player.code || player.code === "bot_ai_opponent") return;
+    const student = appState.students && appState.students[player.code];
+    if (!student) return;
+    const qCount = Math.max(1, (player.answers && player.answers.length) || totalQ);
+    const correct = Number(player.correctCount) || 0;
+    const accuracyPct = Math.round((correct / qCount) * 100);
+    const won = battle.winner === key;
+    const tied = battle.winner === "tie";
+
+    updateStudentCatalogProgress(student, (u, cat) => {
+      const afterDay = cat.trackActiveDay(u).nextState;
+      return cat.trackDuelCompletion(afterDay, {
+        battleId: battle.id,
+        won,
+        tied,
+        accuracyPct,
+        correctCount: correct,
+        totalQuestions: qCount
+      });
+    });
+  });
+}
+window.syncDuelAchievementsForBattle = syncDuelAchievementsForBattle;
 
 
 // ==========================================
@@ -13339,7 +14576,14 @@ async function loadSpriteMeta(name) {
 window.loadSpriteMeta = loadSpriteMeta;
 
 async function preloadArenaSprites(world = 1) {
-  const knightSrc = 'assets/redesign/sprites/knight_x2.webp';
+  let knightSrc = 'assets/redesign/sprites/knight_x2.webp';
+  if (typeof AchievementsCatalog !== "undefined" && typeof appState !== "undefined") {
+    const u = appState.students && appState.students[appState.currentUserCode];
+    const unlocked = (u && (u.unlockedAchievements || (u.stats && u.stats.unlockedAchievements))) || [];
+    const kId = AchievementsCatalog.resolveValidKnightId(u && (u.knightId || (u.stats && u.stats.knightId)), unlocked);
+    const kApp = AchievementsCatalog.getKnightAppearance(kId);
+    if (kApp && kApp.spriteUrl) knightSrc = kApp.spriteUrl;
+  }
   const enemySrc = `assets/redesign/sprites/enemy_w${world}_x2.webp`;
   const bgSrc = `assets/redesign/bg_w${world}.webp`;
 
@@ -13439,11 +14683,21 @@ function setupArenaEnemy(stage) {
 
   document.body.setAttribute("data-world", w);
 
-  const isBoss = (w === 4);
+  const isDuelStage = Boolean(stage && stage.isQuizBattle);
+  const isBoss = (w === 4 && !isDuelStage);
   const kMeta = SPRITE_METAS.knight || DEFAULT_SPRITE_METAS.knight;
 
   if (knightActor && knightSprite) {
-    applySpriteMetaToActor(knightActor, knightSprite, kMeta, "assets/redesign/sprites/knight_x2.webp", true, false);
+    const duelPlayerLabel = isDuelStage ? (stage.playerName || "شما") : null;
+    const activeApp = (typeof applySelectedKnightToArena === "function")
+      ? applySelectedKnightToArena(null, isDuelStage ? stage.playerKnightId : null, duelPlayerLabel)
+      : null;
+    const knightSheetUrl = (activeApp && activeApp.spriteUrl) || "assets/redesign/sprites/knight_x2.webp";
+    const activeMeta = (activeApp && activeApp.spriteMeta) || kMeta;
+    applySpriteMetaToActor(knightActor, knightSprite, activeMeta, knightSheetUrl, true, false);
+    if (typeof applySelectedKnightToArena === "function") {
+      applySelectedKnightToArena(null, isDuelStage ? stage.playerKnightId : null, duelPlayerLabel);
+    }
     playSprite(knightSprite, 0, { fps: 5, loop: true });
   }
 
@@ -13451,22 +14705,39 @@ function setupArenaEnemy(stage) {
     stageScene.className = "stage-wrapper glass-card--active gf";
   }
 
-  if (enemySprite) enemySprite.classList.remove("hidden");
-  const enemySpriteKey = `enemy_w${w}`;
-  const eMeta = SPRITE_METAS[enemySpriteKey] || DEFAULT_SPRITE_METAS[enemySpriteKey] || DEFAULT_SPRITE_METAS.enemy_w1;
-
-  if (enemyActor && enemySprite) {
-    enemyActor.className = "road-obstacle arena-enemy" + (isBoss ? " is-boss" : "");
-    enemyActor.style.display = "flex";
-    applySpriteMetaToActor(enemyActor, enemySprite, eMeta, `assets/redesign/sprites/${enemySpriteKey}_x2.webp`, false, isBoss, w);
-    playSprite(enemySprite, 0, { fps: 5, loop: true });
-  }
-
-  loadSpriteMeta(enemySpriteKey).then(loadedMeta => {
-    if (loadedMeta && (loadedMeta.cell_w !== eMeta.cell_w || loadedMeta.cell_h !== eMeta.cell_h || loadedMeta.floor_y !== eMeta.floor_y)) {
-      applySpriteMetaToActor(enemyActor, enemySprite, loadedMeta, `assets/redesign/sprites/${enemySpriteKey}_x2.webp`, false, isBoss, w);
+  if (isDuelStage) {
+    const oppKnightId = stage.opponentKnightId || "knight_squire";
+    const oppDisplayName = stage.enemyName || "حریف";
+    if (typeof applyDuelOpponentKnightToArena === "function") {
+      applyDuelOpponentKnightToArena(oppKnightId, oppDisplayName);
     }
-  });
+    if (enemySprite) {
+      playSprite(enemySprite, 0, { fps: 5, loop: true });
+    }
+  } else {
+    const oppTag = document.getElementById("arenaOpponentTag");
+    if (oppTag) oppTag.classList.add("hidden");
+
+    if (enemySprite) enemySprite.classList.remove("hidden");
+    const enemySpriteKey = `enemy_w${w}`;
+    const eMeta = SPRITE_METAS[enemySpriteKey] || DEFAULT_SPRITE_METAS[enemySpriteKey] || DEFAULT_SPRITE_METAS.enemy_w1;
+
+    if (enemyActor && enemySprite) {
+      enemyActor.className = "road-obstacle arena-enemy" + (isBoss ? " is-boss" : "");
+      enemyActor.style.display = "flex";
+      enemyActor.removeAttribute("data-knight-id");
+      enemySprite.removeAttribute("data-knight-id");
+      applySpriteMetaToActor(enemyActor, enemySprite, eMeta, `assets/redesign/sprites/${enemySpriteKey}_x2.webp`, false, isBoss, w);
+      playSprite(enemySprite, 0, { fps: 5, loop: true });
+    }
+
+    loadSpriteMeta(enemySpriteKey).then(loadedMeta => {
+      if (currentStage && currentStage.isQuizBattle) return;
+      if (loadedMeta && (loadedMeta.cell_w !== eMeta.cell_w || loadedMeta.cell_h !== eMeta.cell_h || loadedMeta.floor_y !== eMeta.floor_y)) {
+        applySpriteMetaToActor(enemyActor, enemySprite, loadedMeta, `assets/redesign/sprites/${enemySpriteKey}_x2.webp`, false, isBoss, w);
+      }
+    });
+  }
 
   updateEnemyHP();
 }
@@ -13520,7 +14791,18 @@ function startQuizBattle(battle, playerRole = "auto") {
   const isP1 = String(battle.player1.code) === String(user.code);
   const myPlayer = isP1 ? battle.player1 : battle.player2;
   const oppPlayer = isP1 ? battle.player2 : battle.player1;
-  const oppName = oppPlayer ? (oppPlayer.name || "حریف") : "حریف";
+  const resolvedKnights = (typeof qb.resolveDuelKnights === "function")
+    ? qb.resolveDuelKnights(battle, user, appState && appState.students)
+    : {
+        playerKnightId: (user && user.knightId) || (myPlayer && myPlayer.knightId) || "knight_squire",
+        opponentKnightId: (oppPlayer && oppPlayer.knightId) || "knight_squire",
+        playerName: user.name || "شما",
+        opponentName: (oppPlayer && oppPlayer.name) || "حریف"
+      };
+  if (myPlayer && resolvedKnights.playerKnightId && !myPlayer.knightId) {
+    myPlayer.knightId = resolvedKnights.playerKnightId;
+  }
+  const oppName = resolvedKnights.opponentName || (oppPlayer ? (oppPlayer.name || "حریف") : "حریف");
 
   const questions = (battle.questions && battle.questions.length > 0)
     ? battle.questions
@@ -13535,6 +14817,9 @@ function startQuizBattle(battle, playerRole = "auto") {
     theme: "hell",
     isHellMix: true,
     isQuizBattle: true,
+    playerName: resolvedKnights.playerName || user.name || "شما",
+    playerKnightId: resolvedKnights.playerKnightId || "knight_squire",
+    opponentKnightId: resolvedKnights.opponentKnightId || "knight_squire",
     enemyName: oppName,
     words: questions.map(q => ({
       word: q.word,
@@ -13593,6 +14878,12 @@ function startQuizBattle(battle, playerRole = "auto") {
   document.getElementById("arenaCounter").textContent = `${masteredCount}/${totalInitialWords}`;
   showView("viewArena");
   setupArenaEnemy(currentStage);
+  if (typeof applySelectedKnightToArena === "function") {
+    applySelectedKnightToArena(user, currentStage.playerKnightId, currentStage.playerName || user.name || "شما");
+  }
+  if (typeof applyDuelOpponentKnightToArena === "function") {
+    applyDuelOpponentKnightToArena(currentStage.opponentKnightId, oppName);
+  }
   startArenaAmbient(4);
   renderNextQuizQuestion();
 }
@@ -14124,6 +15415,19 @@ function handleQuizBattleAnswer(selectedBtn, isCorrect, item, allBtns) {
     if (knightEl) playSprite(knightEl, 3, { fps: 8, loop: false });
   }
 
+  const battleUser = appState.students && appState.students[appState.currentUserCode];
+  if (battleUser && typeof updateStudentCatalogProgress === "function") {
+    updateStudentCatalogProgress(battleUser, (u, cat) => {
+      const afterDay = cat.trackActiveDay(u).nextState;
+      return cat.trackQuizAnswer(afterDay, {
+        isCorrect: Boolean(isCorrect),
+        responseTimeMs: answerDurationMs,
+        item,
+        stage: currentStage
+      });
+    });
+  }
+
   updateComboBadge(comboCount);
   document.getElementById("arenaCounter").textContent = `${masteredCount}/${totalInitialWords}`;
   updateEnemyHP();
@@ -14138,27 +15442,32 @@ function handleQuizBattleAnswer(selectedBtn, isCorrect, item, allBtns) {
 }
 
 function awardDuelWinIfNeeded(battle) {
-  if (!battle || battle.status !== "completed" || battle.xpAwarded) return;
-  const winner = battle.winner;
-  const winnerCode = winner === "player1" 
-    ? (battle.player1 && battle.player1.code) 
-    : winner === "player2" 
-      ? (battle.player2 && battle.player2.code) 
-      : null;
+  if (!battle || battle.status !== "completed") return;
+  if (!battle.xpAwarded) {
+    const winner = battle.winner;
+    const winnerCode = winner === "player1" 
+      ? (battle.player1 && battle.player1.code) 
+      : winner === "player2" 
+        ? (battle.player2 && battle.player2.code) 
+        : null;
 
-  if (winnerCode && winnerCode !== "bot_ai_opponent" && appState.students && appState.students[winnerCode]) {
-    const winnerStudent = appState.students[winnerCode];
-    winnerStudent.duelWins = (Number(winnerStudent.duelWins) || 0) + 1;
-    winnerStudent.xp = (Number(winnerStudent.xp) || 0) + 30;
-    if (typeof syncStudentData === "function") {
-      syncStudentData(winnerCode);
+    if (winnerCode && winnerCode !== "bot_ai_opponent" && appState.students && appState.students[winnerCode]) {
+      const winnerStudent = appState.students[winnerCode];
+      winnerStudent.duelWins = (Number(winnerStudent.duelWins) || 0) + 1;
+      winnerStudent.xp = (Number(winnerStudent.xp) || 0) + 30;
+      if (typeof syncStudentData === "function") {
+        syncStudentData(winnerCode);
+      }
     }
+    battle.xpAwarded = true;
+    if (typeof QuizBattle !== "undefined" && QuizBattle.saveBattle) {
+      QuizBattle.saveBattle(battle);
+    }
+    if (typeof saveState === "function") saveState();
   }
-  battle.xpAwarded = true;
-  if (typeof QuizBattle !== "undefined" && QuizBattle.saveBattle) {
-    QuizBattle.saveBattle(battle);
+  if (typeof syncDuelAchievementsForBattle === "function") {
+    syncDuelAchievementsForBattle(battle);
   }
-  if (typeof saveState === "function") saveState();
 }
 window.awardDuelWinIfNeeded = awardDuelWinIfNeeded;
 
@@ -14169,11 +15478,30 @@ function completeQuizBattle() {
   const elapsedSec = Math.max(1, Math.round((Date.now() - battleStartTime) / 1000));
 
   if (qb && activeQuizBattle) {
+    const activeKnightId = (typeof AchievementsCatalog !== "undefined")
+      ? AchievementsCatalog.resolveValidKnightId(
+          user.knightId || (user.stats && user.stats.knightId),
+          user.unlockedAchievements || (user.stats && user.stats.unlockedAchievements) || []
+        )
+      : (user.knightId || "knight_squire");
     qb.submitPlayerResult(activeQuizBattle, user.code, {
       answers: quizBattleAnswers,
       timeSpentSec: elapsedSec,
-      playerName: user.name
+      playerName: user.name,
+      knightId: activeKnightId
     });
+    if (appState.students && appState.students[user.code] && typeof updateStudentCatalogProgress === "function") {
+      const battleTotal = Math.max(1, quizBattleAnswers.length);
+      const battleCorrect = quizBattleAnswers.filter(a => a && a.isCorrect).length;
+      updateStudentCatalogProgress(appState.students[user.code], (u, cat) => {
+        const afterDay = cat.trackActiveDay(u).nextState;
+        return cat.trackRoundCompletion(afterDay, {
+          correctCount: battleCorrect,
+          totalAnswers: battleTotal,
+          durationSec: elapsedSec
+        });
+      });
+    }
     awardDuelWinIfNeeded(activeQuizBattle);
     qb.syncBattlesWithCloud(appState);
     openBattleDetailModal(activeQuizBattle.id);
@@ -14226,6 +15554,18 @@ function handleQuizAnswer(selectedBtn, isCorrect, item, allBtns) {
 
     const ansDuration = Date.now() - currentQuestionRenderTime;
     stageCorrectCount++;
+
+    if (user && typeof updateStudentCatalogProgress === "function") {
+      updateStudentCatalogProgress(user, (u, cat) => {
+        const afterDay = cat.trackActiveDay(u).nextState;
+        return cat.trackQuizAnswer(afterDay, {
+          isCorrect: true,
+          responseTimeMs: ansDuration,
+          item,
+          stage: currentStage
+        });
+      });
+    }
 
     if (ansDuration < 3000) {
       quickDrawStreak++;
@@ -14326,6 +15666,19 @@ function handleQuizAnswer(selectedBtn, isCorrect, item, allBtns) {
     stageMistakesCount++;
     quickDrawStreak = 0;
     updateComboBadge();
+
+    if (user && typeof updateStudentCatalogProgress === "function") {
+      const wrongDuration = currentQuestionRenderTime ? (Date.now() - currentQuestionRenderTime) : 0;
+      updateStudentCatalogProgress(user, (u, cat) => {
+        const afterDay = cat.trackActiveDay(u).nextState;
+        return cat.trackQuizAnswer(afterDay, {
+          isCorrect: false,
+          responseTimeMs: wrongDuration,
+          item,
+          stage: currentStage
+        });
+      });
+    }
 
     playWrongSound();
 
@@ -14530,6 +15883,16 @@ function completeStageVictory() {
     durationSec,
     quickDrawStreak
   });
+  if (typeof updateStudentCatalogProgress === "function") {
+    updateStudentCatalogProgress(user, (u, cat) => {
+      const afterDay = cat.trackActiveDay(u).nextState;
+      return cat.trackRoundCompletion(afterDay, {
+        correctCount: stageCorrectCount,
+        totalAnswers,
+        durationSec
+      });
+    });
+  }
 
   if (typeof AudioEngine !== "undefined" && typeof AudioEngine.handleBattleVictory === "function") {
     AudioEngine.handleBattleVictory({ fadeMs: 600 });
@@ -15102,24 +16465,23 @@ if (btnLbNext) {
   });
 }
 
-// Profile Tab Switcher
+// Profile Tab Switcher (Stats | Knights | Achievements)
 const pTabStats = document.getElementById("tabProfileStats");
+const pTabKnights = document.getElementById("tabProfileKnights");
 const pTabBadges = document.getElementById("tabProfileBadges");
-const pContentStats = document.getElementById("profileTabContentStats");
-const pContentBadges = document.getElementById("profileTabContentBadges");
-if (pTabStats && pTabBadges && pContentStats && pContentBadges) {
-  pTabStats.addEventListener("click", () => {
-    pTabStats.className = "btn-primary active";
-    pTabBadges.className = "btn-ghost";
-    pContentStats.classList.remove("hidden");
-    pContentBadges.classList.add("hidden");
-  });
-  pTabBadges.addEventListener("click", () => {
-    pTabStats.className = "btn-ghost";
-    pTabBadges.className = "btn-primary active";
-    pContentStats.classList.add("hidden");
-    pContentBadges.classList.remove("hidden");
-  });
+const btnQuickSwitchKnight = document.getElementById("btnQuickSwitchKnight");
+
+if (pTabStats) {
+  pTabStats.addEventListener("click", () => switchProfileTab("stats"));
+}
+if (pTabKnights) {
+  pTabKnights.addEventListener("click", () => switchProfileTab("knights"));
+}
+if (pTabBadges) {
+  pTabBadges.addEventListener("click", () => switchProfileTab("badges"));
+}
+if (btnQuickSwitchKnight) {
+  btnQuickSwitchKnight.addEventListener("click", () => switchProfileTab("knights"));
 }
 
 document.getElementById("btnCloseLeaderboard")?.addEventListener("click", goBackToMap);

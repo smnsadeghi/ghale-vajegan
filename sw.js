@@ -25,7 +25,10 @@
 // const CACHE_NAME = 'shovalie-vajeha-v1.1.7';
 // const CACHE_NAME = 'shovalie-vajeha-v1.1.8';
 // const CACHE_NAME = 'shovalie-vajeha-v1.1.9';
-const CACHE_NAME = 'shovalie-vajeha-v6.0.2';
+// const CACHE_NAME = 'shovalie-vajeha-v6.0.5';
+// const CACHE_NAME = 'shovalie-vajeha-v6.0.6';
+// const CACHE_NAME = 'shovalie-vajeha-v6.0.7';
+const CACHE_NAME = 'shovalie-vajeha-v6.0.8';
 const ASSETS = [
   './',
   './index.html',
@@ -39,6 +42,7 @@ const ASSETS = [
   './favicon-32.png',
   './data/curriculum_bank.js',
   './js/quiz_battle.js',
+  './js/achievements.js',
   './audio/engine.js',
   './audio/battle_effects.js',
   './audio/tracks/battle.js',
@@ -53,7 +57,33 @@ const ASSETS = [
   './assets/redesign/bg_w3.webp',
   './assets/redesign/bg_w4.webp',
   './assets/redesign/sprites/knight_x2.webp',
+  './assets/redesign/sprites/frames/knight_r1_c1.png',
   './assets/redesign/sprites/knight_meta.json',
+  './assets/knights/portraits/portrait_01_lightning.png',
+  './assets/knights/portraits/portrait_02_book.png',
+  './assets/knights/portraits/portrait_03_orange_stripe.png',
+  './assets/knights/portraits/portrait_04_red_crest.png',
+  './assets/knights/portraits/portrait_05_tan_cloak.png',
+  './assets/knights/portraits/portrait_06_horned.png',
+  './assets/knights/portraits/portrait_07_crown_blue.png',
+  './assets/knights/portraits/portrait_08_crusader.png',
+  './assets/knights/portraits/portrait_09_scout.png',
+  './assets/knights/portraits/portrait_10_crimson_king.png',
+  './assets/knights/portraits/portrait_11_purple_winged.png',
+  './assets/knights/portraits/portrait_12_mossy.png',
+  './assets/knights/portraits/portrait_13_dark_hooded.png',
+  './assets/knights/sheets/01_lightning_sheet.png',
+  './assets/knights/sheets/02_book_sheet.png',
+  './assets/knights/sheets/03_orange_stripe_sheet.png',
+  './assets/knights/sheets/04_red_crest_sheet.png',
+  './assets/knights/sheets/05_tan_cloak_sheet.png',
+  './assets/knights/sheets/06_horned_sheet.png',
+  './assets/knights/sheets/07_crown_blue_sheet.png',
+  './assets/knights/sheets/08_crusader_sheet.png',
+  './assets/knights/sheets/09_scout_sheet.png',
+  './assets/knights/sheets/10_crimson_king_sheet.png',
+  './assets/knights/sheets/11_purple_winged_sheet.png',
+  './assets/knights/sheets/12_mossy_sheet.png',
   './assets/redesign/sprites/enemy_w1_x2.webp',
   './assets/redesign/sprites/enemy_w1_meta.json',
   './assets/redesign/sprites/enemy_w2_x2.webp',
