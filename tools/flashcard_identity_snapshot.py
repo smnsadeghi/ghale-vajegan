@@ -304,13 +304,16 @@ def new_page(browser, width, height):
 
 
 def open_study(page, base_url):
-    page.goto(f"{base_url}/index.html?guest", wait_until="load")
+    page.goto(f"{base_url}/index.html?guest", wait_until="domcontentloaded", timeout=60000)
     page.wait_for_function(
         "typeof window.appState !== 'undefined' && typeof window.openStudyMode === 'function'",
         timeout=20000,
     )
     try:
-        page.evaluate("() => document.fonts.ready.then(() => true)")
+        page.evaluate(
+            "() => Promise.race([document.fonts.ready,"
+            " new Promise((resolve) => setTimeout(resolve, 15000))]).then(() => true)"
+        )
     except Exception:
         pass
     info = page.evaluate(OPEN_STUDY_JS)
