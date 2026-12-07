@@ -44,7 +44,7 @@ describe('Streamlined Silky-Smooth Flashcard Suite', () => {
   });
 
   it('6. Tap flips front to back, exposes meanings, and marks card seen', () => {
-    assert.ok(html.includes('totalDx < 18 && totalDy < 18'), 'Maintains relaxed tap threshold');
+    assert.ok(html.includes('const TAP_SLOP_PX = 12;') && html.includes('totalDx < TAP_SLOP_PX && totalDy < TAP_SLOP_PX'), 'Tap stays inside the 12px slop per axis');
     assert.ok(html.includes('isCardFlipped = !isCardFlipped;'), 'Toggles card flip state');
     assert.ok(html.includes('card.style.transform = isCardFlipped ? "rotateY(180deg)" : "rotateY(0deg)";'), '3D transforms card between 0 and 180 deg');
     assert.ok(html.includes('markCardAsSeen(studyIndex);'), 'Marks card seen on flip');

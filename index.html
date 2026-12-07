@@ -7072,11 +7072,15 @@
       .study-tutorial-swipe-track {
         display: none !important;
       }
+      /* Reduced motion keeps transforms instant but preserves the ~120ms
+         opacity crossfade when the card changes. */
       .study-card-box,
       .study-card-face,
       .study-card-deck-stack,
       .study-bottom-sheet .study-sheet-panel {
-        transition-duration: 0.01ms !important;
+        transition-property: opacity !important;
+        transition-duration: 120ms !important;
+        transition-timing-function: ease !important;
       }
     }
 
@@ -12372,6 +12376,12 @@ let pointerStartY = 0;
 let pointerStartTime = 0;
 let currentDx = 0;
 let isAnimatingSwipe = false;
+
+// F3 gesture contract: travel distance plus release speed decide the gesture.
+const SWIPE_DISTANCE_PX = 64;   // a plain horizontal swipe
+const SWIPE_FLICK_PX = 28;      // a short flick only counts ...
+const SWIPE_FLICK_SPEED = 0.5;  // ... when released at 0.5px/ms or faster
+const TAP_SLOP_PX = 12;         // a tap may not travel further than this per axis
 let dragRafId = null;
 let pendingPointerX = 0;
 let pendingPointerY = 0;
@@ -12402,7 +12412,9 @@ function updateDragTransform() {
       const rotate = isReduced ? 0 : Math.max(-8, Math.min(8, (dx / 220) * 8));
       if (card) {
         card.style.transform = `translateX(${dx}px) rotate(${rotate}deg) rotateY(${flipRot}deg)`;
-        card.style.opacity = `${Math.max(0.65, 1 - Math.abs(dx) / 480)}`;
+        // The dragged card stays fully opaque so the stacked card's word can
+        // never show through; opacity is animated only by the fly-out.
+        card.style.opacity = "1";
       }
 
       // Stack Card 1 subtly scales up as user drags left
@@ -12428,9 +12440,8 @@ function updateDragTransform() {
       if (studyIndex > 0) {
         // Current card stays centered, subtle dimming as incoming card slides in from left
         if (card) {
-          const dim = Math.max(0.7, 1 - (dx / 300) * 0.3);
           card.style.transform = `translateX(0px) rotateY(${flipRot}deg)`;
-          card.style.opacity = `${dim.toFixed(2)}`;
+          card.style.opacity = "1";
         }
 
         // Previous card enters from outside left towards center
@@ -12450,7 +12461,7 @@ function updateDragTransform() {
           const inX = Math.min(0, -cardW + (dx * 1.15));
           const inRot = isReduced ? 0 : Math.max(-6, -6 + (6 * progress));
           incoming.style.transform = `translateX(${inX.toFixed(1)}px) rotate(${inRot.toFixed(1)}deg)`;
-          incoming.style.opacity = `${Math.min(1, 0.75 + progress * 0.25).toFixed(2)}`;
+          incoming.style.opacity = "1";
         }
       } else {
         // Boundary: Already on first card -> resistive rubber-band
@@ -12494,6 +12505,7 @@ function onCardPointerDown(e) {
   if (deck1) deck1.classList.add("is-dragging");
 
   card.style.transition = "none";
+  card.style.opacity = "1";
   card.style.cursor = "grabbing";
   try { card.setPointerCapture(e.pointerId); } catch (_) {}
 }
@@ -12527,6 +12539,10 @@ const finishPointer = (e) => {
     deck1.classList.remove("is-dragging");
   }
 
+  // Every pointer gesture is resolved here, so the trailing synthetic click
+  // (and a cancelled pointer) must never flip the card on its own.
+  lastPointerTapTime = Date.now();
+
   // If browser cancelled pointer (e.g. vertical scroll on meanings), snap back cleanly without flipping
   if (e && e.type === "pointercancel") {
     springBackCard(false);
@@ -12544,19 +12560,19 @@ const finishPointer = (e) => {
 
   const totalDx = Math.abs(directDx);
   const totalDy = Math.abs(directDy);
-  const dragDuration = Date.now() - pointerStartTime;
+  const dragDuration = Math.max(1, Date.now() - pointerStartTime);
+  const speed = totalDx / dragDuration; // px per ms
 
-  // Tap & swipe distinguished with movement threshold
-  const isTap = (totalDx < 18 && totalDy < 18) || (totalDx < 22 && totalDy < 22 && dragDuration < 280);
+  // A tap may not travel further than 12px on either axis.
+  const isTap = totalDx < TAP_SLOP_PX && totalDy < TAP_SLOP_PX;
 
-  // Swipe Check (High sensitivity: 30px threshold or fast flick)
-  const isSwipeLeft = (currentDx < -30) || (currentDx < -55) || (currentDx < -20 && dragDuration < 320);
-  const isSwipeRight = (currentDx > 30) || (currentDx > 55) || (currentDx > 20 && dragDuration < 320);
+  // A swipe needs 64px of travel, or a 28px flick released at 0.5px/ms or faster.
+  const isSwipeLeft = directDx <= -SWIPE_DISTANCE_PX || (directDx <= -SWIPE_FLICK_PX && speed >= SWIPE_FLICK_SPEED);
+  const isSwipeRight = directDx >= SWIPE_DISTANCE_PX || (directDx >= SWIPE_FLICK_PX && speed >= SWIPE_FLICK_SPEED);
 
   // Horizontal swipe navigation works on BOTH front and back faces
   if (studyDeck && studyDeck.length > 1) {
     if (isSwipeLeft) {
-      lastPointerTapTime = Date.now(); // Suppress trailing synthetic click
       // Dragged Left -> Next Card (RTL)
       if (studyIndex < studyDeck.length - 1) {
         flyCardAndAdvance(1);
@@ -12566,7 +12582,6 @@ const finishPointer = (e) => {
         return;
       }
     } else if (isSwipeRight) {
-      lastPointerTapTime = Date.now(); // Suppress trailing synthetic click
       // Dragged Right -> Prev Card (RTL)
       if (studyIndex > 0) {
         flyCardAndAdvance(-1);
@@ -12579,13 +12594,11 @@ const finishPointer = (e) => {
   }
 
   if (isSwipeLeft || isSwipeRight) {
-    lastPointerTapTime = Date.now();
     springBackCard(true);
     return;
   }
 
   if (isTap) {
-    lastPointerTapTime = Date.now();
     const incoming = document.getElementById("studyCardIncoming");
     if (incoming && incoming.style.display !== "none") {
       incoming.style.display = "none";
@@ -12667,8 +12680,10 @@ function flyCardAndAdvance(dir) {
 
   const isReducedMotion = typeof window !== "undefined" && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (isReducedMotion) {
+    // No travel: the card crossfades out over 120ms, swaps, then fades back in.
+    const REDUCED_FADE_MS = 120;
     if (curCard) {
-      curCard.style.transition = "opacity 0.08s ease";
+      curCard.style.transition = `opacity ${REDUCED_FADE_MS}ms ease`;
       curCard.style.opacity = "0";
     }
     window.__studySwipeAnimTimer = setTimeout(() => {
@@ -12684,13 +12699,23 @@ function flyCardAndAdvance(dir) {
         curCard.classList.remove("is-flipped");
         curCard.style.transition = "none";
         curCard.style.transform = "rotateY(0deg)";
-        curCard.style.opacity = "1";
         void curCard.offsetWidth;
       }
       playSelectSound();
       renderStudyCard();
-      isAnimatingSwipe = false;
-    }, 90);
+      const active = document.getElementById("studyCard") || curCard;
+      if (active) {
+        active.style.transition = "none";
+        active.style.opacity = "0";
+        void active.offsetWidth;
+        active.style.transition = `opacity ${REDUCED_FADE_MS}ms ease`;
+        active.style.opacity = "1";
+      }
+      window.__studySwipeAnimTimer = setTimeout(() => {
+        if (active) active.style.transition = "none";
+        isAnimatingSwipe = false;
+      }, REDUCED_FADE_MS);
+    }, REDUCED_FADE_MS);
     return;
   }
 

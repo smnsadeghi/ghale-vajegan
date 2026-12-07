@@ -130,10 +130,11 @@ describe('v5.1.0 Minimalist Gothic UI & Architecture Suite', () => {
       assert.ok(htmlContent.includes('.study-card-back {\n      transform: rotateY(180deg) translateZ(1px);'), 'Must have translateZ on back');
     });
 
-    it('implements touch-action none and relaxed mobile tap threshold', () => {
+    it('implements touch-action none and the distance/speed gesture contract', () => {
       assert.ok(htmlContent.includes('touch-action: none;'), 'Must set touch-action none on card');
-      assert.ok(htmlContent.includes('totalDx < 18 && totalDy < 18'), 'Must relax tap threshold to 18px');
-      assert.ok(htmlContent.includes('currentDx < -55'), 'Must use 55px swipe threshold');
+      assert.ok(htmlContent.includes('totalDx < TAP_SLOP_PX && totalDy < TAP_SLOP_PX'), 'Tap must stay inside the 12px slop');
+      assert.ok(htmlContent.includes('const SWIPE_DISTANCE_PX = 64;'), 'Must use a 64px swipe distance');
+      assert.ok(htmlContent.includes('speed >= SWIPE_FLICK_SPEED'), 'Must also accept a fast 28px flick');
     });
 
     it('renders horizontal study progress dots and updates them dynamically', () => {
