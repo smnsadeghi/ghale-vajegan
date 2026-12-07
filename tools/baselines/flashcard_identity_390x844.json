@@ -1,0 +1,902 @@
+{
+  "generated_at": "2026-12-07T21:53:07+00:00",
+  "source": "tools/flashcard_identity_snapshot.py",
+  "login": "index.html?guest + openStudyMode(getActiveStages()[0])",
+  "stage": {
+    "stageId": "g10_w1_s1",
+    "stageTitle": "واژگان ۰۱",
+    "deckLength": 14,
+    "word": "سفینه",
+    "counter": "1/14",
+    "overlayHidden": true,
+    "viewVisible": true
+  },
+  "cards": {
+    "front": {
+      "state": "front",
+      "faceSelector": "#studyCardFront",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "rootVars": {
+        "--study-card-aspect": "5 / 7",
+        "--study-card-max-w": "min(78vw, 320px)"
+      },
+      "elements": {
+        "card": {
+          "selector": "#studyCardFront #studyCard",
+          "rect": {
+            "x": 30,
+            "y": 193.22,
+            "width": 330,
+            "height": 413.55,
+            "top": 193.22,
+            "right": 360,
+            "bottom": 606.77,
+            "left": 30
+          },
+          "visible": true,
+          "text": "واژه\nسفینه\nبزن تا معنی را ببینی",
+          "styles": {
+            "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+            "background-color": "rgba(0, 0, 0, 0)",
+            "background-image": "none",
+            "border": "0px none rgb(232, 220, 200)",
+            "border-top-width": "0px",
+            "border-style": "none",
+            "border-color": "rgb(232, 220, 200)",
+            "border-radius": "0px",
+            "box-shadow": "none",
+            "padding": "0px",
+            "transition": "transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)",
+            "transition-property": "transform",
+            "transition-duration": "0.36s",
+            "transition-timing-function": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "transform-style": "preserve-3d",
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "aspect-ratio": "5 / 7",
+            "width": "330px",
+            "height": "413.547px",
+            "max-height": "100%",
+            "opacity": "1",
+            "z-index": "5",
+            "overflow": "visible",
+            "touch-action": "auto"
+          }
+        },
+        "frontFace": {
+          "selector": "#studyCardFront #studyCardFront",
+          "rect": {
+            "x": 29.83,
+            "y": 193.01,
+            "width": 330.33,
+            "height": 413.96,
+            "top": 193.01,
+            "right": 360.17,
+            "bottom": 606.97,
+            "left": 29.83
+          },
+          "visible": true,
+          "text": "واژه\nسفینه\nبزن تا معنی را ببینی",
+          "styles": {
+            "background": "linear-gradient(rgb(201, 162, 94), rgb(201, 162, 94)) no-repeat scroll 8px 8px / 6px 6px padding-box border-box, linear-gradient(rgb(201, 162, 94), rgb(201, 162, 94)) no-repeat scroll calc(100% - 8px) 8px / 6px 6px padding-box border-box, linear-gradient(rgb(143, 114, 71), rgb(143, 114, 71)) no-repeat scroll 8px calc(100% - 8px) / 6px 6px padding-box border-box, linear-gradient(rgb(143, 114, 71), rgb(143, 114, 71)) no-repeat scroll calc(100% - 8px) calc(100% - 8px) / 6px 6px padding-box border-box, linear-gradient(rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0) 45%) repeat scroll 0% 0% / auto padding-box border-box, rgb(22, 19, 15) none repeat scroll 0% 0% / auto padding-box border-box",
+            "background-color": "rgb(22, 19, 15)",
+            "background-image": "linear-gradient(rgb(201, 162, 94), rgb(201, 162, 94)), linear-gradient(rgb(201, 162, 94), rgb(201, 162, 94)), linear-gradient(rgb(143, 114, 71), rgb(143, 114, 71)), linear-gradient(rgb(143, 114, 71), rgb(143, 114, 71)), linear-gradient(rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0) 45%), none",
+            "border": "2px solid rgb(5, 4, 3)",
+            "border-top-width": "2px",
+            "border-style": "solid",
+            "border-color": "rgb(5, 4, 3)",
+            "border-radius": "0px",
+            "box-shadow": "rgb(201, 162, 94) 0px -4px 0px 0px, rgb(143, 114, 71) 0px 4px 0px 0px, rgb(143, 114, 71) -4px 0px 0px 0px, rgb(201, 162, 94) 4px 0px 0px 0px, rgb(5, 4, 3) 0px -8px 0px 0px, rgb(5, 4, 3) 8px 0px 0px 0px, rgb(5, 4, 3) -8px 0px 0px 0px, rgb(5, 4, 3) 0px 12px 0px 0px, rgb(47, 38, 28) 0px 4px 0px 0px inset, rgb(12, 10, 8) 0px -4px 0px 0px inset",
+            "padding": "18px 16px",
+            "transition": "all",
+            "transition-property": "all",
+            "transition-duration": "0s",
+            "transition-timing-function": "ease",
+            "transform-style": "preserve-3d",
+            "transform": "matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1)",
+            "aspect-ratio": "auto",
+            "width": "330px",
+            "height": "413.547px",
+            "max-height": "none",
+            "opacity": "1",
+            "z-index": "auto",
+            "overflow": "visible",
+            "touch-action": "none"
+          }
+        },
+        "backFace": {
+          "selector": "#studyCardFront #studyCardBack",
+          "rect": {
+            "x": 30.16,
+            "y": 193.43,
+            "width": 329.67,
+            "height": 413.13,
+            "top": 193.43,
+            "right": 359.84,
+            "bottom": 606.56,
+            "left": 30.16
+          },
+          "visible": true,
+          "text": "",
+          "styles": {
+            "background": "rgb(20, 18, 16) none repeat scroll 0% 0% / auto padding-box border-box",
+            "background-color": "rgb(20, 18, 16)",
+            "background-image": "none",
+            "border": "2px solid rgb(5, 4, 3)",
+            "border-top-width": "2px",
+            "border-style": "solid",
+            "border-color": "rgb(5, 4, 3)",
+            "border-radius": "0px",
+            "box-shadow": "rgb(5, 4, 3) 0px -4px 0px 0px, rgb(5, 4, 3) 0px 4px 0px 0px, rgb(5, 4, 3) -4px 0px 0px 0px, rgb(5, 4, 3) 4px 0px 0px 0px, rgb(47, 38, 28) 0px 4px 0px 0px inset, rgb(12, 10, 8) 0px -4px 0px 0px inset, rgb(35, 28, 20) 4px 0px 0px 0px inset, rgb(35, 28, 20) -4px 0px 0px 0px inset, rgb(5, 4, 3) 0px 8px 0px 0px",
+            "padding": "16px 16px 14px",
+            "transition": "visibility 0s linear 0.18s",
+            "transition-property": "visibility",
+            "transition-duration": "0s",
+            "transition-timing-function": "linear",
+            "transform-style": "preserve-3d",
+            "transform": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, -1, 1)",
+            "aspect-ratio": "auto",
+            "width": "330px",
+            "height": "413.547px",
+            "max-height": "none",
+            "opacity": "1",
+            "z-index": "auto",
+            "overflow": "visible",
+            "touch-action": "pan-y"
+          }
+        },
+        "word": {
+          "selector": "#studyCardFront #studyCardWord",
+          "rect": {
+            "x": 131.25,
+            "y": 376.57,
+            "width": 127.5,
+            "height": 46.84,
+            "top": 376.57,
+            "right": 258.75,
+            "bottom": 423.41,
+            "left": 131.25
+          },
+          "visible": true,
+          "text": "سفینه",
+          "styles": {
+            "font-family": "Vazirmatn, -apple-system, sans-serif",
+            "font-size": "35.997px",
+            "font-weight": "900",
+            "line-height": "46.7961px",
+            "color": "rgb(241, 232, 212)",
+            "text-shadow": "rgb(5, 4, 3) 0px 3px 0px",
+            "letter-spacing": "normal"
+          }
+        },
+        "tag": {
+          "selector": "#studyCardFront #studyCardTag",
+          "rect": {
+            "x": 296.35,
+            "y": 209.03,
+            "width": 43.79,
+            "height": 30.03,
+            "top": 209.03,
+            "right": 340.15,
+            "bottom": 239.06,
+            "left": 296.35
+          },
+          "visible": true,
+          "text": "واژه",
+          "styles": {
+            "font-family": "Vazirmatn, system-ui, -apple-system, sans-serif",
+            "font-size": "13px",
+            "font-weight": "800",
+            "line-height": "normal",
+            "color": "rgb(201, 162, 77)",
+            "background-color": "rgb(30, 26, 20)",
+            "background-image": "none",
+            "border": "2px solid rgb(5, 4, 3)",
+            "border-radius": "0px",
+            "padding": "3px 10px",
+            "position": "absolute",
+            "top": "14px",
+            "right": "18px",
+            "box-shadow": "rgb(61, 51, 40) 0px 2px 0px 0px inset, rgb(12, 10, 8) 0px -2px 0px 0px inset, rgb(5, 4, 3) 0px 2px 0px 0px"
+          }
+        },
+        "pattern": {
+          "selector": "#studyCardFront .study-card-pat",
+          "rect": {
+            "x": 31.84,
+            "y": 195.01,
+            "width": 326.33,
+            "height": 409.96,
+            "top": 195.01,
+            "right": 358.16,
+            "bottom": 604.97,
+            "left": 31.84
+          },
+          "visible": true,
+          "text": "",
+          "styles": {
+            "opacity": "0.04",
+            "background-size": "2px 2px, 2px 2px",
+            "background-image": "repeating-linear-gradient(0deg, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1px, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0) 2px), repeating-linear-gradient(90deg, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1px, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0) 2px)",
+            "background-repeat": "repeat, repeat"
+          }
+        },
+        "meaningItem": {
+          "selector": "#studyCardFront .study-meaning-item",
+          "rect": {
+            "x": 52.14,
+            "y": 390.9,
+            "width": 285.71,
+            "height": 54.13,
+            "top": 390.9,
+            "right": 337.86,
+            "bottom": 445.04,
+            "left": 52.14
+          },
+          "visible": true,
+          "text": "",
+          "styles": {
+            "font-family": "Vazirmatn, -apple-system, sans-serif",
+            "font-size": "18px",
+            "font-weight": "400",
+            "line-height": "34.2px",
+            "color": "rgb(241, 232, 212)",
+            "background-color": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(241, 232, 212)",
+            "border-radius": "0px",
+            "padding": "10px 6px",
+            "margin": "0px",
+            "display": "flex",
+            "gap": "8px",
+            "max-height": "none",
+            "overflow-y": "visible"
+          }
+        },
+        "meaningKey": null,
+        "meaningValue": {
+          "selector": "#studyCardFront .study-meaning-val",
+          "rect": {
+            "x": 58.14,
+            "y": 400.89,
+            "width": 273.73,
+            "height": 34.15,
+            "top": 400.89,
+            "right": 331.86,
+            "bottom": 435.05,
+            "left": 58.14
+          },
+          "visible": true,
+          "text": "",
+          "styles": {
+            "font-family": "Vazirmatn, -apple-system, sans-serif",
+            "font-size": "18px",
+            "font-weight": "400",
+            "line-height": "34.2px",
+            "color": "rgb(241, 232, 212)",
+            "background-color": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(241, 232, 212)",
+            "border-radius": "0px",
+            "padding": "0px",
+            "margin": "0px",
+            "display": "block",
+            "gap": "normal",
+            "max-height": "none",
+            "overflow-y": "visible"
+          }
+        },
+        "hintBlock": {
+          "selector": "#studyCardFront #studyHintBlock",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false,
+          "text": "نکته ادبی",
+          "styles": {
+            "font-family": "Vazirmatn, system-ui, -apple-system, sans-serif",
+            "font-size": "16px",
+            "font-weight": "400",
+            "line-height": "normal",
+            "color": "rgb(232, 220, 200)",
+            "background-color": "rgb(26, 22, 18)",
+            "border": "1px solid rgb(143, 114, 71)",
+            "border-radius": "0px",
+            "padding": "8px 10px",
+            "margin": "6px 0px 0px",
+            "display": "none",
+            "gap": "4px",
+            "max-height": "92px",
+            "overflow-y": "auto"
+          }
+        },
+        "hintHeader": {
+          "selector": "#studyCardFront .study-hint-header",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false,
+          "text": "نکته ادبی",
+          "styles": {
+            "font-family": "Vazirmatn, system-ui, -apple-system, sans-serif",
+            "font-size": "13px",
+            "font-weight": "800",
+            "line-height": "normal",
+            "color": "rgb(201, 162, 77)",
+            "background-color": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(201, 162, 77)",
+            "border-radius": "0px",
+            "padding": "0px",
+            "margin": "0px",
+            "display": "flex",
+            "gap": "6px",
+            "max-height": "none",
+            "overflow-y": "visible"
+          }
+        },
+        "hintText": {
+          "selector": "#studyCardFront #studyHint",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false,
+          "text": "",
+          "styles": {
+            "font-family": "Vazirmatn, system-ui, -apple-system, sans-serif",
+            "font-size": "13px",
+            "font-weight": "400",
+            "line-height": "20.8px",
+            "color": "rgb(163, 150, 130)",
+            "background-color": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(163, 150, 130)",
+            "border-radius": "0px",
+            "padding": "0px",
+            "margin": "0px",
+            "display": "block",
+            "gap": "normal",
+            "max-height": "none",
+            "overflow-y": "visible"
+          }
+        },
+        "flipHint": {
+          "selector": "#studyCardFront #studyFlipHint",
+          "rect": {
+            "x": 31.84,
+            "y": 568.93,
+            "width": 326.33,
+            "height": 20.02,
+            "top": 568.93,
+            "right": 358.16,
+            "bottom": 588.95,
+            "left": 31.84
+          },
+          "visible": true,
+          "text": "بزن تا معنی را ببینی",
+          "styles": {
+            "font-family": "Vazirmatn, system-ui, -apple-system, sans-serif",
+            "font-size": "13px",
+            "font-weight": "700",
+            "line-height": "normal",
+            "color": "rgb(163, 150, 130)",
+            "background-color": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(163, 150, 130)",
+            "border-radius": "0px",
+            "padding": "0px",
+            "margin": "0px",
+            "display": "flex",
+            "gap": "7px",
+            "max-height": "none",
+            "overflow-y": "visible"
+          }
+        },
+        "cardBackWord": {
+          "selector": "#studyCardFront #studyCardBackWord",
+          "rect": {
+            "x": 50.14,
+            "y": 213.25,
+            "width": 45.66,
+            "height": 24.27,
+            "top": 213.25,
+            "right": 95.8,
+            "bottom": 237.52,
+            "left": 50.14
+          },
+          "visible": true,
+          "text": "",
+          "styles": {
+            "font-family": "Vazirmatn, -apple-system, sans-serif",
+            "font-size": "18px",
+            "font-weight": "900",
+            "line-height": "24.3px",
+            "color": "rgb(241, 232, 212)",
+            "text-shadow": "none",
+            "letter-spacing": "normal"
+          }
+        }
+      },
+      "tagOffsetFromCard": {
+        "top": 15.81,
+        "right": 19.85,
+        "bottom": 367.71,
+        "left": 266.35
+      },
+      "derived": {
+        "cardWidth": 330,
+        "cardHeight": 413.55,
+        "cardAspect": 0.8,
+        "deadSpaceAboveCard": 91.22,
+        "deadSpaceBelowCard": 95.23,
+        "cardToNavRowGap": 101.23,
+        "wordFontToCardWidth": 0.109082,
+        "isFlipped": false,
+        "isDragging": false,
+        "deckStackOpacity": "0.377994"
+      }
+    },
+    "back": {
+      "state": "back",
+      "faceSelector": "#studyCardBack",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "rootVars": {
+        "--study-card-aspect": "5 / 7",
+        "--study-card-max-w": "min(78vw, 320px)"
+      },
+      "elements": {
+        "card": {
+          "selector": "#studyCardBack #studyCard",
+          "rect": {
+            "x": 30,
+            "y": 193.22,
+            "width": 330,
+            "height": 413.55,
+            "top": 193.22,
+            "right": 360,
+            "bottom": 606.77,
+            "left": 30
+          },
+          "visible": true,
+          "text": "سفینه\nواژه\nکشتی",
+          "styles": {
+            "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+            "background-color": "rgba(0, 0, 0, 0)",
+            "background-image": "none",
+            "border": "0px none rgb(232, 220, 200)",
+            "border-top-width": "0px",
+            "border-style": "none",
+            "border-color": "rgb(232, 220, 200)",
+            "border-radius": "0px",
+            "box-shadow": "none",
+            "padding": "0px",
+            "transition": "transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)",
+            "transition-property": "transform",
+            "transition-duration": "0.36s",
+            "transition-timing-function": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "transform-style": "preserve-3d",
+            "transform": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)",
+            "aspect-ratio": "5 / 7",
+            "width": "330px",
+            "height": "413.547px",
+            "max-height": "100%",
+            "opacity": "1",
+            "z-index": "5",
+            "overflow": "visible",
+            "touch-action": "pan-y"
+          }
+        },
+        "frontFace": {
+          "selector": "#studyCardBack #studyCardFront",
+          "rect": {
+            "x": 30.16,
+            "y": 193.43,
+            "width": 329.67,
+            "height": 413.13,
+            "top": 193.43,
+            "right": 359.84,
+            "bottom": 606.56,
+            "left": 30.16
+          },
+          "visible": true,
+          "text": "",
+          "styles": {
+            "background": "linear-gradient(rgb(201, 162, 94), rgb(201, 162, 94)) no-repeat scroll 8px 8px / 6px 6px padding-box border-box, linear-gradient(rgb(201, 162, 94), rgb(201, 162, 94)) no-repeat scroll calc(100% - 8px) 8px / 6px 6px padding-box border-box, linear-gradient(rgb(143, 114, 71), rgb(143, 114, 71)) no-repeat scroll 8px calc(100% - 8px) / 6px 6px padding-box border-box, linear-gradient(rgb(143, 114, 71), rgb(143, 114, 71)) no-repeat scroll calc(100% - 8px) calc(100% - 8px) / 6px 6px padding-box border-box, linear-gradient(rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0) 45%) repeat scroll 0% 0% / auto padding-box border-box, rgb(22, 19, 15) none repeat scroll 0% 0% / auto padding-box border-box",
+            "background-color": "rgb(22, 19, 15)",
+            "background-image": "linear-gradient(rgb(201, 162, 94), rgb(201, 162, 94)), linear-gradient(rgb(201, 162, 94), rgb(201, 162, 94)), linear-gradient(rgb(143, 114, 71), rgb(143, 114, 71)), linear-gradient(rgb(143, 114, 71), rgb(143, 114, 71)), linear-gradient(rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0) 45%), none",
+            "border": "2px solid rgb(5, 4, 3)",
+            "border-top-width": "2px",
+            "border-style": "solid",
+            "border-color": "rgb(5, 4, 3)",
+            "border-radius": "0px",
+            "box-shadow": "rgb(201, 162, 94) 0px -4px 0px 0px, rgb(143, 114, 71) 0px 4px 0px 0px, rgb(143, 114, 71) -4px 0px 0px 0px, rgb(201, 162, 94) 4px 0px 0px 0px, rgb(5, 4, 3) 0px -8px 0px 0px, rgb(5, 4, 3) 8px 0px 0px 0px, rgb(5, 4, 3) -8px 0px 0px 0px, rgb(5, 4, 3) 0px 12px 0px 0px, rgb(47, 38, 28) 0px 4px 0px 0px inset, rgb(12, 10, 8) 0px -4px 0px 0px inset",
+            "padding": "18px 16px",
+            "transition": "visibility 0s linear 0.18s",
+            "transition-property": "visibility",
+            "transition-duration": "0s",
+            "transition-timing-function": "linear",
+            "transform-style": "preserve-3d",
+            "transform": "matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1)",
+            "aspect-ratio": "auto",
+            "width": "330px",
+            "height": "413.547px",
+            "max-height": "none",
+            "opacity": "1",
+            "z-index": "auto",
+            "overflow": "visible",
+            "touch-action": "none"
+          }
+        },
+        "backFace": {
+          "selector": "#studyCardBack #studyCardBack",
+          "rect": {
+            "x": 29.83,
+            "y": 193.01,
+            "width": 330.33,
+            "height": 413.96,
+            "top": 193.01,
+            "right": 360.17,
+            "bottom": 606.97,
+            "left": 29.83
+          },
+          "visible": true,
+          "text": "سفینه\nواژه\nکشتی",
+          "styles": {
+            "background": "rgb(20, 18, 16) none repeat scroll 0% 0% / auto padding-box border-box",
+            "background-color": "rgb(20, 18, 16)",
+            "background-image": "none",
+            "border": "2px solid rgb(5, 4, 3)",
+            "border-top-width": "2px",
+            "border-style": "solid",
+            "border-color": "rgb(5, 4, 3)",
+            "border-radius": "0px",
+            "box-shadow": "rgb(5, 4, 3) 0px -4px 0px 0px, rgb(5, 4, 3) 0px 4px 0px 0px, rgb(5, 4, 3) -4px 0px 0px 0px, rgb(5, 4, 3) 4px 0px 0px 0px, rgb(47, 38, 28) 0px 4px 0px 0px inset, rgb(12, 10, 8) 0px -4px 0px 0px inset, rgb(35, 28, 20) 4px 0px 0px 0px inset, rgb(35, 28, 20) -4px 0px 0px 0px inset, rgb(5, 4, 3) 0px 8px 0px 0px",
+            "padding": "16px 16px 14px",
+            "transition": "all",
+            "transition-property": "all",
+            "transition-duration": "0s",
+            "transition-timing-function": "ease",
+            "transform-style": "preserve-3d",
+            "transform": "matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, -1, 1)",
+            "aspect-ratio": "auto",
+            "width": "330px",
+            "height": "413.547px",
+            "max-height": "none",
+            "opacity": "1",
+            "z-index": "auto",
+            "overflow": "visible",
+            "touch-action": "pan-y"
+          }
+        },
+        "word": {
+          "selector": "#studyCardBack #studyCardWord",
+          "rect": {
+            "x": 131.38,
+            "y": 376.62,
+            "width": 127.25,
+            "height": 46.75,
+            "top": 376.62,
+            "right": 258.62,
+            "bottom": 423.37,
+            "left": 131.38
+          },
+          "visible": true,
+          "text": "",
+          "styles": {
+            "font-family": "Vazirmatn, -apple-system, sans-serif",
+            "font-size": "35.997px",
+            "font-weight": "900",
+            "line-height": "46.7961px",
+            "color": "rgb(241, 232, 212)",
+            "text-shadow": "rgb(5, 4, 3) 0px 3px 0px",
+            "letter-spacing": "normal"
+          }
+        },
+        "tag": {
+          "selector": "#studyCardBack #studyCardTagBack",
+          "rect": {
+            "x": 49.85,
+            "y": 211.03,
+            "width": 39.79,
+            "height": 28.03,
+            "top": 211.03,
+            "right": 89.64,
+            "bottom": 239.06,
+            "left": 49.85
+          },
+          "visible": true,
+          "text": "واژه",
+          "styles": {
+            "font-family": "Vazirmatn, system-ui, -apple-system, sans-serif",
+            "font-size": "13px",
+            "font-weight": "800",
+            "line-height": "normal",
+            "color": "rgb(201, 162, 77)",
+            "background-color": "rgb(30, 26, 20)",
+            "background-image": "none",
+            "border": "2px solid rgb(5, 4, 3)",
+            "border-radius": "0px",
+            "padding": "2px 8px",
+            "position": "static",
+            "top": "14px",
+            "right": "18px",
+            "box-shadow": "rgb(61, 51, 40) 0px 2px 0px 0px inset, rgb(12, 10, 8) 0px -2px 0px 0px inset, rgb(5, 4, 3) 0px 2px 0px 0px"
+          }
+        },
+        "pattern": {
+          "selector": "#studyCardBack .study-card-pat",
+          "rect": {
+            "x": 31.84,
+            "y": 195.01,
+            "width": 326.33,
+            "height": 409.96,
+            "top": 195.01,
+            "right": 358.16,
+            "bottom": 604.97,
+            "left": 31.84
+          },
+          "visible": true,
+          "text": "",
+          "styles": {
+            "opacity": "0.04",
+            "background-size": "2px 2px, 2px 2px",
+            "background-image": "repeating-linear-gradient(0deg, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1px, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0) 2px), repeating-linear-gradient(90deg, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 1px, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0) 2px)",
+            "background-repeat": "repeat, repeat"
+          }
+        },
+        "meaningItem": {
+          "selector": "#studyCardBack .study-meaning-item",
+          "rect": {
+            "x": 51.86,
+            "y": 390.88,
+            "width": 286.29,
+            "height": 54.24,
+            "top": 390.88,
+            "right": 338.14,
+            "bottom": 445.12,
+            "left": 51.86
+          },
+          "visible": true,
+          "text": "کشتی",
+          "styles": {
+            "font-family": "Vazirmatn, -apple-system, sans-serif",
+            "font-size": "18px",
+            "font-weight": "400",
+            "line-height": "34.2px",
+            "color": "rgb(241, 232, 212)",
+            "background-color": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(241, 232, 212)",
+            "border-radius": "0px",
+            "padding": "10px 6px",
+            "margin": "0px",
+            "display": "flex",
+            "gap": "8px",
+            "max-height": "none",
+            "overflow-y": "visible"
+          }
+        },
+        "meaningKey": null,
+        "meaningValue": {
+          "selector": "#studyCardBack .study-meaning-val",
+          "rect": {
+            "x": 57.86,
+            "y": 400.89,
+            "width": 274.27,
+            "height": 34.22,
+            "top": 400.89,
+            "right": 332.14,
+            "bottom": 435.11,
+            "left": 57.86
+          },
+          "visible": true,
+          "text": "کشتی",
+          "styles": {
+            "font-family": "Vazirmatn, -apple-system, sans-serif",
+            "font-size": "18px",
+            "font-weight": "400",
+            "line-height": "34.2px",
+            "color": "rgb(241, 232, 212)",
+            "background-color": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(241, 232, 212)",
+            "border-radius": "0px",
+            "padding": "0px",
+            "margin": "0px",
+            "display": "block",
+            "gap": "normal",
+            "max-height": "none",
+            "overflow-y": "visible"
+          }
+        },
+        "hintBlock": {
+          "selector": "#studyCardBack #studyHintBlock",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false,
+          "text": "نکته ادبی",
+          "styles": {
+            "font-family": "Vazirmatn, system-ui, -apple-system, sans-serif",
+            "font-size": "16px",
+            "font-weight": "400",
+            "line-height": "normal",
+            "color": "rgb(232, 220, 200)",
+            "background-color": "rgb(26, 22, 18)",
+            "border": "1px solid rgb(143, 114, 71)",
+            "border-radius": "0px",
+            "padding": "8px 10px",
+            "margin": "6px 0px 0px",
+            "display": "none",
+            "gap": "4px",
+            "max-height": "92px",
+            "overflow-y": "auto"
+          }
+        },
+        "hintHeader": {
+          "selector": "#studyCardBack .study-hint-header",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false,
+          "text": "نکته ادبی",
+          "styles": {
+            "font-family": "Vazirmatn, system-ui, -apple-system, sans-serif",
+            "font-size": "13px",
+            "font-weight": "800",
+            "line-height": "normal",
+            "color": "rgb(201, 162, 77)",
+            "background-color": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(201, 162, 77)",
+            "border-radius": "0px",
+            "padding": "0px",
+            "margin": "0px",
+            "display": "flex",
+            "gap": "6px",
+            "max-height": "none",
+            "overflow-y": "visible"
+          }
+        },
+        "hintText": {
+          "selector": "#studyCardBack #studyHint",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false,
+          "text": "",
+          "styles": {
+            "font-family": "Vazirmatn, system-ui, -apple-system, sans-serif",
+            "font-size": "13px",
+            "font-weight": "400",
+            "line-height": "20.8px",
+            "color": "rgb(163, 150, 130)",
+            "background-color": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(163, 150, 130)",
+            "border-radius": "0px",
+            "padding": "0px",
+            "margin": "0px",
+            "display": "block",
+            "gap": "normal",
+            "max-height": "none",
+            "overflow-y": "visible"
+          }
+        },
+        "flipHint": {
+          "selector": "#studyCardBack #studyFlipHint",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "visible": false,
+          "text": "بزن تا معنی را ببینی",
+          "styles": {
+            "font-family": "Vazirmatn, system-ui, -apple-system, sans-serif",
+            "font-size": "13px",
+            "font-weight": "700",
+            "line-height": "normal",
+            "color": "rgb(163, 150, 130)",
+            "background-color": "rgba(0, 0, 0, 0)",
+            "border": "0px none rgb(163, 150, 130)",
+            "border-radius": "0px",
+            "padding": "0px",
+            "margin": "0px auto",
+            "display": "none",
+            "gap": "7px",
+            "max-height": "none",
+            "overflow-y": "visible"
+          }
+        },
+        "cardBackWord": {
+          "selector": "#studyCardBack #studyCardBackWord",
+          "rect": {
+            "x": 294.4,
+            "y": 212.87,
+            "width": 45.75,
+            "height": 24.32,
+            "top": 212.87,
+            "right": 340.15,
+            "bottom": 237.19,
+            "left": 294.4
+          },
+          "visible": true,
+          "text": "سفینه",
+          "styles": {
+            "font-family": "Vazirmatn, -apple-system, sans-serif",
+            "font-size": "18px",
+            "font-weight": "900",
+            "line-height": "24.3px",
+            "color": "rgb(241, 232, 212)",
+            "text-shadow": "none",
+            "letter-spacing": "normal"
+          }
+        }
+      },
+      "tagOffsetFromCard": {
+        "top": 17.81,
+        "right": 270.36,
+        "bottom": 367.71,
+        "left": 19.85
+      },
+      "derived": {
+        "cardWidth": 330,
+        "cardHeight": 413.55,
+        "cardAspect": 0.8,
+        "deadSpaceAboveCard": 91.22,
+        "deadSpaceBelowCard": 95.23,
+        "cardToNavRowGap": 101.23,
+        "wordFontToCardWidth": 0.109082,
+        "isFlipped": true,
+        "isDragging": false,
+        "deckStackOpacity": "0"
+      }
+    }
+  }
+}
