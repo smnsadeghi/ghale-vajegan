@@ -5976,8 +5976,10 @@
       gap: 8px;
       width: 100%;
       min-height: 52px;
+      /* Fixed height so the 44px back button never changes the chrome height. */
+      height: 52px;
       margin: 0;
-      padding: 6px 10px;
+      padding: 0 10px;
       flex-shrink: 0;
       position: relative;
       z-index: 30;
@@ -6015,7 +6017,7 @@
       padding: 6px 10px;
       border-radius: 0;
       cursor: pointer;
-      min-height: 36px;
+      min-height: 44px;
       box-shadow:
         0 -2px #050403,
         0 2px #050403,
@@ -6037,6 +6039,10 @@
     .study-back-btn:active {
       transform: translateY(2px) scale(0.98);
     }
+    .study-back-btn:focus-visible {
+      outline: 2px solid var(--gold, #c9a24d);
+      outline-offset: 2px;
+    }
     .study-back-btn svg {
       width: 15px;
       height: 15px;
@@ -6056,10 +6062,11 @@
       text-overflow: ellipsis;
     }
     .study-counter {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 10px;
-      line-height: 1;
-      direction: ltr;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.2;
+      direction: rtl;
       unicode-bidi: isolate;
       color: #e2c081;
       background: #1e1a14;
@@ -6072,7 +6079,9 @@
       flex-shrink: 0;
     }
 
-    /* 2. Pixel Square Progress Dots (8px squares, 4px gap, RTL right-to-left) */
+    /* 2. Segmented Progress Bar: one flexible 6px bar per card, RTL, read-only.
+          The container keeps its old outer height (4 + 6 + 4) so the column
+          geometry from F1 is untouched. */
     .study-progress-dots,
     .study-progress-segs {
       display: flex;
@@ -6080,36 +6089,35 @@
       direction: rtl;
       align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 4px;
+      flex-wrap: nowrap;
+      gap: 3px;
       width: 100%;
       flex-shrink: 0;
-      padding: 4px 0 2px;
+      padding: 4px 0;
       box-sizing: border-box;
+      pointer-events: none;
     }
     .study-dot,
     .study-progress-seg.study-dot {
-      flex: 0 0 8px;
-      width: 8px;
-      height: 8px;
+      flex: 1 1 0;
+      min-width: 0;
+      width: auto;
+      height: 6px;
       border-radius: 0;
       background: #26201a;
-      border: 1px solid #050403;
+      border: 0;
       box-sizing: border-box;
-      transition: background 0.18s ease, transform 0.15s ease;
-      cursor: pointer;
+      transition: background 0.18s ease;
+      cursor: default;
     }
     .study-dot.seen,
     .study-progress-seg.study-dot.seen {
       background: var(--world, var(--gold));
-      border-color: #050403;
     }
     .study-dot.current,
     .study-progress-seg.study-dot.current {
       background: #e2c081;
-      border: 1px solid #050403;
       box-shadow: 0 0 0 2px #050403;
-      transform: scale(1.15);
     }
 
     /* Visually Hidden Helper (Screen Readers & Accessibility) */
@@ -6624,12 +6632,20 @@
       justify-content: center;
       gap: 6px;
       border-radius: 0;
+      transition: transform 0.12s ease;
     }
     .study-nav-btn:disabled,
     .study-nav-btn.is-disabled {
-      opacity: 0.4;
+      opacity: 0.5;
       cursor: default;
       pointer-events: none;
+    }
+    .study-nav-btn:not(:disabled):active {
+      transform: scale(0.98);
+    }
+    .study-nav-btn:focus-visible {
+      outline: 2px solid var(--gold, #c9a24d);
+      outline-offset: 2px;
     }
     .study-nav-next-icon {
       transform: scaleX(-1);
@@ -6637,12 +6653,14 @@
 
     /* 4. Battle CTA, centered in the same row as Prev / Next */
     #btnStudyEnterBattle {
+      position: relative;
+      overflow: hidden;
       flex: 1 1 auto;
       min-width: 112px;
       width: auto;
       height: 48px;
       margin: 0;
-      padding: 0 10px;
+      padding: 0 8px;
       white-space: nowrap;
       font-size: 14px;
       font-weight: 900;
@@ -6656,6 +6674,8 @@
       cursor: pointer;
     }
     #btnStudyEnterBattle > span {
+      position: relative;
+      z-index: 1;
       min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -6663,8 +6683,28 @@
     }
     #btnStudyEnterBattle.is-locked {
       color: #d3c6ac;
+      font-size: 13px;
       opacity: 1;
       cursor: pointer;
+    }
+    /* Ghost CTA carries the review progress inside its own frame: the fill grows
+       from the right (RTL) in step with the seen ratio. */
+    #btnStudyEnterBattle.is-locked::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      transform: scaleX(var(--seen-ratio, 0));
+      transform-origin: right center;
+      background: linear-gradient(90deg, rgba(201, 162, 77, 0.34), rgba(201, 162, 77, 0.18));
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    @keyframes studyCtaUnlock {
+      0% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    #btnStudyEnterBattle.is-unlocking {
+      animation: studyCtaUnlock 250ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
     }
 
     /* 5. Bottom Sheet: Locked Notice Modal */
@@ -6790,7 +6830,8 @@
       }
       .study-header {
         min-height: 46px;
-        padding: 4px 8px;
+        height: 46px;
+        padding: 0 8px;
       }
       .study-card-scene {
         padding: 0;
@@ -7019,6 +7060,7 @@
       .study-tutorial-spark,
       .study-tutorial-swipe-track,
       .study-rotate-icon,
+      #btnStudyEnterBattle.is-unlocking,
       #btnStudyEnterBattle:not(.is-locked) {
         animation: none !important;
       }
@@ -7899,11 +7941,11 @@
           <span>بازگشت</span>
         </button>
         <div id="studyStageTitle" class="study-title"></div>
-        <span id="studyCounter" class="study-counter font-pixel" dir="ltr" aria-live="polite" aria-atomic="true">0/0</span>
+        <span id="studyCounter" class="study-counter" aria-live="polite" aria-atomic="true">۰ از ۰</span>
       </div>
 
-      <!-- 2. Segmented Progress Bar (Directly below Top Bar) -->
-      <div id="studyProgressDots" class="study-progress-segs"></div>
+      <!-- 2. Segmented Progress Bar (read-only; the counter announces progress) -->
+      <div id="studyProgressDots" class="study-progress-segs" aria-hidden="true"></div>
 
       <!-- 3. Dedicated Card Deck Scene (Swipe navigation & 5:7 playing card proportions) -->
       <div class="study-card-row">
@@ -8070,9 +8112,8 @@
           <svg class="g-icon ic-14" aria-hidden="true"><use href="#ic-back"></use></svg>
           <span>قبلی</span>
         </button>
-        <button id="btnStudyEnterBattle" type="button" class="btn-ghost btn-full is-locked" aria-label="مرور باقیمانده برای ورود به نبرد">
-          <svg class="g-icon ic-lock-inline" aria-hidden="true"><use href="#ic-lock"></use></svg>
-          <span>مرور باقیمانده</span>
+        <button id="btnStudyEnterBattle" type="button" class="btn-ghost btn-full is-locked" data-locked="true" style="--seen-ratio: 0" aria-label="مرور ۰ از ۰ واژه برای ورود به نبرد">
+          <span>مرور ۰ از ۰</span>
         </button>
         <button id="btnStudyNext" type="button" class="btn-ghost study-nav-btn" aria-label="کارت بعدی" title="کارت بعدی">
           <span>بعدی</span>
@@ -11978,21 +12019,28 @@ function updateStudyBattleButton() {
     : (total === 0 || (total > 0 && seenCount === total));
   const remaining = Math.max(0, total - seenCount);
 
+  const ratio = total > 0 ? Math.min(1, seenCount / total) : 0;
+  const wasLocked = btn.dataset.locked !== "false";
+  btn.style.setProperty("--seen-ratio", String(ratio));
+
   if (canBattle) {
     btn.className = "btn-primary btn-full"; // btn.className = "pixel-btn btn-amber";
     btn.innerHTML = `<span>ورود به نبرد</span>`;
     btn.disabled = false;
     btn.dataset.locked = "false";
     btn.setAttribute("aria-label", "ورود به نبرد");
+    if (wasLocked) {
+      // One-shot nudge the first time the gate opens; re-renders stay still.
+      btn.classList.remove("is-unlocking");
+      void btn.offsetWidth;
+      btn.classList.add("is-unlocking");
+    }
   } else {
     btn.className = "btn-ghost btn-full is-locked"; // btn.className = "pixel-btn btn-slate";
-    btn.innerHTML = `
-      <svg class="g-icon" style="width:16px;height:16px;margin-left:6px;" aria-hidden="true"><use href="#ic-lock"></use></svg>
-      <span>مرور باقیمانده: ${toFaDigits(remaining)} واژه</span>
-    `;
+    btn.innerHTML = `<span>مرور ${toFaDigits(remaining)} از ${toFaDigits(total)}</span>`;
     btn.disabled = false;
     btn.dataset.locked = "true";
-    btn.setAttribute("aria-label", `نبرد قفل است: مرور باقیمانده ${toFaDigits(remaining)} واژه. برای راهنمایی لمس کنید.`);
+    btn.setAttribute("aria-label", `نبرد قفل است: مرور ${toFaDigits(remaining)} از ${toFaDigits(total)} واژه. برای راهنمایی لمس کنید.`);
   }
 }
 
@@ -12165,7 +12213,7 @@ function renderStudyCard() {
     if (btnPrev) { btnPrev.disabled = true; btnPrev.classList.add("is-disabled"); }
     if (btnNext) { btnNext.disabled = true; btnNext.classList.add("is-disabled"); }
     const counter = document.getElementById("studyCounter");
-    if (counter) counter.textContent = "0/0";
+    if (counter) counter.textContent = "۰ از ۰";
     const stageTitle = document.getElementById("studyStageTitle");
     if (stageTitle && studyStage) stageTitle.textContent = (studyStage.title || "").split(":")[0];
     renderStudyProgressDots();
@@ -12216,7 +12264,7 @@ function renderStudyCard() {
   if (studyStage && studyStage.title) {
     document.getElementById("studyStageTitle").textContent = studyStage.title.split(":")[0];
   }
-  document.getElementById("studyCounter").textContent = `${studyIndex + 1}/${studyDeck.length}`;
+  document.getElementById("studyCounter").textContent = `${toFaDigits(studyIndex + 1)} از ${toFaDigits(studyDeck.length)}`;
 
   const tagText = item.tag || (studyStage && studyStage.world === 2 ? "کنایه" : (studyStage && studyStage.world === 3 ? "تاریخ ادبیات" : "واژه"));
   const tagFront = (cardBox && cardBox.querySelector(".study-card-front .study-card-tag")) || document.getElementById("studyCardTag");
@@ -13399,18 +13447,7 @@ document.getElementById("studySheetBackdrop")?.addEventListener("click", () => {
   closeStudyLockedSheet();
 });
 
-document.getElementById("studyProgressDots")?.addEventListener("click", (e) => {
-  const dot = e.target.closest(".study-dot");
-  if (!dot || isAnimatingSwipe || isFlipping) return;
-  if (isTutorialActive) dismissStudyTutorial();
-  const idx = parseInt(dot.dataset.idx, 10);
-  if (!isNaN(idx) && idx >= 0 && idx < (studyDeck ? studyDeck.length : 0) && idx !== studyIndex) {
-    studyIndex = idx;
-    isCardFlipped = false;
-    playSelectSound();
-    renderStudyCard();
-  }
-});
+// The progress bar is read-only: it reports state, navigation stays on Prev/Next.
 
 document.getElementById("btnStudyPrev")?.addEventListener("click", () => {
   if (isAnimatingSwipe || isFlipping) return;
@@ -13445,6 +13482,10 @@ document.getElementById("btnStudyEnterBattle")?.addEventListener("click", () => 
   }
   playSelectSound();
   promptStartBattle(studyStage);
+});
+
+document.getElementById("btnStudyEnterBattle")?.addEventListener("animationend", (e) => {
+  if (e.animationName === "studyCtaUnlock") e.currentTarget.classList.remove("is-unlocking");
 });
 
 // Accessibility: Keyboard Space / Enter to flip card

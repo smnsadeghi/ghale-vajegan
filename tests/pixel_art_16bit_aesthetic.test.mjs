@@ -65,7 +65,9 @@ describe('16-Bit Pixel-Art Aesthetic & Persian Typography Suite', () => {
       assert.ok(htmlContent.includes('.study-card-box > .study-card-front {') && htmlContent.includes('0 -4px #c9a25e,'), 'study-card-front uses gold pixel frame (.gf)');
       assert.ok(htmlContent.includes('.study-card-back {') && htmlContent.includes('transform: rotateY(180deg) translateZ(1px);') && htmlContent.includes('background: var(--surface, #141210);'), 'study-card-back preserves translateZ(1px) and uses dark .surface background');
       assert.ok(htmlContent.includes('font-size: 17px;') && htmlContent.includes('line-height: 1.9;') && htmlContent.includes('border-bottom: 2px dotted var(--border-gold, #8f7247);'), 'study meanings use >=17px font-size, 1.9 line-height, and dotted separator');
-      assert.ok(htmlContent.includes('width: 8px;\n      height: 8px;') && htmlContent.includes('#e2c081') && htmlContent.includes('#ic-key'), 'study progress uses 8px pixel squares and flip hint uses ic-key');
+      const segBlock = htmlContent.slice(htmlContent.indexOf('.study-dot,'), htmlContent.indexOf('.study-dot.seen'));
+      assert.ok(segBlock.includes('flex: 1 1 0;') && segBlock.includes('height: 6px;'), 'study progress uses 6px flexible pixel bars');
+      assert.ok(htmlContent.includes('#e2c081') && htmlContent.includes('#ic-key'), 'study progress keeps the current-card tone and flip hint uses ic-key');
     });
   });
 
