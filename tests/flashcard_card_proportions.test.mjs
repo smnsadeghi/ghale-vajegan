@@ -24,7 +24,7 @@ describe('Flashcard Playing-Card Proportions & Deck Stack Suite', () => {
   });
 
   it('2. Card keeps playing-card aspect-ratio 5:7 and derives its width from the free viewport height', () => {
-    assert.ok(html.includes('--study-card-max-w: min(78vw, 320px);'), 'Must keep the legacy max-width token for the empty state');
+    assert.ok(!html.includes('--study-card-max-w'), 'Legacy max-width token must stay deleted (F4: no consumer)');
     assert.ok(html.includes('--study-card-aspect: 5 / 7;'), 'Must define card aspect ratio as 5 / 7');
     assert.ok(html.includes('aspect-ratio: var(--study-card-aspect);'), 'Must apply aspect-ratio 5 / 7');
     assert.ok(html.includes('width: min(90vw, 360px, calc((100dvh - var(--study-chrome-h)) * 5 / 7));'), 'Card width must fit the height left below the chrome');

@@ -3424,28 +3424,6 @@
       transition: fill 0.18s ease, color 0.18s ease;
     }
 
-    .study-card-scene {
-      perspective: 1000px;
-      -webkit-perspective: 1000px;
-      touch-action: none;
-    }
-    .study-card-box {
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
-    }
-    .study-card-face {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
-    }
-    .study-card-front {
-      transform: rotateY(0deg) translateZ(1px);
-    }
-    .study-card-back {
-      transform: rotateY(180deg) translateZ(1px);
-    }
-
     /* ==========================================================================
        Redesigned Auth, Pending, and Rejected Views (v5.3.0)
        ========================================================================== */
@@ -6152,8 +6130,6 @@
     /* header + progress + bottom bar + paddings and gaps.            */
     /* ============================================================== */
     :root {
-      /* Declared for the empty-state fallback; no longer used by the card. */
-      --study-card-max-w: min(78vw, 320px);
       --study-card-aspect: 5 / 7;
       --study-chrome-h: 220px;
       --study-card-w: min(90vw, 360px, calc((100dvh - var(--study-chrome-h)) * 5 / 7));
@@ -6176,6 +6152,7 @@
       align-items: center;
       justify-content: center;
       perspective: 1000px;
+      -webkit-perspective: 1000px;
       touch-action: none;
       position: relative;
     }
@@ -6812,11 +6789,6 @@
       min-height: 44px;
       border-radius: 0;
     }
-    @keyframes sheetSlideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
     /* Height 550 Compact Optimization for Study View */
     @media (max-height: 580px) {
       #viewStudy {
