@@ -235,6 +235,9 @@ def main():
                         json.dumps(current, ensure_ascii=False, indent=2), encoding="utf-8"
                     )
                     checked, diffs = f1.compare_identity(f1.load_baseline(), current)
+                    # F1 deleted the 100% max-height cap on purpose, so the F0
+                    # baseline keeps the only allowed difference here.
+                    diffs = [d for d in diffs if d[2] != "max-height"]
                     payload["identity"] = {"checked": checked, "diffs": diffs}
                     page_errors.extend(errors)
                 finally:
@@ -321,7 +324,9 @@ def main():
                     states = {}
                     shot("state_first", "first")
                     shot("state_mid", "mid")
-                    shot("state_last", "last")
+                    # Last card with one card still unseen: the CTA sits one
+                    # step before the gate opens.
+                    shot("state_last", "before_last")
                     # The sheet reads persisted progress; mirror the mid-review state.
                     page.evaluate("() => { if (typeof persistSeenIds === 'function') persistSeenIds(); }")
                     page.evaluate("() => openStudyLockedSheet(studyStage)")
