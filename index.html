@@ -7847,7 +7847,7 @@
         </div>
       </form>
     </div>
-    <div class="auth-version font-pixel footer-ver" id="versionTrigger" data-baseline="v5.1.0">v2.0.0</div>
+    <div class="auth-version font-pixel footer-ver" id="versionTrigger" data-baseline="v5.1.0" data-version="v6.0.17">v6.0.17</div>
   </div>
 
   <!-- VIEW 2: MAP & STAGES (WORLD HUBS) -->
@@ -16550,6 +16550,32 @@ document.getElementById("versionTrigger").addEventListener("click", () => {
     }
   }
 });
+
+// Version label follows the deployed service worker cache, so every release shows its own number.
+function setVersionLabel(cacheName) {
+  const el = document.getElementById("versionTrigger");
+  if (!el || !cacheName) return;
+  const match = String(cacheName).match(/v(\d+\.\d+\.\d+)/);
+  if (!match) return;
+  const label = "v" + match[1];
+  el.textContent = label;
+  el.dataset.version = label;
+}
+async function syncVersionLabel() {
+  try {
+    const res = await fetch("./sw.js", { cache: "no-store" });
+    if (!res.ok) return;
+    const text = await res.text();
+    const match = text.match(/^const CACHE_NAME\s*=\s*['"]([^'"]+)['"]/m);
+    if (match) setVersionLabel(match[1]);
+  } catch (err) {
+    /* offline: keep the version written in the HTML */
+  }
+}
+syncVersionLabel();
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.addEventListener("controllerchange", syncVersionLabel);
+}
 
 
 // ==========================================
