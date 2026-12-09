@@ -6187,6 +6187,19 @@
       cursor: grabbing;
     }
 
+    /* Previous-card swipe: a dark layer keeps the stacked card hidden while the
+       current card stays fully opaque and still. */
+    .study-card-box.is-prev-pressing::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #050403;
+      opacity: 0.2;
+      transform: translateZ(3px);
+      pointer-events: none;
+      z-index: 20;
+    }
+
     /* Deck Stack Behind Current Card (TASK 3) */
     .study-card-deck-stack {
       position: absolute;
@@ -6204,7 +6217,8 @@
       opacity: 0 !important;
       visibility: hidden !important;
       pointer-events: none !important;
-      transition: none !important;
+      /* A short opacity fade (never longer than 120ms) keeps the swap honest. */
+      transition: opacity 120ms ease !important;
     }
     .study-card-deck-stack .study-card-back {
       display: none !important;
@@ -12132,6 +12146,8 @@ function springBackCard(smallBounce = false) {
   const deck2 = document.getElementById("studyDeckBack2");
   const incoming = document.getElementById("studyCardIncoming");
 
+  if (curCard) curCard.classList.remove("is-prev-pressing");
+
   if (incoming && incoming.style.display !== "none") {
     incoming.style.transition = "transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.2s ease";
     incoming.style.transform = "translateX(-120%) rotate(-6deg)";
@@ -12655,7 +12671,9 @@ function flyCardAndAdvance(dir) {
     // No travel: the card crossfades out over 120ms, swaps, then fades back in.
     const REDUCED_FADE_MS = 120;
     if (curCard) {
+      // No travel in reduced motion: drop the drag offset in the same frame.
       curCard.style.transition = `opacity ${REDUCED_FADE_MS}ms ease`;
+      curCard.style.transform = isCardFlipped ? "rotateY(180deg)" : "rotateY(0deg)";
       curCard.style.opacity = "0";
     }
     window.__studySwipeAnimTimer = setTimeout(() => {
@@ -12697,27 +12715,38 @@ function flyCardAndAdvance(dir) {
   const flipRot = isCardFlipped ? 180 : 0;
 
   if (dir === 1) {
-    // In RTL: Next (dir === 1) slides left (~250ms fly out)
+    // In RTL: Next (dir === 1) slides left. The card, the stack lift and the
+    // swap share one 260ms timeline, so no frame is left without a card.
     const winW = (typeof window !== "undefined" && window.innerWidth) ? window.innerWidth : 360;
     const flyOutX = -winW * 0.85;
     const flyRot = -10;
+    const FLY_MS = 260;
+
+    // A flipped card hides the stack. Reveal it now (fade <= 120ms) while the
+    // flipped card is still visible and flies out.
+    const sceneEl = document.getElementById("studyCardScene");
+    if (sceneEl) {
+      clearTimeout(window.__studyFlipTimer);
+      sceneEl.classList.remove("is-card-flipped", "is-flipping-card");
+    }
 
     if (curCard) {
-      curCard.style.transition = "transform 0.25s cubic-bezier(0.22, 0.8, 0.36, 1), opacity 0.22s ease-in";
+      // Opacity holds for 100ms, then fades out in step with the swap.
+      curCard.style.transition = `transform ${FLY_MS}ms cubic-bezier(0.22, 0.8, 0.36, 1), opacity 160ms ease-in 100ms`;
       curCard.style.transform = `translateX(${flyOutX}px) rotate(${flyRot}deg) rotateY(${flipRot}deg)`;
       curCard.style.opacity = "0";
     }
 
-    // Stack Card 1 smoothly scales and moves up to take its place (TASK 3)
+    // Stack Card 1 lifts to the final card position during the fly.
     const remaining = studyDeck ? (studyDeck.length - 1 - studyIndex) : 0;
 
     if (deck1 && remaining >= 1) {
-      deck1.style.transition = "transform 0.25s cubic-bezier(0.22, 0.8, 0.36, 1), opacity 0.25s ease";
+      deck1.style.transition = `opacity 120ms ease, transform ${FLY_MS}ms cubic-bezier(0.22, 0.8, 0.36, 1)`;
       deck1.style.transform = "translateY(0px) scale(1) rotate(0deg)";
       deck1.style.opacity = "1";
     }
     if (deck2 && remaining >= 2) {
-      deck2.style.transition = "transform 0.25s cubic-bezier(0.22, 0.8, 0.36, 1), opacity 0.25s ease";
+      deck2.style.transition = `opacity 120ms ease, transform ${FLY_MS}ms cubic-bezier(0.22, 0.8, 0.36, 1)`;
       deck2.style.transform = "translateY(6px) scale(0.97) rotate(-1.5deg)";
       deck2.style.opacity = "0.85";
     }
@@ -12739,26 +12768,42 @@ function flyCardAndAdvance(dir) {
       playSelectSound();
       renderStudyCard();
 
-      // Reset deck cards transition styles
-      if (deck1) {
-        deck1.style.transition = "none";
-        deck1.style.transform = "";
-        deck1.style.opacity = "";
-      }
-      if (deck2) {
-        deck2.style.transition = "none";
-        deck2.style.transform = "";
-        deck2.style.opacity = "";
+      // At this instant deck1 sits exactly under the new card; record the gap
+      // for the swipe test before the stack settles back.
+      const newCard = document.getElementById("studyCard");
+      if (newCard && deck1 && typeof window !== "undefined") {
+        const a = newCard.getBoundingClientRect();
+        const b = deck1.getBoundingClientRect();
+        window.__studySwipeSwap = {
+          at: (typeof performance !== "undefined" ? performance.now() : Date.now()),
+          dir,
+          x: Math.abs(a.x - b.x),
+          y: Math.abs(a.y - b.y),
+          w: Math.abs(a.width - b.width),
+          h: Math.abs(a.height - b.height)
+        };
       }
 
-      if (typeof requestAnimationFrame === "function") {
-        requestAnimationFrame(() => {
-          isAnimatingSwipe = false;
-        });
-      } else {
+      // Let the stack settle behind the new card on the next frame.
+      const settleStack = () => {
+        if (deck1) {
+          deck1.style.transition = "transform 0.16s ease-out, opacity 0.16s ease-out";
+          deck1.style.transform = "";
+          deck1.style.opacity = "";
+        }
+        if (deck2) {
+          deck2.style.transition = "transform 0.16s ease-out, opacity 0.16s ease-out";
+          deck2.style.transform = "";
+          deck2.style.opacity = "";
+        }
         isAnimatingSwipe = false;
+      };
+      if (typeof requestAnimationFrame === "function") {
+        requestAnimationFrame(settleStack);
+      } else {
+        settleStack();
       }
-    }, 250);
+    }, FLY_MS);
   } else {
     // In RTL: Prev (dir === -1)
     // Previous card enters from outside left and slides to center over current card
@@ -12783,10 +12828,13 @@ function flyCardAndAdvance(dir) {
       incoming.style.opacity = "1";
     }
 
-    // Current card stays at center with subtle dimming
+    // Current card stays fully opaque and still. A dark layer (max 0.2) keeps
+    // the stacked card from showing through instead of dimming the card.
     if (curCard) {
-      curCard.style.transition = "opacity 0.22s ease";
-      curCard.style.opacity = "0.7";
+      curCard.classList.add("is-prev-pressing");
+      curCard.style.transition = "opacity 120ms ease, transform 120ms ease";
+      curCard.style.opacity = "1";
+      curCard.style.transform = isCardFlipped ? "translateX(0px) rotateY(180deg)" : "translateX(0px) rotateY(0deg)";
     }
 
     window.__studySwipeAnimTimer = setTimeout(() => {
@@ -12796,7 +12844,7 @@ function flyCardAndAdvance(dir) {
       isFlipping = false;
       const active = document.getElementById("studyCard") || curCard;
       if (active) {
-        active.classList.remove("is-flipped");
+        active.classList.remove("is-flipped", "is-prev-pressing");
         active.style.transition = "none";
         active.style.transform = "rotateY(0deg)";
         active.style.opacity = "1";
@@ -12804,6 +12852,22 @@ function flyCardAndAdvance(dir) {
       }
       playSelectSound();
       renderStudyCard();
+
+      // The incoming card has landed exactly under the new card; record the
+      // gap before it is hidden.
+      const landed = document.getElementById("studyCard");
+      if (landed && incoming && typeof window !== "undefined") {
+        const a = landed.getBoundingClientRect();
+        const b = incoming.getBoundingClientRect();
+        window.__studySwipeSwap = {
+          at: (typeof performance !== "undefined" ? performance.now() : Date.now()),
+          dir,
+          x: Math.abs(a.x - b.x),
+          y: Math.abs(a.y - b.y),
+          w: Math.abs(a.width - b.width),
+          h: Math.abs(a.height - b.height)
+        };
+      }
 
       // Instantly hide incoming card
       if (incoming) {

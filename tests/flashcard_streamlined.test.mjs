@@ -58,7 +58,8 @@ describe('Streamlined Silky-Smooth Flashcard Suite', () => {
     assert.ok(html.includes('translateX(-120%) rotate(-6deg)'), 'Incoming card starts offscreen left');
     // Swipe right (dir === -1) animates incoming card from left into center (translateX(0px))
     assert.ok(html.includes('incoming.style.transform = "translateX(0px) rotate(0deg)";'), 'Incoming card slides to center on swipe right');
-    // Current card stays at center with subtle dimming instead of flying off right
-    assert.ok(html.includes('curCard.style.opacity = "0.7";'), 'Current card dims at center during incoming slide');
+    // Current card stays opaque and still; a dark layer hides the stack instead of dimming it
+    assert.ok(html.includes('curCard.style.opacity = "1";'), 'Current card stays fully opaque during incoming slide');
+    assert.ok(html.includes('is-prev-pressing'), 'Dark layer marks the still card on a previous swipe');
   });
 });
