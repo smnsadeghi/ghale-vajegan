@@ -3424,28 +3424,6 @@
       transition: fill 0.18s ease, color 0.18s ease;
     }
 
-    .study-card-scene {
-      perspective: 1000px;
-      -webkit-perspective: 1000px;
-      touch-action: none;
-    }
-    .study-card-box {
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
-    }
-    .study-card-face {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
-    }
-    .study-card-front {
-      transform: rotateY(0deg) translateZ(1px);
-    }
-    .study-card-back {
-      transform: rotateY(180deg) translateZ(1px);
-    }
-
     /* ==========================================================================
        Redesigned Auth, Pending, and Rejected Views (v5.3.0)
        ========================================================================== */
@@ -5941,7 +5919,7 @@
       box-sizing: border-box;
       justify-content: center;
       align-items: center;
-      padding: 8px 10px 6px;
+      padding: 8px 0 6px;
       overflow: hidden;
     }
 
@@ -5950,12 +5928,22 @@
       flex-direction: column;
       flex: 1;
       min-height: 0;
-      width: 100%;
-      max-width: 420px;
+      /* One shared column width: header, progress, card row and the bottom
+         control bar all match the card, so every left/right edge lines up. */
+      width: var(--study-card-w);
+      max-width: 100%;
       margin: 0 auto;
-      gap: 6px;
+      padding: 16px 0;
+      gap: 12px;
       box-sizing: border-box;
       overflow: visible;
+    }
+
+    /* Short screens keep the same column but trade margin for card height. */
+    @media (max-height: 700px) {
+      .study-card-container {
+        padding: 8px 0;
+      }
     }
 
     /* 1. Pixel HUD Top Bar (.p.gs card) */
@@ -5964,10 +5952,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      width: calc(100% - 8px);
+      width: 100%;
       min-height: 52px;
-      margin: 4px;
-      padding: 6px 10px;
+      /* Fixed height so the 44px back button never changes the chrome height. */
+      height: 52px;
+      margin: 0;
+      padding: 0 10px;
       flex-shrink: 0;
       position: relative;
       z-index: 30;
@@ -6005,7 +5995,7 @@
       padding: 6px 10px;
       border-radius: 0;
       cursor: pointer;
-      min-height: 36px;
+      min-height: 44px;
       box-shadow:
         0 -2px #050403,
         0 2px #050403,
@@ -6027,6 +6017,10 @@
     .study-back-btn:active {
       transform: translateY(2px) scale(0.98);
     }
+    .study-back-btn:focus-visible {
+      outline: 2px solid var(--gold, #c9a24d);
+      outline-offset: 2px;
+    }
     .study-back-btn svg {
       width: 15px;
       height: 15px;
@@ -6046,10 +6040,11 @@
       text-overflow: ellipsis;
     }
     .study-counter {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 10px;
-      line-height: 1;
-      direction: ltr;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.2;
+      direction: rtl;
       unicode-bidi: isolate;
       color: #e2c081;
       background: #1e1a14;
@@ -6062,7 +6057,9 @@
       flex-shrink: 0;
     }
 
-    /* 2. Pixel Square Progress Dots (8px squares, 4px gap, RTL right-to-left) */
+    /* 2. Segmented Progress Bar: one flexible 6px bar per card, RTL, read-only.
+          The container keeps its old outer height (4 + 6 + 4) so the column
+          geometry from F1 is untouched. */
     .study-progress-dots,
     .study-progress-segs {
       display: flex;
@@ -6070,36 +6067,35 @@
       direction: rtl;
       align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 4px;
+      flex-wrap: nowrap;
+      gap: 3px;
       width: 100%;
       flex-shrink: 0;
-      padding: 4px 0 2px;
+      padding: 4px 0;
       box-sizing: border-box;
+      pointer-events: none;
     }
     .study-dot,
     .study-progress-seg.study-dot {
-      flex: 0 0 8px;
-      width: 8px;
-      height: 8px;
+      flex: 1 1 0;
+      min-width: 0;
+      width: auto;
+      height: 6px;
       border-radius: 0;
       background: #26201a;
-      border: 1px solid #050403;
+      border: 0;
       box-sizing: border-box;
-      transition: background 0.18s ease, transform 0.15s ease;
-      cursor: pointer;
+      transition: background 0.18s ease;
+      cursor: default;
     }
     .study-dot.seen,
     .study-progress-seg.study-dot.seen {
       background: var(--world, var(--gold));
-      border-color: #050403;
     }
     .study-dot.current,
     .study-progress-seg.study-dot.current {
       background: #e2c081;
-      border: 1px solid #050403;
       box-shadow: 0 0 0 2px #050403;
-      transform: scale(1.15);
     }
 
     /* Visually Hidden Helper (Screen Readers & Accessibility) */
@@ -6128,35 +6124,45 @@
     }
 
     /* ============================================================== */
-    /* FLASHCARD PLAYING-CARD PROPORTIONS (TASK 2)                    */
-    /* Width: min(78vw, 320px), Aspect Ratio: 5 / 7                   */
-    /* Centered horizontally & vertically, fits available height       */
+    /* FLASHCARD PLAYING-CARD PROPORTIONS (F1)                        */
+    /* Strict 5 / 7; width is what is left after the surrounding rows, */
+    /* capped at 90vw / 360px. --study-chrome-h is the measured sum of */
+    /* header + progress + bottom bar + paddings and gaps.            */
     /* ============================================================== */
     :root {
-      --study-card-max-w: min(78vw, 320px);
       --study-card-aspect: 5 / 7;
+      --study-chrome-h: 220px;
+      --study-card-w: min(90vw, 360px, calc((100dvh - var(--study-chrome-h)) * 5 / 7));
+    }
+
+    /* Chrome height must be declared after :root so the override wins. */
+    @media (max-height: 700px) {
+      :root {
+        --study-chrome-h: 204px;
+      }
     }
 
     .study-card-scene {
       flex: 1;
       width: 100%;
       height: 100%;
-      padding: 10px 10px 14px;
+      padding: 0;
       box-sizing: border-box;
       display: flex;
       align-items: center;
       justify-content: center;
       perspective: 1000px;
+      -webkit-perspective: 1000px;
       touch-action: none;
       position: relative;
     }
 
-    /* Active Top 3D Card & Deck Stack Cards (Dominant ~55dvh Height) */
+    /* Active card and the deck stack share width and 5 / 7 height. */
     .study-card-box,
     .study-card-deck-stack {
       aspect-ratio: var(--study-card-aspect);
-      width: min(86vw, 340px);
-      height: min(100%, 49dvh);
+      width: min(90vw, 360px, calc((100dvh - var(--study-chrome-h)) * 5 / 7));
+      height: auto;
       max-height: 100%;
       border-radius: 0;
       box-sizing: border-box;
@@ -6572,19 +6578,30 @@
       animation-play-state: paused !important;
     }
 
-    /* 3b. Prev / Next Controls Row (Visible below card, outside 3D flip) */
+    /* 3b. Single bottom control row: Prev | CTA | Next (RTL: right to left) */
     .study-nav-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      width: calc(100% - 8px);
-      margin: 0 4px 2px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin: 0;
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
       flex-shrink: 0;
       box-sizing: border-box;
     }
+    /* 72 + 112 + 72 + gaps must still fit the card column on 320px screens. */
+    @media (max-width: 340px) {
+      .study-nav-row {
+        gap: 8px;
+      }
+    }
     .study-nav-btn {
-      min-height: 38px;
+      flex: 0 0 auto;
+      min-width: 72px;
+      height: 48px;
+      margin: 0;
       padding: 6px 10px;
+      white-space: nowrap;
       font-size: 13px;
       font-weight: 800;
       display: inline-flex;
@@ -6592,28 +6609,36 @@
       justify-content: center;
       gap: 6px;
       border-radius: 0;
+      transition: transform 0.12s ease;
     }
     .study-nav-btn:disabled,
     .study-nav-btn.is-disabled {
-      opacity: 0.4;
+      opacity: 0.5;
       cursor: default;
       pointer-events: none;
+    }
+    .study-nav-btn:not(:disabled):active {
+      transform: scale(0.98);
+    }
+    .study-nav-btn:focus-visible {
+      outline: 2px solid var(--gold, #c9a24d);
+      outline-offset: 2px;
     }
     .study-nav-next-icon {
       transform: scaleX(-1);
     }
 
-    /* 4. Bottom Action CTA (.btn-primary when ready, .btn-ghost when locked) */
-    .study-bottom-action {
-      width: 100%;
-      flex-shrink: 0;
-      padding-top: 4px;
-      padding-bottom: max(8px, env(safe-area-inset-bottom));
-    }
+    /* 4. Battle CTA, centered in the same row as Prev / Next */
     #btnStudyEnterBattle {
-      width: calc(100% - 8px);
-      margin: var(--px, 4px);
-      padding: 11px 16px;
+      position: relative;
+      overflow: hidden;
+      flex: 1 1 auto;
+      min-width: 112px;
+      width: auto;
+      height: 48px;
+      margin: 0;
+      padding: 0 8px;
+      white-space: nowrap;
       font-size: 14px;
       font-weight: 900;
       border-radius: 0;
@@ -6625,10 +6650,38 @@
       min-height: 48px;
       cursor: pointer;
     }
+    #btnStudyEnterBattle > span {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     #btnStudyEnterBattle.is-locked {
       color: #d3c6ac;
+      font-size: 13px;
       opacity: 1;
       cursor: pointer;
+    }
+    /* Ghost CTA carries the review progress inside its own frame: the fill grows
+       from the right (RTL) in step with the seen ratio. */
+    #btnStudyEnterBattle.is-locked::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      transform: scaleX(var(--seen-ratio, 0));
+      transform-origin: right center;
+      background: linear-gradient(90deg, rgba(201, 162, 77, 0.34), rgba(201, 162, 77, 0.18));
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    @keyframes studyCtaUnlock {
+      0% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    #btnStudyEnterBattle.is-unlocking {
+      animation: studyCtaUnlock 250ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
     }
 
     /* 5. Bottom Sheet: Locked Notice Modal */
@@ -6736,25 +6789,24 @@
       min-height: 44px;
       border-radius: 0;
     }
-    @keyframes sheetSlideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
     /* Height 550 Compact Optimization for Study View */
     @media (max-height: 580px) {
       #viewStudy {
-        padding: 4px 8px;
+        padding: 4px 0;
+      }
+      :root {
+        --study-chrome-h: 182px;
       }
       .study-card-container {
-        gap: 4px;
+        gap: 8px;
       }
       .study-header {
         min-height: 46px;
-        padding: 4px 8px;
+        height: 46px;
+        padding: 0 8px;
       }
       .study-card-scene {
-        padding: 6px 8px 10px;
+        padding: 0;
       }
       .study-card-word {
         font-size: clamp(28px, 7.5vw, 34px);
@@ -6770,9 +6822,8 @@
         font-size: 13px;
       }
       #btnStudyEnterBattle {
-        padding: 9px 14px;
+        padding: 9px 12px;
         font-size: 13px;
-        min-height: 42px;
       }
     }
 
@@ -6936,9 +6987,9 @@
       inset: 0;
       margin: auto;
       aspect-ratio: var(--study-card-aspect);
-      height: min(100%, calc(var(--study-card-max-w) * 7 / 5));
-      width: calc(min(100%, calc(var(--study-card-max-w) * 7 / 5)) * 5 / 7);
-      max-width: var(--study-card-max-w);
+      height: auto;
+      width: var(--study-card-w);
+      max-width: 100%;
       max-height: 100%;
       display: flex;
       flex-direction: column;
@@ -6981,6 +7032,7 @@
       .study-tutorial-spark,
       .study-tutorial-swipe-track,
       .study-rotate-icon,
+      #btnStudyEnterBattle.is-unlocking,
       #btnStudyEnterBattle:not(.is-locked) {
         animation: none !important;
       }
@@ -6992,11 +7044,15 @@
       .study-tutorial-swipe-track {
         display: none !important;
       }
+      /* Reduced motion keeps transforms instant but preserves the ~120ms
+         opacity crossfade when the card changes. */
       .study-card-box,
       .study-card-face,
       .study-card-deck-stack,
       .study-bottom-sheet .study-sheet-panel {
-        transition-duration: 0.01ms !important;
+        transition-property: opacity !important;
+        transition-duration: 120ms !important;
+        transition-timing-function: ease !important;
       }
     }
 
@@ -7861,11 +7917,11 @@
           <span>بازگشت</span>
         </button>
         <div id="studyStageTitle" class="study-title"></div>
-        <span id="studyCounter" class="study-counter font-pixel" dir="ltr" aria-live="polite" aria-atomic="true">0/0</span>
+        <span id="studyCounter" class="study-counter" aria-live="polite" aria-atomic="true">۰ از ۰</span>
       </div>
 
-      <!-- 2. Segmented Progress Bar (Directly below Top Bar) -->
-      <div id="studyProgressDots" class="study-progress-segs"></div>
+      <!-- 2. Segmented Progress Bar (read-only; the counter announces progress) -->
+      <div id="studyProgressDots" class="study-progress-segs" aria-hidden="true"></div>
 
       <!-- 3. Dedicated Card Deck Scene (Swipe navigation & 5:7 playing card proportions) -->
       <div class="study-card-row">
@@ -8026,11 +8082,14 @@
         </div>
       </div>
 
-      <!-- 3b. Prev / Next Buttons (Always visible below card, outside 3D flip) -->
+      <!-- 3b. Single bottom control row: Prev (right) | CTA (center) | Next (left) -->
       <div class="study-nav-row">
         <button id="btnStudyPrev" type="button" class="btn-ghost study-nav-btn" aria-label="کارت قبلی" title="کارت قبلی">
           <svg class="g-icon ic-14" aria-hidden="true"><use href="#ic-back"></use></svg>
           <span>قبلی</span>
+        </button>
+        <button id="btnStudyEnterBattle" type="button" class="btn-ghost btn-full is-locked" data-locked="true" style="--seen-ratio: 0" aria-label="مرور ۰ از ۰ واژه برای ورود به نبرد">
+          <span>مرور ۰ از ۰</span>
         </button>
         <button id="btnStudyNext" type="button" class="btn-ghost study-nav-btn" aria-label="کارت بعدی" title="کارت بعدی">
           <span>بعدی</span>
@@ -8038,13 +8097,7 @@
         </button>
       </div>
 
-      <!-- 4. Bottom CTA: Full-width .btn-primary (Ready) or .btn-ghost (Locked) -->
-      <div class="study-bottom-action">
-        <button id="btnStudyEnterBattle" type="button" class="btn-ghost btn-full is-locked" aria-label="مرور باقیمانده برای ورود به نبرد">
-          <svg class="g-icon ic-lock-inline" aria-hidden="true"><use href="#ic-lock"></use></svg>
-          <span>مرور باقیمانده</span>
-        </button>
-      </div>
+
     </div>
 
   </div>
@@ -11942,21 +11995,28 @@ function updateStudyBattleButton() {
     : (total === 0 || (total > 0 && seenCount === total));
   const remaining = Math.max(0, total - seenCount);
 
+  const ratio = total > 0 ? Math.min(1, seenCount / total) : 0;
+  const wasLocked = btn.dataset.locked !== "false";
+  btn.style.setProperty("--seen-ratio", String(ratio));
+
   if (canBattle) {
     btn.className = "btn-primary btn-full"; // btn.className = "pixel-btn btn-amber";
     btn.innerHTML = `<span>ورود به نبرد</span>`;
     btn.disabled = false;
     btn.dataset.locked = "false";
     btn.setAttribute("aria-label", "ورود به نبرد");
+    if (wasLocked) {
+      // One-shot nudge the first time the gate opens; re-renders stay still.
+      btn.classList.remove("is-unlocking");
+      void btn.offsetWidth;
+      btn.classList.add("is-unlocking");
+    }
   } else {
     btn.className = "btn-ghost btn-full is-locked"; // btn.className = "pixel-btn btn-slate";
-    btn.innerHTML = `
-      <svg class="g-icon" style="width:16px;height:16px;margin-left:6px;" aria-hidden="true"><use href="#ic-lock"></use></svg>
-      <span>مرور باقیمانده: ${toFaDigits(remaining)} واژه</span>
-    `;
+    btn.innerHTML = `<span>مرور ${toFaDigits(remaining)} از ${toFaDigits(total)}</span>`;
     btn.disabled = false;
     btn.dataset.locked = "true";
-    btn.setAttribute("aria-label", `نبرد قفل است: مرور باقیمانده ${toFaDigits(remaining)} واژه. برای راهنمایی لمس کنید.`);
+    btn.setAttribute("aria-label", `نبرد قفل است: مرور ${toFaDigits(remaining)} از ${toFaDigits(total)} واژه. برای راهنمایی لمس کنید.`);
   }
 }
 
@@ -12129,7 +12189,7 @@ function renderStudyCard() {
     if (btnPrev) { btnPrev.disabled = true; btnPrev.classList.add("is-disabled"); }
     if (btnNext) { btnNext.disabled = true; btnNext.classList.add("is-disabled"); }
     const counter = document.getElementById("studyCounter");
-    if (counter) counter.textContent = "0/0";
+    if (counter) counter.textContent = "۰ از ۰";
     const stageTitle = document.getElementById("studyStageTitle");
     if (stageTitle && studyStage) stageTitle.textContent = (studyStage.title || "").split(":")[0];
     renderStudyProgressDots();
@@ -12180,7 +12240,7 @@ function renderStudyCard() {
   if (studyStage && studyStage.title) {
     document.getElementById("studyStageTitle").textContent = studyStage.title.split(":")[0];
   }
-  document.getElementById("studyCounter").textContent = `${studyIndex + 1}/${studyDeck.length}`;
+  document.getElementById("studyCounter").textContent = `${toFaDigits(studyIndex + 1)} از ${toFaDigits(studyDeck.length)}`;
 
   const tagText = item.tag || (studyStage && studyStage.world === 2 ? "کنایه" : (studyStage && studyStage.world === 3 ? "تاریخ ادبیات" : "واژه"));
   const tagFront = (cardBox && cardBox.querySelector(".study-card-front .study-card-tag")) || document.getElementById("studyCardTag");
@@ -12288,6 +12348,12 @@ let pointerStartY = 0;
 let pointerStartTime = 0;
 let currentDx = 0;
 let isAnimatingSwipe = false;
+
+// F3 gesture contract: travel distance plus release speed decide the gesture.
+const SWIPE_DISTANCE_PX = 64;   // a plain horizontal swipe
+const SWIPE_FLICK_PX = 28;      // a short flick only counts ...
+const SWIPE_FLICK_SPEED = 0.5;  // ... when released at 0.5px/ms or faster
+const TAP_SLOP_PX = 12;         // a tap may not travel further than this per axis
 let dragRafId = null;
 let pendingPointerX = 0;
 let pendingPointerY = 0;
@@ -12318,7 +12384,9 @@ function updateDragTransform() {
       const rotate = isReduced ? 0 : Math.max(-8, Math.min(8, (dx / 220) * 8));
       if (card) {
         card.style.transform = `translateX(${dx}px) rotate(${rotate}deg) rotateY(${flipRot}deg)`;
-        card.style.opacity = `${Math.max(0.65, 1 - Math.abs(dx) / 480)}`;
+        // The dragged card stays fully opaque so the stacked card's word can
+        // never show through; opacity is animated only by the fly-out.
+        card.style.opacity = "1";
       }
 
       // Stack Card 1 subtly scales up as user drags left
@@ -12344,9 +12412,8 @@ function updateDragTransform() {
       if (studyIndex > 0) {
         // Current card stays centered, subtle dimming as incoming card slides in from left
         if (card) {
-          const dim = Math.max(0.7, 1 - (dx / 300) * 0.3);
           card.style.transform = `translateX(0px) rotateY(${flipRot}deg)`;
-          card.style.opacity = `${dim.toFixed(2)}`;
+          card.style.opacity = "1";
         }
 
         // Previous card enters from outside left towards center
@@ -12366,7 +12433,7 @@ function updateDragTransform() {
           const inX = Math.min(0, -cardW + (dx * 1.15));
           const inRot = isReduced ? 0 : Math.max(-6, -6 + (6 * progress));
           incoming.style.transform = `translateX(${inX.toFixed(1)}px) rotate(${inRot.toFixed(1)}deg)`;
-          incoming.style.opacity = `${Math.min(1, 0.75 + progress * 0.25).toFixed(2)}`;
+          incoming.style.opacity = "1";
         }
       } else {
         // Boundary: Already on first card -> resistive rubber-band
@@ -12410,6 +12477,7 @@ function onCardPointerDown(e) {
   if (deck1) deck1.classList.add("is-dragging");
 
   card.style.transition = "none";
+  card.style.opacity = "1";
   card.style.cursor = "grabbing";
   try { card.setPointerCapture(e.pointerId); } catch (_) {}
 }
@@ -12443,6 +12511,10 @@ const finishPointer = (e) => {
     deck1.classList.remove("is-dragging");
   }
 
+  // Every pointer gesture is resolved here, so the trailing synthetic click
+  // (and a cancelled pointer) must never flip the card on its own.
+  lastPointerTapTime = Date.now();
+
   // If browser cancelled pointer (e.g. vertical scroll on meanings), snap back cleanly without flipping
   if (e && e.type === "pointercancel") {
     springBackCard(false);
@@ -12460,19 +12532,19 @@ const finishPointer = (e) => {
 
   const totalDx = Math.abs(directDx);
   const totalDy = Math.abs(directDy);
-  const dragDuration = Date.now() - pointerStartTime;
+  const dragDuration = Math.max(1, Date.now() - pointerStartTime);
+  const speed = totalDx / dragDuration; // px per ms
 
-  // Tap & swipe distinguished with movement threshold
-  const isTap = (totalDx < 18 && totalDy < 18) || (totalDx < 22 && totalDy < 22 && dragDuration < 280);
+  // A tap may not travel further than 12px on either axis.
+  const isTap = totalDx < TAP_SLOP_PX && totalDy < TAP_SLOP_PX;
 
-  // Swipe Check (High sensitivity: 30px threshold or fast flick)
-  const isSwipeLeft = (currentDx < -30) || (currentDx < -55) || (currentDx < -20 && dragDuration < 320);
-  const isSwipeRight = (currentDx > 30) || (currentDx > 55) || (currentDx > 20 && dragDuration < 320);
+  // A swipe needs 64px of travel, or a 28px flick released at 0.5px/ms or faster.
+  const isSwipeLeft = directDx <= -SWIPE_DISTANCE_PX || (directDx <= -SWIPE_FLICK_PX && speed >= SWIPE_FLICK_SPEED);
+  const isSwipeRight = directDx >= SWIPE_DISTANCE_PX || (directDx >= SWIPE_FLICK_PX && speed >= SWIPE_FLICK_SPEED);
 
   // Horizontal swipe navigation works on BOTH front and back faces
   if (studyDeck && studyDeck.length > 1) {
     if (isSwipeLeft) {
-      lastPointerTapTime = Date.now(); // Suppress trailing synthetic click
       // Dragged Left -> Next Card (RTL)
       if (studyIndex < studyDeck.length - 1) {
         flyCardAndAdvance(1);
@@ -12482,7 +12554,6 @@ const finishPointer = (e) => {
         return;
       }
     } else if (isSwipeRight) {
-      lastPointerTapTime = Date.now(); // Suppress trailing synthetic click
       // Dragged Right -> Prev Card (RTL)
       if (studyIndex > 0) {
         flyCardAndAdvance(-1);
@@ -12495,13 +12566,11 @@ const finishPointer = (e) => {
   }
 
   if (isSwipeLeft || isSwipeRight) {
-    lastPointerTapTime = Date.now();
     springBackCard(true);
     return;
   }
 
   if (isTap) {
-    lastPointerTapTime = Date.now();
     const incoming = document.getElementById("studyCardIncoming");
     if (incoming && incoming.style.display !== "none") {
       incoming.style.display = "none";
@@ -12583,8 +12652,10 @@ function flyCardAndAdvance(dir) {
 
   const isReducedMotion = typeof window !== "undefined" && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (isReducedMotion) {
+    // No travel: the card crossfades out over 120ms, swaps, then fades back in.
+    const REDUCED_FADE_MS = 120;
     if (curCard) {
-      curCard.style.transition = "opacity 0.08s ease";
+      curCard.style.transition = `opacity ${REDUCED_FADE_MS}ms ease`;
       curCard.style.opacity = "0";
     }
     window.__studySwipeAnimTimer = setTimeout(() => {
@@ -12600,13 +12671,23 @@ function flyCardAndAdvance(dir) {
         curCard.classList.remove("is-flipped");
         curCard.style.transition = "none";
         curCard.style.transform = "rotateY(0deg)";
-        curCard.style.opacity = "1";
         void curCard.offsetWidth;
       }
       playSelectSound();
       renderStudyCard();
-      isAnimatingSwipe = false;
-    }, 90);
+      const active = document.getElementById("studyCard") || curCard;
+      if (active) {
+        active.style.transition = "none";
+        active.style.opacity = "0";
+        void active.offsetWidth;
+        active.style.transition = `opacity ${REDUCED_FADE_MS}ms ease`;
+        active.style.opacity = "1";
+      }
+      window.__studySwipeAnimTimer = setTimeout(() => {
+        if (active) active.style.transition = "none";
+        isAnimatingSwipe = false;
+      }, REDUCED_FADE_MS);
+    }, REDUCED_FADE_MS);
     return;
   }
 
@@ -13363,18 +13444,7 @@ document.getElementById("studySheetBackdrop")?.addEventListener("click", () => {
   closeStudyLockedSheet();
 });
 
-document.getElementById("studyProgressDots")?.addEventListener("click", (e) => {
-  const dot = e.target.closest(".study-dot");
-  if (!dot || isAnimatingSwipe || isFlipping) return;
-  if (isTutorialActive) dismissStudyTutorial();
-  const idx = parseInt(dot.dataset.idx, 10);
-  if (!isNaN(idx) && idx >= 0 && idx < (studyDeck ? studyDeck.length : 0) && idx !== studyIndex) {
-    studyIndex = idx;
-    isCardFlipped = false;
-    playSelectSound();
-    renderStudyCard();
-  }
-});
+// The progress bar is read-only: it reports state, navigation stays on Prev/Next.
 
 document.getElementById("btnStudyPrev")?.addEventListener("click", () => {
   if (isAnimatingSwipe || isFlipping) return;
@@ -13409,6 +13479,10 @@ document.getElementById("btnStudyEnterBattle")?.addEventListener("click", () => 
   }
   playSelectSound();
   promptStartBattle(studyStage);
+});
+
+document.getElementById("btnStudyEnterBattle")?.addEventListener("animationend", (e) => {
+  if (e.animationName === "studyCtaUnlock") e.currentTarget.classList.remove("is-unlocking");
 });
 
 // Accessibility: Keyboard Space / Enter to flip card

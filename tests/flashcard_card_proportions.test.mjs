@@ -14,11 +14,22 @@ describe('Flashcard Playing-Card Proportions & Deck Stack Suite', () => {
     assert.ok(html.includes('direction: rtl;') && !html.includes('.study-progress-segs {\n      display: flex;\n      flex-direction: row;\n      direction: ltr;'), '#studyProgressDots must be RTL (right-to-left)');
   });
 
-  it('2. Card defines playing-card aspect-ratio 5:7, ~49dvh height fitting nav buttons, and 16-bit crisp corners', () => {
-    assert.ok(html.includes('--study-card-max-w: min(78vw, 320px);'), 'Must define card max width as min(78vw, 320px)');
+  it('1b. Prev, CTA and Next share one bottom control bar in DOM order', () => {
+    const navStart = html.indexOf('<div class="study-nav-row">');
+    const prev = html.indexOf('id="btnStudyPrev"', navStart);
+    const cta = html.indexOf('id="btnStudyEnterBattle"', navStart);
+    const next = html.indexOf('id="btnStudyNext"', navStart);
+    assert.ok(navStart > -1 && prev > navStart && cta > prev && next > cta, 'DOM order must be Prev, CTA, Next');
+    assert.ok(!html.includes('study-bottom-action'), 'Legacy .study-bottom-action wrapper must be gone');
+  });
+
+  it('2. Card keeps playing-card aspect-ratio 5:7 and derives its width from the free viewport height', () => {
+    assert.ok(!html.includes('--study-card-max-w'), 'Legacy max-width token must stay deleted (F4: no consumer)');
     assert.ok(html.includes('--study-card-aspect: 5 / 7;'), 'Must define card aspect ratio as 5 / 7');
-    assert.ok(html.includes('aspect-ratio: var(--study-card-aspect);') || html.includes('aspect-ratio: 5 / 7;'), 'Must apply aspect-ratio 5 / 7');
-    assert.ok(html.includes('height: min(100%, 49dvh);'), 'Must fit card cleanly above visible Prev/Next row');
+    assert.ok(html.includes('aspect-ratio: var(--study-card-aspect);'), 'Must apply aspect-ratio 5 / 7');
+    assert.ok(html.includes('width: min(90vw, 360px, calc((100dvh - var(--study-chrome-h)) * 5 / 7));'), 'Card width must fit the height left below the chrome');
+    assert.ok(html.includes('height: auto;'), 'Card height must come from the aspect ratio, not a dvh cap');
+    assert.ok(!html.includes('height: min(100%, 49dvh);'), 'Card must no longer cap its height at 49dvh');
     assert.ok(html.includes('.study-card-box,') && html.includes('border-radius: 0;'), 'Must use 0px pixel-art corners on flashcard');
   });
 
