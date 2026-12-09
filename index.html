@@ -5928,12 +5928,12 @@
       flex-direction: column;
       flex: 1;
       min-height: 0;
-      /* One shared column width: header, progress, card row and the bottom
-         control bar all match the card, so every left/right edge lines up. */
-      width: var(--study-card-w);
-      max-width: 100%;
+      /* One shared column: the card width plus the same side padding on every
+         layer, so header, progress, card row and the control bar share edges. */
+      width: 100%;
+      max-width: calc(var(--study-card-w) + 2 * var(--study-pad));
       margin: 0 auto;
-      padding: 16px 0;
+      padding: 16px var(--study-pad);
       gap: 12px;
       box-sizing: border-box;
       overflow: visible;
@@ -5942,7 +5942,7 @@
     /* Short screens keep the same column but trade margin for card height. */
     @media (max-height: 700px) {
       .study-card-container {
-        padding: 8px 0;
+        padding: 8px var(--study-pad);
       }
     }
 
@@ -6125,19 +6125,25 @@
 
     /* ============================================================== */
     /* FLASHCARD PLAYING-CARD PROPORTIONS (F1)                        */
-    /* Strict 5 / 7; width is what is left after the surrounding rows, */
-    /* capped at 90vw / 360px. --study-chrome-h is the measured sum of */
-    /* header + progress + bottom bar + paddings and gaps.            */
+    /* Strict 5 / 7; width is what is left inside the column, capped  */
+    /* at 360px, and never wider than the free height.                */
+    /* --study-chrome-h is the measured sum of the header, progress,  */
+    /* nav row, paddings and gaps. --study-pad is the one horizontal   */
+    /* padding shared by every layer of the column.                   */
     /* ============================================================== */
     :root {
       --study-card-aspect: 5 / 7;
+      --study-pad: 12px;
+      /* Measured chrome: 16 shell inset + 14 view padding + 32 column
+         padding + 36 gaps + 52 header + 14 progress + 56 nav row = 220px. */
       --study-chrome-h: 220px;
-      --study-card-w: min(90vw, 360px, calc((100dvh - var(--study-chrome-h)) * 5 / 7));
+      --study-card-w: min(100%, 360px, calc((100dvh - var(--study-chrome-h)) * 5 / 7));
     }
 
     /* Chrome height must be declared after :root so the override wins. */
     @media (max-height: 700px) {
       :root {
+        /* Same sum with 16px column padding instead of 32px = 204px. */
         --study-chrome-h: 204px;
       }
     }
@@ -6160,10 +6166,9 @@
     /* Active card and the deck stack share width and 5 / 7 height. */
     .study-card-box,
     .study-card-deck-stack {
-      aspect-ratio: var(--study-card-aspect);
-      width: min(90vw, 360px, calc((100dvh - var(--study-chrome-h)) * 5 / 7));
+      width: var(--study-card-w);
       height: auto;
-      max-height: 100%;
+      aspect-ratio: var(--study-card-aspect);
       border-radius: 0;
       box-sizing: border-box;
     }
@@ -6814,7 +6819,9 @@
         padding: 4px 0;
       }
       :root {
-        --study-chrome-h: 182px;
+        /* 16 shell + 8 view padding + 16 column padding + 24 gaps
+           + 46 header + 14 progress + 56 nav row = 180px. */
+        --study-chrome-h: 180px;
       }
       .study-card-container {
         gap: 8px;

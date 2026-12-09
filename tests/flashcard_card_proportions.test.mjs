@@ -27,9 +27,12 @@ describe('Flashcard Playing-Card Proportions & Deck Stack Suite', () => {
   it('2. Card keeps playing-card aspect-ratio 5:7 and derives its width from the free viewport height', () => {
     assert.ok(!html.includes('--study-card-max-w'), 'Legacy max-width token must stay deleted (F4: no consumer)');
     assert.ok(html.includes('--study-card-aspect: 5 / 7;'), 'Must define card aspect ratio as 5 / 7');
+    assert.ok(html.includes('--study-pad: 12px;'), 'Must define the one shared horizontal padding');
+    assert.ok(html.includes('--study-card-w: min(100%, 360px, calc((100dvh - var(--study-chrome-h)) * 5 / 7));'), 'Card width must fit the width and the height left below the chrome');
+    assert.ok(html.includes('max-width: calc(var(--study-card-w) + 2 * var(--study-pad));'), 'Column must add the shared side padding to the card width');
+    assert.ok(html.includes('padding: 16px var(--study-pad);'), 'Column must pad both sides with the shared padding');
     assert.ok(html.includes('aspect-ratio: var(--study-card-aspect);'), 'Must apply aspect-ratio 5 / 7');
-    assert.ok(html.includes('width: min(90vw, 360px, calc((100dvh - var(--study-chrome-h)) * 5 / 7));'), 'Card width must fit the height left below the chrome');
-    assert.ok(html.includes('height: auto;'), 'Card height must come from the aspect ratio, not a dvh cap');
+    assert.ok(html.includes('width: var(--study-card-w);') && html.includes('height: auto;'), 'Card and deck stack must take the card width and an automatic height');
     assert.ok(!html.includes('height: min(100%, 49dvh);'), 'Card must no longer cap its height at 49dvh');
     assert.ok(html.includes('.study-card-box,') && html.includes('border-radius: 0;'), 'Must use 0px pixel-art corners on flashcard');
   });
