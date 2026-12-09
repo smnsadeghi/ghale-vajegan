@@ -7,9 +7,10 @@ describe('Flashcard Playing-Card Proportions & Deck Stack Suite', () => {
   const htmlPath = path.resolve('index.html');
   const html = fs.readFileSync(htmlPath, 'utf8');
 
-  it('1. Renders visible Prev/Next buttons below flashcard and outside 3D card flip container', () => {
-    assert.ok(html.includes('id="btnStudyPrev" type="button" class="btn-ghost study-nav-btn" aria-label="کارت قبلی"'), 'Previous button must be visible below card');
-    assert.ok(html.includes('id="btnStudyNext" type="button" class="btn-ghost study-nav-btn" aria-label="کارت بعدی"'), 'Next button must be visible below card');
+  it('1. Keeps Prev/Next buttons in markup outside the 3D card flip container', () => {
+    // S2 hides both buttons with CSS; the markup and its handlers stay.
+    assert.ok(html.includes('id="btnStudyPrev" type="button" class="btn-ghost study-nav-btn" aria-label="کارت قبلی"'), 'Previous button must stay in the markup below the card');
+    assert.ok(html.includes('id="btnStudyNext" type="button" class="btn-ghost study-nav-btn" aria-label="کارت بعدی"'), 'Next button must stay in the markup below the card');
     assert.ok(html.includes('<div class="study-nav-row">'), 'Navigation buttons must live in .study-nav-row outside #studyCard');
     assert.ok(html.includes('direction: rtl;') && !html.includes('.study-progress-segs {\n      display: flex;\n      flex-direction: row;\n      direction: ltr;'), '#studyProgressDots must be RTL (right-to-left)');
   });
@@ -70,11 +71,17 @@ describe('Flashcard Playing-Card Proportions & Deck Stack Suite', () => {
     assert.ok(html.includes('deck1.style.transform = "translateY(0px) scale(1) rotate(0deg)";'), 'Next card must scale/move up to take top place on swipe');
   });
 
-  it('8. First-time tutorial removes arrow button pulsing and focuses on swipe drag', () => {
+  it('8. First-time tutorial shows a one-time text guide for both directions and the tap', () => {
     assert.ok(!html.includes('tutorialButtonPulse'), 'Must delete tutorialButtonPulse animation');
     assert.ok(!html.includes('.study-card-row.tutorial-demo-active .study-nav-btn'), 'Must not pulse nav buttons in tutorial');
-    assert.ok(html.includes('tutorialSwipeTrackLoop'), 'Must keep tutorial swipe track motion');
-    assert.ok(html.includes('tutorialPixelPointerLoop'), 'Must keep tutorial pointer swipe drag motion');
+    assert.ok(html.includes('به چپ بکش: کارت بعدی'), 'Guide must name the left swipe (next card)');
+    assert.ok(html.includes('به راست بکش: کارت قبلی'), 'Guide must name the right swipe (previous card)');
+    assert.ok(html.includes('بزن: دیدن معنی'), 'Guide must name the tap (show meaning)');
+    assert.ok(!html.includes('tutorialSwipeTrackLoop'), 'Tutorial must not run the old loop');
+    assert.ok(!html.includes('tutorialPixelPointerLoop'), 'Tutorial must not run the old pointer loop');
+    assert.ok(!html.includes('tutorialCardLoop'), 'Tutorial must not run the old card loop');
+    assert.ok(html.includes('@keyframes studyTutorialPanelIn') && html.includes('240ms'), 'Guide entrance is one short pass');
+    assert.ok(html.includes('@keyframes studyTutorialArrowNudge') && html.includes('460ms'), 'Arrow cue is one short pass');
   });
 
   it('9. Prefers-reduced-motion disables rotation, shake, and fly-out', () => {
